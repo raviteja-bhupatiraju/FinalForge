@@ -1,0 +1,157 @@
+# Chapter 27: the TODO window, the Tasks window and Background Tasks on the ledger crate with TODO comments.
+title: TODOs, tasks and background tasks
+goal: Find the notes in your comments, keep a task list that remembers your files, and cancel long jobs.
+project: none
+settings: feature.problems.analyzeCommand=sleep 45
+theme: light
+covers: TODO window, TODO comment, FIXME, tag, Tasks window, task, context, time, Background Tasks, Cancel, Markdown, table, scan, status bar
+
+shell: $HERE/ide/batch3/mktodos.sh
+cmd: root /tmp/Projects/ledger
+wait-idle: 2 10
+cmd: edit src/main.rs 1
+wait-idle: 2 10
+say: After this chapter you will be able to find every note in your comments, keep a task list that remembers your files, and cancel a long job.
+sync:
+say: A note in a comment is easy to write and easy to forget. Three tool windows keep them: the TODO window lists the comments, the Tasks window keeps a task list, and Background Tasks lists the running jobs.
+slide: bullets for 10
+  title: Notes that get lost
+  - A TODO comment is easy to write and easy to forget
+  - What you were working on is in your head
+  - A long job runs somewhere and you cannot stop it
+sync:
+say: Shift plus Alt plus K shows the TODO window. It lists every TODO, `FIXME` and `HACK` comment of the project in one table, with the tag, the message, the file and the line.
+key: shift+alt+k
+wait-idle: 3 20
+zoom: 345 560 1030 300 for 4
+snap: todo
+feature: cmd.todo.show-todo-window guide.todo-comments.the-table
+sync:
+zoom: out
+say: Click a row to see where it is, and press Enter to open the file at that line. Only comments count, and the scanner uses the grammar of the language, so a string that contains the word TODO is ignored.
+key: Down
+key: Return
+wait-idle: 1.5 10
+feature: guide.todo-comments.how-a-comment-is-read
+sync:
+say: A comment such as TODO, then a name in brackets and an exclamation mark, is one row with an author and a priority. The lines that continue the comment are part of the message.
+cmd: edit src/main.rs 11
+zoom: 345 190 1030 80 for 4
+sync:
+zoom: out
+say: Inside the editor the tag words are painted as chips. Next TODO, on Alt plus F 6, and Previous TODO jump through the comments of the file and on to the next file.
+key: alt+F6
+pause: 1.2
+feature: cmd.todo.next-todo guide.todo-comments.in-the-editor
+key: shift+alt+F6
+pause: 1.2
+feature: cmd.todo.previous-todo
+sync:
+say: Insert TODO Comment writes a comment with your name at the caret, in the comment syntax of the language.
+cmd: edit src/main.rs 5
+cmd: exec TODO: Insert TODO Comment
+type: check the opening balance
+pause: 1.5
+feature: cmd.todo.insert-todo-comment
+sync:
+say: The list stays current. Files saved here or changed by other programs are scanned again, and open files are read from the editor, so an unsaved comment is already in the list. Rescan the Project starts over.
+key: ctrl+s
+cmd: exec TODO: Rescan the Project
+wait-idle: 2 20
+feature: cmd.todo.rescan-the-project guide.todo-comments.keeping-it-up-to-date
+sync:
+say: The context menu of a row can copy it, mark it as done, or ignore it. Mark as Done changes the tag word to `DONE` in the editor as one edit.
+rightclick: text "FIXME" in 345 560 1030 300
+pause: 2.5
+snap: todomenu
+feature: guide.todo-comments.context-menu
+key: Escape
+sync:
+say: Scan Settings opens the tags. Each tag has a name, a color and an icon, and the order is the priority. Tags are case sensitive, because prose says todo all the time.
+cmd: exec TODO: Scan Settings...
+wait-idle: 2 10
+pause: 3
+snap: scan
+feature: cmd.todo.scan-settings guide.todo-comments.tools-options-editor-todo-tags
+key: Escape
+sync:
+say: Export to Markdown writes a file named TODO dot M D in the project folder, a checklist grouped by file. A program can read the same list through the MCP tool list underscore todos.
+cmd: exec TODO: Export to Markdown
+wait-idle: 2 10
+pause: 1.5
+feature: cmd.todo.export-to-markdown guide.todo-comments.for-agents
+sync:
+say: The Tasks window is a small to-do list for the project. Shift plus Alt plus J shows it, and New Task adds a task with a title.
+key: shift+alt+j
+wait-idle: 2 10
+cmd: exec Tasks: New Task...
+wait-idle: 1.5 10
+type: Check the opening balance
+key: Return
+wait-idle: 1.5 10
+feature: cmd.tasks.new-task cmd.tasks.show-task-list guide.tasks.the-list
+sync:
+say: Create Task from TODO Comment turns a comment into a task. Activate Task makes one task the active one.
+cmd: exec TODO: Show TODO Window
+wait-idle: 1.5 10
+click: 400 790
+key: Right
+key: Down
+pause: 1
+cmd: exec Tasks: Create Task from TODO Comment
+wait-idle: 1.5 10
+pause: 1
+feature: cmd.tasks.create-task-from-todo-comment
+cmd: exec Tasks: Activate Task...
+wait-idle: 1.5 10
+pause: 1.5
+key: Return
+wait-idle: 1.5 10
+feature: cmd.tasks.activate-task
+sync:
+say: An active task keeps its context. Switching tasks saves your open files and the caret of each, closes the others, and opens the files of the new task.
+cmd: edit src/report.rs 1
+pause: 1.5
+zoom: 0 856 1100 34 for 3
+feature: guide.tasks.the-context
+sync:
+zoom: out
+say: While a task is active, the minutes in which you worked count for it, and the status bar shows the time. Mark Active Task Done closes it, and Deactivate Task leaves the tabs as they are.
+cmd: exec Tasks: Mark Active Task Done
+wait-idle: 1.5 10
+pause: 1.5
+feature: cmd.tasks.mark-active-task-done guide.tasks.time
+cmd: exec Tasks: Deactivate Task
+pause: 1.5
+feature: cmd.tasks.deactivate-task
+sync:
+say: Tasks are stored on your computer beside the settings, not in the project, so they are local to you.
+pause: 1.5
+sync:
+say: Background Tasks lists long jobs with a Cancel. Here a project analysis is running, and the status bar shows Tasks with a count.
+cmd: exec Problems: Analyze Whole Project
+wait-idle: 2 10
+cmd: exec Background Tasks: Show
+wait-idle: 2 10
+click: 420 738
+zoom: 345 560 1030 300 for 4
+snap: bgtasks
+feature: guide.background-tasks.what-is-listed-today
+sync:
+zoom: out
+say: Cancel Selected stops the selected job without asking. Cancel All stops every job. A canceled job leaves the list at once.
+cmd: exec Background Tasks: Cancel Selected
+pause: 1.5
+feature: cmd.background-tasks.cancel-selected guide.background-tasks.canceling
+cmd: exec Problems: Analyze Whole Project
+wait-idle: 2 10
+cmd: exec Background Tasks: Cancel All
+pause: 1.5
+feature: cmd.background-tasks.cancel-all
+sync:
+say: A setting hides the chip in the status bar, while the list and the commands stay. Only jobs that register themselves appear, so a job with its own Cancel can be missing from the list.
+pause: 2
+feature: guide.background-tasks.settings
+sync:
+say: In summary, the TODO window finds your notes, tasks remember your files, and Background Tasks cancels what runs too long.
+sync:

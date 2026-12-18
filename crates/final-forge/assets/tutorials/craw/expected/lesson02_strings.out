@@ -1,0 +1,33 @@
+== literals ==
+double single
+tab[	] quote["] backslash[\]
+first line
+second line
+== operators ==
+Hello, Craw ababab 11
+True False
+6 é
+== slicing ==
+H w Hello Craw Hello Hlo rw warC ,olleH
+== methods ==
+padded|
+HELLO, CRAW hello, craw
+HeLLo, Craw
+True True False
+[a, b, c]
+a-b-c
+a, b, c
+42! 3.5 [1, 2] True None
+== f-strings ==
+Hello Craw, 1 + 2 = 3, n squared = 9
+CRAW has 4 letters
+[OK] slice
+[OK] reverse
+[OK] split and join
+[OK] f-string
+
+[OK] exercise: shout
+[OK] exercise: palindrome yes
+[OK] exercise: palindrome no
+[OK] exercise: initials
+lesson02: 8 passed, 0 failed, 0 skipped

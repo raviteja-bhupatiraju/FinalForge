@@ -1,0 +1,144 @@
+# Craw chapter 50: windows from the designer.  The plan said "recorded"; this version is slide-only (no IDE recording): the designer is shown with captures
+# (craw/images/50-*.png, taken from the Final Forge Craw guide, and the pilot frame), the file format and the loading run for real through shell snippets.
+# Features: ui.load-crawform, ui.handler-lookup, ui.designer-roundtrip, guide.craw.designing-forms-in-craw.
+title: Windows from the designer
+goal: Design a window visually, load it from its form file and connect its events to handlers by name.
+mode: slides
+covers: load crawform, handler lookup, designer roundtrip, designing forms in craw, crawform, form file, designer, handler, handlers, form, window, Object Inspector, Tool Palette, event, name
+
+say: After this chapter you will be able to design a window, load its form file in a program, and connect its events to handlers by name.
+slide: bullets
+  title: The problem: windows described by numbers
+  - Every control needs a left, a top, a width and a height
+  - You cannot see the result until the program runs
+  - Layout code and program logic end up in one file
+say: Building a window in code means choosing a left, a top, a width and a height for every control. You see the result only when the program runs.
+next:
+next:
+say: The layout code of a window also mixes with the logic of the program, and it grows with every control.
+slide: diagram
+  title: The idea: a form file and a program
+  flow: Designer -> main.crawform -> load form -> Window
+say: The design splits the work. The designer is where you place the controls, and you see the window as you build it.
+next:
+say: A form file in the crawform format records the result as plain text.
+next:
+next:
+say: The program loads that file with one call, and the window appears. The functions of the program become the handlers of its events.
+slide: image
+  file: craw/images/50-form-designer.png
+say: This is the Craw form designer in Final Forge. The form is on the design surface, the Structure tree lists its components, and the Object Inspector shows the properties of the selection.
+feature: guide.craw.designing-forms-in-craw
+say: The Tool Palette on the right holds the component classes of the ui library. You click a class, then click the form to place it. This video shows captures of the designer, not a recording of it.
+slide: code
+  title: A form file is plain text
+  lang: ini
+  file: /mnt/c/Code/Craw/templates/login-form/main.crawform
+  lines: 3-16
+  stages: 1-5, 6-8, 9-14
+say: The form file is plain text in Craw's own format. Each object has a name and a class, and indented lines set its properties.
+next:
+say: The first object is the form, with a caption and a size. Nested objects, such as a label, are its children.
+next:
+say: Every control carries its left, top, width and height. The designer writes them when you move or resize the control.
+slide: code
+  title: Loading a form file
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-6, 7-12, output
+  > cat > main.crawform <<'EOF'
+  > object Hello: Form
+  >     caption = "Hello"
+  >     width = 200
+  >     height = 100
+  > EOF
+  > cat > app.craw <<'EOF'
+  > import ui
+  > form = ui.load_form("main.crawform")
+  > print(form.caption, form.width)
+  > EOF
+  > craw repl app.craw
+say: To use the form, write its text in a file. The first part of this script creates the form file with a caption and a size.
+next:
+say: The program calls the load form function with the path. It returns the root form, with every component created and every property set.
+next:
+say: The program prints the caption and the width that came from the file. The script runs here in the interpreter, with the widgetset that needs no screen, so the form file is real.
+feature: ui.load-crawform
+slide: code
+  title: Handlers are found by name
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-12, 13-17, output
+  > cat > main.crawform <<'EOF'
+  > object Hello: Form
+  >     object GoButton: Button
+  >         caption = "Go"
+  >         width = 80
+  >         height = 24
+  >         on Click = go_click
+  > EOF
+  > cat > app.craw <<'EOF'
+  > import ui
+  > def go_click(sender):
+  >     print("clicked", sender.caption)
+  > form = ui.load_form("main.crawform")
+  > form.show()
+  > form.find("GoButton").click()
+  > EOF
+  > craw repl app.craw
+say: An event line in the form, such as on click equals go click, names a function. The line sits inside the object of the button.
+next:
+say: The program defines a function with that name, above the call that loads the form. The loader finds it among the functions of the program and subscribes it.
+next:
+say: The find method returns a component by its name, and the click method runs the handler.
+feature: ui.handler-lookup
+slide: code
+  title: The limit: a handler is only a name
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-12, output
+  > cat > bad.crawform <<'EOF'
+  > object Hello: Form
+  >     object GoButton: Button
+  >         on Click = go_clik
+  > EOF
+  > cat > bad.craw <<'EOF'
+  > import ui
+  > def go_click(sender):
+  >     print("clicked")
+  > form = ui.load_form("bad.crawform")
+  > EOF
+  > craw repl bad.craw 2>&1 | grep -o "the form names the handler.*"
+say: The link between the form and the program is a name, so a misspelled name has no meaning to the compiler. The loader stops the program and names the handler that it could not find.
+next:
+say: The same happens for an unknown class or property. A handler defined below the call that loads the form is not found either, so define the handlers first.
+slide: image
+  file: craw/images/50-form-handler.png
+say: In the designer the name is never typed by hand. You double-click an event in the Events page of the Object Inspector, and Final Forge adds the handler to the paired program file.
+feature: ui.designer-roundtrip
+say: The capture shows the result. The paired file has a new function for the cancel button, the form file got the matching event line, and the cursor sits in the new handler.
+slide: image
+  file: craw/images/ide-craw-form-running.png
+say: Press F9, and the program runs the form as a real window. The design page, the form text and the program are three views of one project, and F12 moves between the form and its code.
+slide: bullets
+  title: The designer in the Craw guide
+  - File, then New, then Other: a Craw application with one empty form
+  - Design page and text page, View Form as Text
+  - Events page: double-click to add a handler
+  - Messages list a handler that is missing from the program
+say: The guide describes the workflow. A new Craw application starts with an empty form and its paired program.
+next:
+say: Changes on the surface are small, exact edits of the form text, so the designer keeps your comments and the lines you did not touch.
+next:
+next:
+say: The language server checks the form too. Messages lists an unknown class, a wrong property value, or a handler that is not in the paired file.
+slide: bullets
+  title: What to keep
+  - A form file describes the window; the program loads it
+  - A handler is the name of a function, defined above the load
+  - The designer writes the form and the handler stub for you
+  - A wrong name stops the program with a message that names it
+say: In summary, a form file describes the window, the designer edits it, and the program loads it and finds its handlers by name.

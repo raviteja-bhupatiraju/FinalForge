@@ -1,0 +1,89 @@
+# Chapter 32: line coverage on the ledger sample (cargo instrument-coverage path; llvm-tools was added to the dn1 toolchain).
+title: Coverage
+goal: See which lines your tests run and which they miss.
+project: ide/batch4/ledger
+covers: coverage, Run Tests with Coverage, Coverage page, green bar, Show Coverage in Editor, Clear Coverage, Stop the Coverage Run, llvm-cov, kcov, Messages, Test menu
+env: RUSTC_WRAPPER=
+cmd: edit src/lib.rs 1
+
+say: After this chapter you will be able to see which lines your tests run and which lines they miss.
+slide: bullets for 9
+  title: Green tests, unknown coverage
+  - All tests pass
+  - But which code did they run?
+  - Untested code is where bugs hide
+sync:
+say: Choose Test, then Run Tests with Coverage, or press Shift plus Alt plus U. Final Forge builds the tests with instrumentation, runs them, and records which lines ran.
+click: 364 21
+pause: 0.7
+click: 450 137
+pause: 1
+feature: cmd.test.run-tests-with-coverage
+sync:
+say: The build goes to a folder of its own inside the project, so your normal build is not touched. The tool output goes to the Messages pane while it runs, and one test sleeps for eight seconds.
+fast: 4
+pause: 40
+fast: off
+snap: cov1
+sync:
+say: The measuring tool depends on the language. Rust uses cargo llvm-cov when it is installed, and otherwise Final Forge builds with instrumentation itself. Zig and Nim use kcov, on Linux.
+slide: bullets for 12
+  title: How coverage is measured
+  - Rust: cargo llvm-cov, if installed
+  - Rust, otherwise: instrumented build, llvm-profdata, llvm-cov
+  - Zig and Nim: kcov, on Linux or in WSL
+feature: guide.coverage.how-it-measures
+sync:
+say: The editor now marks every line. A green bar and a light green background mean a test ran the line, and red means no test ran it. The scroll bar repeats the marks.
+cmd: edit src/lib.rs 72
+pause: 2
+zoom: 345 100 900 295 for 5
+pause: 5
+sync:
+zoom: out
+say: The Coverage page opens beside Messages. It lists every file with its line coverage and a bar, the least covered first, and the first row is the total for the project.
+zoom: 345 640 1030 200 for 6
+pause: 6
+feature: pane.coverage guide.coverage.the-coverage-page
+sync:
+zoom: out
+say: Double-click a file on the Coverage page, and the editor opens it at its first uncovered line.
+dblclick: 572 779
+pause: 3
+sync:
+say: Show Coverage in Editor, in the Test menu, turns the marks off and on again without running the tests.
+click: 364 21
+pause: 0.7
+click: 450 160
+pause: 2
+click: 364 21
+pause: 0.7
+click: 450 160
+pause: 2
+feature: cmd.test.show-coverage-in-editor
+sync:
+say: Clear Coverage removes the results and the marks.
+click: 364 21
+pause: 0.7
+click: 450 183
+pause: 2
+feature: cmd.test.clear-coverage
+sync:
+say: Stop the Coverage Run, the square button on the page, ends a run that is still going. Start the run again, and stop it while the slow test is sleeping.
+key: shift+alt+u
+pause: 5
+click: 385 716
+pause: 2.5
+feature: cmd.coverage.stop-the-coverage-run
+sync:
+say: In the coverage report only the files of your project are listed, and a line counts as covered when any of its code ran. Doc tests are not measured, and the measure is by line, not by branch.
+slide: bullets for 11
+  title: Notes
+  - Only the project's own files are listed
+  - A line is covered when any of its code ran
+  - Doc tests are not measured
+  - Lines, not branches
+feature: guide.coverage.notes
+sync:
+say: In summary, Run Tests with Coverage marks every line your tests ran and every line they missed.
+sync:

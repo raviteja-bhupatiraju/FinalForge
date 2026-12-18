@@ -1,0 +1,79 @@
+# Chapter 51: class diagrams read from the code of docs/gen: Class Diagram, Project Class Diagram, Show in Class Diagram, Refresh Code Model.
+title: Class diagrams from code
+goal: Class diagrams are read from your code, not drawn by hand, and they stay in step with it.
+project: docs/gen
+covers: class diagram, Class Diagram, Project Class Diagram, Show in Class Diagram, Refresh Code Model, code model, module, struct, field, relation, scope line, legend, Model menu, tree-sitter
+theme: light
+
+say: After this chapter you will be able to draw the types of a module or a project as a class diagram. You can also find the type at your caret.
+cmd: edit src/site.rs 12
+wait-idle: 2 10
+sync:
+say: A codebase is hard to see from its files. A diagram drawn by hand is out of date within a week. Final Forge reads the code into a model and draws the diagrams from that model, so they follow the code.
+slide: diagram for 11
+  title: The diagram is read from the code
+  flow: Source files -> Code model -> Class diagram
+sync:
+say: The file site dot R S is open. Choose Model, then Class Diagram, or press Shift plus Ctrl plus D, and the types declared in this module are drawn.
+lower: "Model > Class Diagram" "Shift+Ctrl+D" for 5
+key: shift+ctrl+d
+wait-idle: 3 20
+feature: cmd.model.class-diagram guide.model-views.the-diagrams
+sync:
+say: Each box is a type with its fields. The line under the toolbar is the scope line. It says which module is drawn, how many types and relations it has, and what is left out.
+highlight: 345 140 1030 22 3
+zoom: 345 100 700 260 for 5
+zoom: out
+feature: guide.model-views.reading-a-diagram
+sync:
+say: The toc node type refers to itself, so it has a loop with the field name beside it. The L key draws a legend that names every line. A question mark button does the same.
+click: 900 450
+key: l
+wait-idle: 1.5 8
+pause: 3
+key: Escape
+sync:
+say: Project Class Diagram draws the types of every module, grouped by module. A project of more than 150 types asks first which crate or module to draw.
+lower: "Model > Project Class Diagram" for 4
+cmd: exec Model: Project Class Diagram
+wait-idle: 3 20
+feature: cmd.model.project-class-diagram
+sync:
+say: The window shows only part of this diagram, so a hint says so. Press F to fit all of it, or click the small overview in the corner.
+key: f
+wait-idle: 1.5 8
+pause: 2.5
+sync:
+say: Show in Class Diagram selects the type at the caret. Put the caret inside a struct in the editor, run the command, and its box is selected with its neighbors in focus.
+click: text "site.rs" in 345 58 500 110
+wait-idle: 1 5
+click: 520 300
+lower: "Model > Show in Class Diagram" for 4
+cmd: exec Model: Show in Class Diagram
+wait-idle: 2 10
+feature: cmd.model.show-in-class-diagram
+sync:
+say: After you edit the code, Refresh Code Model reads the files again. The diagram keeps the boxes where you put them and gives a new type a place below the others.
+cmd: exec Model: Refresh Code Model
+wait-idle: 2.5 15
+feature: cmd.model.refresh-code-model
+sync:
+say: The model holds only the project's own code. Standard library types, dependencies and folders such as target are never drawn, and neither is anything your gitignore file excludes.
+slide: bullets for 9
+  title: What is scanned
+  - The project's own code, every crate of the workspace
+  - Not drawn: std, dependencies, target, node_modules, ignored files
+  - Types made by procedural macros and derive output are not seen
+feature: guide.model-views.what-is-scanned
+sync:
+say: Rust is read completely. The other languages are read with tree-sitter grammars or a line scanner, and each shows its class-like types with fields, methods and inheritance.
+slide: compare for 10
+  title: Languages
+  left: Rust | Full parse | Struct, enum, trait, alias | Diagram edits write code
+  right: Others | Craw, Python, TypeScript, Go, C++, Zig, Nim, Haskell, OCaml | Read-only diagrams
+feature: guide.model-views.languages
+sync:
+say: Relations are derived from the types of fields and signatures, not declared by you. A field whose type is not written in the code, and anything created at run time, gives no line.
+sync:
+say: In summary, the Model menu draws class diagrams from the code, and Refresh Code Model keeps them current.
+sync:

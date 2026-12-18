@@ -1,0 +1,20 @@
+object SearchBox: Frame
+  Width = 260
+  Height = 30
+  Exposed.Strings = (
+    'Text=Edit1.Text'
+    'ButtonCaption=Button1.Caption'
+    'OnSearch=Button1.OnClick'
+    'OnKey=Edit1.OnKeyPress')
+  object Edit1: Edit
+    Left = 4
+    Top = 4
+    Width = 180
+    OnChange = SearchBoxEdit1Change
+  end
+  object Button1: Button
+    Left = 190
+    Top = 2
+    Caption = 'Search'
+  end
+end

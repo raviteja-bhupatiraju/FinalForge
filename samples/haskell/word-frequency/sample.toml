@@ -1,0 +1,3 @@
+key = "word_frequency"
+title = "Word Frequency"
+pitch = "Text processing with Data.Map and pipelines of small functions: count words, rank them, find bigrams and anagram families, draw a histogram. Works on the bundled Harbor Foods notes or on any file you name."

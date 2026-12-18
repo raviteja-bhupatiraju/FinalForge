@@ -1,0 +1,251 @@
+[Form]
+use = "A window: the top-level container you design. Use one for the main window, dialogs, tool windows and MDI parents or children. Position, border, window state, title bar theme and Windows 11 effects such as Backdrop and Corners are all set from the Object Inspector."
+avoid = "Not for a reusable group of controls you want to place on several forms; use `Frame`. Not for holding only non-visual components shared by forms; use `DataModule`."
+start = "Caption, BorderStyle, Position, ClientWidth, ClientHeight, Menu, WindowState, KeyPreview"
+events = "OnCreate, OnShow, OnCloseQuery, OnClose"
+usage = "Set Caption, BorderStyle (bsDialog for dialogs) and Position (poScreenCenter to center it), drop controls on it, and assign Menu to give it a main menu. Use OnCloseQuery to ask before closing and OnCreate for one-time setup."
+
+[Frame]
+use = "A reusable part of a form, designed like a form and placed on forms as a component. Use it when the same group of controls (an address block, a toolbar with its logic) appears on several forms or several times on one form. Its Exposed lines make chosen inner properties available on the placed frame."
+avoid = "Not a top-level window; use `Form`. Not for a simple container of controls used once; use a `Panel`."
+start = "Exposed, Align, Name"
+events = ""
+usage = "Design the frame in the form designer, then place it on forms from the palette. List `Name=Inner.Property` lines in Exposed to surface properties of its inner controls."
+
+[DataModule]
+use = "A container for non-visual components (datasets, connections, timers) that forms share; it is never shown. Use it to keep data access out of the forms and let several forms refer to the same components. Forms reach its components through their Uses list."
+avoid = "Not for anything with a visible user interface; use `Form` or `Frame`."
+start = "Name, Uses"
+events = "OnCreate, OnDestroy"
+usage = "Add non-visual components to the module in the designer. In a form, add the module to Uses (File > Use Data Module) and refer to its components by module name, for example ShopData.CustomersSource."
+
+[MenuItem]
+use = "One item of a main or popup menu, made in the Menu Designer. It can be a plain command, a checkable item, a member of a radio group, or a parent of a submenu. Use Action to let it follow an action's caption, state, hint and shortcut."
+avoid = "Not a toolbar button; use `ToolButton`. For one command shared by a menu, toolbar and shortcut, link both to an `ActionList` action instead of duplicating handlers."
+start = "Caption, ShortCut, Checked, Enabled, Action, ImageIndex"
+events = "OnClick"
+usage = "Set Caption (put an ampersand before the access key letter) and ShortCut in the Object Inspector, then double-click the item to write its OnClick handler. For a toggle, set AutoCheck; for a radio group, set RadioItem and a shared GroupIndex."
+
+[WizardPage]
+use = "One step of a `Wizard`. Place the controls of that step on it. The Caption and Subtitle appear in the wizard's header."
+avoid = "Not a free-standing container; use `Panel`. For tabbed pages the user can switch freely, use `PageControl`."
+start = "Caption, Subtitle, ImageIndex"
+events = "OnEnterPage, OnExitPage"
+usage = "Add pages through the Wizard in the designer and fill each with controls. Use OnEnterPage to prepare a step and OnExitPage to validate it before the wizard moves on."
+
+[NavPanePage]
+use = "One page of a `NavigationPane`. Put the controls of that section on it. Its Caption and image identify it in the pane's navigation."
+avoid = "Not a standalone container; use `Panel`. For ordinary tabs, use `PageControl`."
+start = "Caption, ImageIndex, IconName, CardVisible"
+events = ""
+usage = "Add pages to the `NavigationPane` in the designer, then set Caption and ImageIndex (or IconName) on each page and place its controls."
+
+[PairSplitterSide]
+use = "One pane of a `PairSplitter`. Put the controls of that side on it. The splitter's bar resizes the two sides against each other."
+avoid = "Not usable on its own; it lives only inside a `PairSplitter`. For a single resizable edge, use a `Splitter`."
+start = "Name, Align"
+events = ""
+usage = "Drop controls on each side of the `PairSplitter` and set their Align (usually alClient) so they follow the pane when the bar moves."
+
+[GroupHeader]
+use = "A caption followed by a line; it is the JVCL name of `DividerBevel`. Use it to head a section of a form, such as the groups of a settings page, without a box around the controls."
+avoid = "Not a container for controls; use `GroupBox` or `Panel`."
+start = "Caption, Orientation, BevelStyle, LeftIndent, CaptionSpacing, Align"
+events = ""
+usage = "Drop it above a group of controls, set Caption and align it alTop so the line spans the width."
+
+[RollOut]
+use = "A collapsible panel; it is the JVCL name of `CategoryPanel`. A header with a chevron collapses it to the header and back, so it suits forms with optional or advanced sections."
+avoid = "For several panels where only one should be open at a time, put them in a `CategoryPanelGroup` rather than managing it yourself."
+start = "Caption, Collapsed, ExpandedHeight, HeaderHeight, Transition"
+events = "OnExpand, OnCollapse"
+usage = "Place controls inside the panel, set Caption and ExpandedHeight, and set Collapsed to start closed. Use OnExpand and OnCollapse to react to the user."
+
+[ErrorControl]
+use = "The icon an `ErrorIndicator` shows next to an invalid control. It is created and managed by the indicator."
+avoid = "Not meant to be placed by hand; add an `ErrorIndicator` to the form instead."
+start = "Visible"
+events = ""
+usage = "You normally never touch it; the `ErrorIndicator` creates one per flagged control."
+
+[BrowseURL]
+use = "Standard action that opens a URL in the system browser. Use it for Help > Web site items or link buttons, so the menu item, button and shortcut all share one behavior."
+avoid = "Not for navigating inside the application. For other commands, write an OnExecute handler on a plain action."
+start = "URL, Caption, Hint, ShortCut"
+events = "OnExecute"
+usage = "Add it to an `ActionList`, set URL and Caption, then assign it as the Action of a menu item or button."
+
+[ColorSelect]
+use = "Standard action that shows a color dialog and hands you the color chosen. Use it to let the user pick a color from a menu item or button."
+avoid = "For a color picker built into the form, use a color box component instead of a dialog."
+start = "Color, Caption, ShortCut, Hint"
+events = "OnAccept, OnCancel"
+usage = "Add it to an `ActionList`, set the initial Color, and read the chosen color in OnAccept."
+
+[EditCopy]
+use = "Standard action that copies the selection of the focused edit (Ctrl+C). Link it to a menu item or toolbar button."
+avoid = "Not for copying data other than an edit's selection; write an OnExecute handler on a plain action."
+start = "Caption, ShortCut, Hint, ImageIndex, Category"
+events = ""
+usage = "Add it to an `ActionList` and assign it as the Action of a menu item or toolbar button; no handler is needed."
+
+[EditCut]
+use = "Standard action that cuts the selection of the focused edit to the clipboard (Ctrl+X). Link it to a menu item or toolbar button."
+avoid = "Not for cutting from non-text data; write an OnExecute handler on a plain action."
+start = "Caption, ShortCut, Hint, ImageIndex, Category"
+events = ""
+usage = "Add it to an `ActionList` and assign it as the Action of a menu item or toolbar button; no handler is needed."
+
+[EditDelete]
+use = "Standard action that deletes the selection of the focused edit. Link it to an Edit menu item or toolbar button."
+avoid = "Not for deleting list items; use `ListControlDeleteSelection` for lists."
+start = "Caption, ShortCut, Hint, ImageIndex, Category"
+events = ""
+usage = "Add it to an `ActionList` and assign it as the Action of a menu item or button; no handler is needed."
+
+[EditPaste]
+use = "Standard action that pastes into the focused edit (Ctrl+V). Link it to a menu item or toolbar button."
+avoid = "Not for pasting non-text data; write an OnExecute handler on a plain action."
+start = "Caption, ShortCut, Hint, ImageIndex, Category"
+events = ""
+usage = "Add it to an `ActionList` and assign it as the Action of a menu item or toolbar button; no handler is needed."
+
+[EditRedo]
+use = "Standard action that redoes the last undone change in the focused edit. Pair it with `EditUndo` in an Edit menu or toolbar."
+avoid = "Not for application-level undo of your own data; write an OnExecute handler on a plain action."
+start = "Caption, ShortCut, Hint, ImageIndex, Category"
+events = ""
+usage = "Add it to an `ActionList` and assign it as the Action of a menu item or button; no handler is needed."
+
+[EditSelectAll]
+use = "Standard action that selects all the text of the focused edit (Ctrl+A). Link it to an Edit menu item."
+avoid = "To select all items of a list, use `ListControlSelectAll`."
+start = "Caption, ShortCut, Hint, ImageIndex, Category"
+events = ""
+usage = "Add it to an `ActionList` and assign it as the Action of a menu item; no handler is needed."
+
+[EditUndo]
+use = "Standard action that undoes the last change in the focused edit (Ctrl+Z). Pair it with `EditRedo` in an Edit menu or toolbar."
+avoid = "Not for application-level undo of your own data; write an OnExecute handler on a plain action."
+start = "Caption, ShortCut, Hint, ImageIndex, Category"
+events = ""
+usage = "Add it to an `ActionList` and assign it as the Action of a menu item or button; no handler is needed."
+
+[FileExit]
+use = "Standard action that closes the application. Use it for File > Exit and a toolbar exit button."
+avoid = "To close only an MDI child window use `WindowClose`."
+start = "Caption, ShortCut, Hint, ImageIndex"
+events = ""
+usage = "Add it to an `ActionList` and assign it as the Action of the Exit menu item; no handler is needed."
+
+[FileOpen]
+use = "Standard action that shows an open dialog and hands you the file chosen. Use it for File > Open so the menu item, toolbar button and shortcut share one command. Its Dialog property holds the open dialog's settings."
+avoid = "To save, use `FileSaveAs`."
+start = "Dialog, Caption, ShortCut, Hint, ImageIndex"
+events = "OnAccept, OnCancel, BeforeExecute"
+usage = "Configure Dialog (filters, title) in the Object Inspector, then read the chosen file name in the OnAccept handler."
+
+[FileSaveAs]
+use = "Standard action that shows a save dialog and hands you the file name chosen. Use it for File > Save As. It works like `FileOpen` but with a save dialog."
+avoid = "It only chooses a name; writing the file is your handler's job. To open a file, use `FileOpen`."
+start = "Dialog, Caption, ShortCut, Hint, ImageIndex"
+events = "OnAccept, OnCancel, BeforeExecute"
+usage = "Configure Dialog (default extension, filters) and write the file in the OnAccept handler."
+
+[ListControlCopySelection]
+use = "Standard action that copies the selected items of a list to another list. Set ListControl to the list it acts on. Use it for transfer buttons between two lists."
+avoid = "Not for copying text to the clipboard; use `EditCopy`."
+start = "ListControl, Caption, Hint, ImageIndex"
+events = ""
+usage = "Add it to an `ActionList`, set ListControl, and assign it to a button."
+
+[ListControlDeleteSelection]
+use = "Standard action that deletes the selected items of a list. Set ListControl to the list it acts on."
+avoid = "For text in an edit, use `EditDelete`."
+start = "ListControl, Caption, Hint, ImageIndex"
+events = ""
+usage = "Add it to an `ActionList`, set ListControl to the list, and assign it to a button or menu item."
+
+[ListControlSelectAll]
+use = "Standard action that selects all the items of a list. Set ListControl to the list it acts on."
+avoid = "For text in an edit, use `EditSelectAll`."
+start = "ListControl, Caption, ShortCut, Hint"
+events = ""
+usage = "Add it to an `ActionList`, set ListControl to the list, and assign it to a menu item."
+
+[NextTab]
+use = "Standard action that shows the next page of a page control. Set TabControl to the page control. Use it for Next buttons or keyboard navigation between pages."
+avoid = "For a step-by-step flow with Back and Next built in, use `Wizard`."
+start = "TabControl, Caption, ShortCut, Hint"
+events = ""
+usage = "Add it to an `ActionList`, set TabControl, and assign it to a button."
+
+[PreviousTab]
+use = "Standard action that shows the previous page of a page control. Set TabControl to the page control. Pair it with `NextTab`."
+avoid = "For a step-by-step flow with Back and Next built in, use `Wizard`."
+start = "TabControl, Caption, ShortCut, Hint"
+events = ""
+usage = "Add it to an `ActionList`, set TabControl, and assign it to a button."
+
+[SearchFind]
+use = "Standard action that shows a Find dialog for the focused edit. FindText holds the text to find and ReplaceText the replacement. Use it for Edit > Find."
+avoid = "Not for filtering a list or grid; handle that in your own code."
+start = "FindText, Caption, ShortCut, Hint"
+events = "OnAccept, OnCancel"
+usage = "Add it to an `ActionList` and assign it to a menu item. React to the user confirming in OnAccept."
+
+[SearchFindNext]
+use = "Standard action that finds the next match of the last search. Use it for Edit > Find Next after `SearchFind`."
+avoid = "It needs a previous search; use `SearchFind` to start one."
+start = "FindText, Caption, ShortCut, Hint"
+events = "OnAccept, OnCancel"
+usage = "Add it to the same `ActionList` as `SearchFind` and assign it to a menu item or shortcut."
+
+[SearchReplace]
+use = "Standard action that shows a Replace dialog for the focused edit. Use it for Edit > Replace."
+avoid = "For find only, use `SearchFind`."
+start = "FindText, ReplaceText, Caption, ShortCut"
+events = "OnAccept, OnCancel"
+usage = "Add it to an `ActionList` and assign it to a menu item; handle the confirmation in OnAccept."
+
+[WindowArrange]
+use = "Standard action that arranges the icons of minimized MDI child windows. Use it in the Window menu of an MDI application."
+avoid = "Only meaningful in an MDI application (a `Form` with FormStyle fsMDIForm)."
+start = "Caption, Hint, ImageIndex, Category"
+events = ""
+usage = "Add it to an `ActionList` and assign it to a Window menu item; no handler is needed."
+
+[WindowCascade]
+use = "Standard action that cascades the MDI child windows. Use it in the Window menu of an MDI application."
+avoid = "Only meaningful in an MDI application (a `Form` with FormStyle fsMDIForm)."
+start = "Caption, Hint, ImageIndex, Category"
+events = ""
+usage = "Add it to an `ActionList` and assign it to a Window menu item; no handler is needed."
+
+[WindowClose]
+use = "Standard action that closes the active MDI child window. Use it in the Window or File menu of an MDI application."
+avoid = "To exit the whole application, use `FileExit`."
+start = "Caption, ShortCut, Hint, ImageIndex"
+events = ""
+usage = "Add it to an `ActionList` and assign it to a menu item; no handler is needed."
+
+[WindowMinimizeAll]
+use = "Standard action that minimizes all MDI child windows. Use it in the Window menu of an MDI application."
+avoid = "Only meaningful in an MDI application (a `Form` with FormStyle fsMDIForm)."
+start = "Caption, Hint, ImageIndex, Category"
+events = ""
+usage = "Add it to an `ActionList` and assign it to a Window menu item; no handler is needed."
+
+[WindowTileHorizontal]
+use = "Standard action that tiles the MDI child windows horizontally. Use it in the Window menu of an MDI application."
+avoid = "Only meaningful in an MDI application. For the other direction use `WindowTileVertical`."
+start = "Caption, Hint, ImageIndex, Category"
+events = ""
+usage = "Add it to an `ActionList` and assign it to a Window menu item; no handler is needed."
+
+[WindowTileVertical]
+use = "Standard action that tiles the MDI child windows vertically. Use it in the Window menu of an MDI application."
+avoid = "Only meaningful in an MDI application. For the other direction use `WindowTileHorizontal`."
+start = "Caption, Hint, ImageIndex, Category"
+events = ""
+usage = "Add it to an `ActionList` and assign it to a Window menu item; no handler is needed."

@@ -1,0 +1,19 @@
+[workspace]
+
+[package]
+name = "contacts"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# An Android app is a shared library the NativeActivity loads (`libcontacts.so`).
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ccl = { path = "../../../crates/ccl", default-features = false, features = ["layout-core", "skia"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

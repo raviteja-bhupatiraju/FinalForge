@@ -1,0 +1,207 @@
+# Lesson 07: Pattern matching with match / case
+# =============================================
+#
+# `match value:` tries each `case` in order and runs the first that fits.
+#
+# * literal patterns: ints, strings, None;
+# * capture patterns bind a name; `_` matches anything;
+# * guards: `case n if n > 0:`;
+# * tuple `(a, b)`, list `[a, b]` and `[head, *tail]` patterns;
+# * data-class patterns `Point(x, y)` (lesson 08);
+# * view patterns `(f) -> pattern` and string-prefix patterns.
+#
+# Notes: `match` is a statement, not an expression (`r = match x:` is a
+# parse error), and each case body goes on its own indented lines. Use
+# `return` inside a function to produce a value.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+def describe(v):
+    match v:
+        case 0:
+            return "zero"
+        case "hi":
+            return "greeting"
+        case None:
+            return "nothing"
+        case n if n > 100:
+            return "big number"
+        case _:
+            return "something else"
+
+print("== literals, guards, wildcard ==")
+print(describe(0), describe("hi"), describe(None), describe(500), describe(7))
+
+# ---------------------------------------------------------------------------
+# Lists and tuples
+# ---------------------------------------------------------------------------
+def shape(v):
+    match v:
+        case []:
+            return "empty list"
+        case [x]:
+            return "one: " + str(x)
+        case [a, b]:
+            return "two: " + str(a) + " and " + str(b)
+        case [first, *rest]:
+            return "first " + str(first) + ", then " + str(len(rest)) + " more"
+
+print("== sequences ==")
+print(shape([]), "|", shape([7]), "|", shape([1, 2]), "|", shape([1, 2, 3, 4]))
+
+def tuple_kind(t):
+    match t:
+        case (0, 0):
+            return "origin"
+        case (1, y):
+            return "x is one, y is " + str(y)
+        case (x, _):
+            return "other"
+
+print(tuple_kind((0, 0)), "|", tuple_kind((1, 9)), "|", tuple_kind((5, 5)))
+
+# ---------------------------------------------------------------------------
+# Data classes
+# ---------------------------------------------------------------------------
+data Point(x, y)
+data Circle(radius)
+
+def where_is(s):
+    match s:
+        case Point(0, 0):
+            return "origin"
+        case Point(0, y):
+            return "on the Y axis at " + str(y)
+        case Point(x, y) if x == y:
+            return "on the diagonal"
+        case Circle(r):
+            return "circle of radius " + str(r)
+        case _:
+            return "somewhere"
+
+print("== data classes ==")
+for s in [Point(0, 0), Point(0, 5), Point(3, 3), Circle(2), Point(1, 2)]:
+    print(where_is(s))
+
+# ---------------------------------------------------------------------------
+# View patterns and string patterns
+# ---------------------------------------------------------------------------
+# `(f) -> pattern` calls f on the value and matches the RESULT.
+def size(xs):
+    match xs:
+        case (len) -> 0:
+            return "empty"
+        case (len) -> 1:
+            return "singleton"
+        case _:
+            return "many"
+
+# `"prefix" + name` matches a string that starts with the prefix and binds
+# the rest.
+def route(path):
+    match path:
+        case "/api/" + endpoint:
+            return "api call to " + endpoint
+        case "/" + page:
+            return "page " + page
+        case _:
+            return "unknown"
+
+print("== view and string patterns ==")
+print(size([]), size([1]), size([1, 2]))
+print(route("/api/users"), "|", route("/home"), "|", route("x"))
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("literal", describe(0), "zero")
+check("guard", describe(500), "big number")
+check("head and tail", shape([1, 2, 3]), "first 1, then 2 more")
+check("data pattern", where_is(Point(0, 5)), "on the Y axis at 5")
+check("string prefix", route("/api/x"), "api call to x")
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+
+def sign(n):
+    # TODO 1: return "positive", "negative" or "zero" using match with
+    # guards (case n if n > 0: ...) and a literal 0 case.
+    match n:
+        case 0:
+            return "zero"
+        case k if k > 0:
+            return "positive"
+        case _:
+            return "negative"
+
+def first_or_default(xs, default):
+    # TODO 2: the first item of the list, or `default` if it is empty. Use
+    # the patterns [] and [first, *rest].
+    match xs:
+        case []:
+            return default
+        case [first, *rest]:
+            return first
+
+def area(shape):
+    # TODO 3: the area of a Rect (width * height) or a Square (side * side);
+    # both data classes are defined below; add a case for each.
+    match shape:
+        case Rect(w, h):
+            return w * h
+        case Square(side):
+            return side * side
+
+data Rect(w, h)
+data Square(side)
+
+def command(line):
+    # TODO 4: parse a command: "say hello" is "saying hello", "quit" is
+    # "bye", and anything else is "?". Use a string-prefix pattern
+    # ("say " + text) and a literal "quit".
+    match line:
+        case "say " + text:
+            return "saying " + text
+        case "quit":
+            return "bye"
+        case _:
+            return "?"
+
+def test_exercises():
+    check("exercise: sign +", sign(5), "positive")
+    check("exercise: sign -", sign(-5), "negative")
+    check("exercise: sign 0", sign(0), "zero")
+    check("exercise: first_or_default", first_or_default([4, 5], 0), 4)
+    check("exercise: first_or_default empty", first_or_default([], 0), 0)
+    check("exercise: area of a rect", area(Rect(2, 3)), 6)
+    check("exercise: area of a square", area(Square(4)), 16)
+    check("exercise: command say", command("say hello"), "saying hello")
+    check("exercise: command quit", command("quit"), "bye")
+    check("exercise: command other", command("dance"), "?")
+
+print()
+test_exercises()
+finish("lesson07")

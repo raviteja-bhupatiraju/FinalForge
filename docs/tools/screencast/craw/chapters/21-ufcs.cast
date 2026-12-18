@@ -1,0 +1,110 @@
+# Craw chapter 21: UFCS.  Slide-only; every output is produced by the real craw at render time.
+# Features: ufcs.free-function, ufcs.builtin, ufcs.callable-field.
+title: Methods on anything: UFCS
+goal: Call any function with method syntax, and know in which order Craw looks a name up.
+mode: slides
+covers: method, free function, built-in, callable field, receiver, lookup, argument, chain, UFCS
+
+say: After this chapter you will be able to call a function with method syntax, and know what Craw does when you write a dot.
+slide: code
+  title: The problem: nested calls read inside out
+  lang: craw
+  run: yes
+  stages: 1, 2, output
+  > def double(x) = x * 2
+  > print(double(double(double(5))))
+say: Suppose a program has a free function that doubles a number. To apply it three times, you nest the calls.
+next:
+say: You read the nested call from the inside out. The innermost call runs first, and its argument sits in the middle of the line.
+next:
+say: The result is 40, but the order of the work is the reverse of the order of the words. A longer chain of calls is harder to follow.
+slide: diagram
+  title: The idea: the dot looks for a method, then for a function
+  flow: x.f(a) -[first]-> method f of x
+  flow: x.f(a) -[otherwise]-> function f(x, a)
+say: Craw borrows an idea from other languages and calls it UFCS, which stands for uniform function call syntax. The value before the dot is the receiver.
+next:
+say: When you write a dot, Craw first looks for a method of that name on the receiver. This lookup comes first.
+next:
+say: If the receiver has no such method, Craw falls back to a free function of that name.
+next:
+say: The free function is called with the receiver as its first argument, and the other arguments follow.
+slide: code
+  title: Any function as a method
+  lang: craw
+  run: yes
+  stages: 1, 2, 3, output
+  > def double(x) = x * 2
+  > print(5.double())
+  > print(5.double().double().double())
+say: This is the same function as before. It is a free function, and the value 5 is the receiver.
+next:
+say: The call five dot double finds no method named double on a number, so Craw calls the free function with 5 as its argument.
+next:
+say: The three steps read from left to right, in the order that they run, and a chain needs no nesting.
+next:
+say: The output shows 10 for the single call and 40 for the chain of three.
+feature: ufcs.free-function
+slide: code
+  title: Built-ins work the same way
+  lang: craw
+  run: yes
+  stages: 1, 2-4, output
+  > print([1, 2].len())
+  > a = 3
+  > b = 10
+  > print((a - b).abs())
+say: The built-in functions follow the same rule. The len built-in is also available as a method of a list.
+next:
+say: The abs built-in works on the result of an expression. Put the expression in parentheses, and then call the built-in with a dot.
+next:
+say: The output is 2 and 7. Both lines call a built-in function, and neither one needs a nested call.
+feature: ufcs.builtin
+slide: code
+  title: A method wins over a free function
+  lang: craw
+  run: yes
+  stages: 1-2, 3, output
+  caption: Method lookup comes first; the free function is the fallback
+  > def len(x) = 99
+  > print(len([1]))
+  > print([1].len())
+say: Lookup order is visible when both exist. This program defines its own free function named len that always returns 99.
+say: A plain call finds the free function.
+next:
+say: The same name with a dot finds the method of the list first.
+next:
+say: The output is 99 and then 1, so the method won. Avoid free functions that reuse the name of a method.
+slide: code
+  title: A field that holds a function
+  lang: craw
+  run: yes
+  stages: 1-2, 3, output
+  > data Box(fn)
+  > b = Box(x => x + 1)
+  > print(b.fn(10))
+say: A record can store a function in one of its fields. This Box has a field named fn, and the value is a lambda that adds one.
+next:
+say: The expression b dot fn of 10 reads the field and calls the callable that it holds. There is no method named fn to look for.
+next:
+say: The output is 11. A callable field is called directly, and it does not need a separate method.
+feature: ufcs.callable-field
+slide: code
+  title: The limit: only the first argument
+  lang: craw
+  run: yes
+  stages: 1, 2, output
+  > def sub(a, b) = a - b
+  > print(3.sub(10), 10.sub(3))
+say: The receiver always becomes the first argument. No other argument can take its place. This free function subtracts its second argument from its first.
+next:
+say: In three dot sub of 10, the value 3 is the first argument. In ten dot sub of 3, the value 10 is.
+next:
+say: The output is minus 7 and 7. Choose the order of the parameters so that the value you chain on comes first.
+slide: bullets
+  title: What to keep
+  - x.f(a) is f(x, a) when x has no method f
+  - A method of the value is found first
+  - Built-ins work as methods too
+  - The receiver is always the first argument
+say: In summary, a dot calls a method if one exists, and otherwise a free function that gets the receiver as its first argument.

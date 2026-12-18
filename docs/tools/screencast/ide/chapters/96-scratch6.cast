@@ -1,0 +1,17 @@
+title: Scratch six
+goal: Exploring.
+project: samples/todo
+covers: Database Explorer
+setup: exec Add Sample Database
+say: After this chapter you will be able to see the Database Explorer.
+cmd: exec Database Explorer
+wait-idle: 1.5 20
+click: 82 114
+key: Left
+cmd: exec Database: Duplicate the Selected Connection
+wait-idle: 1.5 8
+click: 95 133
+cmd: exec Database: Delete the Selected Connection
+wait-idle: 1.5 8
+snap: d0
+sync:

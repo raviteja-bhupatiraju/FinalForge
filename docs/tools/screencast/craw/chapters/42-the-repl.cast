@@ -1,0 +1,119 @@
+# Craw chapter 42 (batch 6): the interpreter, craw repl in its two forms, and craw --version.  Slide-only; shell snippets run the real craw.
+# Features: cli.repl-file, cli.repl-interactive, cli.version.
+title: The REPL and quick runs
+goal: Try Craw code without building anything, with a file or an interactive session.
+mode: slides
+covers: REPL, interpreter, interactive, file, version, lambda, compile, build, expression, session, line
+
+say: After this chapter you will be able to try Craw code without building anything, and check which version of Craw you have.
+slide: diagram
+  title: Two ways to run a Craw file
+  flow: hello.craw -[craw run]-> compiled program
+  flow: hello.craw -[craw repl]-> result at once
+say: Trying one expression should not need a project, a build, and a compiler. Craw has a second way to run code, and it skips all three.
+next:
+say: The command run translates the file to Rust, compiles it, and starts the compiled program.
+next:
+say: The command repl reads the file and evaluates it directly. The program that does this is the interpreter.
+next:
+say: The interpreter lives inside the same executable, and it starts when you call it.
+slide: code
+  title: craw repl runs a file at once
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1, 2, output
+  > echo 'print(1 + 2)' > hello.craw
+  > craw repl hello.craw
+say: Write a one line program into a file. It is a file like the ones that craw run takes.
+next:
+say: The command repl with a file name runs it in the interpreter.
+next:
+say: The result appears at once, because nothing is translated and nothing is compiled.
+feature: cli.repl-file
+slide: code
+  title: The difference is the start time
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-2, 3, 4, output
+  > echo 'print(1 + 2)' > hello.craw
+  > TIMEFORMAT='%Rs'
+  > time craw repl hello.craw
+  > time craw run hello.craw
+say: The shell command time measures both ways on the same file. The numbers belong to this machine, and the ratio is the point.
+next:
+say: The interpreter first.
+next:
+say: The compiled run follows, and it waits for the Rust compiler before it prints.
+next:
+say: Both print three. The interpreter answers in a fraction of the time, which is what you want while you are still trying ideas.
+slide: code
+  title: Without a file, craw repl is interactive
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1, output
+  > printf '1 + 2\nx = 5\nx * 2\n' | craw repl | sed 's/\x1b\[[0-9;?]*[lm]//g'
+say: Called without a file, the command repl opens an interactive session. It reads one line at a time and prints the value of each expression.
+next:
+say: This line sends three lines of input into the session. The pipe to sed only removes the color codes that the terminal would show.
+feature: cli.repl-interactive
+slide: steps
+  title: What the session did with each line
+  > x = 5
+  step: 1 + 2 | an expression: the session prints its value | @
+  step: x = 5 | an assignment: the session keeps x for later lines |
+  step: x * 2 | an expression that uses the stored x | @
+say: The first line is an expression, so the session prints its value.
+next:
+say: The second line is an assignment. It prints nothing, and the session remembers the name.
+next:
+say: The third line uses the remembered name, and the session prints ten.
+slide: code
+  title: A definition works in a session too
+  lang: sh
+  run: yes
+  via: shell
+  > printf 'def f(x):\n    return x * 2\n\nf(4)\n' | craw repl | sed 's/\x1b\[[0-9;?]*[lm]//g'
+say: A function written in the session is kept as well. An empty line ends the definition, and the next line calls it.
+slide: code
+  title: The limit: a lambda body is one expression
+  lang: sh
+  run: yes
+  via: shell
+  expect: error "expected expression"
+  > cat > l.craw <<'EOF'
+  > sq = lambda x:
+  >     y = x * 2
+  >     return y
+  > EOF
+  > craw repl l.craw
+say: The interpreter has the same limit as the language. A lambda body is a single expression, so a body on several lines is a syntax error.
+slide: code
+  title: Use a def when the body needs lines
+  lang: craw
+  run: yes
+  > def sq(x):
+  >     y = x * x
+  >     return y
+  > print(sq(3), (lambda x: x * x)(3))
+say: When the body needs several lines, write a function with the keyword def. The one line form stays available for short lambdas.
+slide: code
+  title: craw --version
+  lang: sh
+  run: yes
+  via: shell
+  > craw --version
+say: One more command is useful when you ask for help. The flag version prints the version of the executable you are running.
+feature: cli.version
+slide: bullets
+  title: The limit: the interpreter is for trying ideas
+  - craw repl evaluates a file or a session line by line
+  - A lambda body is one expression
+  - Compiled programs start slower and run faster
+say: The interpreter evaluates the program as it reads it, so a long computation runs slower than the compiled program.
+next:
+say: Use the interpreter to try an idea, and use run or build when the program is ready.
+next:
+say: In summary, the command repl runs Craw code at once from a file or a session, and the compiled commands are for programs you keep.

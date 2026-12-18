@@ -1,0 +1,10 @@
+target/
+# Built libraries and programs copied next to the examples by build.sh / build.ps1.
+examples/*.so
+examples/*.dll
+examples/*.lib
+examples/*.exp
+examples/*.obj
+examples/main
+examples/main.exe
+__pycache__/

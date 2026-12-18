@@ -1,0 +1,183 @@
+# Chapter 31: the Test Explorer on the ledger sample (one failing test, one ignored, one slow test of 8 seconds).
+title: Tests
+goal: Run your tests from the editor, read the results and debug a failing test.
+project: ide/batch4/ledger
+covers: Test Explorer, tree, Run All Tests, Run Failed Tests, Run Selected Tests, Run Test at Cursor, Run Tests in File, Go to Failure, code lens, Debug Test at Cursor, Debug Selected Test, Refresh Tests, Re-run Tests on Save, Stop Test Run, Test menu, cargo, Options
+env: CARGO_TARGET_DIR=/tmp/ffcast/tgt31
+cmd: edit src/lib.rs 1
+
+say: After this chapter you will be able to run your tests from the editor, read the results, and debug a failing test.
+slide: bullets for 9
+  title: Tests in a terminal
+  - Run cargo test and read a long log
+  - Find the failure, then find its line
+  - Repeat after every change
+sync:
+say: The Test Explorer finds your tests, runs them and shows which passed and which failed. Choose Test, then Test Explorer, and it opens as a tab of the bottom pane.
+click: 364 21
+pause: 0.7
+click: 450 371
+pause: 2
+drag: 800 677 -> 800 400
+pause: 1
+feature: cmd.test.test-explorer pane.tests guide.testing.opening-the-test-explorer
+sync:
+say: It reads the tests from your source files, so they show before anything is built. They are grouped by crate, target and module, and the gray rings mean not run yet.
+zoom: 345 400 600 330 for 6
+feature: guide.testing.the-tree
+sync:
+zoom: out
+say: Run All Tests, on Shift plus Alt plus T, runs every test with cargo test. One test sleeps for eight seconds, so the blue running marks stay for a while.
+key: shift+alt+t
+pause: 3
+zoom: 345 400 600 330 for 6
+pause: 8
+feature: cmd.test.run-all-tests guide.testing.running-tests
+sync:
+zoom: out
+say: Green ticks passed, the amber dash is a test marked ignore, and the red cross failed. A group shows the worst result of its tests and how many failed.
+zoom: 345 400 600 330 for 7
+pause: 7
+sync:
+zoom: out
+say: Select the failed test, and the right side shows what it expected and what it got. The failure message names the file and the line.
+click: 517 599
+pause: 1.5
+zoom: 700 400 600 330 for 6
+pause: 6
+sync:
+zoom: out
+say: Double-click it, or choose Go to Failure, and the editor opens the line where it failed, tinted, with the message at the end of the line.
+dblclick: 517 599
+pause: 2.5
+feature: cmd.test.go-to-failure
+zoom: 345 100 900 295 for 4
+pause: 4
+sync:
+zoom: out
+say: The bug is in how the function formats a negative amount. Replace the line, save the file, and choose Test, then Run Failed Tests.
+cmd: edit src/lib.rs 28
+key: Home
+key: shift+End
+type: format!("{:.2}", cents as f64 / 100.0)
+key: ctrl+s
+pause: 1
+click: 364 21
+pause: 0.7
+click: 450 67
+pause: 4
+feature: cmd.test.run-failed-tests
+zoom: 345 400 600 330 for 4
+pause: 4
+sync:
+zoom: out
+say: Run Test at Cursor, on Shift plus Control plus F8, runs only the test around the caret. Put the caret inside a test, and press the keys.
+cmd: edit src/lib.rs 50
+pause: 1
+key: shift+ctrl+F8
+pause: 3
+feature: cmd.test.run-test-at-cursor
+sync:
+say: Run Tests in File runs every test of the open file. Run Selected Tests runs the selected rows, and selecting a group runs every test in it.
+click: 364 21
+pause: 0.7
+click: 450 113
+pause: 3
+feature: cmd.test.run-tests-in-file
+click: 517 637
+pause: 1
+click: 364 21
+pause: 0.7
+click: 450 90
+pause: 3
+feature: cmd.test.run-selected-tests
+sync:
+say: Above each test, a code lens reads Run Test or Debug, with the last result. Show Test Code Lens in the Test menu turns it off and on.
+cmd: edit src/lib.rs 69
+pause: 2
+zoom: 345 100 900 295 for 4
+feature: cmd.test.show-test-code-lens
+pause: 4
+sync:
+zoom: out
+say: Debug Test at Cursor builds the test program and starts it in the debugger with only that test. Set a breakpoint in the test first, and the test stops there.
+cmd: edit src/lib.rs 70
+key: F5
+pause: 0.6
+zoom: 400 0 480 270
+click: 364 21
+pause: 1.2
+click: 450 230
+wait-text: "paused (breakpoint)" 90
+feature: cmd.test.debug-test-at-cursor cmd.debug.debug-the-test-explorer-s-test guide.testing.debugging-a-test
+sync:
+say: Debug Selected Test does the same for the row selected in the Test Explorer. Select the test, choose it, and stop the session with Shift plus F5.
+click: 517 599
+pause: 0.6
+zoom: 400 0 480 270
+click: 364 21
+pause: 1.2
+click: 450 253
+wait-text: "paused (breakpoint)" 90
+feature: cmd.test.debug-selected-test
+pause: 2
+key: shift+F5
+pause: 2
+zoom: out
+sync:
+say: Refresh Tests asks cargo for its exact list of tests, which also finds the doc tests. It builds the tests first, so it can take a moment.
+click: 364 21
+pause: 0.7
+click: 450 298
+pause: 5
+feature: cmd.test.refresh-tests
+sync:
+say: Re-run Tests on Save runs the last set of tests again each time you save a file. It is off until you turn it on.
+click: 364 21
+pause: 0.7
+click: 450 321
+pause: 1
+cmd: edit src/lib.rs 3
+key: End
+type:  // saved
+key: ctrl+s
+pause: 6
+zoom: 345 400 600 330 for 3
+feature: cmd.test.re-run-tests-on-save
+pause: 3
+sync:
+zoom: out
+click: 364 21
+pause: 0.7
+click: 450 321
+say: Stop Test Run ends a run in progress. Start the run again, and stop it while the slow test is still sleeping.
+key: shift+alt+t
+pause: 3
+click: 364 21
+pause: 0.7
+click: 450 275
+pause: 2
+feature: cmd.test.stop-test-run
+sync:
+say: Each language uses its own test runner. Rust uses cargo test, Nim uses nimble test, and Zig uses zig build test.
+slide: bullets for 10
+  title: Test runners
+  - Rust: cargo test, with doc tests
+  - Nim: nimble test and unittest
+  - Zig: zig build test
+  - Doc tests run, but cannot be debugged
+feature: guide.testing.languages
+sync:
+say: Tools, Options, Testing holds the two settings: the code lens, and running the tests again on save.
+zoom: 242 250 100 100
+menu: Tools > Options...
+wait-window: "Options" 10
+click: 445 466
+pause: 1
+zoom: out
+pause: 2.5
+feature: guide.testing.settings
+sync:
+key: Escape
+say: In summary, the Test Explorer runs your tests, shows the result of each one, and takes you to the line that failed.
+sync:

@@ -1,0 +1,97 @@
+object web_page: Form
+    caption = "Web and Print Preview"
+    width = 1150
+    height = 690
+    object web_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 90
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object web_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "Web and Print Preview"
+            anchors = "left,top,right"
+        object web_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 16
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "A web view whose page talks to the program, and a print preview of the page File > Print prints."
+            anchors = "left,top,right"
+        object web_page_classes: Label
+            left = 16
+            top = 53
+            width = 1118
+            height = 14
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            caption = "WebView, Button, PrintPreview"
+            anchors = "left,top,right"
+    object web_view_group: GroupBox
+        left = 16
+        top = 90
+        width = 1118
+        height = 186
+        tab_order = 1
+        caption = "Web view (click the button in the page)"
+        anchors = "left,top,right"
+        object web_view1: WebView
+            left = 8
+            top = 6
+            width = 1098
+            height = 152
+            tab_order = 0
+            html = ["<html><body style='font-family:Segoe UI,sans-serif;margin:16px;background:#f3f6fa'>", "<h3 style='margin:0 0 8px 0;color:#005499'>A web view</h3>", "<p style='margin:0 0 12px 0'>HTML, CSS and script, inside the form.</p>", "<button onclick=\"window.ipc.postMessage('Hello from the page')\">Send a message to the program</button>", "</body></html>"]
+            on Message = web_view1_message
+            anchors = "left,top,right,bottom"
+    object preview_group: GroupBox
+        left = 16
+        top = 292
+        width = 1118
+        height = 382
+        tab_order = 2
+        caption = "Print preview"
+        anchors = "left,top,right,bottom"
+        object preview_row: Panel
+            left = 8
+            top = 6
+            width = 1098
+            height = 25
+            tab_order = 0
+            bevel_outer = "none"
+            anchors = "left,top,right"
+            object redraw_preview_button: Button
+                left = 0
+                top = 0
+                width = 150
+                height = 25
+                tab_order = 0
+                on Click = redraw_preview_button_click
+                caption = "&Draw the page again"
+            object preview_label: Label
+                left = 158
+                top = 5
+                width = 386
+                height = 16
+                tab_order = 1
+                caption = "The preview shows the printer's pages before they are printed."
+        object print_preview1: PrintPreview
+            left = 8
+            top = 37
+            width = 1098
+            height = 317
+            tab_order = 1
+            anchors = "left,top,right,bottom"

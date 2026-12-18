@@ -1,0 +1,27 @@
+== lambdas ==
+2 12 25
+== implicit lambdas ==
+8 False True 6
+== higher-order functions ==
+[1, 4, 9, 16, 25, 36]
+[2, 4, 6]
+21 24
+21 True True
+[9, 16, 25, 36]
+[4, 6, 9]
+== partial application ==
+15 Hi, Ann
+== ufcs ==
+5.0 3 2
+[OK] lambda
+[OK] implicit lambda
+[OK] map
+[OK] filter
+[OK] partial application
+[OK] ufcs
+
+[OK] exercise: negate
+[OK] exercise: sum_of_squares
+[OK] exercise: keep_long
+[OK] exercise: add_hello
+lesson06: 10 passed, 0 failed, 0 skipped

@@ -1,0 +1,49 @@
+title: shots 91-shots57
+goal: x
+project: craw/samples/editing
+covers: x
+setup: edit main.craw 1
+
+say: After this chapter you will be able to x.
+pause: 2
+click: 19 20
+pause: 0.7
+click: 72 44
+pause: 4
+type: Craw
+pause: 3
+snap: items
+key: Escape
+pause: 1
+click: 800 400
+key: ctrl+End
+key: Return
+type: dou
+pause: 4
+snap: dou
+key: Return
+pause: 3
+snap: imported
+key: ctrl+a
+key: Delete
+type: tw
+pause: 4
+snap: tw
+key: Escape
+key: ctrl+a
+key: Delete
+type: values = [1, 2, 3]
+key: Return
+type: total = sum(values)
+key: Return
+type: print(total)
+pause: 2
+click: 540 135
+key: F5
+pause: 1
+click: 315 20
+pause: 0.7
+click: 370 44
+pause: 14
+snap: debug
+key: shift+F5

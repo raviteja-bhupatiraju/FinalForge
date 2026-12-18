@@ -1,0 +1,170 @@
+# Chapter 14: one command in a menu, a tool bar button and a key: Menu Designer, Toolbar Editor, ImageList, ActionList and standard actions.
+title: Menus, tool bars and actions
+goal: Build a menu, a tool bar and an action list, and let one action drive them all.
+project: ide/batch2/forms
+covers: MainMenu, Menu Designer, ToolBar, Toolbar Editor, ImageList, ActionList, Action List Editor, standard action, shortcut, Action property, caption, OnExecute, menu item, tool button
+theme: light
+
+say: After this chapter you will be able to build a menu and a tool bar, and let one action drive them both.
+sync:
+say: A program usually offers the same command in several places: a menu item, a tool bar button and a key. Wiring each place by hand means writing the same code three times.
+slide: diagram for 10
+  title: One command, one place
+  flow: Menu item -> Action
+  flow: Tool button -> Action
+  flow: Shortcut key -> Action
+  flow: Action -> OnExecute handler
+sync:
+say: An action holds the command once, with its caption, picture, shortcut and handler. Everything linked to it follows. First, a tool bar. Drop a ToolBar from the Tool Palette, and it aligns itself to the top.
+click: 1465 351
+type: ToolBar
+wait-idle: 1.5 8
+click: 1440 393
+click: 500 200
+wait-idle: 1 8
+sync:
+say: Double-click the ToolBar to open the Toolbar Editor. Standard Buttons adds New, Open, Save, Cut, Copy, Paste and Undo, each with its picture.
+dblclick: 500 150
+wait-idle: 2 12
+click: 588 194
+wait-idle: 1.5 8
+click: 806 544
+wait-idle: 1.5 8
+feature: guide.menus-toolbars-actions.tool-bars
+sync:
+say: The editor adds buttons and separators, deletes them and reorders them. A button that shows only a picture needs a Hint, because the hint is the only place its name appears.
+click: 1148 194
+wait-idle: 1 8
+sync:
+say: For the menu, drop a MainMenu from the Standard page. It is a non-visual component, shown as an icon on the form.
+click: 1465 351
+key: ctrl+a
+type: MainMenu
+wait-idle: 1.5 8
+click: 1440 393
+click: 800 330
+wait-idle: 1 8
+snap: m0
+sync:
+say: Double-click the MainMenu to open the Menu Designer. It shows the items as the menu draws them, with a Type here row on every level.
+dblclick: 817 342
+wait-idle: 2 12
+snap: m1
+sync:
+say: Click Type here to add an item, and set its Caption in the grid. An ampersand underlines the next letter, so File is reached with Alt plus F.
+click: 540 225
+wait-idle: 0.8 6
+key: Return
+wait-idle: 0.8 6
+click: 950 272
+click: 950 272
+key: ctrl+a
+pause: 0.4
+type: &File
+key: Return
+wait-idle: 1 6
+sync:
+say: The Submenu button gives the item a sub-menu. Add Exit to it the same way. The toolbar buttons also move, indent and delete items.
+click: 464 195
+wait-idle: 0.8 6
+key: Return
+wait-idle: 0.8 6
+click: 950 272
+click: 950 272
+key: ctrl+a
+pause: 0.4
+type: E&xit
+key: Return
+wait-idle: 1 6
+snap: m2
+feature: guide.menus-toolbars-actions.menus
+sync:
+say: Close the designer, then set the Menu property of the form to the MainMenu. The form now draws the menu bar. A double-click on a menu item writes its OnClick handler.
+click: 1133 195
+wait-idle: 1.5 8
+click: 500 440
+click: 170 343
+type: Menu
+wait-idle: 1 6
+click: 40 390
+pause: 0.5
+click: 300 390
+wait-idle: 0.8 6
+click: 327 390
+wait-idle: 0.8 6
+snap: fm1
+click: text "mainMenu1" in 0 380 340 120
+wait-idle: 1.5 8
+snap: fm2
+key: ctrl+a BackSpace
+sync:
+say: Pictures for menus and buttons come from an ImageList. Double-click it to open the ImageList Editor, where Add reads picture files.
+click: 1465 351
+key: ctrl+a
+type: ImageList
+wait-idle: 1.5 8
+click: 1440 393
+click: 600 400
+wait-idle: 1 8
+dblclick: 617 412
+wait-idle: 2 12
+snap: i1
+feature: guide.menus-toolbars-actions.pictures-the-imagelist
+sync:
+say: The pictures are stored in the form, so the program needs no image files. Set the Images property of a menu or tool bar to the list.
+click: 965 650
+wait-idle: 1 8
+sync:
+say: The action list comes next. Drop an ActionList and double-click it. The Action List Editor lists the actions, with categories on the left and properties on the right.
+click: 1465 351
+key: ctrl+a BackSpace
+click: 1450 729
+click: 700 300
+wait-idle: 1 8
+dblclick: 717 312
+wait-idle: 2 12
+sync:
+say: New Standard Action offers ready-made actions that need no code. Choose Copy, and the action comes with its caption, its picture and the shortcut Control plus C.
+click: 394 195
+wait-idle: 1.5 8
+click: 647 236
+click: 846 704
+wait-idle: 1.5 8
+click: 120 340
+snap: a1
+feature: guide.menus-toolbars-actions.actions guide.menus-toolbars-actions.shortcuts
+sync:
+say: A New Action instead adds an empty one, and a double-click on it writes its OnExecute handler. OnUpdate runs when the program is idle, which is the place to enable or disable the action.
+sync:
+say: To link something to the action, set the Action property of a button, and the button takes the caption, the picture and the shortcut of the action.
+click: 1189 195
+wait-idle: 1 8
+click: 1441 436
+click: 560 440
+wait-idle: 1 8
+click: 170 343
+key: ctrl+a
+type: Action
+wait-idle: 1 6
+click: 40 390
+pause: 0.5
+click: 300 390
+wait-idle: 0.8 6
+click: 327 390
+wait-idle: 0.8 6
+snap: l0
+click: 200 420
+wait-idle: 1.5 8
+snap: l1
+sync:
+say: The component reference documents the MainMenu, the ToolBar, the ActionList and the ImageList. The MDI Application template has menus ready to study.
+slide: bullets for 8
+  title: Where to look next
+  - The component reference: MainMenu, PopupMenu, ToolBar, ActionList, Action, ImageList
+  - The MDI Application template in File, then New Items, with its menus
+feature: guide.menus-toolbars-actions.see-also
+sync:
+say: Actions are designed in the editors and their handlers are written by hand. Final Forge does not generate actions from code.
+sync:
+say: In summary, a menu item, a tool button and a shortcut all point at one action, so a command is defined once.
+sync:

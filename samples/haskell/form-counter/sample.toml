@@ -1,0 +1,3 @@
+key = "form_counter"
+title = "Form Counter (Elm-style)"
+pitch = "A counter window in the Elm architecture: an immutable model, a pure update function and a pure view; the form is the only impure part. Buttons send messages, one IORef holds the model, undo comes for free. The pure part is tested without a window."

@@ -1,0 +1,99 @@
+# These are the executable Craw kernels displayed in the benchmark window.
+# Work is validated by run_case: 50..5000. Each call returns a checked checksum.
+
+# BEGIN CASE 0
+def arithmetic(work: Int) -> Int:
+    total = 0
+    i = 0
+    while i < work:
+        total = total + i * 3 + 7
+        i = i + 1
+    return total
+# END CASE 0
+
+# BEGIN CASE 1
+def affine(value: Int) -> Int:
+    return value * 3 + 7
+
+def function_calls(work: Int) -> Int:
+    total = 0
+    i = 0
+    while i < work:
+        total = total + affine(i)
+        i = i + 1
+    return total
+# END CASE 1
+
+# BEGIN CASE 2
+def list_traversal(work: Int) -> Int:
+    values = []
+    i = 0
+    while i < work:
+        values.append(i * 2 + 1)
+        i = i + 1
+    total = 0
+    for value in values:
+        total = total + value
+    return total
+# END CASE 2
+
+# BEGIN CASE 3
+def ascii_strings(work: Int) -> Int:
+    total = 0
+    i = 0
+    while i < work:
+        text = ("craw" + str(i % 10)).upper().replace("CRAW", "RUST!")
+        total = total + len(text)
+        if text == "RUST!7":
+            total = total + 1
+        i = i + 1
+    return total
+# END CASE 3
+
+# BEGIN CASE 4
+class Pair:
+    x = 0
+    y = 0
+
+def fields(work: Int) -> Int:
+    pair = Pair()
+    total = 0
+    i = 0
+    while i < work:
+        pair.x = i
+        pair.y = i * 2 + 1
+        total = total + pair.x + pair.y
+        i = i + 1
+    return total
+# END CASE 4
+
+# BEGIN CASE 5
+gen odds(work):
+    i = 0
+    while i < work:
+        yield i * 2 + 1
+        i = i + 1
+
+def generators(work: Int) -> Int:
+    total = 0
+    for value in odds(work):
+        total = total + value
+    return total
+# END CASE 5
+
+def run_case(case_id: Int, work: Int) -> Int:
+    if work < 50 or work > 5000:
+        return -1
+    if case_id == 0:
+        return arithmetic(work)
+    if case_id == 1:
+        return function_calls(work)
+    if case_id == 2:
+        return list_traversal(work)
+    if case_id == 3:
+        return ascii_strings(work)
+    if case_id == 4:
+        return fields(work)
+    if case_id == 5:
+        return generators(work)
+    return -1

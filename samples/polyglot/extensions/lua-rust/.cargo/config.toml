@@ -1,0 +1,7 @@
+# macOS: a Lua module leaves Lua's functions undefined, for the interpreter
+# that loads it to provide (Linux allows that by default).
+[target.x86_64-apple-darwin]
+rustflags = ["-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]
+
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]

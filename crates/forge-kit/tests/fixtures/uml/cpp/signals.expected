@@ -1,0 +1,111 @@
+include::sig::bus::Button <<enum>>
+  variant Left
+  variant Middle
+  variant Right
+include::sig::bus::sig::Bus <<class>> : Object, EventQueue
+  + onEvent: Signal<&Event>
+  + onIdle: Signal
+  - handlers_: HashMap<std::type_index, Vec<Rc<IHandler>>>
+  - prio_: priority_queue<int>
+  - fallback_: &IHandler
+  + Bus()
+  + ~Bus()
+  + className(): &char
+  + subscribe(t: std::type_index, h: Rc<IHandler>)
+  + post(e: unique_ptr<Event>)
+  + dispatch()
+  + emplace(a: A)
+include::sig::bus::sig::Event <<struct>>
+  + type: std::type_index
+  + payload: std::any
+  + priority: int
+  + ~Event()
+include::sig::bus::sig::EventQueue <<class>>
+  - q_: Vec<unique_ptr<Event>>
+  + push(e: unique_ptr<Event>)
+  + pop(): unique_ptr<Event>
+  + empty(): bool
+include::sig::bus::sig::IHandler <<interface>> abstract
+  + ~IHandler()
+  + handle(e: Event): bool abstract
+include::sig::bus::sig::KeyEvent <<struct>> : Event
+  + key: int
+  + shift: bool
+include::sig::bus::sig::MouseEvent <<struct>> : Event
+  + x: int
+  + y: int
+  + button: Button
+include::sig::signal::Entry <<struct>>
+  + id: SlotId
+  + cb: Callback
+  + once: bool
+include::sig::signal::sig::Connection <<class>>
+  - owner_: Weak<void>
+  - id_: SlotId
+  + Connection()
+  + Connection(owner: Weak<void>, id: SlotId)
+  + disconnect()
+  + connected(): bool
+include::sig::signal::sig::Object <<abstract class>> abstract
+  - parent_: &Object
+  - children_: Vec<unique_ptr<Object>>
+  - connections_: HashMap<std::string, Rc<Connection>>
+  + Object()
+  + ~Object()
+  + Object(_: Object)
+  + className(): &char abstract
+  + parent(): &Object
+  + setParent(p: &Object)
+  + children(): Vec<unique_ptr<Object>>
+  # onChildAdded(child: Object)
+include::sig::signal::sig::Observer <<interface>> abstract
+  + ~Observer()
+  + update(s: Subject) abstract
+include::sig::signal::sig::ScopedConnection <<class>> : Connection
+  + ScopedConnection(c: Connection)
+  + ~ScopedConnection()
+include::sig::signal::sig::Signal <<class>> <typename... Args>
+  - slots_: Vec<Entry>
+  - mutex_: std::mutex
+  - next_: SlotId
+  + Signal()
+  + connect(cb: Callback): Connection
+  + emit(args: Args)
+  + size(): std::size_t
+include::sig::signal::sig::Subject <<class>> : Object
+  - observers_: Vec<&Observer>
+  - valueChanged_: Signal<int, std::string>
+  - conn_: Rc<Connection>
+  + attach(o: &Observer)
+  + detach(o: &Observer)
+  + notify()
+  + className(): &char
+  + changed()
+  + reset()
+--
+include::sig::bus::sig::Bus -Aggregation-> include::sig::bus::sig::IHandler .handlers_ [*]
+include::sig::bus::sig::Bus -Association-> include::sig::bus::sig::Event .onEvent [1]
+include::sig::bus::sig::Bus -Association-> include::sig::bus::sig::IHandler .fallback_ [1]
+include::sig::bus::sig::Bus -Composition-> include::sig::signal::sig::Signal .onEvent [1]
+include::sig::bus::sig::Bus -Composition-> include::sig::signal::sig::Signal .onIdle [1]
+include::sig::bus::sig::Bus -Generalization-> include::sig::bus::sig::EventQueue .private
+include::sig::bus::sig::Bus -Generalization-> include::sig::signal::sig::Object
+include::sig::bus::sig::EventQueue -Composition-> include::sig::bus::sig::Event .q_ [*]
+include::sig::bus::sig::IHandler -Dependency-> include::sig::bus::sig::Event
+include::sig::bus::sig::KeyEvent -Generalization-> include::sig::bus::sig::Event
+include::sig::bus::sig::MouseEvent -Composition-> include::sig::bus::Button .button [1]
+include::sig::bus::sig::MouseEvent -Generalization-> include::sig::bus::sig::Event
+include::sig::signal::sig::Object -Aggregation-> include::sig::signal::sig::Connection .connections_ [*]
+include::sig::signal::sig::Object -Association-> include::sig::signal::sig::Object .parent_ [1]
+include::sig::signal::sig::Object -Composition-> include::sig::signal::sig::Object .children_ [*]
+include::sig::signal::sig::Observer -Dependency-> include::sig::signal::sig::Subject
+include::sig::signal::sig::ScopedConnection -Generalization-> include::sig::signal::sig::Connection
+include::sig::signal::sig::Signal -Composition-> include::sig::signal::Entry .slots_ [*]
+include::sig::signal::sig::Signal -Dependency-> include::sig::signal::sig::Connection
+include::sig::signal::sig::Subject -Aggregation-> include::sig::signal::sig::Connection .conn_ [1]
+include::sig::signal::sig::Subject -Association-> include::sig::signal::sig::Observer .observers_ [*]
+include::sig::signal::sig::Subject -Composition-> include::sig::signal::sig::Signal .valueChanged_ [1]
+include::sig::signal::sig::Subject -Generalization-> include::sig::signal::sig::Object
+--
+include::sig::bus => include::sig::signal
+include::sig::signal => include::sig::config

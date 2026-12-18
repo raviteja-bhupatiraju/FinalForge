@@ -1,0 +1,3 @@
+title = "Monads by Hand: State, Reader, Writer"
+pitch = "Write the three famous monads yourself in a few lines each, see what let* really does, and use them on trees, invoices and logs."
+open = "lib/monads.ml"

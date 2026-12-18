@@ -1,0 +1,276 @@
+object editors_page: Form
+    caption = "Editors and Pickers"
+    width = 1150
+    height = 690
+    object editors_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 90
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object editors_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "Editors and Pickers"
+            anchors = "left,top,right"
+        object editors_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 16
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "Edits with a button or a drop-down that help to enter numbers, dates, times, files, keys and choices."
+            anchors = "left,top,right"
+        object editors_page_classes: Label
+            left = 16
+            top = 53
+            width = 1118
+            height = 14
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            caption = "SpinEdit, FloatSpinEdit, CalcEdit, DateEdit, TimeEdit, ValidateEdit, DomainUpDown, EditButton, FileNameEdit, DirectoryEdit, HotKey, ComboBoxEx, CheckComboBox"
+            anchors = "left,top,right"
+    object editors_row: Panel
+        left = 0
+        top = 90
+        width = 1150
+        height = 261
+        tab_order = 1
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object number_group: GroupBox
+            left = 16
+            top = 0
+            width = 416
+            height = 245
+            tab_order = 0
+            caption = "Numbers, dates and times"
+            anchors = "left,top,bottom"
+            object spin_label: Label
+                left = 10
+                top = 10
+                width = 62
+                height = 16
+                tab_order = 0
+                caption = "Spin edit:"
+            object spin_edit1: SpinEdit
+                left = 154
+                top = 6
+                width = 160
+                height = 23
+                tab_order = 1
+                value = 7
+            object float_spin_label: Label
+                left = 10
+                top = 41
+                width = 94
+                height = 16
+                tab_order = 2
+                caption = "Float spin edit:"
+            object float_spin_edit1: FloatSpinEdit
+                left = 154
+                top = 37
+                width = 160
+                height = 23
+                tab_order = 3
+                value = 2.5
+                increment = 0.25
+            object calc_edit_label: Label
+                left = 10
+                top = 72
+                width = 62
+                height = 16
+                tab_order = 4
+                caption = "Calc edit:"
+            object calc_edit1: CalcEdit
+                left = 154
+                top = 68
+                width = 160
+                height = 23
+                tab_order = 5
+                value = 42.0
+                on AcceptValue = calc_edit1_accept_value
+            object date_edit_label: Label
+                left = 10
+                top = 103
+                width = 64
+                height = 16
+                tab_order = 6
+                caption = "Date edit:"
+            object date_edit1: DateEdit
+                left = 154
+                top = 99
+                width = 160
+                height = 23
+                tab_order = 7
+                default_today = True
+                on AcceptDate = date_edit1_accept_date
+            object time_edit_label: Label
+                left = 10
+                top = 134
+                width = 65
+                height = 16
+                tab_order = 8
+                caption = "Time edit:"
+            object time_edit1: TimeEdit
+                left = 154
+                top = 130
+                width = 160
+                height = 23
+                tab_order = 9
+                time = "09:30"
+            object validate_edit_label: Label
+                left = 10
+                top = 165
+                width = 83
+                height = 16
+                tab_order = 10
+                caption = "Validate edit:"
+            object validate_edit1: ValidateEdit
+                left = 154
+                top = 161
+                width = 160
+                height = 23
+                tab_order = 11
+                display_format = "integer"
+                text = "1234"
+                text_hint = "Digits only"
+            object domain_up_down_label: Label
+                left = 10
+                top = 196
+                width = 113
+                height = 16
+                tab_order = 12
+                caption = "Domain up-down:"
+            object domain_up_down1: DomainUpDown
+                left = 154
+                top = 192
+                width = 160
+                height = 23
+                tab_order = 13
+                items = ["Low", "Medium", "High"]
+                selected_index = 1
+                text = "Medium"
+                wrap = True
+                on SelectedItemChanged = domain_up_down1_selected_item_changed
+        object choice_edit_group: GroupBox
+            left = 448
+            top = 0
+            width = 686
+            height = 245
+            tab_order = 1
+            caption = "Files, keys and choices"
+            anchors = "left,top,right,bottom"
+            object edit_button_label: Label
+                left = 10
+                top = 10
+                width = 74
+                height = 16
+                tab_order = 0
+                caption = "Edit button:"
+            object edit_button1: EditButton
+                left = 122
+                top = 6
+                width = 280
+                height = 23
+                tab_order = 1
+                text = "Click the button"
+                on ButtonClick = edit_button1_button_click
+            object file_name_label: Label
+                left = 10
+                top = 41
+                width = 95
+                height = 16
+                tab_order = 2
+                caption = "File name edit:"
+            object file_name_edit1: FileNameEdit
+                left = 146
+                top = 37
+                width = 280
+                height = 23
+                tab_order = 3
+                text_hint = "Pick a file"
+            object directory_label: Label
+                left = 10
+                top = 72
+                width = 90
+                height = 16
+                tab_order = 4
+                caption = "Directory edit:"
+            object directory_edit1: DirectoryEdit
+                left = 146
+                top = 68
+                width = 280
+                height = 23
+                tab_order = 5
+                text_hint = "Pick a folder"
+            object hot_key_label: Label
+                left = 10
+                top = 103
+                width = 55
+                height = 16
+                tab_order = 6
+                caption = "Hot key:"
+            object hot_key1: HotKey
+                left = 122
+                top = 99
+                width = 280
+                height = 23
+                tab_order = 7
+            object combo_ex_label: Label
+                left = 10
+                top = 134
+                width = 97
+                height = 16
+                tab_order = 8
+                caption = "Combo box ex:"
+            object combo_box_ex1: ComboBoxEx
+                left = 130
+                top = 130
+                width = 280
+                height = 23
+                tab_order = 9
+                items = ["Open", "Save", "Font", "Color", "Print", "Find"]
+                item_index = 0
+                text = "Open"
+            object check_combo_label: Label
+                left = 10
+                top = 165
+                width = 119
+                height = 16
+                tab_order = 10
+                caption = "Check combo box:"
+            object check_combo_box1: CheckComboBox
+                left = 154
+                top = 161
+                width = 280
+                height = 23
+                tab_order = 11
+                items = ["Bold", "Italic", "Underline", "Strike out"]
+                on ItemChange = check_combo_box1_item_change
+    object editor_notes: GroupBox
+        left = 16
+        top = 351
+        width = 1118
+        height = 323
+        tab_order = 2
+        caption = "How to use them"
+        anchors = "left,top,right,bottom"
+        object editor_notes_label: Label
+            left = 8
+            top = 6
+            width = 1098
+            height = 289
+            tab_order = 0
+            anchors = "left,top,right,bottom"
+            caption = "The spin edits step with their arrows, the mouse wheel or the arrow keys. The calc edit opens a calculator, the date edit a calendar, the time edit a list of times; the validate edit takes digits only,\nand the domain up-down steps through a list of words. The file name and directory edits open their dialogs. A hot key edit records the keys you press, the combo box ex shows glyphs, and the\ncheck combo box checks several items at once."

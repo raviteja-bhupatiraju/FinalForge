@@ -1,0 +1,21 @@
+== returning and checking ==
+found ann
+user 9: not found
+== errors.Is ==
+true false
+true
+== errors.As ==
+bad input: 12x
+cause: strconv.Atoi: parsing "12x": invalid syntax
+true Atoi true
+== Join ==
+not found
+second problem | true
+== exercises ==
+ParseAge("42") = 42, <nil> | too old? false | negative? false
+ParseAge("-1") = 0, age -1: negative age | too old? false | negative? true
+ParseAge("abc") = 0, parse "abc": strconv.Atoi: parsing "abc": invalid syntax | too old? false | negative? false
+ParseAge("200") = 0, age 200: age above 150 | too old? true | negative? false
+Invalid: true false
+FirstError: parse "z": strconv.Atoi: parsing "z": invalid syntax
+SafeIndex: 2 -1

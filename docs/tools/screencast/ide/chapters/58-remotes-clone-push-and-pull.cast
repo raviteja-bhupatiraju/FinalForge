@@ -1,0 +1,197 @@
+# Chapter 58: remotes.  origin is a bare repository in /tmp/Projects; a colleague pushes to it from another clone.
+title: Remotes: clone, push and pull
+goal: Clone a repository, push your commits, and pull a colleague's work by merge or rebase.
+project: samples/todo
+covers: remote, clone, push, pull, fetch, merge, rebase, origin, Source Control, Git menu, upstream, repository, credentials, commit, colleague, hook, Cancel Git Operation, Switch Repository, Sync Changes, Pull Rebase, Pull Merge
+shell: $HERE/ide/batch7/mkseed.sh /tmp/ffcast/repo/samples/todo /tmp/Projects/origin.git /tmp/Projects/seed && printf '[user]\n\tname = Dana Reyes\n\temail = dana@example.com\n[init]\n\tdefaultBranch = main\n' > /tmp/ffcast/home-ide-58/.gitconfig
+
+say: After this chapter you will be able to clone a repository, push your commits, and pull a colleague's work by merge or rebase.
+sync:
+say: Work lives on one computer until you share it. Your colleagues need your commits, and you need theirs.
+slide: bullets for 9
+  title: The problem
+  - Your commits live on your computer only
+  - A colleague's commits live on theirs
+  - A shared remote repository joins them
+sync:
+say: A remote is a repository that everyone pushes to and pulls from. Final Forge runs your own git for this, so your credentials, keys and hooks apply.
+sync:
+say: In a folder that is not a repository, the Source Control pane offers Clone Repository. The command is also in the Git menu, under Remote, and in the command bar. Type the address of the repository, then the folder to clone into.
+click: 461 21
+pause: 0.8
+move: 461 44
+click: 520 44
+pause: 3
+click: 900 400
+key: ctrl+shift+p
+type: clone repository
+pause: 1
+key: Return
+pause: 1.5
+type: /tmp/Projects/origin.git
+pause: 1
+key: Return
+pause: 1.5
+key: ctrl+a
+type: /tmp/Projects/shared
+pause: 1
+key: Return
+pause: 8
+snap: r1
+feature: cmd.git.remote-clone-repository
+sync:
+say: Final Forge clones the repository, opens it as the project, and the branch shows at the top of the pane. Make a change, stage it, and commit.
+pause: 3
+cmd: edit src/main_form.rs 89
+pause: 1
+click: 900 218
+key: End
+key: Return
+type: // Ignore blank text.
+key: ctrl+s
+pause: 2
+click: 461 21
+pause: 0.8
+move: 461 160
+click: 520 160
+pause: 2
+click: 1490 135
+type: Ignore blank task text
+click: 461 21
+pause: 0.8
+move: 461 137
+click: 520 137
+pause: 3
+snap: r2
+sync:
+say: The arrow with a one beside the branch name says that you are one commit ahead of the remote. Git, then Push, sends it. The first push of a new branch sets its upstream.
+zoom: 1380 60 220 60 4
+click: 461 21
+pause: 0.8
+move: 461 276
+click: 520 276
+pause: 4
+snap: r3
+feature: cmd.git.push
+sync:
+zoom: out
+say: Your colleague pushes a commit of their own. Git, then Fetch, asks the remote for news without changing your files. The arrow with a down arrow and a one says you are one commit behind.
+shell: $HERE/ide/batch7/colleague.sh /tmp/Projects/origin.git /tmp/Projects/mei "Add a note about the tray icon"
+click: 461 21
+pause: 0.8
+move: 461 299
+click: 520 299
+pause: 4
+zoom: 1380 60 220 60 4
+snap: r4
+feature: cmd.git.fetch
+sync:
+zoom: out
+say: Git, then Pull, brings that commit in. It pulls with the fast forward only option, so it never makes a merge commit without you knowing.
+click: 461 21
+pause: 0.8
+move: 461 253
+click: 520 253
+pause: 4
+snap: r5
+feature: cmd.git.pull
+sync:
+say: Suppose you committed again, and your colleague pushed first. Both sides have a commit the other lacks. Git, then Pull, refuses, because it will not make a merge for you.
+shell: $HERE/ide/batch7/localcommit.sh /tmp/Projects/shared "Note the clone in LOCAL" && $HERE/ide/batch7/colleague.sh /tmp/Projects/origin.git /tmp/Projects/mei "Add a note about blame"
+click: 461 21
+pause: 0.8
+move: 461 299
+click: 520 299
+pause: 4
+click: 461 21
+pause: 0.8
+move: 461 253
+click: 520 253
+pause: 4
+snap: r6
+sync:
+say: Under Git, Remote, Pull Merge brings the remote commit in and joins the two lines of work with a merge commit.
+click: 461 21
+pause: 0.8
+move: 461 67
+click: 520 67
+pause: 0.8
+move: 830 67
+click: 830 113
+pause: 5
+snap: r7
+feature: cmd.git.remote-pull-merge
+sync:
+say: Sync Changes pulls and then pushes in one step. Here it sends the merge commit to the remote.
+click: 461 21
+pause: 0.8
+move: 461 230
+click: 520 230
+pause: 5
+snap: r8
+feature: cmd.git.sync-changes
+sync:
+say: Pull Rebase is the other way. It replays your commits on top of the remote ones, so the history stays a straight line. Use it when your commit was not pushed yet.
+shell: $HERE/ide/batch7/localcommit.sh /tmp/Projects/shared "Note the rebase in LOCAL" && $HERE/ide/batch7/colleague.sh /tmp/Projects/origin.git /tmp/Projects/mei "Add a note about stash"
+click: 461 21
+pause: 0.8
+move: 461 299
+click: 520 299
+pause: 4
+click: 461 21
+pause: 0.8
+move: 461 67
+click: 520 67
+pause: 0.8
+move: 830 67
+click: 830 90
+pause: 5
+snap: r9
+feature: cmd.git.remote-pull-rebase
+sync:
+say: A push or pull can take a while, for example when a hook runs. Cancel Git Operation, under Remote, stops the one that is running. Here a push waits in a hook, and the cancel ends it.
+shell: $HERE/ide/batch7/slowhook.sh /tmp/Projects/shared on
+click: 461 21
+pause: 0.8
+move: 461 276
+click: 520 276
+pause: 3
+click: 461 21
+pause: 0.8
+move: 461 67
+click: 520 67
+pause: 0.8
+move: 830 67
+click: 830 137
+pause: 3
+snap: r10
+feature: cmd.git.remote-cancel-git-operation
+shell: $HERE/ide/batch7/slowhook.sh /tmp/Projects/shared off
+sync:
+say: A window can hold several folders, each with its own repository. Add Folder to Workspace adds one. Switch Repository, in the command bar, chooses the repository that the Source Control pane and the Git commands work on.
+click: 1500 320
+key: ctrl+shift+p
+type: add folder to workspace
+key: Return
+pause: 3
+type: /tmp/Projects/seed
+key: Return
+pause: 1.5
+key: Return
+pause: 4
+click: 1500 320
+key: ctrl+shift+p
+type: switch repository
+key: Return
+pause: 2
+snap: s1
+key: Down
+key: Return
+pause: 3
+snap: s2
+feature: cmd.git.switch-repository
+sync:
+say: Credentials come from your own git setup: your keys, your credential helper and your configuration. Final Forge never asks for them itself, and a push that needs a password fails with the message from git.
+sync:
+say: In summary, you clone, push, fetch and pull from the Git menu, and you choose merge or rebase when your history and the remote's have both moved.
+sync:

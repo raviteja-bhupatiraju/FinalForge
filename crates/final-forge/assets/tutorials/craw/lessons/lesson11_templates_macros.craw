@@ -1,0 +1,160 @@
+# Lesson 11: Templates and macros
+# ===============================
+#
+# Craw lets a program introduce its own statements. Both mechanisms are
+# TEXTUAL, compile-time expansions, done before the program runs:
+#
+# * `template name(params):` is invoked either like a function,
+#   `name(a, b)`, or, when it has a block parameter, as a new block
+#   statement: `name arg:` followed by an indented block, bound to the
+#   template's LAST parameter;
+# * `macro name(params):` is invoked with call syntax `@name(args)`.
+#
+# Because substitution is textual (not hygienic), avoid parameter names that
+# collide with the names used where the template is invoked. Templates and
+# macros are shared by the whole program, including imported modules.
+#
+# A block template invoked twice in a row, with nothing between the blocks,
+# does not work: the second invocation line is read as a named branch of the
+# first one (like `otherwise` below). Put any other statement between them.
+#
+# Note: `@name` before a `def` is NOT a decorator; it is a macro call.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# A template that inlines like a function
+# ---------------------------------------------------------------------------
+template log(msg, val):
+    print("LOG:", msg, "=", val)
+
+print("== a template called like a function ==")
+log("status", "approved")
+log("answer", 6 * 7)
+
+# ---------------------------------------------------------------------------
+# A template with a block: your own statement
+# ---------------------------------------------------------------------------
+# The block that follows the invocation is the value of the last parameter
+# (`body`). Writing `body` as a statement pastes the block right there.
+template repeat(count, body):
+    i = 0
+    while i < count:
+        body
+        i = i + 1
+
+print("== a block template ==")
+repeat 3:
+    print("hello")
+
+# The block sees the variables of the surrounding code and can change the
+# objects they hold (append to a list, call methods). BEWARE: it runs in a
+# scope of its own, so an assignment like `total = total + 1` inside the
+# block creates a new variable instead of updating the outer one.
+laps = []
+repeat 4:
+    laps.append("lap")
+print("laps", len(laps))
+
+# Templates can use several blocks: each named branch is passed in order,
+# keyword first. `when` below receives the condition, the `then` block, the
+# keyword `otherwise`, and the `else` block.
+template when(cond, then_body, branch_kw, else_body):
+    matched = cond
+    if matched:
+        then_body
+    if not matched:
+        else_body
+
+print("== a template with two blocks ==")
+x = 5
+when x > 3:
+    print("x is big")
+otherwise:
+    print("x is small")
+
+# ---------------------------------------------------------------------------
+# Macros
+# ---------------------------------------------------------------------------
+macro expect(cond, msg):
+    if not cond:
+        print("expectation FAILED:", msg)
+    if cond:
+        print("expectation ok:", msg)
+
+print("== a macro ==")
+@expect(1 + 1 == 2, "arithmetic")
+@expect(len("craw") == 4, "length")
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("block template result", len(laps), 4)
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+# Templates are expanded BEFORE the program runs, so the exercises record
+# what they did in lists and the checks look at the lists.
+
+done = []
+
+# TODO 1: write a block template `unless cond:` that runs its block only when
+# the condition is false. Parameters: (cond, body). The body of the template
+# is an `if not cond:` that pastes `body`.
+template unless(cond, body):
+    unused = 0
+
+unless 1 > 2:
+    done.append("unless ran its block")
+gap = 0       # see the note above: do not put two calls back to back
+unless 2 > 1:
+    done.append("unless must not run this")
+
+# TODO 2: write a template `swap(a, b)` that swaps two variables, using a
+# temporary called `swap_tmp`. It is used as `swap(p, q)`.
+template swap(a, b):
+    unused = 0
+
+p = 1
+q = 2
+swap(p, q)
+
+# TODO 3: write a macro `record(text)` that appends text to the list `done`.
+# Use it as @record("macro ran").
+macro record(text):
+    unused = 0
+
+@record("macro ran")
+
+def test_exercises():
+    check("exercise: unless runs on False only", None if len(done) == 0 else done[0], "unless ran its block")
+    check("exercise: unless skips on True", None if len(done) == 0 else "unless must not run this" in done, False)
+    check("exercise: swap", None if p == 1 else [p, q], [2, 1])
+    check("exercise: record", None if len(done) == 0 else done[-1], "macro ran")
+
+print()
+test_exercises()
+finish("lesson11")

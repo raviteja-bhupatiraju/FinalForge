@@ -1,0 +1,11 @@
+object Form1: Form
+  Left = 200
+  Top = 120
+  Width = 480
+  Height = 360
+  Caption = 'Form1'
+  OnCreate = Form1Create
+  ClientWidth = 480
+  ClientHeight = 360
+  Position = poScreenCenter
+end

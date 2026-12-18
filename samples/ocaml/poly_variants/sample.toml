@@ -1,0 +1,3 @@
+title = "Polymorphic Variants: Shipments"
+pitch = "Open, composable variant types: split a status type into pieces, extend it later, and let error types grow as functions combine."
+open = "lib/shipping.ml"

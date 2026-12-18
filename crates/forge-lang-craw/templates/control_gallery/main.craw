@@ -1,0 +1,1182 @@
+# The Craw Control Gallery: every control of the CCL Component Gallery (samples/gallery), as designed forms for the
+# default desktop widgetset (the native window).  Shell.crawform is the window: the tool bar, the title band, the
+# category tabs (Basics, Inputs, Lists and Grids, ...) with a tab per page, and the status line.  Each page is its own
+# form (<Page>.crawform, the page's controls); `place` puts a page's controls into its tab.
+# The handlers are the gallery's events: the ones that matter on screen do what the Rust gallery's do (handlers.craw),
+# every other one writes what happened into the status line.  A rust: block writes the data files of the data pages
+# and a function gives the clock, so the program needs the Rust toolchain.
+#
+# Written by make_forms.py from samples/gallery/src/gallery_form.rfm and handlers.craw: running it again replaces this
+# file.
+import ui
+
+
+def say(sender, what):
+    sender.form().find("status_text").caption = sender.name + ": " + what
+
+
+LABELS = []  # (label, width, height) as the forms place them
+
+
+def note_labels(control):
+    for child in control.children:
+        if child._ccl() == "Label":
+            LABELS.append((child, child.width, child.height))
+        note_labels(child)
+
+
+def pin_labels():
+    # CCL's AutoSize (on by default, Craw's Label has no property for it) sizes a label to its text when the window is
+    # shown: every label gets AutoSize off and the width and height its form gave it back.
+    for label, width, height in LABELS:
+        ui_native("set", label._id, "AutoSize", False)
+        label.width = width
+        label.height = height
+
+
+def place(shell, name, page):
+    note_labels(page)
+    box = ui.ScrollBox()
+    box.align = "client"
+    shell.find(name).add_child(box)
+    for control in [c for c in page.children]:
+        box.add_child(control)
+SPACINGS = [
+    ("gallery_search", 0, 15, 16, 15),
+]
+
+CCL_PROPS = [
+    ("tool_sep1", "Style", "tbsDivider"),
+    ("tool_sep2", "Style", "tbsDivider"),
+    ("tool_sep3", "Style", "tbsDivider"),
+    ("tool_bar1", "List", True),
+    ("even_not_zero", "Operator", "vcoNotEqual"),
+    ("standard_page_title", "ShowAccelChar", False),
+    ("standard_page_info", "WordWrap", True),
+    ("standard_page_classes", "WordWrap", True),
+    ("standard_page_classes", "ShowAccelChar", False),
+    ("check_box1", "State", "cbChecked"),
+    ("buttons_page_title", "ShowAccelChar", False),
+    ("buttons_page_info", "WordWrap", True),
+    ("buttons_page_classes", "WordWrap", True),
+    ("buttons_page_classes", "ShowAccelChar", False),
+    ("tri_state_check", "State", "cbGrayed"),
+    ("tri_state_check", "AllowGrayed", True),
+    ("modern_page_title", "ShowAccelChar", False),
+    ("modern_page_info", "WordWrap", True),
+    ("modern_page_classes", "WordWrap", True),
+    ("modern_page_classes", "ShowAccelChar", False),
+    ("post_text", "AutoSize", False),
+    ("editors_page_title", "ShowAccelChar", False),
+    ("editors_page_info", "WordWrap", True),
+    ("editors_page_classes", "WordWrap", True),
+    ("editors_page_classes", "ShowAccelChar", False),
+    ("lists_page_title", "ShowAccelChar", False),
+    ("lists_page_info", "WordWrap", True),
+    ("lists_page_classes", "WordWrap", True),
+    ("lists_page_classes", "ShowAccelChar", False),
+    ("grids_page_title", "ShowAccelChar", False),
+    ("grids_page_info", "WordWrap", True),
+    ("grids_page_classes", "WordWrap", True),
+    ("grids_page_classes", "ShowAccelChar", False),
+    ("string_grid1", "Options", "[goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goEditing]"),
+    ("string_grid2", "ColumnClickSorts", True),
+    ("common_page_title", "ShowAccelChar", False),
+    ("common_page_info", "WordWrap", True),
+    ("common_page_classes", "WordWrap", True),
+    ("common_page_classes", "ShowAccelChar", False),
+    ("layout_page_title", "ShowAccelChar", False),
+    ("layout_page_info", "WordWrap", True),
+    ("layout_page_classes", "WordWrap", True),
+    ("layout_page_classes", "ShowAccelChar", False),
+    ("containers_page_title", "ShowAccelChar", False),
+    ("containers_page_info", "WordWrap", True),
+    ("containers_page_classes", "WordWrap", True),
+    ("containers_page_classes", "ShowAccelChar", False),
+    ("category_check1", "State", "cbChecked"),
+    ("category_check3", "State", "cbChecked"),
+    ("navigation_page_title", "ShowAccelChar", False),
+    ("navigation_page_info", "WordWrap", True),
+    ("navigation_page_classes", "WordWrap", True),
+    ("navigation_page_classes", "ShowAccelChar", False),
+    ("wizard_label1", "WordWrap", True),
+    ("wizard_label2", "WordWrap", True),
+    ("wizard_label3", "WordWrap", True),
+    ("command_page_title", "ShowAccelChar", False),
+    ("command_page_info", "WordWrap", True),
+    ("command_page_classes", "WordWrap", True),
+    ("command_page_classes", "ShowAccelChar", False),
+    ("text_page_title", "ShowAccelChar", False),
+    ("text_page_info", "WordWrap", True),
+    ("text_page_classes", "WordWrap", True),
+    ("text_page_classes", "ShowAccelChar", False),
+    ("markdown_page_title", "ShowAccelChar", False),
+    ("markdown_page_info", "WordWrap", True),
+    ("markdown_page_classes", "WordWrap", True),
+    ("markdown_page_classes", "ShowAccelChar", False),
+    ("data_page_title", "ShowAccelChar", False),
+    ("data_page_info", "WordWrap", True),
+    ("data_page_classes", "WordWrap", True),
+    ("data_page_classes", "ShowAccelChar", False),
+    ("data_edit", "DataSource", "people_source"),
+    ("data_edit", "DataField", "Name"),
+    ("sql_page_title", "ShowAccelChar", False),
+    ("sql_page_info", "WordWrap", True),
+    ("sql_page_classes", "WordWrap", True),
+    ("sql_page_classes", "ShowAccelChar", False),
+    ("bindings_page_title", "ShowAccelChar", False),
+    ("bindings_page_info", "WordWrap", True),
+    ("bindings_page_classes", "WordWrap", True),
+    ("bindings_page_classes", "ShowAccelChar", False),
+    ("track_enabled_check", "State", "cbChecked"),
+    ("chart_page_title", "ShowAccelChar", False),
+    ("chart_page_info", "WordWrap", True),
+    ("chart_page_classes", "WordWrap", True),
+    ("chart_page_classes", "ShowAccelChar", False),
+    ("dashboard_page_title", "ShowAccelChar", False),
+    ("dashboard_page_info", "WordWrap", True),
+    ("dashboard_page_classes", "WordWrap", True),
+    ("dashboard_page_classes", "ShowAccelChar", False),
+    ("health_card_title", "ShowAccelChar", False),
+    ("regions_card_title", "ShowAccelChar", False),
+    ("north_america_total", "Alignment", "taRightJustify"),
+    ("europe_total", "Alignment", "taRightJustify"),
+    ("asia_pacific_total", "Alignment", "taRightJustify"),
+    ("latin_america_total", "Alignment", "taRightJustify"),
+    ("orders_card_title", "ShowAccelChar", False),
+    ("plan_card_title", "ShowAccelChar", False),
+    ("dialogs_page_title", "ShowAccelChar", False),
+    ("dialogs_page_info", "WordWrap", True),
+    ("dialogs_page_classes", "ShowAccelChar", False),
+    ("dialog_result", "WordWrap", True),
+    ("actions_page_title", "ShowAccelChar", False),
+    ("actions_page_info", "WordWrap", True),
+    ("actions_page_classes", "ShowAccelChar", False),
+    ("edit_action_bar", "ButtonHeight", 26),
+    ("edit_action_bar", "List", True),
+    ("list_action_bar", "ButtonHeight", 26),
+    ("list_action_bar", "List", True),
+    ("file_action_bar", "ButtonHeight", 26),
+    ("file_action_bar", "List", True),
+    ("system_page_title", "ShowAccelChar", False),
+    ("system_page_info", "WordWrap", True),
+    ("system_page_classes", "ShowAccelChar", False),
+    ("validation_page_title", "ShowAccelChar", False),
+    ("validation_page_info", "WordWrap", True),
+    ("validation_page_classes", "ShowAccelChar", False),
+    ("validation_label", "WordWrap", True),
+    ("graphics_page_title", "ShowAccelChar", False),
+    ("graphics_page_info", "WordWrap", True),
+    ("graphics_page_classes", "WordWrap", True),
+    ("graphics_page_classes", "ShowAccelChar", False),
+    ("shape1_label", "AutoSize", False),
+    ("shape1_label", "Alignment", "taCenter"),
+    ("shape2_label", "AutoSize", False),
+    ("shape2_label", "Alignment", "taCenter"),
+    ("shape3_label", "AutoSize", False),
+    ("shape3_label", "Alignment", "taCenter"),
+    ("shape4_label", "AutoSize", False),
+    ("shape4_label", "Alignment", "taCenter"),
+    ("shape5_label", "AutoSize", False),
+    ("shape5_label", "Alignment", "taCenter"),
+    ("shape6_label", "AutoSize", False),
+    ("shape6_label", "Alignment", "taCenter"),
+    ("image1", "Images", "image_list1"),
+    ("image1", "ImageIndex", 7),
+    ("media_page_title", "ShowAccelChar", False),
+    ("media_page_info", "WordWrap", True),
+    ("media_page_classes", "WordWrap", True),
+    ("media_page_classes", "ShowAccelChar", False),
+    ("apng_image", "Animate", True),
+    ("apng_image_label", "AutoSize", False),
+    ("apng_image_label", "Alignment", "taCenter"),
+    ("web_p_image", "Animate", True),
+    ("web_p_image_label", "AutoSize", False),
+    ("web_p_image_label", "Alignment", "taCenter"),
+    ("lottie_label", "AutoSize", False),
+    ("web_page_title", "ShowAccelChar", False),
+    ("web_page_info", "WordWrap", True),
+    ("web_page_classes", "WordWrap", True),
+    ("web_page_classes", "ShowAccelChar", False),
+    ("theme_page_title", "ShowAccelChar", False),
+    ("theme_page_info", "WordWrap", True),
+    ("theme_page_classes", "WordWrap", True),
+    ("theme_page_classes", "ShowAccelChar", False),
+    ("theme_check", "State", "cbChecked"),
+    ("look_page_title", "ShowAccelChar", False),
+    ("look_page_info", "WordWrap", True),
+    ("look_page_classes", "WordWrap", True),
+    ("look_page_classes", "ShowAccelChar", False),
+    ("look_card_text1", "WordWrap", True),
+    ("look_card_text2", "WordWrap", True),
+    ("look_card_text3", "WordWrap", True),
+    ("access_page_title", "ShowAccelChar", False),
+    ("access_page_info", "WordWrap", True),
+    ("access_page_classes", "WordWrap", True),
+    ("access_page_classes", "ShowAccelChar", False),
+    ("bidi_panel", "BiDiMode", "bdRightToLeft"),
+    ("bidi_label", "BiDiMode", "bdRightToLeft"),
+    ("bidi_label", "Alignment", "taRightJustify"),
+    ("bidi_edit", "BiDiMode", "bdRightToLeft"),
+    ("bidi_check", "BiDiMode", "bdRightToLeft"),
+    ("bidi_list", "BiDiMode", "bdRightToLeft"),
+    ("packages_page_title", "ShowAccelChar", False),
+    ("packages_page_info", "WordWrap", True),
+    ("packages_page_classes", "WordWrap", True),
+    ("packages_page_classes", "ShowAccelChar", False),
+]
+COLUMNS = [
+    ("filtered_list_view", [("Language", 130), ("Since", 70)]),
+    ("list_view1", [("Name", 130), ("Year", 70), ("Made by", 170)]),
+    ("product_view", []),
+    ("services_list", [("Component", 250), ("What it does here", 540)]),
+    ("package_classes_list", [("Class", 190), ("Package", 110), ("What it does", 560)]),
+]
+EXPANDED = ["filtered_tree", "tree_view1"]
+FIND_TABLE = [
+    ("standard_page", "Panel, Label, GroupBox, ToggleBox, CheckBox, RadioButton, RadioGroup, CheckGroup, Button, Edit, Memo, ComboBox, ScrollBar, ListBox, TabSheet"),
+    ("buttons_page", "BitBtn, SpeedButton, ColorButton, LabeledEdit, MaskEdit, NumberBox, SearchBox, StaticText, LinkLabel, MarkupLabel, ToggleSwitch, ActivityIndicator, Button, CheckBox"),
+    ("modern_page", "ChipGroup, Chip, Button, Badge, Avatar, AvatarGroup, Rating, EmptyState, Stepper, Breadcrumb, SkeletonPanel, Skeleton, Timer, CommandPalette"),
+    ("editors_page", "SpinEdit, FloatSpinEdit, CalcEdit, DateEdit, TimeEdit, ValidateEdit, DomainUpDown, EditButton, FileNameEdit, DirectoryEdit, HotKey, ComboBoxEx, CheckComboBox"),
+    ("lists_page", "CheckListBox, ColorBox, Shape, ColorListBox, ImageListBox, ListFilterEdit, ListBox, ListViewFilterEdit, ListView, TreeFilterEdit, TreeView"),
+    ("grids_page", "StringGrid, ValueListEditor, DrawGrid"),
+    ("common_page", "TrackBar, ProgressBar, Edit, UpDown, TabControl, TreeView, DateTimePicker, MonthCalendar, HeaderControl, ListView"),
+    ("layout_page", "FlowPanel, Button, GridPanel, UniformGrid, StackPanel, PairSplitter, Viewbox, ScrollBox"),
+    ("containers_page", "SplitView, Button, CardPanel, Notebook, CategoryPanelGroup, CategoryPanel, CheckBox, CaptionPanel, DividerBevel, ControlList"),
+    ("navigation_page", "TabBar, TabSet, NavigationPane, NavPanePage, PageListTreeView, PageList, Wizard, WizardPage"),
+    ("command_page", "ButtonGroup, ButtonPanel, CategoryButtons, EmbeddedFormPanel"),
+    ("text_page", "RichEdit, LogView, CodeEdit"),
+    ("markdown_page", "CodeEdit"),
+    ("data_page", "CSVDataSet, DataSource, MemDataSet, DataSetExporter, BindingSource, ObjectDataSet, Binding, ListBinding, Edit, DBLookupComboBox, DBLookupListBox, DBRadioGroup, DBNavigator, DBGrid"),
+    ("sql_page", "SQLiteConnection, SQLiteTable, SQLiteQuery, DataSource, Button, DBGrid, DBNavigator"),
+    ("bindings_page", "MemDataSet, DataSource, TrackBar, ProgressBar, CheckBox, Binding, DBNavigator, Edit, SpinEdit, ListBox, ListView, ListBinding"),
+    ("chart_page", "EmptyState"),
+    ("dashboard_page", "KpiCard, RadialGauge, LinearGauge, HeatMap, Sparkline, Gantt"),
+    ("dialogs_page", "OpenDialog, Button, SaveDialog, SelectDirectoryDialog, ColorDialog, FontDialog, FindDialog, ReplaceDialog, PrintDialog, PrinterSetupDialog, PageSetupDialog, PrintDocument, TaskDialog, DSADialog, LoginDialog,\nCalendarDialog, ..."),
+    ("actions_page", "ActionList, ToolBar, EditCut, EditCopy, EditPaste, EditSelectAll, EditUndo, EditRedo, EditDelete, Memo, ListBox, TabControl, ListControlSelectAll, ListControlCopySelection, ListControlDeleteSelection, PreviousTab,\nNextTab, ..."),
+    ("system_page", "Timer, IdleTimer, TrayIcon, BalloonHint, DesktopAlert, PopupNotifier, CheckBox, Toast, Button, ApplicationEvents, ApplicationProperties, ClipboardMonitor, Thread, Process, ChangeNotify, AppInstances, MRUManager,\nSearchFiles, ..."),
+    ("validation_page", "Edit, Button, ValidationSummary, ErrorIndicator, Validators, RequiredFieldValidator, RangeValidator, RegularExpressionValidator, CustomValidator, ControlsCompareValidator, CompareValidator, IniFileStorage,\nXMLStorage, ..."),
+    ("graphics_page", "Shape, PaintBox, Image, Bevel"),
+    ("media_page", "Image, Button, LottieView, MediaPlayer"),
+    ("web_page", "WebView, Button, PrintPreview"),
+    ("theme_page", "RadioGroup, Edit, Button, CheckBox, RadioButton, ComboBox, ProgressBar, TrackBar, ToggleSwitch, ListBox"),
+    ("look_page", "RadioGroup, CheckBox, ComboBox, Shape, Button, CardPanel"),
+    ("access_page", "Edit, Button, ToggleSwitch, CheckBox, ComboBox, ListBox"),
+    ("packages_page", "ListView"),
+]
+PAGE_CATEGORY = {"standard_page": 0, "buttons_page": 0, "modern_page": 0, "editors_page": 1, "lists_page": 2, "grids_page": 2, "common_page": 2, "layout_page": 3, "containers_page": 3, "navigation_page": 3, "command_page": 3, "text_page": 4, "markdown_page": 4, "data_page": 5, "sql_page": 5, "bindings_page": 5, "chart_page": 6, "dashboard_page": 6, "dialogs_page": 7, "actions_page": 7, "system_page": 7, "validation_page": 7, "graphics_page": 8, "media_page": 8, "web_page": 8, "theme_page": 9, "look_page": 9, "access_page": 10, "packages_page": 11}
+
+
+def apply_spacings(shell):
+    # The forms place every control of a page; what is left here is what Craw's classes cannot say: CCL's own properties
+    # (CCL_PROPS) and, for the few controls the forms do not place, the gaps of their border_spacing (SPACINGS), set on
+    # the live controls.
+    pin_labels()
+    for name, prop, value in CCL_PROPS:
+        ui_native("set", shell.find(name)._id, prop, value)
+    for name, left, top, right, bottom in SPACINGS:
+        control = shell.find(name)
+        ui_native("set", control._id, "BorderSpacing.Left", left)
+        ui_native("set", control._id, "BorderSpacing.Top", top)
+        ui_native("set", control._id, "BorderSpacing.Right", right)
+        ui_native("set", control._id, "BorderSpacing.Bottom", bottom)
+        align = control.align
+        control.align = "none"  # CCL lays the parent out again when the alignment changes
+        control.align = align
+
+# The gallery's data, as the Rust gallery's form_create makes it: the files of the data pages (a CSV file, two JSON
+# files, a SQLite file that the seed statements below fill) are written into the temporary folder by this Rust block.
+data_dir = rust:
+    let dir = std::env::temp_dir();
+    std::fs::write(
+        dir.join("ccl-gallery-people.csv"),
+        "Name,Born,Field\nAda Lovelace,1815,Mathematics\nAlan Turing,1912,Computing\nGrace Hopper,1906,Compilers\nNiklaus Wirth,1934,Pascal\nAnders Hejlsberg,1960,Delphi\n",
+    )
+    .ok();
+    std::fs::write(
+        dir.join("ccl-gallery-fields.json"),
+        r#"[{"Field":"Mathematics"},{"Field":"Computing"},{"Field":"Compilers"},{"Field":"Pascal"},{"Field":"Delphi"}]"#,
+    )
+    .ok();
+    std::fs::write(
+        dir.join("ccl-gallery-products.json"),
+        r#"[{"Name":"Keyboard","Price":49.5,"Qty":12,"InStock":true},{"Name":"Mouse","Price":19.25,"Qty":40,"InStock":true},{"Name":"Monitor","Price":219.0,"Qty":0,"InStock":false},{"Name":"Docking station","Price":129.9,"Qty":5,"InStock":true},{"Name":"Webcam","Price":64.75,"Qty":0,"InStock":false}]"#,
+    )
+    .ok();
+    std::fs::remove_file(dir.join("ccl-gallery-orders.db")).ok();
+    dir.display().to_string()
+
+# The clock of the System page: UTC (Craw has no time zone), as "Tuesday, 24 November 2026  09:41:07".
+fn clock_text() -> String {
+    let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs()) as i64;
+    let (days, rest) = (secs.div_euclid(86400), secs.rem_euclid(86400));
+    let z = days + 719468;
+    let era = z.div_euclid(146097);
+    let doe = z.rem_euclid(146097);
+    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let day = doy - (153 * mp + 2) / 5 + 1;
+    let month = if mp < 10 { mp + 3 } else { mp - 9 };
+    let year = yoe + era * 400 + i64::from(month <= 2);
+    let weekdays = ["Thursday", "Friday", "Saturday", "Sunday", "Monday", "Tuesday", "Wednesday"];
+    let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    format!(
+        "{}, {} {} {}  {:02}:{:02}:{:02} UTC",
+        weekdays[days.rem_euclid(7) as usize], day, months[(month - 1) as usize], year, rest / 3600, rest / 60 % 60, rest % 60
+    )
+}
+
+CULTURES = ["en-US", "de-DE", "fr-FR", "es-ES", "ja-JP", "ar-SA"]
+CULTURE_NUMBERS = ["1,234,567.89", "1.234.567,89", "1 234 567,89", "1.234.567,89", "1,234,567.89", "1,234,567.89"]
+CULTURE_MONEY = ["$1,234.50", "1.234,50 EUR", "1 234,50 EUR", "1.234,50 EUR", "JPY 1,235", "SAR 1,234.50"]
+CULTURE_DATES = ["Tuesday, 24 November 2026", "Dienstag, 24. November 2026", "mardi 24 novembre 2026",
+                 "martes, 24 de noviembre de 2026", "2026-11-24", "24 November 2026"]
+GREETINGS = ["Hello, world", "Hallo, Welt", "Bonjour le monde", "Hola, mundo", "Hello, world (ja)", "Hello, world (ar)"]
+MEMO_TEXT = ["A memo holds several lines of plain text.",
+             "Right-click it for its popup menu. The check box below turns word wrapping on and off: a long line like this one then wraps at the edge of the memo, or runs on past it."]
+
+SEED_CREATE = "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer TEXT, product TEXT, total REAL)"
+SEED_INSERT = ("INSERT INTO orders (customer, product, total) VALUES ('Harbor Foods', 'Tea', 42.5), "
+               + "('Bluewater Traders', 'Coffee', 88.0), ('Harbor Foods', 'Sugar', 19.75), ('Cedar Ridge Co', 'Tea', 64.2), "
+               + "('Juniper Supply', 'Cocoa', 31.0), ('Bluewater Traders', 'Tea', 27.4)")
+GRID_DAYS = ["", "Mon", "Tue", "Wed", "Thu", "Fri"]
+EXTRAS = [["Item 1", "1234.5", "rust-lang.org", "10"], ["Item 2", "99", "lazarus-ide.org", "4"],
+          ["Item 3", "15.25", "nim-lang.org", "7"], ["Item 4", "420", "ziglang.org", "2"]]
+LOG_RECORDS = [(2, "gallery", "The gallery started"), (1, "gallery", "Pages built"),
+               (3, "data", "The data page reads a CSV file from the temporary folder"),
+               (4, "demo", "An error record, to show its color")]
+SAMPLE_RTF = "{\\rtf1\\ansi{\\fonttbl{\\f0 Segoe UI;}{\\f1 Consolas;}}{\\colortbl ;\\red200\\green0\\blue0;\\red0\\green100\\blue200;}\\pard\\qc{\\fs28\\b A rich edit}\\par\\pard{\\fs20 Text with }{\\fs20\\b bold}{\\fs20 , }{\\fs20\\i italic}{\\fs20 , }{\\fs20\\ul underlined}{\\fs20  and }{\\fs20\\cf1 colored}{\\fs20  runs,}\\par{\\fs20 in }{\\f1\\fs20 other fonts}{\\fs20 , and paragraphs:}\\par{\\pntext\\'95\\tab}{\\*\\pn\\pnlvlblt{\\pntxtb\\'95}}{\\fs20 bulleted,}\\par\\pard\\qr{\\fs20\\cf2 or aligned to the right.}}"
+
+
+def status(sender, text):
+    sender.form().find("status_text").caption = text
+
+
+def label_of(sender, name):
+    return sender.form().find(name)
+
+
+def plain(text):
+    return text.replace("&", "")
+
+
+def before_show(shell):
+    # The data files and the seed queries (components cannot be added once the window is shown).
+    shell.find("people").file_name = data_dir + "/ccl-gallery-people.csv"
+    shell.find("field_list").file_name = data_dir + "/ccl-gallery-fields.json"
+    shell.find("products").file_name = data_dir + "/ccl-gallery-products.json"
+    shell.find("gallery_db").database_name = data_dir + "/ccl-gallery-orders.db"
+    for name, sql in [("seed_create", SEED_CREATE), ("seed_insert", SEED_INSERT)]:
+        seed = ui.SQLiteQuery()
+        seed.name = name
+        seed.connection = shell.find("gallery_db")
+        seed.sql = [sql]
+        shell.add_child(seed)
+
+
+def open_orders(shell):
+    shell.find("orders_table").active = True
+    shell.find("totals_query").active = True
+
+
+def open_data(shell):
+    for name in ["people", "field_list", "products", "seed_create"]:
+        shell.find(name).active = True
+    ui.process_messages()
+    shell.find("seed_insert").active = True
+    # CCL opens a dataset on its next idle cycle: the table and the query wait until the seeds have run.
+    ui.after(400, lambda: open_orders(shell))
+
+
+
+
+def fill_grids(shell):
+    grid = shell.find("string_grid1")
+    for c in range(6):
+        grid.set_cell(c, 0, GRID_DAYS[c])
+    for r in range(1, 6):
+        grid.set_cell(0, r, "Week " + str(r))
+        for c in range(1, 6):
+            grid.set_cell(c, r, str(r * c * 3))
+    extras = shell.find("string_grid2")
+    for r in range(4):
+        for c in range(4):
+            extras.set_cell(c, r + 1, EXTRAS[r][c])
+
+
+def fill_log(shell):
+    log = shell.find("log_view1")
+    for level, source, text in LOG_RECORDS:
+        log.call("Add", [level, source, text])
+
+
+def fill_lists(shell):
+    for name, columns in COLUMNS:
+        for caption, width in columns:
+            shell.find(name).add_column(caption, width)
+    for name in EXPANDED:
+        shell.find(name).expand_all()
+
+
+def show_culture(shell, i):
+    shell.find("culture_number").caption = CULTURE_NUMBERS[i]
+    shell.find("culture_money").caption = CULTURE_MONEY[i]
+    shell.find("culture_date").caption = CULTURE_DATES[i]
+    shell.find("culture_greeting").caption = GREETINGS[i]
+    shell.find("status_text").caption = "Culture " + CULTURES[i] + ": numbers, money and dates follow its settings."
+
+
+def welcome(shell):
+    # (the media player and the idle timer report once the window is up: the welcome comes after them)
+    shell.find("status_text").caption = "Welcome to the CCL component gallery."
+
+
+def page_changed(sender):
+    shell = sender.form()
+    category = shell.find("pages").active_page
+    pages = shell.find("sub_pages" + category.name[12:])
+    caption = pages.active_page.caption
+    shell.find("status_text").caption = category.caption + " > " + caption
+
+
+def after_show(shell):
+    apply_spacings(shell)
+    fill_lists(shell)
+    fill_grids(shell)
+    fill_log(shell)
+    shell.find("rich_edit1").call("LoadRtf", [SAMPLE_RTF])
+    open_data(shell)
+    shell.find("pages").Change += page_changed
+    for k in range(12):
+        shell.find("sub_pages" + str(k)).Change += page_changed
+    show_culture(shell, 0)
+    ui.after(1500, lambda: welcome(shell))
+
+
+
+
+
+
+def open_button_click(sender):
+    path = ui.open_file("All files|*.*")
+    if path != None:
+        status(sender, "Open: " + path)
+
+
+def save_button_click(sender):
+    path = ui.save_file("All files|*.*")
+    if path != None:
+        status(sender, "Save: " + path)
+
+
+def folder_button_click(sender):
+    path = ui.select_directory("Choose a folder")
+    if path != None:
+        label_of(sender, "dialog_result").caption = "Folder: " + path
+        status(sender, "Folder: " + path)
+
+
+def about_item_click(sender):
+    ui.message("The CCL Component Gallery\n\nEvery component of the Common Component Library on one form, made with Final Forge.")
+
+
+def exit_item_click(sender):
+    ui.quit()
+
+
+def greet_action_execute(sender):
+    name = sender.form().find("name_edit").text
+    ui.message("Hello, " + name + "! (An action, run by a button.)")
+
+
+def clear_memo_item_click(sender):
+    sender.form().find("memo1").text = ""
+    status(sender, "Popup menu: the memo is cleared.")
+
+
+def reset_memo_item_click(sender):
+    sender.form().find("memo1").text = "\n".join(MEMO_TEXT)
+    status(sender, "Popup menu: the memo's text is back.")
+
+
+def toggle_box1_click(sender):
+    if sender.checked:
+        status(sender, "Toggle box: down.")
+    else:
+        status(sender, "Toggle box: up.")
+
+
+def check_box1_click(sender):
+    sender.form().find("memo1").word_wrap = sender.checked
+    if sender.checked:
+        status(sender, "Check box: the memo wraps its lines.")
+    else:
+        status(sender, "Check box: the memo scrolls sideways.")
+
+
+def radio_button_click(sender):
+    status(sender, "Radio button: " + plain(sender.caption))
+
+
+def radio_group1_selection_changed(sender):
+    status(sender, "Radio group: " + sender.items[sender.item_index])
+
+
+def name_edit_change(sender):
+    status(sender, "Edit: " + sender.text)
+
+
+def combo_box1_select(sender):
+    status(sender, "Combo box: " + sender.text)
+
+
+def scroll_bar1_change(sender):
+    text = "Scroll bar: " + str(sender.position)
+    label_of(sender, "scroll_label").caption = text
+    status(sender, text)
+
+
+def list_box1_click(sender):
+    status(sender, "List box: " + sender.items[sender.item_index])
+
+
+def toggle_switch1_change(sender):
+    on = sender.state == "on"
+    label_of(sender, "activity_indicator1").animate = on
+    if on:
+        status(sender, "Toggle switch: on; the indicator spins.")
+    else:
+        status(sender, "Toggle switch: off.")
+
+
+def kind_btn_click(sender):
+    status(sender, "Button kind: " + plain(sender.caption))
+
+
+def state_control_click(sender):
+    status(sender, plain(sender.caption) + ": clicked")
+
+
+def inbox_button_click(sender):
+    badge = label_of(sender, "badge1")
+    badge.count = badge.count + 1
+    status(sender, "Badge: " + str(badge.count) + " unread messages")
+
+
+def rating1_change(sender):
+    status(sender, "Rating: " + str(sender.value))
+
+
+def empty_state1_action(sender):
+    status(sender, "Empty state: write a message.")
+
+
+def step_back_button_click(sender):
+    stepper = label_of(sender, "stepper1")
+    if stepper.current_step > 0:
+        stepper.current_step = stepper.current_step - 1
+
+
+def step_next_button_click(sender):
+    stepper = label_of(sender, "stepper1")
+    if stepper.current_step < 4:
+        stepper.current_step = stepper.current_step + 1
+
+
+def reload_button_click(sender):
+    label_of(sender, "skeleton_panel1").loading = True
+    label_of(sender, "skeleton_timer").enabled = True
+    status(sender, "Loading...")
+
+
+def skeleton_timer_timer(sender):
+    sender.enabled = False
+    label_of(sender, "skeleton_panel1").loading = False
+    status(sender, "Loaded.")
+
+
+def timer1_timer(sender):
+    label_of(sender, "clock_label").caption = clock_text()
+
+
+def idle_timer1_timer(sender):
+    label_of(sender, "idle_label").caption = "The idle timer fired: nothing happened for 3 s."
+
+
+def culture_combo_select(sender):
+    show_culture(sender.form(), sender.item_index)
+
+
+def gallery_search_invoke_search(sender):
+    query = sender.text.strip().lower()
+    for name, classes in FIND_TABLE:
+        if query != "" and query in classes.lower():
+            shell = sender.form()
+            shell.find("pages").active_page = shell.find("category_tab" + str(PAGE_CATEGORY[name]))
+            shell.find("sub_pages" + str(PAGE_CATEGORY[name])).active_page = shell.find(name)
+            status(sender, sender.text + ": on the " + shell.find(name).caption + " page.")
+            return None
+    status(sender, "Nothing in the gallery is called '" + sender.text + "'.")
+
+
+def edit_action(sender, method):
+    # The standard edit actions of CCL work on the focused edit; a tool button never takes the focus, so the memo of the
+    # page stands in for it.
+    sender.form().find("action_memo").call(method)
+    status(sender, plain(sender.caption) + ": done on the memo.")
+
+
+def edit_cut1_click(sender):
+    edit_action(sender, "CutToClipboard")
+
+
+def edit_copy1_click(sender):
+    edit_action(sender, "CopyToClipboard")
+
+
+def edit_paste1_click(sender):
+    edit_action(sender, "PasteFromClipboard")
+
+
+def edit_select_all1_click(sender):
+    edit_action(sender, "SelectAll")
+
+
+def edit_undo1_click(sender):
+    edit_action(sender, "Undo")
+
+
+def edit_delete1_click(sender):
+    edit_action(sender, "ClearSelection")
+
+
+def list_control_select_all1_click(sender):
+    sender.form().find("action_list_box").call("SelectAll")
+    status(sender, "Select all: done on the list.")
+
+
+def list_control_delete_selection1_click(sender):
+    sender.form().find("action_list_box").call("DeleteSelected")
+    status(sender, "Delete: done on the list.")
+
+
+def tab_step(sender, step):
+    tabs = sender.form().find("action_tabs")
+    tabs.select_tab((tabs.tab_index + step) % len(tabs.tabs))
+    status(sender, plain(sender.caption) + ": " + tabs.tabs[tabs.tab_index])
+
+
+def previous_tab1_click(sender):
+    tab_step(sender, -1)
+
+
+def next_tab1_click(sender):
+    tab_step(sender, 1)
+
+
+def file_open1_click(sender):
+    open_button_click(sender)
+
+
+def file_save_as1_click(sender):
+    save_button_click(sender)
+
+
+def say_command_execute(sender):
+    ui.message("hello from a command")
+    status(sender, "Command: hello from a command")
+
+
+def color_box1_change(sender):
+    sender.form().find("color_preview").brush_color = sender.selected
+    status(sender, "Color box: " + sender.selected)
+
+
+def font_button_click(sender):
+    say(sender, "font_button_click")
+
+
+def color_button_click(sender):
+    say(sender, "color_button_click")
+
+
+def preview_button_click(sender):
+    say(sender, "preview_button_click")
+
+
+def print_button_click(sender):
+    say(sender, "print_button_click")
+
+
+def find_button_click(sender):
+    say(sender, "find_button_click")
+
+
+def page_setup_button_click(sender):
+    say(sender, "page_setup_button_click")
+
+
+def replace_button_click(sender):
+    say(sender, "replace_button_click")
+
+
+def command_palette1_execute(sender):
+    say(sender, "command_palette1_execute")
+
+
+def find_dialog1_find(sender):
+    say(sender, "find_dialog1_find")
+
+
+def replace_dialog1_replace(sender):
+    say(sender, "replace_dialog1_replace")
+
+
+def progress_dialog1_progress(sender):
+    say(sender, "progress_dialog1_progress")
+
+
+def toast1_activated(sender):
+    say(sender, "toast1_activated")
+
+
+def application_events1_activate(sender):
+    say(sender, "application_events1_activate")
+
+
+def clipboard_monitor1_change(sender):
+    say(sender, "clipboard_monitor1_change")
+
+
+def even_check_validate(sender):
+    say(sender, "even_check_validate")
+
+
+def check_group1_item_click(sender, index):
+    say(sender, "check_group1_item_click")
+
+
+def bit_btn1_click(sender):
+    say(sender, "bit_btn1_click")
+
+
+def bit_btn2_click(sender):
+    say(sender, "bit_btn2_click")
+
+
+def speed_button1_click(sender):
+    say(sender, "speed_button1_click")
+
+
+def color_button1_color_changed(sender):
+    say(sender, "color_button1_color_changed")
+
+
+def phone_edit_change(sender):
+    say(sender, "phone_edit_change")
+
+
+def number_box1_change_value(sender):
+    say(sender, "number_box1_change_value")
+
+
+def search_box1_invoke_search(sender):
+    say(sender, "search_box1_invoke_search")
+
+
+def link_label1_link_click(sender, link, index):
+    say(sender, "link_label1_link_click")
+
+
+def chip_group1_selection_change(sender):
+    say(sender, "chip_group1_selection_change")
+
+
+def chip1_change(sender):
+    say(sender, "chip1_change")
+
+
+def chip2_close(sender, index):
+    say(sender, "chip2_close")
+
+
+def stepper1_step_click(sender, index):
+    say(sender, "stepper1_step_click")
+
+
+def breadcrumb1_item_click(sender, index):
+    say(sender, "breadcrumb1_item_click")
+
+
+def calc_edit1_accept_value(sender, value):
+    say(sender, "calc_edit1_accept_value")
+
+
+def date_edit1_accept_date(sender):
+    say(sender, "date_edit1_accept_date")
+
+
+def domain_up_down1_selected_item_changed(sender):
+    say(sender, "domain_up_down1_selected_item_changed")
+
+
+def edit_button1_button_click(sender):
+    say(sender, "edit_button1_button_click")
+
+
+def check_combo_box1_item_change(sender, index):
+    say(sender, "check_combo_box1_item_change")
+
+
+def check_list_box1_click_check(sender, index):
+    say(sender, "check_list_box1_click_check")
+
+
+def color_list_box1_change(sender):
+    say(sender, "color_list_box1_change")
+
+
+def track_bar1_change(sender):
+    say(sender, "track_bar1_change")
+
+
+def tab_control1_change(sender):
+    say(sender, "tab_control1_change")
+
+
+def tree_view1_change(sender):
+    say(sender, "tree_view1_change")
+
+
+def date_time_picker1_change(sender):
+    say(sender, "date_time_picker1_change")
+
+
+def month_calendar1_change(sender):
+    say(sender, "month_calendar1_change")
+
+
+def header_control1_section_click(sender, section, width):
+    say(sender, "header_control1_section_click")
+
+
+def list_view1_click(sender):
+    say(sender, "list_view1_click")
+
+
+def split_view_button_click(sender):
+    say(sender, "split_view_button_click")
+
+
+def card_panel1_card_change(sender):
+    say(sender, "card_panel1_card_change")
+
+
+def next_card_button_click(sender):
+    say(sender, "next_card_button_click")
+
+
+def next_page_button_click(sender):
+    say(sender, "next_page_button_click")
+
+
+def category_panel_expand(sender):
+    say(sender, "category_panel_expand")
+
+
+def caption_panel1_button_click(sender, button):
+    say(sender, "caption_panel1_button_click")
+
+
+def show_caption_panel_button_click(sender):
+    say(sender, "show_caption_panel_button_click")
+
+
+def control_list1_before_draw_item(sender, index):
+    say(sender, "control_list1_before_draw_item")
+
+
+def tab_bar1_change(sender):
+    say(sender, "tab_bar1_change")
+
+
+def tab_set1_change(sender):
+    say(sender, "tab_set1_change")
+
+
+def navigation_pane1_change(sender):
+    say(sender, "navigation_pane1_change")
+
+
+def page_list1_change(sender):
+    say(sender, "page_list1_change")
+
+
+def wizard1_finish_button_click(sender):
+    say(sender, "wizard1_finish_button_click")
+
+
+def button_group1_button_clicked(sender, index):
+    say(sender, "button_group1_button_clicked")
+
+
+def button_panel1_button_click(sender, button):
+    say(sender, "button_panel1_button_click")
+
+
+def category_buttons1_button_clicked(sender, category, index):
+    say(sender, "category_buttons1_button_clicked")
+
+
+def log_view1_record_dbl_click(sender, row, source, message):
+    say(sender, "log_view1_record_dbl_click")
+
+
+def add_order_button_click(sender):
+    say(sender, "add_order_button_click")
+
+
+def kpi_card_click(sender):
+    say(sender, "kpi_card_click")
+
+
+def orders_heat_map_cell_click(sender, row, col, value):
+    say(sender, "orders_heat_map_cell_click")
+
+
+def release_plan_task_change(sender, index, start, finish):
+    say(sender, "release_plan_task_change")
+
+
+def printer_setup_button_click(sender):
+    say(sender, "printer_setup_button_click")
+
+
+def print_doc_button_click(sender):
+    say(sender, "print_doc_button_click")
+
+
+def message_button_click(sender):
+    say(sender, "message_button_click")
+
+
+def task_button_click(sender):
+    say(sender, "task_button_click")
+
+
+def dsa_button_click(sender):
+    say(sender, "dsa_button_click")
+
+
+def login_button_click(sender):
+    say(sender, "login_button_click")
+
+
+def calendar_button_click(sender):
+    say(sender, "calendar_button_click")
+
+
+def calculator_button_click(sender):
+    say(sender, "calculator_button_click")
+
+
+def dual_list_button_click(sender):
+    say(sender, "dual_list_button_click")
+
+
+def progress_button_click(sender):
+    say(sender, "progress_button_click")
+
+
+def edit_redo1_click(sender):
+    say(sender, "edit_redo1_click")
+
+
+def list_control_copy_selection1_click(sender):
+    say(sender, "list_control_copy_selection1_click")
+
+
+def search_find1_click(sender):
+    say(sender, "search_find1_click")
+
+
+def search_find_next1_click(sender):
+    say(sender, "search_find_next1_click")
+
+
+def search_replace1_click(sender):
+    say(sender, "search_replace1_click")
+
+
+def color_select1_click(sender):
+    say(sender, "color_select1_click")
+
+
+def browse_url1_click(sender):
+    say(sender, "browse_url1_click")
+
+
+def file_exit1_click(sender):
+    say(sender, "file_exit1_click")
+
+
+def tray_check_change(sender):
+    say(sender, "tray_check_change")
+
+
+def balloon_button_click(sender):
+    say(sender, "balloon_button_click")
+
+
+def alert_button_click(sender):
+    say(sender, "alert_button_click")
+
+
+def notifier_button_click(sender):
+    say(sender, "notifier_button_click")
+
+
+def toast_button_click(sender):
+    say(sender, "toast_button_click")
+
+
+def validate_button_click(sender):
+    say(sender, "validate_button_click")
+
+
+def anim_pause_button_click(sender):
+    say(sender, "anim_pause_button_click")
+
+
+def lottie_pause_button_click(sender):
+    say(sender, "lottie_pause_button_click")
+
+
+def media_player1_error(sender, message):
+    say(sender, "media_player1_error")
+
+
+def media_player1_state_change(sender):
+    say(sender, "media_player1_state_change")
+
+
+def web_view1_message(sender, message):
+    say(sender, "web_view1_message")
+
+
+def redraw_preview_button_click(sender):
+    say(sender, "redraw_preview_button_click")
+
+
+def theme_style_group_selection_changed(sender):
+    say(sender, "theme_style_group_selection_changed")
+
+
+def theme_button_click(sender):
+    say(sender, "theme_button_click")
+
+
+def backdrop_group_selection_changed(sender):
+    say(sender, "backdrop_group_selection_changed")
+
+
+def title_bar_group_selection_changed(sender):
+    say(sender, "title_bar_group_selection_changed")
+
+
+def accent_caption_check_click(sender):
+    say(sender, "accent_caption_check_click")
+
+
+def corners_combo_select(sender):
+    say(sender, "corners_combo_select")
+
+
+def accent_button_click(sender):
+    say(sender, "accent_button_click")
+
+
+def transition_combo_select(sender):
+    say(sender, "transition_combo_select")
+
+
+def look_next_button_click(sender):
+    say(sender, "look_next_button_click")
+
+
+def access_control_enter(sender):
+    say(sender, "access_control_enter")
+
+
+shell = ui.load_form("Shell.crawform")
+place(shell, "standard_page", ui.load_form("StandardPage.crawform"))
+place(shell, "buttons_page", ui.load_form("ButtonsPage.crawform"))
+place(shell, "modern_page", ui.load_form("ModernPage.crawform"))
+place(shell, "editors_page", ui.load_form("EditorsPage.crawform"))
+place(shell, "lists_page", ui.load_form("ListsPage.crawform"))
+place(shell, "grids_page", ui.load_form("GridsPage.crawform"))
+place(shell, "common_page", ui.load_form("CommonPage.crawform"))
+place(shell, "layout_page", ui.load_form("LayoutPage.crawform"))
+place(shell, "containers_page", ui.load_form("ContainersPage.crawform"))
+place(shell, "navigation_page", ui.load_form("NavigationPage.crawform"))
+place(shell, "command_page", ui.load_form("CommandPage.crawform"))
+place(shell, "text_page", ui.load_form("TextPage.crawform"))
+place(shell, "markdown_page", ui.load_form("MarkdownPage.crawform"))
+place(shell, "data_page", ui.load_form("DataPage.crawform"))
+place(shell, "sql_page", ui.load_form("SqlPage.crawform"))
+place(shell, "bindings_page", ui.load_form("BindingsPage.crawform"))
+place(shell, "chart_page", ui.load_form("ChartPage.crawform"))
+place(shell, "dashboard_page", ui.load_form("DashboardPage.crawform"))
+place(shell, "dialogs_page", ui.load_form("DialogsPage.crawform"))
+place(shell, "actions_page", ui.load_form("ActionsPage.crawform"))
+place(shell, "system_page", ui.load_form("SystemPage.crawform"))
+place(shell, "validation_page", ui.load_form("ValidationPage.crawform"))
+place(shell, "graphics_page", ui.load_form("GraphicsPage.crawform"))
+place(shell, "media_page", ui.load_form("MediaPage.crawform"))
+place(shell, "web_page", ui.load_form("WebPage.crawform"))
+place(shell, "theme_page", ui.load_form("ThemePage.crawform"))
+place(shell, "look_page", ui.load_form("LookPage.crawform"))
+place(shell, "access_page", ui.load_form("AccessPage.crawform"))
+place(shell, "packages_page", ui.load_form("PackagesPage.crawform"))
+
+# The components a page's control uses from the window (a data source, an image list, a popup menu).
+shell.find("bind_volume_label_caption").source = shell.find("volume_track")
+shell.find("bind_volume_label_caption").target = shell.find("volume_label")
+shell.find("bind_volume_bar_position").source = shell.find("volume_track")
+shell.find("bind_volume_bar_position").target = shell.find("volume_bar")
+shell.find("bind_volume_track_enabled").source = shell.find("track_enabled_check")
+shell.find("bind_volume_track_enabled").target = shell.find("volume_track")
+shell.find("bind_product_name_edit_text").target = shell.find("product_name_edit")
+shell.find("bind_product_qty_edit_value").target = shell.find("product_qty_edit")
+shell.find("bind_product_in_stock_check_checked").target = shell.find("product_in_stock_check")
+shell.find("bind_product_summary_label_caption").target = shell.find("product_summary_label")
+shell.find("product_list_binding").target = shell.find("product_list")
+shell.find("product_view_binding").target = shell.find("product_view")
+shell.find("print_document1").source = shell.find("dialog_memo")
+shell.find("animator1").target = shell.find("animated_bar")
+shell.find("age_required").control_to_validate = shell.find("age_edit")
+shell.find("age_range").control_to_validate = shell.find("age_edit")
+shell.find("email_pattern").control_to_validate = shell.find("email_edit")
+shell.find("even_check").control_to_validate = shell.find("even_edit")
+shell.find("email_repeated").control_to_validate = shell.find("email_again_edit")
+shell.find("email_repeated").compare_to_control = shell.find("email_edit")
+shell.find("even_not_zero").control_to_validate = shell.find("even_edit")
+shell.find("memo1").popup_menu = shell.find("popup_menu1")
+shell.find("combo_box_ex1").images = shell.find("image_list1")
+shell.find("image_list_box1").images = shell.find("image_list1")
+shell.find("db_lookup_combo_box1").data_source = shell.find("people_source")
+shell.find("db_lookup_combo_box1").list_source = shell.find("field_list_source")
+shell.find("db_lookup_list_box1").data_source = shell.find("people_source")
+shell.find("db_lookup_list_box1").list_source = shell.find("field_list_source")
+shell.find("db_radio_group1").data_source = shell.find("people_source")
+shell.find("db_navigator1").data_source = shell.find("people_source")
+shell.find("db_grid1").data_source = shell.find("people_source")
+shell.find("totals_grid").data_source = shell.find("totals_source")
+shell.find("orders_navigator").data_source = shell.find("orders_source")
+shell.find("orders_grid").data_source = shell.find("orders_source")
+shell.find("products_navigator").data_source = shell.find("products_source")
+before_show(shell)
+shell.show()
+after_show(shell)
+ui.run(shell)

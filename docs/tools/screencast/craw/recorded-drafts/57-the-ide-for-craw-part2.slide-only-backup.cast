@@ -1,0 +1,81 @@
+# Craw chapter 57: setting up Craw in Final Forge, the project, the editor conventions, running and debugging, and what is not at parity.
+# Slide-only with real captures of the Final Forge editor (the recorded version was not feasible on dn1 under load: see the report).
+# Craw build: settings.toml [craw] bin.
+title: The IDE for Craw (part 2 of 2)
+goal: Final Forge finds the craw program, opens a Craw project, and the language server adds import, documentation and deprecation support to the editor.
+mode: slides
+covers: craw program, project, craw.toml, template, editing, docstring, deprecated, import, completion, run, debug, parity, rust-analyzer, editor, REPL, debugger, breakpoint, status bar
+
+say: After this chapter you will be able to set up Craw in Final Forge, open a project, and use the editor features that the language server adds.
+say: A new language is useful in an IDE only if the IDE can find its tools and open its projects. Craw needs one program, called craw, and the IDE uses it in four roles.
+slide: diagram
+  title: One program, four roles
+  flow: craw -> compiler: craw build
+  flow: craw -> interpreter: craw repl
+  flow: craw -> language server: craw lsp
+  flow: craw -> debug adapter: craw dap
+say: The compiler turns a Craw file into Rust and builds it. The interpreter runs a file at once. The language server and the debug adapter were the subject of the previous chapter.
+slide: bullets
+  title: Where the IDE looks for craw
+  - The path set in Tools > Options > Languages
+  - The CRAW_BIN_DIR environment variable
+  - The craw folder beside the IDE
+  - The PATH
+  - The cargo bin folder
+say: The IDE looks for the craw program in five places, in this order. Only the compiler role also needs rustc, and the other three roles do not.
+slide: image
+  title: The status bar and the project
+  file: craw/images/c57-overview.png
+  caption: Final Forge with the sample Craw project open
+say: The status bar shows that the language server is ready. If the program is missing, Help, then Check Environment says so, and the first Craw file you open explains how to install it.
+feature: guide.craw.what-you-need
+say: A Craw project is a folder with a craw dot toml file. The file gives the name and the entry file, and the Projects pane lists the files around it.
+feature: guide.craw.projects-and-files
+slide: image
+  title: New Items: the Craw templates
+  file: craw/images/c57-items.png
+say: File, then New Items offers the Craw templates, from an application with a form to a console application and a library. A loose file with the craw extension also runs on its own.
+slide: image
+  title: Completion from another file
+  file: craw/images/c57-dou.png
+say: The editor reads your whole project, not only the open file. Type the start of a name from another file, and completion offers it with its module, and the detail pane shows its documentation.
+feature: guide.craw.editing
+say: A string on the first line of a function body is its docstring, and the server shows it in hover and in completion.
+slide: image
+  title: The import is added for you
+  file: craw/images/c57-imported.png
+say: Accepting the completion adds the import line at the top of the file.
+slide: image
+  title: A deprecated function in the list
+  file: craw/images/c57-tw.png
+say: A doc comment line that says at deprecated, with a reason, marks a function as outdated. The completion list strikes it through and shows the reason, and every use gets a hint.
+feature: ide.editor-conventions
+slide: code
+  title: Run Without Compiling uses the interpreter
+  lang: craw
+  run: yes
+  > values = [1, 2, 3]
+  > total = sum(values)
+  > print(total)
+say: Run, then Run Without Compiling, starts the interpreter and shows the output at once, as in this run of the sample. F 9 builds with craw and runs the native program instead.
+slide: image
+  title: Debug, then Start Debugging
+  file: craw/images/c57-debug.png
+say: Debug, then Start Debugging runs the file under the debug adapter. Set a breakpoint with F 5 first, and the program stops there, with its variables in the Locals pane.
+feature: guide.craw.running-and-debugging
+say: The command Craw, then Open REPL, opens the interpreter in a terminal tab, for quick experiments.
+slide: table
+  title: Parity with rust-analyzer: what is and is not there
+  reveal: rows
+  cols: Area | Craw
+  row: Completion, hover, go to definition | at parity, with auto-import and documentation
+  row: Rename, references, symbols | at parity, with conflict checks
+  row: Diagnostics and quick fixes | codes, related information, import and create function
+  row: Types | from annotations and literals, not a static type system
+  row: Refactors | no extract function, change signature or move
+  row: Standard library completion | none for std and native crates
+  row: Broken brackets | an unclosed bracket hides the rest of the file
+say: Craw is measured against rust analyzer in Final Forge. Completion, hover, rename, references and diagnostics are at parity, and most of what is missing is listed here.
+feature: ide.parity
+say: Without a static type system, hovers and completions on unannotated parameters are often generic, and cross-file inference does not follow the return types of imported functions.
+say: In summary, Final Forge finds craw and opens a Craw project, and the language server adds imports, docstrings and deprecation, within the limits of the table.

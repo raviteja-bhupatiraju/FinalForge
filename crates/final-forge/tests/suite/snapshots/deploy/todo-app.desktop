@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Todo App
+Comment=Tasks, done
+Exec=todo-app %f
+Icon=todo-app
+Terminal=false
+Categories=Office;ProjectManagement;
+MimeType=application/x-todo-app-todo;

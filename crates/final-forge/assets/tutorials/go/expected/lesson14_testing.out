@@ -1,0 +1,7 @@
+== functions under test ==
+5 3 true false
+Run the tests: Help > Language Tours > Check Lesson, or `go test -v ./lessons/lesson14_testing`.
+== exercises ==
+Clamp(15, 0, 10) = 10 | Clamp(-3, 0, 10) = 0 | Clamp(5, 0, 10) = 5
+Median: 2 2.5
+Primes(20): [2 3 5 7 11 13 17 19]

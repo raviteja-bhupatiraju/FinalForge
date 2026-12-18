@@ -1,0 +1,172 @@
+cmd::host::host <<struct>>
+  - reg: &registry::Registry
+  - log: core::Logger
+  - cfg: HashMap<string, string>
+  + Logger(): core::Logger
+  + Config(k: string): (string, bool)
+  + Service(n: string): (any, error)
+  + Register(p: core::Plugin): error
+  impl Host
+core::BasePlugin <<struct>>
+  - name: string
+  - version: Version
+  - host: Host
+  - status: Status
+  + Name(): string
+  + Version(): Version
+  + Init(ctx: std::Context, h: Host): error
+  + Shutdown(): error
+  impl Plugin
+core::Config <<type>> = HashMap<string, any>
+core::Factory <<interface>>
+  + NewPlugin(cfg: Config): (Plugin, error) abstract
+  + NewHealthCheck(p: Plugin): HealthChecker abstract
+  + Kind(): string abstract
+core::HealthChecker <<interface>>
+  + Check(ctx: std::Context): Status abstract
+core::Hooks <<struct>>
+  + OnLoad: Vec<func>
+  + OnUnload: Vec<func>
+  - byName: HashMap<string, Vec<func>>
+core::Host <<interface>>
+  + Logger(): Logger abstract
+  + Config(key: string): (string, bool) abstract
+  + Service(name: string): (any, error) abstract
+  + Register(p: Plugin): error abstract
+core::Logger <<interface>>
+  + Infof(format: string, args: any) abstract
+  + Errorf(format: string, args: any) abstract
+core::Plugin <<interface>>
+  + Name(): string abstract
+  + Version(): Version abstract
+  + Init(ctx: std::Context, host: Host): error abstract
+  + Shutdown(): error abstract
+core::Status <<enum>> = int
+  variant StatusUnknown
+  variant StatusOK
+  variant StatusDegraded
+  variant StatusDown
+  + String(): string
+core::Version <<struct>>
+  + Major: int
+  + Minor: int
+  + Patch: int
+  + Pre: string
+plugins::auth::Factory <<struct>>
+  + NewPlugin(cfg: core::Config): (core::Plugin, error)
+  + NewHealthCheck(p: core::Plugin): core::HealthChecker
+  + Kind(): string
+  impl Factory
+plugins::auth::Plugin <<struct>> : core::BasePlugin
+  - users: HashMap<string, &User>
+  - tokens: TokenStore
+  - ttl: int
+  impl Plugin
+plugins::auth::Role <<type>> = string
+plugins::auth::TokenStore <<interface>>
+  + Put(token: string, u: &User) abstract
+  + Get(token: string): (&User, bool) abstract
+plugins::auth::User <<struct>>
+  + Name: string
+  + Roles: Vec<Role>
+plugins::auth::healthCheck <<struct>>
+  - p: core::Plugin
+  + Check(ctx: std::Context): core::Status
+  impl HealthChecker
+plugins::auth::memStore <<struct>>
+  - m: HashMap<string, &User>
+  + Put(t: string, u: &User)
+  + Get(t: string): (&User, bool)
+  impl TokenStore
+plugins::metrics::Counter <<struct>>
+  - n: std::Int64
+  - name: string
+plugins::metrics::Factory <<struct>>
+  - sink: Sink
+  + NewPlugin(cfg: core::Config): (core::Plugin, error)
+  + NewHealthCheck(p: core::Plugin): core::HealthChecker
+  + Kind(): string
+  impl Factory
+plugins::metrics::Gauge <<struct>>
+  - v: std::Value
+  - name: string
+plugins::metrics::Plugin <<struct>> : core::BasePlugin
+  - counters: HashMap<string, &Counter>
+  - gauges: Vec<Gauge>
+  - sink: Sink
+  + Init(ctx: std::Context, h: core::Host): error
+  impl Plugin
+plugins::metrics::Sink <<interface>>
+  + Emit(name: string, value: float64) abstract
+registry::Option <<type>> = func(*Registry)
+registry::Registry <<struct>>
+  - mu: std::RWMutex
+  - factories: HashMap<string, core::Factory>
+  - plugins: HashMap<string, core::Plugin>
+  - order: Vec<string>
+  - hooks: &core::Hooks
+  - host: core::Host
+  + Register(f: core::Factory): error
+  + Create(kind: string, cfg: core::Config): (core::Plugin, error)
+  + Kinds(): Vec<string>
+registry::sortable <<type>> = Vec<core::Plugin>
+  + Len(): int
+  + Less(i: int, j: int): bool
+  + Swap(i: int, j: int)
+--
+cmd::host::host -Association-> registry::Registry .reg [1]
+cmd::host::host -Composition-> core::Logger .log [1]
+cmd::host::host -Dependency-> core::Plugin
+cmd::host::host -Realization-> core::Host
+core::BasePlugin -Composition-> core::Host .host [1]
+core::BasePlugin -Composition-> core::Status .status [1]
+core::BasePlugin -Composition-> core::Version .version [1]
+core::BasePlugin -Realization-> core::Plugin
+core::Factory -Dependency-> core::Config
+core::Factory -Dependency-> core::HealthChecker
+core::Factory -Dependency-> core::Plugin
+core::HealthChecker -Dependency-> core::Status
+core::Host -Dependency-> core::Logger
+core::Host -Dependency-> core::Plugin
+core::Plugin -Dependency-> core::Host
+core::Plugin -Dependency-> core::Version
+plugins::auth::Factory -Dependency-> core::Config
+plugins::auth::Factory -Dependency-> core::HealthChecker
+plugins::auth::Factory -Dependency-> core::Plugin
+plugins::auth::Factory -Realization-> core::Factory
+plugins::auth::Plugin -Association-> plugins::auth::User .users [*]
+plugins::auth::Plugin -Composition-> plugins::auth::TokenStore .tokens [1]
+plugins::auth::Plugin -Generalization-> core::BasePlugin
+plugins::auth::Plugin -Realization-> core::Plugin
+plugins::auth::TokenStore -Dependency-> plugins::auth::User
+plugins::auth::User -Composition-> plugins::auth::Role .Roles [*]
+plugins::auth::healthCheck -Composition-> core::Plugin .p [1]
+plugins::auth::healthCheck -Dependency-> core::Status
+plugins::auth::healthCheck -Realization-> core::HealthChecker
+plugins::auth::memStore -Association-> plugins::auth::User .m [*]
+plugins::auth::memStore -Realization-> plugins::auth::TokenStore
+plugins::metrics::Factory -Composition-> plugins::metrics::Sink .sink [1]
+plugins::metrics::Factory -Dependency-> core::Config
+plugins::metrics::Factory -Dependency-> core::HealthChecker
+plugins::metrics::Factory -Dependency-> core::Plugin
+plugins::metrics::Factory -Realization-> core::Factory
+plugins::metrics::Plugin -Association-> plugins::metrics::Counter .counters [*]
+plugins::metrics::Plugin -Composition-> plugins::metrics::Gauge .gauges [*]
+plugins::metrics::Plugin -Composition-> plugins::metrics::Sink .sink [1]
+plugins::metrics::Plugin -Dependency-> core::Host
+plugins::metrics::Plugin -Generalization-> core::BasePlugin
+plugins::metrics::Plugin -Realization-> core::Plugin
+registry::Registry -Association-> core::Hooks .hooks [1]
+registry::Registry -Composition-> core::Factory .factories [*]
+registry::Registry -Composition-> core::Host .host [1]
+registry::Registry -Composition-> core::Plugin .plugins [*]
+registry::Registry -Dependency-> core::Config
+registry::sortable -Dependency-> core::Plugin
+--
+cmd::host => core
+cmd::host => plugins::auth
+cmd::host => plugins::metrics
+cmd::host => registry
+plugins::auth => core
+plugins::metrics => core
+registry => core

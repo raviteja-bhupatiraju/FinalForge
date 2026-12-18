@@ -1,0 +1,19 @@
+# The library: lib$ID.so on Linux, $ID.dll (and the import library $ID.lib) on Windows.
+add_library($ID SHARED src/$ID.cpp)
+target_include_directories($ID PUBLIC include)
+# $UPPER_BUILDING makes $UPPER_API mean dllexport here and dllimport for users (include/$ID_export.h).
+target_compile_definitions($ID PRIVATE $UPPER_BUILDING)
+# Only what $UPPER_API marks is exported.
+set_target_properties($ID PROPERTIES CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
+if(WIN32)
+  # The DLL and the test program in one folder, so the test finds it; MinGW would name it lib$ID.dll.
+  set_target_properties($ID PROPERTIES PREFIX "")
+  set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+endif()
+
+include(CTest)
+if(BUILD_TESTING)
+  add_executable($ID_test tests/test_$ID.cpp)
+  target_link_libraries($ID_test PRIVATE $ID)
+  add_test(NAME $ID_test COMMAND $ID_test)
+endif()

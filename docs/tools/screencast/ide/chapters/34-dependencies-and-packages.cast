@@ -1,0 +1,116 @@
+# Chapter 34: Manage Dependencies on the To Do sample (crates.io is reachable from dn1; Nim and Zig parts are slides, no Nim on dn1).
+title: Dependencies and packages
+goal: Add, change and update the libraries a project uses from one dialog.
+project: samples/todo
+covers: Manage Dependencies, Installed, Browse crates.io, Updates, Nimble, Zig, Cargo.toml, lock file, Check for Dependency Updates, version, features
+cmd: edit Cargo.toml 7
+
+say: After this chapter you will be able to add, change and update the libraries your project uses without editing the manifest by hand.
+slide: bullets for 9
+  title: One package manager per language
+  - Cargo, Nimble and Zig each work differently
+  - Names and versions are hard to remember
+  - A newer version is easy to miss
+sync:
+say: Choose Project, then Manage Dependencies, or press Shift plus Alt plus D. The dialog works the same way for Cargo, Nimble and Zig, and every change is written to the manifest at once.
+key: shift+alt+d
+pause: 4
+feature: cmd.project.manage-dependencies
+sync:
+say: The Installed tab lists every dependency with its version requirement, where it comes from, and its features. This project depends on the component library, by a path.
+zoom: 440 160 560 140 for 6
+pause: 6
+feature: guide.dependencies.installed
+sync:
+zoom: out
+say: The buttons above the list remove a dependency, change its version, pick its features, open its documentation, and update the lock file.
+move: 433 212
+pause: 1.2
+move: 465 212
+pause: 1.2
+move: 492 212
+pause: 1.2
+move: 517 212
+pause: 1.2
+move: 552 212
+pause: 1.2
+sync:
+say: The Browse crates.io tab searches the registry. Type a name, press Enter, pick a result, and click Add to put it into the manifest at its newest version.
+click: 536 180
+pause: 1
+click: 626 212
+type: itoa
+key: Return
+pause: 6
+click: 700 245
+pause: 1
+click: 1123 246
+pause: 3
+feature: guide.dependencies.browse-crates-io
+sync:
+say: Back on Installed, the new crate appears. Change Version lists its versions, newest first, and writes the one you pick.
+click: 446 180
+pause: 2
+click: 700 243
+click: 465 212
+pause: 5
+key: Escape
+pause: 1
+sync:
+say: Features lists the features of the crate with check boxes, and Update Lock runs cargo update, with its output in the Messages pane.
+click: 492 212
+pause: 4
+key: Escape
+pause: 1
+click: 552 212
+pause: 4
+sync:
+say: The Updates tab shows dependencies with newer versions. Compatible updates fit the requirement, and breaking ones need a new requirement. Check Now asks crates.io again.
+click: 625 180
+pause: 1
+click: 432 210
+pause: 5
+feature: guide.dependencies.updates
+sync:
+click: 1130 685
+pause: 1.5
+say: The same dialog serves Nim and Zig projects. For Nim it searches the Nimble package list, and for Zig you paste the address of a git repository or an archive.
+slide: bullets for 11
+  title: Nim and Zig
+  - Nim: Browse Nimble Packages, requires in the .nimble file
+  - Zig: Add by URL runs zig fetch --save
+  - Updates compare with the newest git tag
+  - Not shown live: no Nim on the recording server
+feature: guide.dependencies.nim-browse-nimble-packages guide.dependencies.zig-add-by-url
+sync:
+say: Completion works in the manifest too. Type a crate name in Cargo.toml, and crates.io offers matching names, and versions inside the quotes.
+cmd: edit Cargo.toml 8
+key: End
+key: Return
+type: serde
+pause: 6
+snap: comp
+feature: guide.dependencies.completion-in-cargo-toml
+key: Escape
+key: shift+Home
+key: BackSpace
+key: ctrl+s
+pause: 1
+sync:
+say: Project, then Check for Dependency Updates, checks now, and Update Dependencies runs cargo update without opening the dialog.
+menu: Project > Check for Dependency Updates
+pause: 4
+feature: cmd.project.check-for-dependency-updates
+menu: Project > Update Dependencies (cargo update)
+pause: 4
+feature: cmd.project.update-dependencies-cargo-update
+sync:
+say: Upgrade All Dependencies in This File rewrites every requirement in the open manifest to the newest version, and you build to fetch them.
+menu: Project > Upgrade All Dependencies in This File
+pause: 4
+feature: cmd.project.upgrade-all-dependencies-in-this-file
+sync:
+say: Updating the lock file is the tool's work, so it can change versions you did not choose, within what the manifest allows.
+sync:
+say: In summary, one dialog adds, changes and updates the libraries of a project, and writes each change to the manifest.
+sync:

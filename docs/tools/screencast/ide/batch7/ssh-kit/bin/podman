@@ -1,0 +1,20 @@
+#!/bin/bash
+# podman for the IDE inside the recording's user namespace (chapter 62). Rootless podman cannot run there (it sees uid 0 and
+# wants /var/lib/containers), so this talks to a podman service of the account through a socket next to this kit, started on
+# demand as a systemd --user unit, and it translates /tmp/Projects and /tmp/ffcast (private bind mounts of this run) to the real
+# folders, so the project folder the container mounts is the one the IDE shows. Outside a recording it is plain podman.
+[ -n "${SC_RUN_DIR:-}" ] || exec /usr/bin/podman "$@"
+K=${SC_HOME:?}/ssh
+SOCK=$K/run/podman.sock
+for d in /run/user/*; do [ -O "$d" ] && [ -S "$d/bus" ] && export XDG_RUNTIME_DIR=$d && break; done
+P=(/usr/bin/podman --remote --url "unix://$SOCK")
+if ! "${P[@]}" version >/dev/null 2>&1; then
+  unit=sc-podman-$(printf %s "$K" | md5sum | cut -c1-8)
+  systemctl --user stop "$unit" >/dev/null 2>&1 || true
+  systemctl --user reset-failed "$unit" >/dev/null 2>&1 || true
+  systemd-run --user --collect --quiet --unit="$unit" /usr/bin/podman system service --time=1800 "unix://$SOCK"
+  for _ in $(seq 100); do "${P[@]}" version >/dev/null 2>&1 && break; sleep 0.2; done
+fi
+args=()
+for a in "$@"; do a=${a//\/tmp\/Projects/$SC_RUN_DIR/projects}; args+=("${a//\/tmp\/ffcast/$SC_RUN_DIR/ffcast}"); done
+exec "${P[@]}" "${args[@]}"

@@ -1,0 +1,3 @@
+title = "Hello Functional"
+pitch = "Variants, pattern matching, immutable lists, Option and Result, and a module with a signature: OCaml's functional core in one short file."
+open = "bin/main.ml"

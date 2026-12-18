@@ -1,0 +1,1392 @@
+# Authoring plan of the ide series: the source of truth for COVERAGE.md (`run.sh ide plan` regenerates it), status, verify and the title cards.
+
+[series]
+total = 84
+
+[[batch]]
+id = 0
+name = "Pilots"
+
+[[batch]]
+id = 1
+name = "Orientation"
+
+[[batch]]
+id = 2
+name = "The form designer"
+
+[[batch]]
+id = 3
+name = "The code editor"
+
+[[batch]]
+id = 4
+name = "Run, debug and test"
+
+[[batch]]
+id = 5
+name = "Languages"
+
+[[batch]]
+id = 6
+name = "Databases and UML diagrams"
+
+[[batch]]
+id = 7
+name = "Version control and remote development"
+
+[[batch]]
+id = 8
+name = "Collaboration and shipping"
+
+[[batch]]
+id = 9
+name = "Reference tours (fast-paced) (1 of 2)"
+
+[[batch]]
+id = 10
+name = "Reference tours (fast-paced) (2 of 2)"
+
+[[chapter]]
+id = "01"
+file = "01-first-look.cast"
+title = "A first look"
+batch = 0
+minutes = 2
+goal = "Name the parts of the window and what each is for."
+covers = ["ide-tour: The panes", "Structure", "Object Inspector", "Tool Palette", "Projects", "Messages", "View: Bottom Pane"]
+sample = "samples/todo"
+state = "project open"
+sources = ["guides/ide-tour", "README.md"]
+visuals = "highlights of each pane, status bar highlight, tab clicks"
+status = "done"
+features = ["guide.ide-tour.the-panes", "pane.structure", "pane.inspector", "pane.palette", "pane.projects", "pane.messages", "cmd.view.bottom-pane"]
+story = "Name the parts of the window and what each is for."
+
+[[chapter]]
+id = "02"
+file = "02-your-first-form.cast"
+title = "Your first form"
+batch = 0
+minutes = 3
+goal = "Build and run a form with a button, a label and one line of code."
+covers = ["File: New Items", "Run: Run", "getting-started: Your first program in five minutes", "form-designer: Placing components"]
+sample = "none"
+state = "empty IDE"
+sources = ["guides/getting-started", "guides/form-designer"]
+visuals = "callouts on palette and caption; keys overlay for F9"
+status = "done"
+features = ["cmd.file.new-items", "cmd.run.run", "guide.getting-started.your-first-program-in-five-minutes", "guide.form-designer.placing-components"]
+story = "Build and run a form with a button, a label and one line of code."
+
+[[chapter]]
+id = "03"
+file = "03-installing-and-the-first-run.cast"
+title = "Installing and the first run"
+batch = 1
+minutes = 4
+goal = "Problem: a new IDE needs toolchains before it does anything. Why: Final Forge finds or installs Rust and the language servers for you. How: the first-run checks and the Start page. Limit: some tools it can offer but not install silently."
+covers = ["getting-started: What you need", "getting-started: Start Final Forge", "getting-started: Building an installer", "getting-started: If rust-analyzer is missing, or your Rust is too old", "getting-started: Where to go next", "first-run: The Start page and Get started", "first-run: The product tour", "first-run: The sample database walkthrough", "first-run: Check Environment", "first-run: Finding help from inside the IDE", "troubleshooting: The language server", "troubleshooting: Installing tools", "troubleshooting: Building and running", "troubleshooting: The designer", "troubleshooting: Dialogs on the terminal", "troubleshooting: Databases", "troubleshooting: Help", "troubleshooting: The terminal IDE", "troubleshooting: Settings and layout", "faq: General", "faq: Getting started", "faq: Help", "faq: Languages", "faq: Databases", "faq: Building and running", "faq: Still stuck?"]
+sample = "none"
+state = "fresh profile, toolchain missing"
+sources = ["guides/faq", "guides/first-run", "guides/getting-started", "guides/troubleshooting"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.getting-started.what-you-need", "guide.getting-started.start-final-forge", "guide.getting-started.building-an-installer", "guide.getting-started.if-rust-analyzer-is-missing-or-your-rust-is-too-old", "guide.getting-started.where-to-go-next", "guide.first-run.the-start-page-and-get-started", "guide.first-run.the-product-tour", "guide.first-run.the-sample-database-walkthrough", "guide.first-run.check-environment", "guide.first-run.finding-help-from-inside-the-ide", "guide.troubleshooting.the-language-server", "guide.troubleshooting.installing-tools", "guide.troubleshooting.building-and-running", "guide.troubleshooting.the-designer", "guide.troubleshooting.dialogs-on-the-terminal", "guide.troubleshooting.databases", "guide.troubleshooting.help", "guide.troubleshooting.the-terminal-ide", "guide.troubleshooting.settings-and-layout", "guide.faq.general", "guide.faq.getting-started", "guide.faq.help", "guide.faq.languages", "guide.faq.databases", "guide.faq.building-and-running", "guide.faq.still-stuck"]
+story = "Problem: a new IDE needs toolchains before it does anything. Why: Final Forge finds or installs Rust and the language servers for you. How: the first-run checks and the Start page. Limit: some tools it can offer but not install silently."
+
+[[chapter]]
+id = "04"
+file = "04-the-start-page-templates-and-samples.cast"
+title = "The Start page, templates and samples"
+batch = 1
+minutes = 4
+goal = "Problem: an empty folder is a poor start. Why: every language has the same four starting points and the samples teach the product. How: Start page, New Items, professional templates. Limit: templates are starting points, not generators of finished apps."
+covers = ["templates-samples: The same starting points in every language", "templates-samples: Applications", "templates-samples: Templates", "templates-samples: Samples", "templates-samples: Files", "professional-templates: Modern Main Window", "professional-templates: Splash Screen", "professional-templates: About Box", "professional-templates: Modern Wizard Dialog", "professional-templates: Settings Dialog", "File: Database: New Connection", "File: New Data Module", "File: New Database Data Module", "File: New Form", "File: New Frame (User Component)", "File: New Project...", "File: New SQL Script", "File: New Scratch File...", "File: Save Behavior: Tidy on Save: Insert Final Newline", "File: Save Behavior: Tidy on Save: Trim Final Newlines", "File: Workspace: New Project in Workspace"]
+sample = "none"
+state = "fresh profile"
+sources = ["guides/professional-templates", "guides/templates-samples"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.templates-samples.the-same-starting-points-in-every-language", "guide.templates-samples.applications", "guide.templates-samples.templates", "guide.templates-samples.samples", "guide.templates-samples.files", "guide.professional-templates.modern-main-window", "guide.professional-templates.splash-screen", "guide.professional-templates.about-box", "guide.professional-templates.modern-wizard-dialog", "guide.professional-templates.settings-dialog", "cmd.file.database-new-connection", "cmd.file.new-data-module", "cmd.file.new-database-data-module", "cmd.file.new-form", "cmd.file.new-frame-user-component", "cmd.file.new-project", "cmd.file.new-sql-script", "cmd.file.new-scratch-file", "cmd.file.save-behavior-tidy-on-save-insert-final-newline", "cmd.file.save-behavior-tidy-on-save-trim-final-newlines", "cmd.file.workspace-new-project-in-workspace"]
+story = "Problem: an empty folder is a poor start. Why: every language has the same four starting points and the samples teach the product. How: Start page, New Items, professional templates. Limit: templates are starting points, not generators of finished apps."
+
+[[chapter]]
+id = "05"
+file = "05-finding-your-way.cast"
+title = "Finding your way"
+batch = 1
+minutes = 4
+goal = "Problem: a large IDE hides commands. Why: one box finds files, commands, symbols and settings, and F1 explains whatever has focus. How: command bar prefixes, Search Everywhere, the tour. Limit: you need to know the first letters of what you want."
+covers = ["finding-your-way: The Start page", "finding-your-way: F1: help on whatever has the focus", "finding-your-way: The command bar", "finding-your-way: Navigating code", "finding-your-way: Problems", "finding-your-way: Keys", "command-bar: Modes", "command-bar: Files", "command-bar: Commands", "command-bar: Keys", "command-bar: Settings", "command-bar: Tips", "Command Bar: Commands", "Command Bar: Go to File", "Navigate: Go to Related Test or Source", "Tour: Next Step", "Tour: Previous Step", "Tour: Stop"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["guides/command-bar", "guides/finding-your-way"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.finding-your-way.the-start-page", "guide.finding-your-way.f1-help-on-whatever-has-the-focus", "guide.finding-your-way.the-command-bar", "guide.finding-your-way.navigating-code", "guide.finding-your-way.problems", "guide.finding-your-way.keys", "guide.command-bar.modes", "guide.command-bar.files", "guide.command-bar.commands", "guide.command-bar.keys", "guide.command-bar.settings", "guide.command-bar.tips", "cmd.command-bar.commands", "cmd.command-bar.go-to-file", "cmd.navigate.go-to-related-test-or-source", "cmd.tour.next-step", "cmd.tour.previous-step", "cmd.tour.stop"]
+story = "Problem: a large IDE hides commands. Why: one box finds files, commands, symbols and settings, and F1 explains whatever has focus. How: command bar prefixes, Search Everywhere, the tour. Limit: you need to know the first letters of what you want."
+
+[[chapter]]
+id = "06"
+file = "06-the-window-and-its-tool-windows.cast"
+title = "The window and its tool windows"
+batch = 1
+minutes = 4
+goal = "Problem: panes pile up. Why: tool windows dock, float and remember their layout per task. How: docks, layouts, View menu. Limit: layouts are per window, not per project."
+covers = ["ide-tour: Icons", "ide-tour: Design, text and code", "ide-tour: Finding commands", "ide-tour: Options", "ide-tour: Opening and saving", "window-layout: Notifications", "window-layout: Showing and hiding", "window-layout: Moving a tool window", "window-layout: Tabs that do not fit", "window-layout: The debug layout", "window-layout: For feature authors", "Window: Close Tool Window Group", "Window: Equalize Tool Window Groups", "Window: Focus Next Tool Window Group", "Window: Focus Previous Tool Window Group", "Window: Maximize Tool Window Group", "Window: Move Tool Window to New Group Down", "Window: Move Tool Window to New Group Right", "Window: Move Tool Window to Next Group", "Window: Move Tool Window to Previous Group", "Window: Reset Layout", "Notifications", "Outline", "Output", "References", "Search Results"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["guides/ide-tour", "guides/window-layout"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.ide-tour.icons", "guide.ide-tour.design-text-and-code", "guide.ide-tour.finding-commands", "guide.ide-tour.options", "guide.ide-tour.opening-and-saving", "guide.window-layout.notifications", "guide.window-layout.showing-and-hiding", "guide.window-layout.moving-a-tool-window", "guide.window-layout.tabs-that-do-not-fit", "guide.window-layout.the-debug-layout", "guide.window-layout.for-feature-authors", "cmd.window.close-tool-window-group", "cmd.window.equalize-tool-window-groups", "cmd.window.focus-next-tool-window-group", "cmd.window.focus-previous-tool-window-group", "cmd.window.maximize-tool-window-group", "cmd.window.move-tool-window-to-new-group-down", "cmd.window.move-tool-window-to-new-group-right", "cmd.window.move-tool-window-to-next-group", "cmd.window.move-tool-window-to-previous-group", "cmd.window.reset-layout", "pane.notifications", "pane.outline", "pane.output", "pane.references", "pane.search"]
+story = "Problem: panes pile up. Why: tool windows dock, float and remember their layout per task. How: docks, layouts, View menu. Limit: layouts are per window, not per project."
+
+[[chapter]]
+id = "07"
+file = "07-settings-profiles-and-environment.cast"
+title = "Settings, profiles and environment"
+batch = 1
+minutes = 4
+goal = "Problem: settings scattered in dialogs. Why: everything is one text file you can read, export and share. How: Tools > Options, settings.txt, profiles, environment variables. Limit: some options need a restart."
+covers = ["settings: Where the settings are", "settings: Workspace trust and Restricted Mode", "settings: Exporting, importing and profiles", "settings: Tools > Options", "settings: Environment variables", "settings: Where the help is", "Settings: Delete Profile...", "Settings: Export...", "Settings: Import...", "Settings: Save Profile As...", "Settings: Switch Profile...", "Preferences: Open Keyboard Shortcuts", "Preferences: Open Settings File"]
+sample = "none"
+state = "fresh profile"
+sources = ["guides/settings"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.settings.where-the-settings-are", "guide.settings.workspace-trust-and-restricted-mode", "guide.settings.exporting-importing-and-profiles", "guide.settings.tools-options", "guide.settings.environment-variables", "guide.settings.where-the-help-is", "cmd.settings.delete-profile", "cmd.settings.export", "cmd.settings.import", "cmd.settings.save-profile-as", "cmd.settings.switch-profile", "cmd.preferences.open-keyboard-shortcuts", "cmd.preferences.open-settings-file"]
+story = "Problem: settings scattered in dialogs. Why: everything is one text file you can read, export and share. How: Tools > Options, settings.txt, profiles, environment variables. Limit: some options need a restart."
+
+[[chapter]]
+id = "08"
+file = "08-themes-density-and-accessibility.cast"
+title = "Themes, density and accessibility"
+batch = 1
+minutes = 3
+goal = "Problem: one look does not fit every user. Why: themes, density and UI size are settings, and every control has an accessible name. How: View > Theme, Appearance, Accessibility. Limit: custom styles are for CCL forms, not the IDE chrome."
+covers = ["Accessibility: Check the IDE's Controls Have Names", "Accessibility: Decrease UI Size", "Accessibility: Increase UI Size", "Accessibility: Reset UI Size (follow the system text size)", "Appearance: Comfortable density", "Appearance: Compact density", "Appearance: Toggle animations", "newer-features: Accessibility and localization"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["guides/newer-features"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["cmd.accessibility.check-the-ide-s-controls-have-names", "cmd.accessibility.decrease-ui-size", "cmd.accessibility.increase-ui-size", "cmd.accessibility.reset-ui-size-follow-the-system-text-size", "cmd.appearance.comfortable-density", "cmd.appearance.compact-density", "cmd.appearance.toggle-animations", "guide.newer-features.accessibility-and-localization"]
+story = "Problem: one look does not fit every user. Why: themes, density and UI size are settings, and every control has an accessible name. How: View > Theme, Appearance, Accessibility. Limit: custom styles are for CCL forms, not the IDE chrome."
+
+[[chapter]]
+id = "09"
+file = "09-localization.cast"
+title = "Localization"
+batch = 1
+minutes = 3
+goal = "Problem: an IDE in one language. Why: the IDE can run in several languages and the forms you build can too. How: Localization commands. Limit: translations cover the IDE text, not your code."
+covers = ["Localization: List Untranslated Strings", "Localization: Switch Pseudo-locale On or Off"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["gui-inventory.txt"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["cmd.localization.list-untranslated-strings", "cmd.localization.switch-pseudo-locale-on-or-off"]
+story = "Problem: an IDE in one language. Why: the IDE can run in several languages and the forms you build can too. How: Localization commands. Limit: translations cover the IDE text, not your code."
+
+[[chapter]]
+id = "10"
+file = "10-keyboard-shortcuts-key-maps-and-macros.cast"
+title = "Keyboard shortcuts, key maps and macros"
+batch = 1
+minutes = 4
+goal = "Problem: muscle memory from another IDE. Why: key maps for Delphi, Eclipse, IntelliJ and VS Code, and recorded hotkey macros. How: choose a map, rebind, record a macro. Limit: macros replay keystrokes only."
+covers = ["keyboard-shortcuts: Menu commands", "keyboard-shortcuts: In the form designer", "keyboard-shortcuts: In the code editor", "keyboard-shortcuts: On the terminal", "keyboard-shortcuts: In the TODO window", "keyboard-shortcuts: In a class diagram", "keyboard-macros: What is recorded", "keyboard-macros: What stops a recording", "keyboard-macros: Replaying", "keyboard-macros: Saved macros", "Edit: Hotkey Macros: Clear Macro", "Edit: Hotkey Macros: Delete Saved Macro", "Edit: Hotkey Macros: Replay Last Macro", "Edit: Hotkey Macros: Replay Macro Multiple Times", "Edit: Hotkey Macros: Replay Saved Macro", "Edit: Hotkey Macros: Save Macro As", "Edit: Hotkey Macros: Start Recording Macro", "Edit: Hotkey Macros: Stop Recording Macro"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["guides/keyboard-macros", "guides/keyboard-shortcuts"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.keyboard-shortcuts.menu-commands", "guide.keyboard-shortcuts.in-the-form-designer", "guide.keyboard-shortcuts.in-the-code-editor", "guide.keyboard-shortcuts.on-the-terminal", "guide.keyboard-shortcuts.in-the-todo-window", "guide.keyboard-shortcuts.in-a-class-diagram", "guide.keyboard-macros.what-is-recorded", "guide.keyboard-macros.what-stops-a-recording", "guide.keyboard-macros.replaying", "guide.keyboard-macros.saved-macros", "cmd.edit.hotkey-macros-clear-macro", "cmd.edit.hotkey-macros-delete-saved-macro", "cmd.edit.hotkey-macros-replay-last-macro", "cmd.edit.hotkey-macros-replay-macro-multiple-times", "cmd.edit.hotkey-macros-replay-saved-macro", "cmd.edit.hotkey-macros-save-macro-as", "cmd.edit.hotkey-macros-start-recording-macro", "cmd.edit.hotkey-macros-stop-recording-macro"]
+story = "Problem: muscle memory from another IDE. Why: key maps for Delphi, Eclipse, IntelliJ and VS Code, and recorded hotkey macros. How: choose a map, rebind, record a macro. Limit: macros replay keystrokes only."
+
+[[chapter]]
+id = "11"
+file = "11-placing-selecting-and-moving-components.cast"
+title = "Placing, selecting and moving components"
+batch = 2
+minutes = 4
+goal = "Problem: building a window by typing coordinates. Why: drawing is faster and the result is a text file. How: palette, select, move, size, undo. Limit: only published properties are designed."
+covers = ["form-designer: Selecting", "form-designer: Moving and sizing", "form-designer: Cut, copy, paste and undo", "Edit: Bring to Front", "Edit: Copy", "Edit: Cut", "Edit: Delete", "Edit: Lock Controls", "Edit: Paste", "Edit: Redo", "Edit: Select All", "Edit: Send to Back", "Edit: Undo"]
+sample = "samples/gallery"
+state = "samples/gallery"
+sources = ["guides/form-designer"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.form-designer.selecting", "guide.form-designer.moving-and-sizing", "guide.form-designer.cut-copy-paste-and-undo", "cmd.edit.bring-to-front", "cmd.edit.copy", "cmd.edit.cut", "cmd.edit.delete", "cmd.edit.lock-controls", "cmd.edit.paste", "cmd.edit.redo", "cmd.edit.select-all", "cmd.edit.send-to-back", "cmd.edit.undo"]
+story = "Problem: building a window by typing coordinates. Why: drawing is faster and the result is a text file. How: palette, select, move, size, undo. Limit: only published properties are designed."
+
+[[chapter]]
+id = "12"
+file = "12-aligning-sizing-and-anchoring.cast"
+title = "Aligning, sizing and anchoring"
+batch = 2
+minutes = 5
+goal = "Problem: layouts that break when the window resizes. Why: align, size and anchors make the layout follow the window. How: align and size commands, Align property, Anchors. Limit: anchors do not replace layout panels for complex forms."
+covers = ["form-designer: Aligning several components", "form-designer: Making the layout follow the window: Align and Anchors", "Edit: Align: Align Bottoms", "Edit: Align: Align Horizontal Centers", "Edit: Align: Align Lefts", "Edit: Align: Align Rights", "Edit: Align: Align Tops", "Edit: Align: Align Vertical Centers", "Edit: Align: Center Horizontally in Window", "Edit: Align: Center Vertically in Window", "Edit: Align: Space Equally Horizontally", "Edit: Align: Space Equally Vertically", "Edit: Size: Grow Height to Largest", "Edit: Size: Grow Width to Largest", "Edit: Size: Same Height", "Edit: Size: Same Width", "Edit: Size: Scale", "Edit: Size: Shrink Height to Smallest", "Edit: Size: Shrink Width to Smallest", "Edit: Size: Size"]
+sample = "samples/gallery"
+state = "samples/gallery"
+sources = ["guides/form-designer"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.form-designer.aligning-several-components", "guide.form-designer.making-the-layout-follow-the-window-align-and-anchors", "cmd.edit.align-align-bottoms", "cmd.edit.align-align-horizontal-centers", "cmd.edit.align-align-lefts", "cmd.edit.align-align-rights", "cmd.edit.align-align-tops", "cmd.edit.align-align-vertical-centers", "cmd.edit.align-center-horizontally-in-window", "cmd.edit.align-center-vertically-in-window", "cmd.edit.align-space-equally-horizontally", "cmd.edit.align-space-equally-vertically", "cmd.edit.size-grow-height-to-largest", "cmd.edit.size-grow-width-to-largest", "cmd.edit.size-same-height", "cmd.edit.size-same-width", "cmd.edit.size-scale", "cmd.edit.size-shrink-height-to-smallest", "cmd.edit.size-shrink-width-to-smallest", "cmd.edit.size-size"]
+story = "Problem: layouts that break when the window resizes. Why: align, size and anchors make the layout follow the window. How: align and size commands, Align property, Anchors. Limit: anchors do not replace layout panels for complex forms."
+
+[[chapter]]
+id = "13"
+file = "13-the-object-inspector.cast"
+title = "The Object Inspector"
+batch = 2
+minutes = 4
+goal = "Problem: changing properties by editing text. Why: the inspector shows typed editors, bold changed values and events. How: properties, events, search, descriptions. Limit: unpublished fields are not shown."
+covers = ["object-inspector: Parts of the inspector", "object-inspector: Editing properties", "object-inspector: Events: from the inspector to your code", "object-inspector: In code", "form-designer: Component editors"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["guides/form-designer", "guides/object-inspector"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.object-inspector.parts-of-the-inspector", "guide.object-inspector.editing-properties", "guide.object-inspector.events-from-the-inspector-to-your-code", "guide.object-inspector.in-code", "guide.form-designer.component-editors"]
+story = "Problem: changing properties by editing text. Why: the inspector shows typed editors, bold changed values and events. How: properties, events, search, descriptions. Limit: unpublished fields are not shown."
+
+[[chapter]]
+id = "14"
+file = "14-menus-tool-bars-and-actions.cast"
+title = "Menus, tool bars and actions"
+batch = 2
+minutes = 4
+goal = "Problem: the same command in a menu, a button and a key. Why: an action list drives them all. How: menu designer, tool bar, action list. Limit: actions are designed, not generated from code."
+covers = ["menus-toolbars-actions: Menus", "menus-toolbars-actions: Tool bars", "menus-toolbars-actions: Pictures: the ImageList", "menus-toolbars-actions: Actions", "menus-toolbars-actions: Shortcuts", "menus-toolbars-actions: See also"]
+sample = "none"
+state = "new application"
+sources = ["guides/menus-toolbars-actions"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.menus-toolbars-actions.menus", "guide.menus-toolbars-actions.tool-bars", "guide.menus-toolbars-actions.pictures-the-imagelist", "guide.menus-toolbars-actions.actions", "guide.menus-toolbars-actions.shortcuts", "guide.menus-toolbars-actions.see-also"]
+story = "Problem: the same command in a menu, a button and a key. Why: an action list drives them all. How: menu designer, tool bar, action list. Limit: actions are designed, not generated from code."
+
+[[chapter]]
+id = "15"
+file = "15-form-inheritance-frames-and-data-modules.cast"
+title = "Form inheritance, frames and data modules"
+batch = 2
+minutes = 4
+goal = "Problem: windows sharing a layout. Why: an ancestor form is designed once and descendants inherit it. How: inherit, override, frames, data modules. Limit: ancestor changes propagate only after reopening dependents."
+covers = ["form-inheritance: Making an inherited form", "form-inheritance: Working in the descendant", "form-inheritance: Events", "form-inheritance: What is saved", "form-inheritance: In Nim and Zig projects", "form-designer: Forms, data modules and frames"]
+sample = "none"
+state = "two-form project"
+sources = ["guides/form-designer", "guides/form-inheritance"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.form-inheritance.making-an-inherited-form", "guide.form-inheritance.working-in-the-descendant", "guide.form-inheritance.events", "guide.form-inheritance.what-is-saved", "guide.form-inheritance.in-nim-and-zig-projects", "guide.form-designer.forms-data-modules-and-frames"]
+story = "Problem: windows sharing a layout. Why: an ancestor form is designed once and descendants inherit it. How: inherit, override, frames, data modules. Limit: ancestor changes propagate only after reopening dependents."
+
+[[chapter]]
+id = "16"
+file = "16-trying-previewing-and-the-form-as-text.cast"
+title = "Trying, previewing and the form as text"
+batch = 2
+minutes = 4
+goal = "Problem: a design that looks right but runs wrong. Why: Form Preview shows other DPIs, themes and sizes without running; the form is plain text. How: preview pane, View Form as Text. Limit: preview is not the running program."
+covers = ["form-designer: Trying the form", "form-designer: Previewing other DPIs, themes and sizes", "form-designer: On the terminal", "form-designer: Forms are text", "Form Preview"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["guides/form-designer"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.form-designer.trying-the-form", "guide.form-designer.previewing-other-dpis-themes-and-sizes", "guide.form-designer.on-the-terminal", "guide.form-designer.forms-are-text", "pane.preview"]
+story = "Problem: a design that looks right but runs wrong. Why: Form Preview shows other DPIs, themes and sizes without running; the form is plain text. How: preview pane, View Form as Text. Limit: preview is not the running program."
+
+[[chapter]]
+id = "17"
+file = "17-the-style-designer.cast"
+title = "The Style Designer"
+batch = 2
+minutes = 3
+goal = "Problem: forms that do not match your brand. Why: a CCL style is a palette, not bitmaps. How: Style Designer, system colors, apply. Limit: styles recolor, they do not restructure controls."
+covers = ["style-designer: Starting a style", "style-designer: Editing colors", "style-designer: Contrast", "style-designer: Deriving a palette from an accent color", "style-designer: Metrics and design values", "style-designer: The preview", "style-designer: Saving, exporting and using a style", "Tools: Style Designer"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["guides/style-designer"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.style-designer.starting-a-style", "guide.style-designer.editing-colors", "guide.style-designer.contrast", "guide.style-designer.deriving-a-palette-from-an-accent-color", "guide.style-designer.metrics-and-design-values", "guide.style-designer.the-preview", "guide.style-designer.saving-exporting-and-using-a-style", "cmd.tools.style-designer"]
+story = "Problem: forms that do not match your brand. Why: a CCL style is a palette, not bitmaps. How: Style Designer, system colors, apply. Limit: styles recolor, they do not restructure controls."
+
+[[chapter]]
+id = "18"
+file = "18-components-and-packages.cast"
+title = "Components and packages"
+batch = 2
+minutes = 4
+goal = "Problem: a control the palette lacks. Why: a package adds components to the palette. How: register_classes, package file, install, rebuild. Limit: packages are Rust crates built on your machine."
+covers = ["component-packages: Making one", "component-packages: Installing and removing", "component-packages: Writing a component", "Component: Install Package", "Component: Rebuild Packages", "Component: Reset Packages to Defaults", "Component: Uninstall Package", "Packages: Add Missing Crate to Manifest", "Packages: Check for Updates Now", "Packages: Hide Update Notice", "Packages: Update Dependency at Caret", "packages: Add Package", "packages: Completion in manifests", "packages: Checking Cargo.toml and craw.toml", "packages: Newer-version hints", "packages: A crate the project does not list", "packages: What each registry can and cannot do", "packages: Left out on purpose"]
+sample = "none"
+state = "package sample"
+sources = ["guides/component-packages", "guides/packages"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.component-packages.making-one", "guide.component-packages.installing-and-removing", "guide.component-packages.writing-a-component", "cmd.component.install-package", "cmd.component.rebuild-packages", "cmd.component.reset-packages-to-defaults", "cmd.component.uninstall-package", "cmd.packages.add-missing-crate-to-manifest", "cmd.packages.check-for-updates-now", "cmd.packages.hide-update-notice", "cmd.packages.update-dependency-at-caret", "guide.packages.add-package", "guide.packages.completion-in-manifests", "guide.packages.checking-cargo-toml-and-craw-toml", "guide.packages.newer-version-hints", "guide.packages.a-crate-the-project-does-not-list", "guide.packages.what-each-registry-can-and-cannot-do", "guide.packages.left-out-on-purpose"]
+story = "Problem: a control the palette lacks. Why: a package adds components to the palette. How: register_classes, package file, install, rebuild. Limit: packages are Rust crates built on your machine."
+
+[[chapter]]
+id = "19"
+file = "19-the-editor-files-tabs-and-saving.cast"
+title = "The editor: files, tabs and saving"
+batch = 3
+minutes = 5
+goal = "Problem: losing work or fighting encodings. Why: hot exit, local history, scratch files, EditorConfig. How: tabs, encodings, line ends, saving, timeline. Limit: restore points are local."
+covers = ["code-editor: Tabs and files", "code-editor: What the editor shows", "code-editor: Marks in the gutter", "code-editor: Tabs, encodings and line ends", "code-editor: EditorConfig", "code-editor: Dropping files and folders", "code-editor: Saving", "code-editor: Unsaved changes survive a crash (hot exit)", "code-editor: Scratch files", "code-editor: Local history and comparing", "code-editor: The Timeline", "Timeline: Compare the Selected Version with the Editor", "Timeline: Restore the Selected Version"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["guides/code-editor"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.code-editor.tabs-and-files", "guide.code-editor.what-the-editor-shows", "guide.code-editor.marks-in-the-gutter", "guide.code-editor.tabs-encodings-and-line-ends", "guide.code-editor.editorconfig", "guide.code-editor.dropping-files-and-folders", "guide.code-editor.saving", "guide.code-editor.unsaved-changes-survive-a-crash-hot-exit", "guide.code-editor.scratch-files", "guide.code-editor.local-history-and-comparing", "guide.code-editor.the-timeline", "cmd.timeline.compare-the-selected-version-with-the-editor", "cmd.timeline.restore-the-selected-version"]
+story = "Problem: losing work or fighting encodings. Why: hot exit, local history, scratch files, EditorConfig. How: tabs, encodings, line ends, saving, timeline. Limit: restore points are local."
+
+[[chapter]]
+id = "20"
+file = "20-editing-completion-snippets-quick-fixes.cast"
+title = "Editing: completion, snippets, quick fixes"
+batch = 3
+minutes = 5
+goal = "Problem: typing everything. Why: the language server completes, fixes and generates. How: completion, snippets, quick fix light bulb, format on type, paste, save. Limit: depth depends on the language server."
+covers = ["code-editor: Editing", "code-editor: Quick fix light bulb and format on paste", "code-editor: Format on type", "code-editor: Format on save", "code-editor: Quick fixes, source actions and statements", "code-editor: Completion tint", "code-editor: Snippets", "code-editor: Rust intelligence (rust-analyzer)", "code-editor: Cargo.toml", "code-editor: Other languages", "editor-features: Quick fixes and refactoring (lane ed-quickfix)", "editor-features: Text editing", "Editor: Change Indentation...", "Editor: Change Tab Display Size...", "Editor: Complete Current Statement", "Editor: Convert Indentation to Spaces", "Editor: Convert Indentation to Tabs", "Editor: Delete Line", "Editor: Detect Indentation from Content", "Editor: Duplicate Line Down", "Editor: Duplicate Line Up", "Editor: Fold All Comments", "Editor: Fold All Other Regions", "Editor: Fold All Regions", "Editor: Fold Level 1", "Editor: Fold Level 2", "Editor: Fold Level 3", "Editor: Fold Level 4"]
+sample = "samples/todo"
+state = "samples/todo with rust-analyzer"
+sources = ["guides/code-editor", "guides/editor-features"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.code-editor.editing", "guide.code-editor.quick-fix-light-bulb-and-format-on-paste", "guide.code-editor.format-on-type", "guide.code-editor.format-on-save", "guide.code-editor.quick-fixes-source-actions-and-statements", "guide.code-editor.completion-tint", "guide.code-editor.snippets", "guide.code-editor.rust-intelligence-rust-analyzer", "guide.code-editor.cargo-toml", "guide.code-editor.other-languages", "guide.editor-features.quick-fixes-and-refactoring-lane-ed-quickfix", "guide.editor-features.text-editing", "cmd.editor.change-indentation", "cmd.editor.change-tab-display-size", "cmd.editor.complete-current-statement", "cmd.editor.convert-indentation-to-spaces", "cmd.editor.convert-indentation-to-tabs", "cmd.editor.delete-line", "cmd.editor.detect-indentation-from-content", "cmd.editor.duplicate-line-down", "cmd.editor.duplicate-line-up", "cmd.editor.fold-all-comments", "cmd.editor.fold-all-other-regions", "cmd.editor.fold-all-regions", "cmd.editor.fold-level-1", "cmd.editor.fold-level-2", "cmd.editor.fold-level-3", "cmd.editor.fold-level-4"]
+story = "Problem: typing everything. Why: the language server completes, fixes and generates. How: completion, snippets, quick fix light bulb, format on type, paste, save. Limit: depth depends on the language server."
+
+[[chapter]]
+id = "21"
+file = "21-text-editing-power-tools.cast"
+title = "Text editing power tools"
+batch = 3
+minutes = 5
+goal = "Problem: repetitive edits. Why: multi-cursor, folding, sort and join, case transforms, clipboard history. How: the Edit menu groups. Limit: transforms act on text, not on syntax."
+covers = ["Edit: Clipboard: Clear Clipboard History", "Edit: Clipboard: Clipboard History", "Edit: Folding: Fold All", "Edit: Folding: Fold", "Edit: Folding: Go to Bracket", "Edit: Folding: Select to Bracket", "Edit: Folding: Unfold All", "Edit: Folding: Unfold", "Edit: Multiple Cursors: Add Cursor Above", "Edit: Multiple Cursors: Add Cursor Below", "Edit: Multiple Cursors: Add Cursors to Line Ends", "Edit: Multiple Cursors: Add Next Occurrence", "Edit: Multiple Cursors: Column Selection: Shift+Alt+Drag", "Edit: Multiple Cursors: Cursor Redo", "Edit: Multiple Cursors: Cursor Undo", "Edit: Multiple Cursors: Move Last Selection to Next Match", "Edit: Multiple Cursors: Select All Occurrences", "Edit: Sort and Join: Delete All Left", "Edit: Sort and Join: Delete All Right", "Edit: Sort and Join: Delete Duplicate Lines", "Edit: Sort and Join: Join Lines", "Edit: Sort and Join: Reverse Lines", "Edit: Sort and Join: Sort Lines Ascending", "Edit: Sort and Join: Sort Lines Descending", "Edit: Sort and Join: Transpose Characters", "Edit: Sort and Join: Trim Trailing Whitespace", "Edit: Text Selection: Auto-Indent Lines", "Edit: Text Selection: Cycle Expand Word Back"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["gui-inventory.txt"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["cmd.edit.clipboard-clear-clipboard-history", "cmd.edit.clipboard-clipboard-history", "cmd.edit.folding-fold-all", "cmd.edit.folding-fold", "cmd.edit.folding-go-to-bracket", "cmd.edit.folding-select-to-bracket", "cmd.edit.folding-unfold-all", "cmd.edit.folding-unfold", "cmd.edit.multiple-cursors-add-cursor-above", "cmd.edit.multiple-cursors-add-cursor-below", "cmd.edit.multiple-cursors-add-cursors-to-line-ends", "cmd.edit.multiple-cursors-add-next-occurrence", "cmd.edit.multiple-cursors-column-selection-shift-alt-drag", "cmd.edit.multiple-cursors-cursor-redo", "cmd.edit.multiple-cursors-cursor-undo", "cmd.edit.multiple-cursors-move-last-selection-to-next-match", "cmd.edit.multiple-cursors-select-all-occurrences", "cmd.edit.sort-and-join-delete-all-left", "cmd.edit.sort-and-join-delete-all-right", "cmd.edit.sort-and-join-delete-duplicate-lines", "cmd.edit.sort-and-join-join-lines", "cmd.edit.sort-and-join-reverse-lines", "cmd.edit.sort-and-join-sort-lines-ascending", "cmd.edit.sort-and-join-sort-lines-descending", "cmd.edit.sort-and-join-transpose-characters", "cmd.edit.sort-and-join-trim-trailing-whitespace", "cmd.edit.text-selection-auto-indent-lines", "cmd.edit.text-selection-cycle-expand-word-back"]
+story = "Problem: repetitive edits. Why: multi-cursor, folding, sort and join, case transforms, clipboard history. How: the Edit menu groups. Limit: transforms act on text, not on syntax."
+
+[[chapter]]
+id = "22"
+file = "22-navigation-and-search.cast"
+title = "Navigation and search"
+batch = 3
+minutes = 5
+goal = "Problem: finding code in a big project. Why: symbols, references and text search share one set of tools. How: Go to, Outline, References, Search in Files, structural search. Limit: structural search is syntax-aware only for some languages."
+covers = ["editor-features: Navigation and search", "code-editor: Find and replace", "code-editor: More search tools", "Search: Back", "Search: Clear Results", "Search: Collapse All Results", "Search: Commands Only", "Search: Expand All Results", "Search: Find All References", "Search: Find Next", "Search: Find Previous", "Search: Find in Files", "Search: Find", "Search: Forward", "Search: Go to Declaration", "Search: Go to Definition", "Search: Go to File", "Search: Go to Implementation", "Search: Go to Line", "Search: Go to Symbol in File", "Search: Go to Symbol in Workspace", "Search: Go to Type Definition", "Search: More Search Tools: Bookmarks: Bookmarks", "Search: More Search Tools: Bookmarks: Clear All Bookmarks", "Search: More Search Tools: Bookmarks: Next Bookmark", "Search: More Search Tools: Bookmarks: Previous Bookmark", "Search: More Search Tools: Bookmarks: Remove Bookmark", "Search: More Search Tools: Bookmarks: Toggle Bookmark"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["guides/code-editor", "guides/editor-features"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.editor-features.navigation-and-search", "guide.code-editor.find-and-replace", "guide.code-editor.more-search-tools", "cmd.search.back", "cmd.search.clear-results", "cmd.search.collapse-all-results", "cmd.search.commands-only", "cmd.search.expand-all-results", "cmd.search.find-all-references", "cmd.search.find-next", "cmd.search.find-previous", "cmd.search.find-in-files", "cmd.search.find", "cmd.search.forward", "cmd.search.go-to-declaration", "cmd.search.go-to-definition", "cmd.search.go-to-file", "cmd.search.go-to-implementation", "cmd.search.go-to-line", "cmd.search.go-to-symbol-in-file", "cmd.search.go-to-symbol-in-workspace", "cmd.search.go-to-type-definition", "cmd.search.more-search-tools-bookmarks-bookmarks", "cmd.search.more-search-tools-bookmarks-clear-all-bookmarks", "cmd.search.more-search-tools-bookmarks-next-bookmark", "cmd.search.more-search-tools-bookmarks-previous-bookmark", "cmd.search.more-search-tools-bookmarks-remove-bookmark", "cmd.search.more-search-tools-bookmarks-toggle-bookmark"]
+story = "Problem: finding code in a big project. Why: symbols, references and text search share one set of tools. How: Go to, Outline, References, Search in Files, structural search. Limit: structural search is syntax-aware only for some languages."
+
+[[chapter]]
+id = "23"
+file = "23-refactoring.cast"
+title = "Refactoring"
+batch = 3
+minutes = 4
+goal = "Problem: renaming and moving code by hand breaks things. Why: refactorings use the language server and show a preview. How: Refactor menu and Refactor Preview. Limit: only what the language server supports."
+covers = ["Refactor: Change Signature", "Refactor: Convert Between Forms", "Refactor: Craw: Organize Imports", "Refactor: Extract Constant", "Refactor: Extract Function or Method", "Refactor: Extract Variable", "Refactor: Fix All Problems", "Refactor: Generate", "Refactor: Inline Function", "Refactor: Inline Variable", "Refactor: Introduce Parameter", "Refactor: Move to Module or File", "Refactor: Organize Imports", "Refactor: Refactor This", "Refactor: Refactoring Support", "Refactor: Rename Symbol with Preview", "Refactor: Rename or Move File", "Refactor: Safe Delete", "Refactor: Surround With", "Refactor: Undo Last Refactoring", "Refactor Preview: Accept All", "Refactor Preview: Apply", "Refactor Preview: Discard", "Refactor Preview: Reject All", "Refactor Preview", "editor-features: Crates and manifests"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["guides/editor-features"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["cmd.refactor.change-signature", "cmd.refactor.convert-between-forms", "cmd.refactor.craw-organize-imports", "cmd.refactor.extract-constant", "cmd.refactor.extract-function-or-method", "cmd.refactor.extract-variable", "cmd.refactor.fix-all-problems", "cmd.refactor.generate", "cmd.refactor.inline-function", "cmd.refactor.inline-variable", "cmd.refactor.introduce-parameter", "cmd.refactor.move-to-module-or-file", "cmd.refactor.organize-imports", "cmd.refactor.refactor-this", "cmd.refactor.refactoring-support", "cmd.refactor.rename-symbol-with-preview", "cmd.refactor.rename-or-move-file", "cmd.refactor.safe-delete", "cmd.refactor.surround-with", "cmd.refactor.undo-last-refactoring", "cmd.refactor-preview.accept-all", "cmd.refactor-preview.apply", "cmd.refactor-preview.discard", "cmd.refactor-preview.reject-all", "pane.refactor", "guide.editor-features.crates-and-manifests"]
+story = "Problem: renaming and moving code by hand breaks things. Why: refactorings use the language server and show a preview. How: Refactor menu and Refactor Preview. Limit: only what the language server supports."
+
+[[chapter]]
+id = "24"
+file = "24-problems-and-inspections.cast"
+title = "Problems and inspections"
+batch = 3
+minutes = 3
+goal = "Problem: a wall of warnings. Why: one tree of problems with quick fixes, suppression and project analysis. How: Problems pane. Limit: analysis of the whole project can be slow."
+covers = ["problems-inspections: Suppressing a problem", "problems-inspections: Analyzing the whole project", "Problems: Analyze Whole Project", "Problems: Cancel Project Analysis", "Problems: Clear Project Analysis Results", "Problems: Clear the Ignore List", "Problems: Ignore All of This Code", "Problems: Ignore This Code in This File", "Problems: Ignore This Line", "Problems: Quick Fix the Selected Problem", "Problems: Restore Selected Suppressed Problem", "Problems: Show Suppressed Problems", "Problems"]
+sample = "samples/todo"
+state = "a file with errors"
+sources = ["guides/problems-inspections"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.problems-inspections.suppressing-a-problem", "guide.problems-inspections.analyzing-the-whole-project", "cmd.problems.analyze-whole-project", "cmd.problems.cancel-project-analysis", "cmd.problems.clear-project-analysis-results", "cmd.problems.clear-the-ignore-list", "cmd.problems.ignore-all-of-this-code", "cmd.problems.ignore-this-code-in-this-file", "cmd.problems.ignore-this-line", "cmd.problems.quick-fix-the-selected-problem", "cmd.problems.restore-selected-suppressed-problem", "cmd.problems.show-suppressed-problems", "pane.problems"]
+story = "Problem: a wall of warnings. Why: one tree of problems with quick fixes, suppression and project analysis. How: Problems pane. Limit: analysis of the whole project can be slow."
+
+[[chapter]]
+id = "25"
+file = "25-the-borrow-checker-drawn.cast"
+title = "The borrow checker, drawn"
+batch = 3
+minutes = 3
+goal = "Problem: borrow errors read like riddles. Why: markers draw the borrow from start to last use. How: explainer and ownership view. Limit: the ownership view is approximate and labels guesses."
+covers = ["View: Borrow Checker: Error Explainer", "View: Borrow Checker: Explain Error at Caret", "View: Borrow Checker: Ownership View (Approximate)", "code-editor: Borrow errors and ownership", "Borrow-checker errors drawn in the code"]
+sample = "samples/todo"
+state = "a Rust file with a borrow error"
+sources = ["guides/code-editor"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["cmd.view.borrow-checker-error-explainer", "cmd.view.borrow-checker-explain-error-at-caret", "cmd.view.borrow-checker-ownership-view-approximate", "guide.code-editor.borrow-errors-and-ownership", "readme.borrow-checker"]
+story = "Problem: borrow errors read like riddles. Why: markers draw the borrow from start to last use. How: explainer and ownership view. Limit: the ownership view is approximate and labels guesses."
+
+[[chapter]]
+id = "26"
+file = "26-large-files.cast"
+title = "Large files"
+batch = 3
+minutes = 3
+goal = "Problem: a huge file freezes an editor. Why: Large File Mode turns off the expensive features. How: open over 5 MB. Limit: no folding, minimap or hints."
+covers = ["large-files: Settings", "Large File Mode: Enable Features for This File"]
+sample = "none"
+state = "a 6 MB generated file"
+sources = ["guides/large-files"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.large-files.settings", "cmd.large-file-mode.enable-features-for-this-file"]
+story = "Problem: a huge file freezes an editor. Why: Large File Mode turns off the expensive features. How: open over 5 MB. Limit: no folding, minimap or hints."
+
+[[chapter]]
+id = "27"
+file = "27-todos-tasks-and-background-tasks.cast"
+title = "TODOs, tasks and background tasks"
+batch = 3
+minutes = 4
+goal = "Problem: notes lost in comments and in your head. Why: a TODO window, a task list that remembers files, and a list of running jobs. How: the three tool windows. Limit: tasks are local to a project."
+covers = ["todo-comments: The table", "todo-comments: How a comment is read", "todo-comments: Keeping it up to date", "todo-comments: Context menu", "todo-comments: In the editor", "todo-comments: Tools > Options > Editor > TODO tags", "todo-comments: For agents", "tasks: The list", "tasks: The context", "tasks: Time", "background-tasks: Canceling", "background-tasks: Settings", "background-tasks: What is listed today", "TODO: Export to Markdown", "TODO: Insert TODO Comment", "TODO: Next TODO", "TODO: Previous TODO", "TODO: Rescan the Project", "TODO: Scan Settings...", "TODO: Show TODO Window", "Tasks: Activate Task...", "Tasks: Create Task from TODO Comment", "Tasks: Deactivate Task", "Tasks: Mark Active Task Done", "Tasks: New Task...", "Tasks: Show Task List", "Background Tasks: Cancel All", "Background Tasks: Cancel Selected"]
+sample = "samples/todo"
+state = "samples/todo with TODOs"
+sources = ["guides/background-tasks", "guides/tasks", "guides/todo-comments"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.todo-comments.the-table", "guide.todo-comments.how-a-comment-is-read", "guide.todo-comments.keeping-it-up-to-date", "guide.todo-comments.context-menu", "guide.todo-comments.in-the-editor", "guide.todo-comments.tools-options-editor-todo-tags", "guide.todo-comments.for-agents", "guide.tasks.the-list", "guide.tasks.the-context", "guide.tasks.time", "guide.background-tasks.canceling", "guide.background-tasks.settings", "guide.background-tasks.what-is-listed-today", "cmd.todo.export-to-markdown", "cmd.todo.insert-todo-comment", "cmd.todo.next-todo", "cmd.todo.previous-todo", "cmd.todo.rescan-the-project", "cmd.todo.scan-settings", "cmd.todo.show-todo-window", "cmd.tasks.activate-task", "cmd.tasks.create-task-from-todo-comment", "cmd.tasks.deactivate-task", "cmd.tasks.mark-active-task-done", "cmd.tasks.new-task", "cmd.tasks.show-task-list", "cmd.background-tasks.cancel-all", "cmd.background-tasks.cancel-selected"]
+story = "Problem: notes lost in comments and in your head. Why: a TODO window, a task list that remembers files, and a list of running jobs. How: the three tool windows. Limit: tasks are local to a project."
+
+[[chapter]]
+id = "28"
+file = "28-building-and-running.cast"
+title = "Building and running"
+batch = 4
+minutes = 4
+goal = "Problem: a project has many ways to run. Why: run configurations name program, arguments, environment and profile. How: F9, Debug and Release, Clippy, tasks. Limit: custom build steps are tasks, not hooks."
+covers = ["building-running: Run, compile, stop", "building-running: Run targets: this computer or an Android device", "building-running: Following the build: Messages, Problems, Output", "building-running: Debug and Release", "building-running: Faster builds", "building-running: Small programs", "building-running: The project file", "building-running: GTK", "building-running: Where CCL comes from", "building-running: Building outside the IDE", "building-running: Building the Windows installer on a Linux server", "building-running: When Rust is missing", "building-running: Setting up the languages", "run-configurations: Picking what F9 runs", "run-configurations: Editing configurations", "run-configurations: Tasks", "run-configurations: Clippy", "run-configurations: Documentation", "Run: Build Configurations", "Run: Compile", "Run: Configure Tasks", "Run: Edit Configurations", "Run: Parameters", "Run: Pause or Resume rust-analyzer", "Run: Preview Form", "Run: Profile with samply", "Run: Profile", "Run: Program Reset"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["guides/building-running", "guides/run-configurations"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.building-running.run-compile-stop", "guide.building-running.run-targets-this-computer-or-an-android-device", "guide.building-running.following-the-build-messages-problems-output", "guide.building-running.debug-and-release", "guide.building-running.faster-builds", "guide.building-running.small-programs", "guide.building-running.the-project-file", "guide.building-running.gtk", "guide.building-running.where-ccl-comes-from", "guide.building-running.building-outside-the-ide", "guide.building-running.building-the-windows-installer-on-a-linux-server", "guide.building-running.when-rust-is-missing", "guide.building-running.setting-up-the-languages", "guide.run-configurations.picking-what-f9-runs", "guide.run-configurations.editing-configurations", "guide.run-configurations.tasks", "guide.run-configurations.clippy", "guide.run-configurations.documentation", "cmd.run.build-configurations", "cmd.run.compile", "cmd.run.configure-tasks", "cmd.run.edit-configurations", "cmd.run.parameters", "cmd.run.pause-or-resume-rust-analyzer", "cmd.run.preview-form", "cmd.run.profile-with-samply", "cmd.run.profile", "cmd.run.program-reset"]
+story = "Problem: a project has many ways to run. Why: run configurations name program, arguments, environment and profile. How: F9, Debug and Release, Clippy, tasks. Limit: custom build steps are tasks, not hooks."
+
+[[chapter]]
+id = "29"
+file = "29-debugging-breakpoints-and-stepping.cast"
+title = "Debugging: breakpoints and stepping"
+batch = 4
+minutes = 4
+goal = "Problem: print debugging. Why: breakpoints, stepping and variables inside the IDE. How: first session, breakpoint kinds, step commands. Limit: optimized builds hide variables."
+covers = ["debugging: A first session", "debugging: The Debug menu", "debugging: Breakpoints", "debugging: While the program is paused", "Debug: Breakpoints: Break on Panic", "Debug: Breakpoints: Breakpoint Properties", "Debug: Breakpoints: Delete All Breakpoints", "Debug: Breakpoints: Enable/Disable Breakpoint", "Debug: Breakpoints: Exception Settings", "Debug: Breakpoints: New Data Breakpoint (Break When Value Changes)", "Debug: Breakpoints: New Function Breakpoint", "Debug: Code and Data Views: Step Into Instruction", "Debug: Code and Data Views: Step Over Instruction", "Debug: Continue", "Debug: Pause", "Debug: Restart Frame", "Debug: Restart", "Debug: Reverse Continue", "Debug: Run to Cursor", "Debug: Start Debugging", "Debug: Step Back", "Debug: Step Into", "Debug: Step Out", "Debug: Step Over", "Debug: Stop Debugging", "Debug: Toggle Breakpoint", "Debug: Toggle Skipping Library Frames", "Debug: Windows: Breakpoints"]
+sample = "samples/todo"
+state = "samples/todo built for debugging"
+sources = ["guides/debugging"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.debugging.a-first-session", "guide.debugging.the-debug-menu", "guide.debugging.breakpoints", "guide.debugging.while-the-program-is-paused", "cmd.debug.breakpoints-break-on-panic", "cmd.debug.breakpoints-breakpoint-properties", "cmd.debug.breakpoints-delete-all-breakpoints", "cmd.debug.breakpoints-enable-disable-breakpoint", "cmd.debug.breakpoints-exception-settings", "cmd.debug.breakpoints-new-data-breakpoint-break-when-value-changes", "cmd.debug.breakpoints-new-function-breakpoint", "cmd.debug.code-and-data-views-step-into-instruction", "cmd.debug.code-and-data-views-step-over-instruction", "cmd.debug.continue", "cmd.debug.pause", "cmd.debug.restart-frame", "cmd.debug.restart", "cmd.debug.reverse-continue", "cmd.debug.run-to-cursor", "cmd.debug.start-debugging", "cmd.debug.step-back", "cmd.debug.step-into", "cmd.debug.step-out", "cmd.debug.step-over", "cmd.debug.stop-debugging", "cmd.debug.toggle-breakpoint", "cmd.debug.toggle-skipping-library-frames", "cmd.debug.windows-breakpoints"]
+story = "Problem: print debugging. Why: breakpoints, stepping and variables inside the IDE. How: first session, breakpoint kinds, step commands. Limit: optimized builds hide variables."
+
+[[chapter]]
+id = "30"
+file = "30-debugging-in-depth.cast"
+title = "Debugging in depth"
+batch = 4
+minutes = 4
+goal = "Problem: bugs that need memory and threads. Why: disassembly, memory, modules, data visualizer, attach. How: the extra debug windows. Limit: adapters differ per language."
+covers = ["debugging: Skipping library code when stepping", "debugging: Disassembly, memory and modules", "debugging: Visualizing data", "debugging: Debug adapters", "debugging: Keyboard schemes", "debugging: Attaching to a running program", "debugging: When something goes wrong", "Debug: Add Watch", "Debug: Attach to Process", "Debug: Code and Data Views: Evaluate", "Debug: Code and Data Views: Go To Disassembly", "Debug: Code and Data Views: Set Next Statement Shift+Ctrl+F10", "Debug: Code and Data Views: Show Inline Values", "Debug: Code and Data Views: Visualize Data", "Debug: Craw: Debug Current File (craw dap)", "Debug: Debug Adapters: Debugger Setup", "Debug: Debug Adapters: Download Debug Adapter (CodeLLDB)", "Debug: Debug the Test Explorer's Test", "Debug: Edit Skip Files (.forge/debug.json)...", "Debug: Edit the Selected Variable's Value", "Debug: Run Without Debugging", "Debug: View Memory of the Selected Variable", "Debug: Windows: Call Stack", "Debug: Windows: Data Visualizer", "Debug: Windows: Debug Console", "Debug: Windows: Disassembly", "Debug: Windows: Locals", "Debug: Windows: Memory"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["guides/debugging"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.debugging.skipping-library-code-when-stepping", "guide.debugging.disassembly-memory-and-modules", "guide.debugging.visualizing-data", "guide.debugging.debug-adapters", "guide.debugging.keyboard-schemes", "guide.debugging.attaching-to-a-running-program", "guide.debugging.when-something-goes-wrong", "cmd.debug.add-watch", "cmd.debug.attach-to-process", "cmd.debug.code-and-data-views-evaluate", "cmd.debug.code-and-data-views-go-to-disassembly", "cmd.debug.code-and-data-views-set-next-statement-shift-ctrl-f10", "cmd.debug.code-and-data-views-show-inline-values", "cmd.debug.code-and-data-views-visualize-data", "cmd.debug.craw-debug-current-file-craw-dap", "cmd.debug.debug-adapters-debugger-setup", "cmd.debug.debug-adapters-download-debug-adapter-codelldb", "cmd.debug.debug-the-test-explorer-s-test", "cmd.debug.edit-skip-files-forge-debug-json", "cmd.debug.edit-the-selected-variable-s-value", "cmd.debug.run-without-debugging", "cmd.debug.view-memory-of-the-selected-variable", "cmd.debug.windows-call-stack", "cmd.debug.windows-data-visualizer", "cmd.debug.windows-debug-console", "cmd.debug.windows-disassembly", "cmd.debug.windows-locals", "cmd.debug.windows-memory"]
+story = "Problem: bugs that need memory and threads. Why: disassembly, memory, modules, data visualizer, attach. How: the extra debug windows. Limit: adapters differ per language."
+
+[[chapter]]
+id = "31"
+file = "31-tests.cast"
+title = "Tests"
+batch = 4
+minutes = 4
+goal = "Problem: running tests from a terminal. Why: the Test Explorer runs, debugs and shows results. How: run one, run all, debug a test. Limit: depends on each language's test runner."
+covers = ["testing: Opening the Test Explorer", "testing: The tree", "testing: Running tests", "testing: Debugging a test", "testing: Languages", "testing: Settings", "Test: Clear Coverage", "Test: Debug Selected Test", "Test: Debug Test at Cursor", "Test: Go to Failure", "Test: Re-run Tests on Save", "Test: Refresh Tests", "Test: Run All Tests", "Test: Run Failed Tests", "Test: Run Selected Tests", "Test: Run Test at Cursor", "Test: Run Tests in File", "Test: Run Tests with Coverage", "Test: Show Coverage in Editor", "Test: Show Test Code Lens", "Test: Stop Test Run", "Test: Test Explorer", "Test Explorer"]
+sample = "a project with tests"
+state = "a project with tests"
+sources = ["guides/testing"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.testing.opening-the-test-explorer", "guide.testing.the-tree", "guide.testing.running-tests", "guide.testing.debugging-a-test", "guide.testing.languages", "guide.testing.settings", "cmd.test.clear-coverage", "cmd.test.debug-selected-test", "cmd.test.debug-test-at-cursor", "cmd.test.go-to-failure", "cmd.test.re-run-tests-on-save", "cmd.test.refresh-tests", "cmd.test.run-all-tests", "cmd.test.run-failed-tests", "cmd.test.run-selected-tests", "cmd.test.run-test-at-cursor", "cmd.test.run-tests-in-file", "cmd.test.run-tests-with-coverage", "cmd.test.show-coverage-in-editor", "cmd.test.show-test-code-lens", "cmd.test.stop-test-run", "cmd.test.test-explorer", "pane.tests"]
+story = "Problem: running tests from a terminal. Why: the Test Explorer runs, debugs and shows results. How: run one, run all, debug a test. Limit: depends on each language's test runner."
+
+[[chapter]]
+id = "32"
+file = "32-coverage.cast"
+title = "Coverage"
+batch = 4
+minutes = 3
+goal = "Problem: not knowing what tests cover. Why: green bars in the editor. How: Run Tests with Coverage. Limit: line coverage only."
+covers = ["coverage: How it measures", "coverage: The Coverage page", "coverage: Notes", "Coverage: Stop the Coverage Run", "Coverage"]
+sample = "a project with tests"
+state = "a project with tests"
+sources = ["guides/coverage"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.coverage.how-it-measures", "guide.coverage.the-coverage-page", "guide.coverage.notes", "cmd.coverage.stop-the-coverage-run", "pane.coverage"]
+story = "Problem: not knowing what tests cover. Why: green bars in the editor. How: Run Tests with Coverage. Limit: line coverage only."
+
+[[chapter]]
+id = "33"
+file = "33-profiling.cast"
+title = "Profiling"
+batch = 4
+minutes = 3
+goal = "Problem: guessing where time goes. Why: sampling profiler with hot-line marks. How: Run > Profile. Limit: release build with line tables, sampling only."
+covers = ["profiling: How it records", "profiling: The Profiler page", "profiling: Hot lines in the editor", "profiling: Tips", "Profiler: Clear the Hot-Line Marks", "Profiler"]
+sample = "a CPU-heavy sample"
+state = "a CPU-heavy sample"
+sources = ["guides/profiling"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.profiling.how-it-records", "guide.profiling.the-profiler-page", "guide.profiling.hot-lines-in-the-editor", "guide.profiling.tips", "cmd.profiler.clear-the-hot-line-marks", "pane.profiler"]
+story = "Problem: guessing where time goes. Why: sampling profiler with hot-line marks. How: Run > Profile. Limit: release build with line tables, sampling only."
+
+[[chapter]]
+id = "34"
+file = "34-dependencies-and-packages.cast"
+title = "Dependencies and packages"
+batch = 4
+minutes = 3
+goal = "Problem: managing dependencies per language. Why: one dialog for every package manager. How: Manage Dependencies, version hints. Limit: lock-file updates are the tool's."
+covers = ["dependencies: Installed", "dependencies: Browse crates.io", "dependencies: Nim: Browse Nimble Packages", "dependencies: Zig: Add by URL", "dependencies: Updates", "dependencies: Completion in Cargo.toml", "Project: Check for Dependency Updates", "Project: Manage Dependencies", "Project: Update Dependencies (cargo update)", "Project: Upgrade All Dependencies in This File"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["guides/dependencies"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.dependencies.installed", "guide.dependencies.browse-crates-io", "guide.dependencies.nim-browse-nimble-packages", "guide.dependencies.zig-add-by-url", "guide.dependencies.updates", "guide.dependencies.completion-in-cargo-toml", "cmd.project.check-for-dependency-updates", "cmd.project.manage-dependencies", "cmd.project.update-dependencies-cargo-update", "cmd.project.upgrade-all-dependencies-in-this-file"]
+story = "Problem: managing dependencies per language. Why: one dialog for every package manager. How: Manage Dependencies, version hints. Limit: lock-file updates are the tool's."
+
+[[chapter]]
+id = "35"
+file = "35-the-integrated-terminal.cast"
+title = "The integrated terminal"
+batch = 4
+minutes = 3
+goal = "Problem: switching windows to run a command. Why: a terminal in the project folder, in a tab. How: new terminal, shells, split. Limit: not a full terminal emulator."
+covers = ["terminal: Opening a terminal", "terminal: Choosing the shell", "terminal: Working in the terminal", "terminal: Running your program in a terminal", "terminal: Options", "Terminal: Clear Terminal", "Terminal: Focus Next Terminal", "Terminal: Kill Terminal", "Terminal: New Terminal With Shell", "Terminal: New Terminal in Root...", "Terminal: New Terminal", "Terminal: Restart Terminal", "Terminal: Run Selected Text", "Terminal: Select Default Shell", "Terminal: Split Terminal", "Terminal"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["guides/terminal"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.terminal.opening-a-terminal", "guide.terminal.choosing-the-shell", "guide.terminal.working-in-the-terminal", "guide.terminal.running-your-program-in-a-terminal", "guide.terminal.options", "cmd.terminal.clear-terminal", "cmd.terminal.focus-next-terminal", "cmd.terminal.kill-terminal", "cmd.terminal.new-terminal-with-shell", "cmd.terminal.new-terminal-in-root", "cmd.terminal.new-terminal", "cmd.terminal.restart-terminal", "cmd.terminal.run-selected-text", "cmd.terminal.select-default-shell", "cmd.terminal.split-terminal", "pane.terminal"]
+story = "Problem: switching windows to run a command. Why: a terminal in the project folder, in a tab. How: new terminal, shells, split. Limit: not a full terminal emulator."
+
+[[chapter]]
+id = "36"
+file = "36-many-languages-one-ide.cast"
+title = "Many languages, one IDE"
+batch = 5
+minutes = 4
+goal = "Problem: one tool per language. Why: the same project model, designer and tools for ten languages. How: templates, language servers, polyglot sample. Limit: depth varies."
+covers = ["languages: Rust", "languages: Nim and Zig", "languages: Python", "languages: Haskell", "languages: OCaml", "languages: Go", "languages: C and C++", "languages: Craw", "languages: Polyglot programs", "languages: Samples and tours: where to start in each language", "polyglot: The C ABI: CCL for other languages", "polyglot: Nim (preview)", "polyglot: Zig (preview)", "polyglot: Python inside your program", "polyglot: Rust for other ecosystems", "polyglot: Rust, Zig and Nim in one program", "polyglot: Nim and Zig programs that call Rust", "polyglot: Shared libraries with a C ABI", "polyglot: Extensions for interpreted languages", "polyglot: The techniques", "language-tours: Starting a tour", "language-tours: Working through a lesson", "language-tours: The lessons", "language-tours: Without Final Forge"]
+sample = "samples/polyglot"
+state = "samples/polyglot"
+sources = ["guides/language-tours", "guides/languages", "guides/polyglot"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.languages.rust", "guide.languages.nim-and-zig", "guide.languages.python", "guide.languages.haskell", "guide.languages.ocaml", "guide.languages.go", "guide.languages.c-and-c", "guide.languages.craw", "guide.languages.polyglot-programs", "guide.languages.samples-and-tours-where-to-start-in-each-language", "guide.polyglot.the-c-abi-ccl-for-other-languages", "guide.polyglot.nim-preview", "guide.polyglot.zig-preview", "guide.polyglot.python-inside-your-program", "guide.polyglot.rust-for-other-ecosystems", "guide.polyglot.rust-zig-and-nim-in-one-program", "guide.polyglot.nim-and-zig-programs-that-call-rust", "guide.polyglot.shared-libraries-with-a-c-abi", "guide.polyglot.extensions-for-interpreted-languages", "guide.polyglot.the-techniques", "guide.language-tours.starting-a-tour", "guide.language-tours.working-through-a-lesson", "guide.language-tours.the-lessons", "guide.language-tours.without-final-forge"]
+story = "Problem: one tool per language. Why: the same project model, designer and tools for ten languages. How: templates, language servers, polyglot sample. Limit: depth varies."
+
+[[chapter]]
+id = "37"
+file = "37-rust.cast"
+title = "Rust"
+batch = 5
+minutes = 4
+goal = "Problem: setting up Rust tooling. Why: cargo, rust-analyzer, clippy and borrow help built in. How: install, templates, Cargo.toml, run. Limit: needs a Rust toolchain."
+covers = ["Tools: C++: Install or Update clangd", "Tools: C++: Set up C++ toolchain", "Tools: Cancel Installation", "Tools: Go: Go: Install or Update Tools (gopls, dlv, goimports, staticcheck)", "Tools: Haskell: Haskell: Install Editor Tools (hlint, ormolu, hoogle)", "Tools: Haskell: Haskell: Install the Haskell Toolchain (ghcup)", "Tools: Install C Compiler for Nim", "Tools: Install Missing Tools", "Tools: Install Web Language Servers", "Tools: Install rust-analyzer", "Tools: OCaml: Install OCaml Toolchain (opam, OCaml, dune)", "Tools: OCaml: Install OCaml Tools (ocamllsp, ocamlformat, merlin)", "Tools: OCaml: opam: Install Project Dependencies", "Tools: Remote: Remote Toolchains", "Tools: Update Rust Toolchain", "Tools: WSL Toolchains"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["gui-inventory.txt"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["cmd.tools.c-install-or-update-clangd", "cmd.tools.c-set-up-c-toolchain", "cmd.tools.cancel-installation", "cmd.tools.go-go-install-or-update-tools-gopls-dlv-goimports-staticcheck", "cmd.tools.haskell-haskell-install-editor-tools-hlint-ormolu-hoogle", "cmd.tools.haskell-haskell-install-the-haskell-toolchain-ghcup", "cmd.tools.install-c-compiler-for-nim", "cmd.tools.install-missing-tools", "cmd.tools.install-web-language-servers", "cmd.tools.install-rust-analyzer", "cmd.tools.ocaml-install-ocaml-toolchain-opam-ocaml-dune", "cmd.tools.ocaml-install-ocaml-tools-ocamllsp-ocamlformat-merlin", "cmd.tools.ocaml-opam-install-project-dependencies", "cmd.tools.remote-remote-toolchains", "cmd.tools.update-rust-toolchain", "cmd.tools.wsl-toolchains"]
+story = "Problem: setting up Rust tooling. Why: cargo, rust-analyzer, clippy and borrow help built in. How: install, templates, Cargo.toml, run. Limit: needs a Rust toolchain."
+
+[[chapter]]
+id = "38"
+file = "38-python-with-uv-and-pixi.cast"
+title = "Python with uv and Pixi"
+batch = 5
+minutes = 3
+goal = "Problem: environments and forms in Python. Why: uv or Pixi manage the environment; forms reload while running. How: template, run, debug. Limit: needs uv or Pixi."
+covers = ["python: Starting a project", "python: Building and running", "python: CCL Direct: a form as a class", "python: The language server", "python: Tests", "python: Where uv and Pixi come from"]
+sample = "samples/python_lab"
+state = "samples/python_lab"
+sources = ["guides/python"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.python.starting-a-project", "guide.python.building-and-running", "guide.python.ccl-direct-a-form-as-a-class", "guide.python.the-language-server", "guide.python.tests", "guide.python.where-uv-and-pixi-come-from"]
+story = "Problem: environments and forms in Python. Why: uv or Pixi manage the environment; forms reload while running. How: template, run, debug. Limit: needs uv or Pixi."
+
+[[chapter]]
+id = "39"
+file = "39-haskell-and-ocaml.cast"
+title = "Haskell and OCaml"
+batch = 5
+minutes = 4
+goal = "Problem: native GUI programs in functional languages. Why: a scripting loop for rapid iteration and native release builds. How: cabal, dune, language servers. Limit: needs the toolchains."
+covers = ["haskell: What you need", "haskell: Projects", "haskell: Forms", "haskell: Building and running", "haskell: The language server", "haskell: Tests", "haskell: Debugging", "haskell: Samples", "haskell: What is not here", "ocaml: What you need", "ocaml: Projects", "ocaml: Build, run, test", "ocaml: The language server", "ocaml: Debugging", "ocaml: Forms", "ocaml: Notes", "Native GUI programs with a scripting loop"]
+sample = "samples/haskell"
+state = "samples/haskell and samples/ocaml"
+sources = ["guides/haskell", "guides/ocaml"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.haskell.what-you-need", "guide.haskell.projects", "guide.haskell.forms", "guide.haskell.building-and-running", "guide.haskell.the-language-server", "guide.haskell.tests", "guide.haskell.debugging", "guide.haskell.samples", "guide.haskell.what-is-not-here", "guide.ocaml.what-you-need", "guide.ocaml.projects", "guide.ocaml.build-run-test", "guide.ocaml.the-language-server", "guide.ocaml.debugging", "guide.ocaml.forms", "guide.ocaml.notes", "readme.scripting-loop"]
+story = "Problem: native GUI programs in functional languages. Why: a scripting loop for rapid iteration and native release builds. How: cabal, dune, language servers. Limit: needs the toolchains."
+
+[[chapter]]
+id = "40"
+file = "40-nim-and-zig.cast"
+title = "Nim and Zig"
+batch = 5
+minutes = 3
+goal = "Problem: systems languages without GUI tooling. Why: the same designer and debugger. How: templates, nimble, zig build. Limit: debugging quality varies."
+covers = ["nim-zig: Starting a project", "nim-zig: Forms", "nim-zig: Code, tests, debugging", "nim-zig: Nim code completion", "nim-zig: If Nim cannot find a C compiler", "nim-zig: Windows"]
+sample = "none"
+state = "templates"
+sources = ["guides/nim-zig"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.nim-zig.starting-a-project", "guide.nim-zig.forms", "guide.nim-zig.code-tests-debugging", "guide.nim-zig.nim-code-completion", "guide.nim-zig.if-nim-cannot-find-a-c-compiler", "guide.nim-zig.windows"]
+story = "Problem: systems languages without GUI tooling. Why: the same designer and debugger. How: templates, nimble, zig build. Limit: debugging quality varies."
+
+[[chapter]]
+id = "41"
+file = "41-go-and-c-and-c.cast"
+title = "Go and C and C++"
+batch = 5
+minutes = 4
+goal = "Problem: C-family and Go projects in the same IDE. Why: gopls and Delve, clangd and CMake. How: templates, run, debug. Limit: needs the toolchains."
+covers = ["go: What you need", "go: Projects, modules and workspaces", "go: Building and running", "go: Tests and coverage", "go: Editing with gopls", "go: Debugging with Delve", "go: The Go menu", "go: Settings: Tools > Options > Go", "go: The Go tour", "go: CCL from Go", "go: Troubleshooting", "cpp: What you need", "cpp: Projects", "cpp: Standards", "cpp: Build, run, debug, test", "cpp: Editing", "cpp: Tools > Options > C/C++"]
+sample = "none"
+state = "templates"
+sources = ["guides/cpp", "guides/go"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.go.what-you-need", "guide.go.projects-modules-and-workspaces", "guide.go.building-and-running", "guide.go.tests-and-coverage", "guide.go.editing-with-gopls", "guide.go.debugging-with-delve", "guide.go.the-go-menu", "guide.go.settings-tools-options-go", "guide.go.the-go-tour", "guide.go.ccl-from-go", "guide.go.troubleshooting", "guide.cpp.what-you-need", "guide.cpp.projects", "guide.cpp.standards", "guide.cpp.build-run-debug-test", "guide.cpp.editing", "guide.cpp.tools-options-c-c"]
+story = "Problem: C-family and Go projects in the same IDE. Why: gopls and Delve, clangd and CMake. How: templates, run, debug. Limit: needs the toolchains."
+
+[[chapter]]
+id = "42"
+file = "42-html-css-and-javascript.cast"
+title = "HTML, CSS and JavaScript"
+batch = 5
+minutes = 3
+goal = "Problem: web pages need an editor with understanding. Why: the same language-server features for web files. How: template, completion, diagnostics. Limit: no browser debugger."
+covers = ["web: Installing the language servers", "web: Editing HTML", "web: Seeing the page", "web: Projects", "web: F9 on web files"]
+sample = "none"
+state = "web template"
+sources = ["guides/web"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.web.installing-the-language-servers", "guide.web.editing-html", "guide.web.seeing-the-page", "guide.web.projects", "guide.web.f9-on-web-files"]
+story = "Problem: web pages need an editor with understanding. Why: the same language-server features for web files. How: template, completion, diagnostics. Limit: no browser debugger."
+
+[[chapter]]
+id = "43"
+file = "43-connecting-the-database-explorer.cast"
+title = "Connecting: the Database Explorer"
+batch = 6
+minutes = 5
+goal = "Problem: data lives behind connections and tools. Why: one explorer for engines, schemas and objects, with a demo database. How: Harbor Foods sample, new connection, favorites, credentials. Limit: engines need their drivers or servers."
+covers = ["sql-database: Try it on Harbor Foods", "sql-database: The Database Explorer", "Database: Add Sample Database (Harbor Foods)...", "Database: Add or Remove the Selected Object as a Favorite", "Database: Collapse the Database Explorer", "Database: Compare the Selected Connection with an ER Model File (Migration)...", "Database: Connection Settings (Folder, Type, Flags, SSH)...", "Database: Copy the Selected Object's Name", "Database: Copy the Selected Object's Qualified Name", "Database: Copy the Selected Table to Another Connection...", "Database: Create Script of the Selected Connection's Database (for Any Dialect)...", "Database: Create a Data Module from the Selected Connection", "Database: Credential Store (Where Passwords Are Kept, Unlock)...", "Database: Delete the Selected Connection", "Database: Document the Schema of the Selected Connection (Markdown)...", "Database: Drop the Selected Object...", "Database: Duplicate the Selected Connection", "Database: Edit the Schema Diagram of the Selected Connection...", "Database: Edit the Selected Connection...", "Database: Export Connections...", "Database: Export Data of the Selected Table or Connection...", "Database: Find in Database (Names, Columns, Types)...", "Database: Import Connections (connections.toml)...", "Database: Import Connections from DBeaver (data-sources.json)...", "Database: Move Plain-Text Passwords of Connection Files into the Encrypted Store...", "Database: New Connection...", "Database: New Table in the Selected Connection...", "Database: Open SQL Editor on the Selected Item"]
+sample = "samples/todo"
+state = "Harbor Foods sample database"
+sources = ["guides/sql-database"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.sql-database.try-it-on-harbor-foods", "guide.sql-database.the-database-explorer", "cmd.database.add-sample-database-harbor-foods", "cmd.database.add-or-remove-the-selected-object-as-a-favorite", "cmd.database.collapse-the-database-explorer", "cmd.database.compare-the-selected-connection-with-an-er-model-file-migration", "cmd.database.connection-settings-folder-type-flags-ssh", "cmd.database.copy-the-selected-object-s-name", "cmd.database.copy-the-selected-object-s-qualified-name", "cmd.database.copy-the-selected-table-to-another-connection", "cmd.database.create-script-of-the-selected-connection-s-database-for-any-dialect", "cmd.database.create-a-data-module-from-the-selected-connection", "cmd.database.credential-store-where-passwords-are-kept-unlock", "cmd.database.delete-the-selected-connection", "cmd.database.document-the-schema-of-the-selected-connection-markdown", "cmd.database.drop-the-selected-object", "cmd.database.duplicate-the-selected-connection", "cmd.database.edit-the-schema-diagram-of-the-selected-connection", "cmd.database.edit-the-selected-connection", "cmd.database.export-connections", "cmd.database.export-data-of-the-selected-table-or-connection", "cmd.database.find-in-database-names-columns-types", "cmd.database.import-connections-connections-toml", "cmd.database.import-connections-from-dbeaver-data-sources-json", "cmd.database.move-plain-text-passwords-of-connection-files-into-the-encrypted-store", "cmd.database.new-connection", "cmd.database.new-table-in-the-selected-connection", "cmd.database.open-sql-editor-on-the-selected-item"]
+story = "Problem: data lives behind connections and tools. Why: one explorer for engines, schemas and objects, with a demo database. How: Harbor Foods sample, new connection, favorites, credentials. Limit: engines need their drivers or servers."
+
+[[chapter]]
+id = "44"
+file = "44-designing-tables-and-the-schema.cast"
+title = "Designing tables and the schema"
+batch = 6
+minutes = 5
+goal = "Problem: changing a schema by hand-written DDL. Why: a table designer and a schema designer produce the script. How: design table, generate SQL, DDL, document. Limit: engine differences remain."
+covers = ["Database: Column Statistics of the Selected Table...", "Database: Compare the Selected Tables' DDL", "Database: Copy the Selected Table's DDL", "Database: Delete All Rows of the Selected Table...", "Database: Design the Selected Table...", "Database: Duplicate the Selected Table...", "Database: Generate SQL for the Selected Table...", "Database: Maintenance of the Selected Object...", "Database: New Schema Diagram (Design a Schema, Get Its Script)...", "Database: SELECT the First Rows of the Selected Table", "Database: Save a Snapshot of the Selected Connection's Schema..."]
+sample = "samples/todo"
+state = "Harbor Foods"
+sources = ["gui-inventory.txt"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["cmd.database.column-statistics-of-the-selected-table", "cmd.database.compare-the-selected-tables-ddl", "cmd.database.copy-the-selected-table-s-ddl", "cmd.database.delete-all-rows-of-the-selected-table", "cmd.database.design-the-selected-table", "cmd.database.duplicate-the-selected-table", "cmd.database.generate-sql-for-the-selected-table", "cmd.database.maintenance-of-the-selected-object", "cmd.database.new-schema-diagram-design-a-schema-get-its-script", "cmd.database.select-the-first-rows-of-the-selected-table", "cmd.database.save-a-snapshot-of-the-selected-connection-s-schema"]
+story = "Problem: changing a schema by hand-written DDL. Why: a table designer and a schema designer produce the script. How: design table, generate SQL, DDL, document. Limit: engine differences remain."
+
+[[chapter]]
+id = "45"
+file = "45-the-data-diagram-and-er-models.cast"
+title = "The data diagram and ER models"
+batch = 6
+minutes = 4
+goal = "Problem: a schema is easier to understand drawn. Why: a data diagram (ERD) is read from the connection and an ER model can be reverse engineered and compared. How: Show the Data Diagram, schema diagram, ER model. Limit: very large schemas need filtering."
+covers = ["Database: Open an ER Model File...", "Database: Reverse Engineer a Connection into an ER Model...", "Database: Show the Data Diagram of the Selected Connection", "Database: Show the Selected Table in the Schema Diagram"]
+sample = "samples/todo"
+state = "Harbor Foods"
+sources = ["gui-inventory.txt"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["cmd.database.open-an-er-model-file", "cmd.database.reverse-engineer-a-connection-into-an-er-model", "cmd.database.show-the-data-diagram-of-the-selected-connection", "cmd.database.show-the-selected-table-in-the-schema-diagram"]
+story = "Problem: a schema is easier to understand drawn. Why: a data diagram (ERD) is read from the connection and an ER model can be reverse engineered and compared. How: Show the Data Diagram, schema diagram, ER model. Limit: very large schemas need filtering."
+
+[[chapter]]
+id = "46"
+file = "46-viewing-and-editing-data.cast"
+title = "Viewing and editing data"
+batch = 6
+minutes = 5
+goal = "Problem: checking and fixing rows. Why: a grid with filters, paging, record view and a transaction. How: Data Viewer commands. Limit: edits need a primary key."
+covers = ["sql-database: The data viewer", "Data Viewer: Add a Row", "Data Viewer: Apply the Changes", "Data Viewer: Apply the Filter", "Data Viewer: Choose the Columns", "Data Viewer: Clear the Filter", "Data Viewer: Column Statistics", "Data Viewer: Commit", "Data Viewer: Copy As", "Data Viewer: Copy with Headers", "Data Viewer: Count the Rows", "Data Viewer: Delete the Row", "Data Viewer: Distinct Values of the Column", "Data Viewer: Duplicate the Row", "Data Viewer: Export", "Data Viewer: Filter by This Value, < this value", "Data Viewer: Filter by This Value, <> this value", "Data Viewer: Filter by This Value, = this value", "Data Viewer: Filter by This Value, > this value", "Data Viewer: Filter by This Value, contains this text", "Data Viewer: Filter by This Value, is NULL", "Data Viewer: Filter by This Value, is not NULL", "Data Viewer: Filter by This Value, starts with this text", "Data Viewer: Find in the Grid", "Data Viewer: First Page", "Data Viewer: Follow the Foreign Key", "Data Viewer: Last Page", "Data Viewer: Manual Commit"]
+sample = "samples/todo"
+state = "Harbor Foods"
+sources = ["guides/sql-database"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.sql-database.the-data-viewer", "cmd.data-viewer.add-a-row", "cmd.data-viewer.apply-the-changes", "cmd.data-viewer.apply-the-filter", "cmd.data-viewer.choose-the-columns", "cmd.data-viewer.clear-the-filter", "cmd.data-viewer.column-statistics", "cmd.data-viewer.commit", "cmd.data-viewer.copy-as", "cmd.data-viewer.copy-with-headers", "cmd.data-viewer.count-the-rows", "cmd.data-viewer.delete-the-row", "cmd.data-viewer.distinct-values-of-the-column", "cmd.data-viewer.duplicate-the-row", "cmd.data-viewer.export", "cmd.data-viewer.filter-by-this-value-this-value", "cmd.data-viewer.filter-by-this-value-this-value-2", "cmd.data-viewer.filter-by-this-value-this-value-3", "cmd.data-viewer.filter-by-this-value-this-value-4", "cmd.data-viewer.filter-by-this-value-contains-this-text", "cmd.data-viewer.filter-by-this-value-is-null", "cmd.data-viewer.filter-by-this-value-is-not-null", "cmd.data-viewer.filter-by-this-value-starts-with-this-text", "cmd.data-viewer.find-in-the-grid", "cmd.data-viewer.first-page", "cmd.data-viewer.follow-the-foreign-key", "cmd.data-viewer.last-page", "cmd.data-viewer.manual-commit"]
+story = "Problem: checking and fixing rows. Why: a grid with filters, paging, record view and a transaction. How: Data Viewer commands. Limit: edits need a primary key."
+
+[[chapter]]
+id = "47"
+file = "47-the-sql-editor.cast"
+title = "The SQL editor"
+batch = 6
+minutes = 4
+goal = "Problem: a query tool apart from your code. Why: statements run in the IDE with plans, history and results you can compare. How: run, explain, snippets, history. Limit: no server-side debugger."
+covers = ["sql-database: The SQL editor", "SQL: Add a Row to the Result", "SQL: Apply the Changes to the Result's Table", "SQL: Ask the Assistant about this Statement", "SQL: Cancel the Running Script", "SQL: Choose the Connection of the Script...", "SQL: Commit", "SQL: Compare Two Query Plans...", "SQL: Compare the Result with the Marked One", "SQL: Copy the Result As...", "SQL: Delete the Selected Row of the Result", "SQL: Disconnect the Script", "SQL: Explain the Statement", "SQL: Explain with Analyze (runs the statement)", "SQL: Export the Result...", "SQL: Fetch More Rows", "SQL: Format the Script", "SQL: Insert a Snippet...", "SQL: Make Keywords Upper Case", "SQL: Mark the Result for Comparing", "SQL: Open a Saved Query Plan...", "SQL: Query History", "SQL: Revert the Changes to the Result", "SQL: Rollback", "SQL: Save the Statement as a Snippet..."]
+sample = "samples/todo"
+state = "Harbor Foods"
+sources = ["guides/sql-database"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.sql-database.the-sql-editor", "cmd.sql.add-a-row-to-the-result", "cmd.sql.apply-the-changes-to-the-result-s-table", "cmd.sql.ask-the-assistant-about-this-statement", "cmd.sql.cancel-the-running-script", "cmd.sql.choose-the-connection-of-the-script", "cmd.sql.commit", "cmd.sql.compare-two-query-plans", "cmd.sql.compare-the-result-with-the-marked-one", "cmd.sql.copy-the-result-as", "cmd.sql.delete-the-selected-row-of-the-result", "cmd.sql.disconnect-the-script", "cmd.sql.explain-the-statement", "cmd.sql.explain-with-analyze-runs-the-statement", "cmd.sql.export-the-result", "cmd.sql.fetch-more-rows", "cmd.sql.format-the-script", "cmd.sql.insert-a-snippet", "cmd.sql.make-keywords-upper-case", "cmd.sql.mark-the-result-for-comparing", "cmd.sql.open-a-saved-query-plan", "cmd.sql.query-history", "cmd.sql.revert-the-changes-to-the-result", "cmd.sql.rollback", "cmd.sql.save-the-statement-as-a-snippet"]
+story = "Problem: a query tool apart from your code. Why: statements run in the IDE with plans, history and results you can compare. How: run, explain, snippets, history. Limit: no server-side debugger."
+
+[[chapter]]
+id = "48"
+file = "48-the-visual-query-builder.cast"
+title = "The visual Query Builder"
+batch = 6
+minutes = 5
+goal = "Problem: writing joins from memory. Why: tables and joins drawn, SQL generated both ways. How: add tables, join, criteria, subqueries, run. Limit: very complex SQL is better typed."
+covers = ["sql-database: The Query Editor", "Query Builder: Add a Derived Table (a Query as a Table)...", "Query Builder: Add a Set Operation (UNION, INTERSECT, EXCEPT)...", "Query Builder: Add a Table...", "Query Builder: Add a WITH Query...", "Query Builder: Arrange the Tables Automatically", "Query Builder: Back to the Enclosing Query", "Query Builder: Cancel the Running Query", "Query Builder: Clear the Query", "Query Builder: Copy the SQL", "Query Builder: Copy the Selected Tables", "Query Builder: Create or Update the Dataset's Fields from the Query", "Query Builder: Delete the Selected Tables or Join", "Query Builder: Edit or Remove a Part (UNION, WITH, Subquery...)...", "Query Builder: Explain the Query (Show the Plan)", "Query Builder: Export the Result as CSV...", "Query Builder: Export the Result as JSON...", "Query Builder: Fit the Diagram to the Window", "Query Builder: Format the SQL", "Query Builder: Join the Two Selected Tables", "Query Builder: More (Set Operations, Subqueries, Layout...)", "Query Builder: Open the SQL in the SQL Editor", "Query Builder: Paste Tables", "Query Builder: Redo", "Query Builder: Remove the Selected Field", "Query Builder: Reset the Column Order of the Tables", "Query Builder: Run the Query", "Query Builder: Run the Selected SQL"]
+sample = "samples/todo"
+state = "Harbor Foods"
+sources = ["guides/sql-database"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.sql-database.the-query-editor", "cmd.query-builder.add-a-derived-table-a-query-as-a-table", "cmd.query-builder.add-a-set-operation-union-intersect-except", "cmd.query-builder.add-a-table", "cmd.query-builder.add-a-with-query", "cmd.query-builder.arrange-the-tables-automatically", "cmd.query-builder.back-to-the-enclosing-query", "cmd.query-builder.cancel-the-running-query", "cmd.query-builder.clear-the-query", "cmd.query-builder.copy-the-sql", "cmd.query-builder.copy-the-selected-tables", "cmd.query-builder.create-or-update-the-dataset-s-fields-from-the-query", "cmd.query-builder.delete-the-selected-tables-or-join", "cmd.query-builder.edit-or-remove-a-part-union-with-subquery", "cmd.query-builder.explain-the-query-show-the-plan", "cmd.query-builder.export-the-result-as-csv", "cmd.query-builder.export-the-result-as-json", "cmd.query-builder.fit-the-diagram-to-the-window", "cmd.query-builder.format-the-sql", "cmd.query-builder.join-the-two-selected-tables", "cmd.query-builder.more-set-operations-subqueries-layout", "cmd.query-builder.open-the-sql-in-the-sql-editor", "cmd.query-builder.paste-tables", "cmd.query-builder.redo", "cmd.query-builder.remove-the-selected-field", "cmd.query-builder.reset-the-column-order-of-the-tables", "cmd.query-builder.run-the-query", "cmd.query-builder.run-the-selected-sql"]
+story = "Problem: writing joins from memory. Why: tables and joins drawn, SQL generated both ways. How: add tables, join, criteria, subqueries, run. Limit: very complex SQL is better typed."
+
+[[chapter]]
+id = "49"
+file = "49-comparing-moving-and-generating-data.cast"
+title = "Comparing, moving and generating data"
+batch = 6
+minutes = 5
+goal = "Problem: moving schemas and rows between systems. Why: schema compare, data compare, transfer, import, export and test data. How: the Database menu operations. Limit: large transfers run long."
+covers = ["sql-database: Designing tables, comparing schemas, diagrams", "newer-features: Database modeling and data generation", "Database: Compare Schemas...", "Database: Compare the Data of the Selected Table with Another Table...", "Database: Generate Test Data for Several Tables...", "Database: Generate Test Data for the Selected Table...", "Database: Import Data from a File...", "Database: Transfer Data to Another Connection..."]
+sample = "samples/todo"
+state = "Harbor Foods and a second connection"
+sources = ["guides/newer-features", "guides/sql-database"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.sql-database.designing-tables-comparing-schemas-diagrams", "guide.newer-features.database-modeling-and-data-generation", "cmd.database.compare-schemas", "cmd.database.compare-the-data-of-the-selected-table-with-another-table", "cmd.database.generate-test-data-for-several-tables", "cmd.database.generate-test-data-for-the-selected-table", "cmd.database.import-data-from-a-file", "cmd.database.transfer-data-to-another-connection"]
+story = "Problem: moving schemas and rows between systems. Why: schema compare, data compare, transfer, import, export and test data. How: the Database menu operations. Limit: large transfers run long."
+
+[[chapter]]
+id = "50"
+file = "50-data-binding-and-the-bindings-manager.cast"
+title = "Data binding and the Bindings Manager"
+batch = 6
+minutes = 5
+goal = "Problem: wiring fields to controls by hand. Why: bindings connect forms to tables with live data at design time. How: data module, Bindings Manager, live data. Limit: binding is for CCL forms."
+covers = ["sql-database: Bindings", "sql-database: Newer database features", "Database: Add All Tables to the Data Module", "A database workbench"]
+sample = "samples/todo"
+state = "Harbor Foods"
+sources = ["guides/sql-database"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.sql-database.bindings", "guide.sql-database.newer-database-features", "cmd.database.add-all-tables-to-the-data-module", "readme.database-workbench"]
+story = "Problem: wiring fields to controls by hand. Why: bindings connect forms to tables with live data at design time. How: data module, Bindings Manager, live data. Limit: binding is for CCL forms."
+
+[[chapter]]
+id = "51"
+file = "51-class-diagrams-from-code.cast"
+title = "Class diagrams from code"
+batch = 6
+minutes = 4
+goal = "Problem: a codebase is hard to see. Why: class diagrams are read from your code, not drawn by hand. How: Class Diagram, Project Class Diagram, Show in Class Diagram. Limit: relations are derived, not declared."
+covers = ["model-views: The diagrams", "model-views: Reading a diagram", "model-views: What is scanned", "model-views: Languages", "Model: Class Diagram", "Model: Project Class Diagram", "Model: Refresh Code Model", "Model: Show in Class Diagram"]
+sample = "docs/gen"
+state = "docs/gen"
+sources = ["guides/model-views"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.model-views.the-diagrams", "guide.model-views.reading-a-diagram", "guide.model-views.what-is-scanned", "guide.model-views.languages", "cmd.model.class-diagram", "cmd.model.project-class-diagram", "cmd.model.refresh-code-model", "cmd.model.show-in-class-diagram"]
+story = "Problem: a codebase is hard to see. Why: class diagrams are read from your code, not drawn by hand. How: Class Diagram, Project Class Diagram, Show in Class Diagram. Limit: relations are derived, not declared."
+
+[[chapter]]
+id = "52"
+file = "52-dependencies-traits-and-call-hierarchies.cast"
+title = "Dependencies, traits and call hierarchies"
+batch = 6
+minutes = 4
+goal = "Problem: what depends on what. Why: module dependencies, trait implementations and call hierarchies from the same model. How: the Model menu. Limit: dynamic calls are not seen."
+covers = ["model-views: Module Dependencies", "model-views: Big diagrams", "Model: Call Hierarchy", "Model: Module Dependencies", "Model: Trait Implementations"]
+sample = "docs/gen"
+state = "docs/gen"
+sources = ["guides/model-views"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.model-views.module-dependencies", "guide.model-views.big-diagrams", "cmd.model.call-hierarchy", "cmd.model.module-dependencies", "cmd.model.trait-implementations"]
+story = "Problem: what depends on what. Why: module dependencies, trait implementations and call hierarchies from the same model. How: the Model menu. Limit: dynamic calls are not seen."
+
+[[chapter]]
+id = "53"
+file = "53-working-with-diagrams-editing-layout-and-export.cast"
+title = "Working with diagrams: editing, layout and export"
+batch = 6
+minutes = 4
+goal = "Problem: a diagram that cannot change the code is a picture. Why: you can drag, lay out, change code from the diagram and export it. How: working with a diagram, export. Limit: layout is automatic."
+covers = ["model-views: Working with a diagram", "model-views: Changing code from the diagram", "model-views: Where diagrams live", "Model: Export Diagram", "Model: Open Diagram"]
+sample = "docs/gen"
+state = "docs/gen"
+sources = ["guides/model-views"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.model-views.working-with-a-diagram", "guide.model-views.changing-code-from-the-diagram", "guide.model-views.where-diagrams-live", "cmd.model.export-diagram", "cmd.model.open-diagram"]
+story = "Problem: a diagram that cannot change the code is a picture. Why: you can drag, lay out, change code from the diagram and export it. How: working with a diagram, export. Limit: layout is automatic."
+
+[[chapter]]
+id = "54"
+file = "54-source-control-changes-and-diffs.cast"
+title = "Source control: changes and diffs"
+batch = 7
+minutes = 5
+goal = "Problem: seeing what you changed. Why: change bars, a changes tree and diff views in the editor. How: Source Control pane, inline diff, next change. Limit: needs git installed."
+covers = ["source-control: The Source Control pane", "source-control: Diffs", "source-control: Change bars in the editor", "Git: Compare File with Branch...", "Git: Compare with Last Commit", "Git: Next Change", "Git: Previous Change", "Git: Refresh", "Git: Source Control", "Git: Toggle Changes as Tree", "Git: Toggle Inline Diff", "Git", "Source Control"]
+sample = "samples/todo"
+state = "samples/todo as a git repository"
+sources = ["guides/source-control"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.source-control.the-source-control-pane", "guide.source-control.diffs", "guide.source-control.change-bars-in-the-editor", "cmd.git.compare-file-with-branch", "cmd.git.compare-with-last-commit", "cmd.git.next-change", "cmd.git.previous-change", "cmd.git.refresh", "cmd.git.source-control", "cmd.git.toggle-changes-as-tree", "cmd.git.toggle-inline-diff", "pane.git", "pane.scm"]
+story = "Problem: seeing what you changed. Why: change bars, a changes tree and diff views in the editor. How: Source Control pane, inline diff, next change. Limit: needs git installed."
+
+[[chapter]]
+id = "55"
+file = "55-staging-and-committing.cast"
+title = "Staging and committing"
+batch = 7
+minutes = 4
+goal = "Problem: committing exactly what you mean. Why: stage files or lines, amend, sign off. How: stage, unstage, commit, revert lines. Limit: hooks run as in your git."
+covers = ["Git: Commit and Push", "Git: Commit", "Git: Discard All Changes...", "Git: Initialize Repository", "Git: Merge and Rebase: Cherry-pick Commit", "Git: Merge and Rebase: Revert Commit", "Git: Merge and Rebase: Undo Last Commit", "Git: Revert Selected Lines", "Git: Show Commit of Current Line", "Git: Stage All Changes", "Git: Stage Selected Lines", "Git: Toggle Amend", "Git: Toggle Sign Off", "Git: Unstage All", "Git: Unstage Selected Lines"]
+sample = "samples/todo"
+state = "git repository with edits"
+sources = ["gui-inventory.txt"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["cmd.git.commit-and-push", "cmd.git.commit", "cmd.git.discard-all-changes", "cmd.git.initialize-repository", "cmd.git.merge-and-rebase-cherry-pick-commit", "cmd.git.merge-and-rebase-revert-commit", "cmd.git.merge-and-rebase-undo-last-commit", "cmd.git.revert-selected-lines", "cmd.git.show-commit-of-current-line", "cmd.git.stage-all-changes", "cmd.git.stage-selected-lines", "cmd.git.toggle-amend", "cmd.git.toggle-sign-off", "cmd.git.unstage-all", "cmd.git.unstage-selected-lines"]
+story = "Problem: committing exactly what you mean. Why: stage files or lines, amend, sign off. How: stage, unstage, commit, revert lines. Limit: hooks run as in your git."
+
+[[chapter]]
+id = "56"
+file = "56-branches-merging-and-conflicts.cast"
+title = "Branches, merging and conflicts"
+batch = 7
+minutes = 5
+goal = "Problem: parallel work and conflicts. Why: branch, merge, rebase and resolve in the editor. How: Merge and Rebase commands, conflict markers. Limit: complex histories are better in the terminal."
+covers = ["source-control: Branches", "Git: Checkout to...", "Git: Delete Branch", "Git: Merge and Rebase: Abort Merge or Rebase", "Git: Merge and Rebase: Accept Both Changes", "Git: Merge and Rebase: Accept Current Change", "Git: Merge and Rebase: Accept Incoming Change", "Git: Merge and Rebase: Merge Branch", "Git: Merge and Rebase: Next Conflict", "Git: Merge and Rebase: Rebase onto Branch", "Git: New Branch", "Git: Remote: Publish Branch", "Git: Switch Branch"]
+sample = "samples/todo"
+state = "repository with two branches and a conflict"
+sources = ["guides/source-control"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.source-control.branches", "cmd.git.checkout-to", "cmd.git.delete-branch", "cmd.git.merge-and-rebase-abort-merge-or-rebase", "cmd.git.merge-and-rebase-accept-both-changes", "cmd.git.merge-and-rebase-accept-current-change", "cmd.git.merge-and-rebase-accept-incoming-change", "cmd.git.merge-and-rebase-merge-branch", "cmd.git.merge-and-rebase-next-conflict", "cmd.git.merge-and-rebase-rebase-onto-branch", "cmd.git.new-branch", "cmd.git.remote-publish-branch", "cmd.git.switch-branch"]
+story = "Problem: parallel work and conflicts. Why: branch, merge, rebase and resolve in the editor. How: Merge and Rebase commands, conflict markers. Limit: complex histories are better in the terminal."
+
+[[chapter]]
+id = "57"
+file = "57-history-blame-stash-and-tags.cast"
+title = "History, blame, stash and tags"
+batch = 7
+minutes = 5
+goal = "Problem: who changed this and why. Why: log, file history, blame, stash and tags. How: Show Log, Toggle Blame, stash, tag. Limit: large logs page."
+covers = ["source-control: Blame", "source-control: History and log", "Git: Add Selected Files to .gitignore", "Git: File History", "Git: Open File at Revision...", "Git: Show Log", "Git: Stash and Tags: Apply Stash", "Git: Stash and Tags: Create Tag", "Git: Stash and Tags: Drop Stash", "Git: Stash and Tags: Pop Stash", "Git: Stash and Tags: Stash Changes", "Git: Toggle Blame"]
+sample = "samples/todo"
+state = "repository with history"
+sources = ["guides/source-control"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.source-control.blame", "guide.source-control.history-and-log", "cmd.git.add-selected-files-to-gitignore", "cmd.git.file-history", "cmd.git.open-file-at-revision", "cmd.git.show-log", "cmd.git.stash-and-tags-apply-stash", "cmd.git.stash-and-tags-create-tag", "cmd.git.stash-and-tags-drop-stash", "cmd.git.stash-and-tags-pop-stash", "cmd.git.stash-and-tags-stash-changes", "cmd.git.toggle-blame"]
+story = "Problem: who changed this and why. Why: log, file history, blame, stash and tags. How: Show Log, Toggle Blame, stash, tag. Limit: large logs page."
+
+[[chapter]]
+id = "58"
+file = "58-remotes-clone-push-and-pull.cast"
+title = "Remotes: clone, push and pull"
+batch = 7
+minutes = 4
+goal = "Problem: sharing work. Why: clone, publish, pull and push from the IDE. How: a bare remote, push, pull merge or rebase. Limit: credentials come from your git setup."
+covers = ["Git: Fetch", "Git: Pull", "Git: Push", "Git: Remote: Cancel Git Operation", "Git: Remote: Clone Repository", "Git: Remote: Pull (Merge)", "Git: Remote: Pull (Rebase)", "Git: Switch Repository...", "Git: Sync Changes"]
+sample = "samples/todo"
+state = "local repository with a bare remote"
+sources = ["gui-inventory.txt"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["cmd.git.fetch", "cmd.git.pull", "cmd.git.push", "cmd.git.remote-cancel-git-operation", "cmd.git.remote-clone-repository", "cmd.git.remote-pull-merge", "cmd.git.remote-pull-rebase", "cmd.git.switch-repository", "cmd.git.sync-changes"]
+story = "Problem: sharing work. Why: clone, publish, pull and push from the IDE. How: a bare remote, push, pull merge or rebase. Limit: credentials come from your git setup."
+
+[[chapter]]
+id = "59"
+file = "59-remote-development-the-idea.cast"
+title = "Remote development: the idea"
+batch = 7
+minutes = 5
+goal = "Problem: the code and the power live elsewhere. Why: the windows stay local while language servers, builds, terminal and debugger run on the target with mirrored files and no agent. How: connect to a host. Limit: needs an SSH server."
+covers = ["remote-development: What you need", "remote-development: SSH hosts", "newer-features: Remote and container development", "Remote"]
+sample = "none"
+state = "ssh to localhost with a throwaway key; recorded for real"
+sources = ["guides/newer-features", "guides/remote-development"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.remote-development.what-you-need", "guide.remote-development.ssh-hosts", "guide.newer-features.remote-and-container-development", "pane.remote"]
+story = "Problem: the code and the power live elsewhere. Why: the windows stay local while language servers, builds, terminal and debugger run on the target with mirrored files and no agent. How: connect to a host. Limit: needs an SSH server."
+
+[[chapter]]
+id = "60"
+file = "60-hosts-builds-and-files-on-the-remote.cast"
+title = "Hosts, builds and files on the remote"
+batch = 7
+minutes = 4
+goal = "Problem: working on a server's files. Why: remote build, run, test and sync conflicts are handled for you. How: Build and Run on the Remote, sync conflicts. Limit: first sync can be large."
+covers = ["Remote: Build and Debug on the Remote", "Remote: Build and Run on the Remote", "Remote: Build on the Remote", "Remote: Show Sync Conflicts..."]
+sample = "none"
+state = "ssh host"
+sources = ["gui-inventory.txt"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["cmd.remote.build-and-debug-on-the-remote", "cmd.remote.build-and-run-on-the-remote", "cmd.remote.build-on-the-remote", "cmd.remote.show-sync-conflicts"]
+story = "Problem: working on a server's files. Why: remote build, run, test and sync conflicts are handled for you. How: Build and Run on the Remote, sync conflicts. Limit: first sync can be large."
+
+[[chapter]]
+id = "61"
+file = "61-ports-and-health.cast"
+title = "Ports and health"
+batch = 7
+minutes = 3
+goal = "Problem: reaching a server you started remotely. Why: port forwarding and port detection. How: Detect Listening Ports, Forward a Port. Limit: forwarded ports are local to your user."
+covers = ["remote-development: Ports", "Remote: Detect Listening Ports", "Remote: Forward a Port...", "Remote: Open the Selected Port in the Browser", "Remote: Stop Forwarding the Selected Port", "Ports"]
+sample = "none"
+state = "ssh host with a listening port"
+sources = ["guides/remote-development"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.remote-development.ports", "cmd.remote.detect-listening-ports", "cmd.remote.forward-a-port", "cmd.remote.open-the-selected-port-in-the-browser", "cmd.remote.stop-forwarding-the-selected-port", "pane.remote-ports"]
+story = "Problem: reaching a server you started remotely. Why: port forwarding and port detection. How: Detect Listening Ports, Forward a Port. Limit: forwarded ports are local to your user."
+
+[[chapter]]
+id = "62"
+file = "62-wsl-and-dev-containers.cast"
+title = "WSL and dev containers"
+batch = 7
+minutes = 4
+goal = "Problem: Linux tools on Windows, or reproducible environments. Why: WSL distributions and dev containers are remote targets. How: choose the WSL distribution; open the dev container. Limit: WSL cannot be shown on Linux; shown as slides."
+covers = ["remote-development: WSL as a workspace", "remote-development: Dev containers", "remote-development: Not yet", "wsl: Choosing the target", "wsl: What runs where", "wsl: Toolchains in WSL", "wsl: Not yet", "WSL: Build and Debug in WSL", "WSL: Build and Run in WSL", "WSL: Build the Project in WSL", "WSL: Refresh the Toolchains"]
+sample = "none"
+state = "a podman container on dn1 for the dev container; WSL as slides"
+sources = ["guides/remote-development", "guides/wsl"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.remote-development.wsl-as-a-workspace", "guide.remote-development.dev-containers", "guide.remote-development.not-yet", "guide.wsl.choosing-the-target", "guide.wsl.what-runs-where", "guide.wsl.toolchains-in-wsl", "guide.wsl.not-yet", "cmd.wsl.build-and-debug-in-wsl", "cmd.wsl.build-and-run-in-wsl", "cmd.wsl.build-the-project-in-wsl", "cmd.wsl.refresh-the-toolchains"]
+story = "Problem: Linux tools on Windows, or reproducible environments. Why: WSL distributions and dev containers are remote targets. How: choose the WSL distribution; open the dev container. Limit: WSL cannot be shown on Linux; shown as slides."
+
+[[chapter]]
+id = "63"
+file = "63-vs-code-side-by-side.cast"
+title = "VS Code side by side"
+batch = 8
+minutes = 3
+goal = "Problem: your editor of choice. Why: both edit the same files and pick up each other's changes. How: Open in VS Code, form text in VS Code. Limit: the designer stays in Final Forge."
+covers = ["vscode: Jumping to VS Code", "vscode: Changes made in VS Code show up in Final Forge", "vscode: A typical session", "File: VS Code: Open File in VS Code", "File: VS Code: Open Form Text in VS Code", "File: VS Code: Open Project in VS Code"]
+sample = "samples/polyglot"
+state = "samples/polyglot"
+sources = ["guides/vscode"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.vscode.jumping-to-vs-code", "guide.vscode.changes-made-in-vs-code-show-up-in-final-forge", "guide.vscode.a-typical-session", "cmd.file.vs-code-open-file-in-vs-code", "cmd.file.vs-code-open-form-text-in-vs-code", "cmd.file.vs-code-open-project-in-vs-code"]
+story = "Problem: your editor of choice. Why: both edit the same files and pick up each other's changes. How: Open in VS Code, form text in VS Code. Limit: the designer stays in Final Forge."
+
+[[chapter]]
+id = "64"
+file = "64-workspaces-and-workspace-trust.cast"
+title = "Workspaces and workspace trust"
+batch = 8
+minutes = 3
+goal = "Problem: several folders and untrusted code. Why: a workspace shows several roots; trust controls what may run. How: add root, trust a folder. Limit: restricted mode disables running code."
+covers = ["workspaces: Adding folders", "workspaces: The active root", "workspaces: Saving a workspace", "workspaces: When you start again", "workspaces: Language servers", "workspaces: Searching the workspace", "workspaces: Source control, terminal, run", "workspaces: Settings per workspace", "workspaces: MCP", "workspaces: Commands", "Workspace: Add Folder to Workspace...", "Workspace: Close Workspace", "Workspace: New Project in Workspace...", "Workspace: Open Workspace...", "Workspace: Remove Folder from Workspace...", "Workspace: Save Workspace As...", "Workspace: Set Active Root...", "Workspace Trust: Learn More", "Workspace Trust: Stay in Restricted Mode", "Workspace Trust: Trust This Folder", "Workspace Trust: Trust the Parent Folder"]
+sample = "samples/polyglot"
+state = "samples/polyglot"
+sources = ["guides/workspaces"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.workspaces.adding-folders", "guide.workspaces.the-active-root", "guide.workspaces.saving-a-workspace", "guide.workspaces.when-you-start-again", "guide.workspaces.language-servers", "guide.workspaces.searching-the-workspace", "guide.workspaces.source-control-terminal-run", "guide.workspaces.settings-per-workspace", "guide.workspaces.mcp", "guide.workspaces.commands", "cmd.workspace.add-folder-to-workspace", "cmd.workspace.close-workspace", "cmd.workspace.new-project-in-workspace", "cmd.workspace.open-workspace", "cmd.workspace.remove-folder-from-workspace", "cmd.workspace.save-workspace-as", "cmd.workspace.set-active-root", "cmd.workspace-trust.learn-more", "cmd.workspace-trust.stay-in-restricted-mode", "cmd.workspace-trust.trust-this-folder", "cmd.workspace-trust.trust-the-parent-folder"]
+story = "Problem: several folders and untrusted code. Why: a workspace shows several roots; trust controls what may run. How: add root, trust a folder. Limit: restricted mode disables running code."
+
+[[chapter]]
+id = "65"
+file = "65-the-ai-assistant.cast"
+title = "The AI assistant"
+batch = 8
+minutes = 4
+goal = "Problem: an assistant outside the IDE cannot act. Why: it works in the IDE and proposes changes as reviews. How: chat, inline completions, explain, fix, tests. Limit: needs a provider; shown with the settings page."
+covers = ["ai-assistant: Chatting", "ai-assistant: Asking from where you work", "ai-assistant: Reviewing the assistant's edits", "ai-assistant: Inline completions", "ai-assistant: Choosing a provider", "ai-assistant: What the assistant can do", "ai-assistant: Using Final Forge from Claude Code and other agents (MCP)", "AI: AI Assistant Settings", "AI: Auto-accept Edits", "AI: Explain Selection or Function", "AI: Fix Failing Tests", "AI: Fix Problems in This File", "AI: Fix Selection or Function", "AI: Generate Commit Message", "AI: Generate Tests for This Function", "AI: Inline Completions", "AI: New Chat", "AI: Next Suggestion", "AI: Open Chat", "AI: Open or Close All Tool Cards", "AI: Suggest Completion Now", "AI: YOLO Mode (Run Everything Without Asking)", "AI Assistant"]
+sample = "samples/todo"
+state = "provider not configured"
+sources = ["guides/ai-assistant"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.ai-assistant.chatting", "guide.ai-assistant.asking-from-where-you-work", "guide.ai-assistant.reviewing-the-assistant-s-edits", "guide.ai-assistant.inline-completions", "guide.ai-assistant.choosing-a-provider", "guide.ai-assistant.what-the-assistant-can-do", "guide.ai-assistant.using-final-forge-from-claude-code-and-other-agents-mcp", "cmd.ai.ai-assistant-settings", "cmd.ai.auto-accept-edits", "cmd.ai.explain-selection-or-function", "cmd.ai.fix-failing-tests", "cmd.ai.fix-problems-in-this-file", "cmd.ai.fix-selection-or-function", "cmd.ai.generate-commit-message", "cmd.ai.generate-tests-for-this-function", "cmd.ai.inline-completions", "cmd.ai.new-chat", "cmd.ai.next-suggestion", "cmd.ai.open-chat", "cmd.ai.open-or-close-all-tool-cards", "cmd.ai.suggest-completion-now", "cmd.ai.yolo-mode-run-everything-without-asking", "pane.assistant"]
+story = "Problem: an assistant outside the IDE cannot act. Why: it works in the IDE and proposes changes as reviews. How: chat, inline completions, explain, fix, tests. Limit: needs a provider; shown with the settings page."
+
+[[chapter]]
+id = "66"
+file = "66-agents-and-the-mcp-server.cast"
+title = "Agents and the MCP server"
+batch = 8
+minutes = 4
+goal = "Problem: automating the IDE from an agent. Why: an MCP server exposes tools, commands and the UI tree with safety classes. How: connect, tool classes, audit log. Limit: destructive tools ask first."
+covers = ["mcp: Connecting", "mcp: What an agent sees", "mcp: Resources and prompts", "mcp: Safety", "mcp: Long operations", "mcp: Example sessions", "mcp: Trust", "MCP: Pause Agent Access", "MCP: Read-Only Mode for Agents", "MCP: Show Agent Audit Log", "For agents: MCP server and reviewed edits"]
+sample = "samples/todo"
+state = "MCP on"
+sources = ["guides/mcp"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.mcp.connecting", "guide.mcp.what-an-agent-sees", "guide.mcp.resources-and-prompts", "guide.mcp.safety", "guide.mcp.long-operations", "guide.mcp.example-sessions", "guide.mcp.trust", "cmd.mcp.pause-agent-access", "cmd.mcp.read-only-mode-for-agents", "cmd.mcp.show-agent-audit-log", "readme.agents-mcp"]
+story = "Problem: automating the IDE from an agent. Why: an MCP server exposes tools, commands and the UI tree with safety classes. How: connect, tool classes, audit log. Limit: destructive tools ask first."
+
+[[chapter]]
+id = "67"
+file = "67-deployment-and-installers.cast"
+title = "Deployment and installers"
+batch = 8
+minutes = 5
+goal = "Problem: giving your program to users. Why: one dialog makes a Windows setup, packages for Linux and an AppImage. How: Deployment dialog. Limit: Windows formats are built on Windows."
+covers = ["distributing: The Deployment dialog", "distributing: Where the settings are kept", "distributing: What gets built", "distributing: The tools, and how to get them", "distributing: Signing", "distributing: The assistant", "distributing: Things to know", "packaging: Without an installer", "packaging: Final Forge's own Linux packages", "Project: Add Package", "Project: Deployment (Build Installer)"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["guides/distributing", "guides/packaging"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.distributing.the-deployment-dialog", "guide.distributing.where-the-settings-are-kept", "guide.distributing.what-gets-built", "guide.distributing.the-tools-and-how-to-get-them", "guide.distributing.signing", "guide.distributing.the-assistant", "guide.distributing.things-to-know", "guide.packaging.without-an-installer", "guide.packaging.final-forge-s-own-linux-packages", "cmd.project.add-package", "cmd.project.deployment-build-installer"]
+story = "Problem: giving your program to users. Why: one dialog makes a Windows setup, packages for Linux and an AppImage. How: Deployment dialog. Limit: Windows formats are built on Windows."
+
+[[chapter]]
+id = "68"
+file = "68-linux-nix-and-platform-differences.cast"
+title = "Linux, Nix and platform differences"
+batch = 8
+minutes = 3
+goal = "Problem: what changes on Linux. Why: GTK build, native packages, Nix. How: install, run on GTK. Limit: tested less than Windows."
+covers = ["linux: Install", "linux: Building Linux packages from Windows", "linux: What it needs", "linux: Install missing tools", "linux: Desktops", "linux: Troubleshooting", "nix: Run it", "nix: What is in the package", "nix: Toolchains", "nix: The build script", "nix: Limits"]
+sample = "none"
+state = "Linux"
+sources = ["guides/linux", "guides/nix"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.linux.install", "guide.linux.building-linux-packages-from-windows", "guide.linux.what-it-needs", "guide.linux.install-missing-tools", "guide.linux.desktops", "guide.linux.troubleshooting", "guide.nix.run-it", "guide.nix.what-is-in-the-package", "guide.nix.toolchains", "guide.nix.the-build-script", "guide.nix.limits"]
+story = "Problem: what changes on Linux. Why: GTK build, native packages, Nix. How: install, run on GTK. Limit: tested less than Windows."
+
+[[chapter]]
+id = "69"
+file = "69-android-and-skia.cast"
+title = "Android and Skia"
+batch = 8
+minutes = 3
+goal = "Problem: the same form on a phone. Why: the Skia backend paints it and F9 builds an APK. How: run targets, adb, emulator. Limit: no device on dn1; shown as slides and the target list."
+covers = ["The same forms on Android"]
+sample = "samples/android"
+state = "target list only"
+sources = ["gui-inventory.txt"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["readme.android-target"]
+story = "Problem: the same form on a phone. Why: the Skia backend paints it and F9 builds an APK. How: run targets, adb, emulator. Limit: no device on dn1; shown as slides and the target list."
+
+[[chapter]]
+id = "70"
+file = "70-the-terminal-ide.cast"
+title = "The terminal IDE"
+batch = 8
+minutes = 4
+goal = "Problem: no desktop on a server. Why: the whole IDE, designer included, runs in a terminal. How: start, mouse, designer in text mode. Limit: experimental."
+covers = ["terminal-ide: Starting it", "terminal-ide: What you need", "terminal-ide: How the layout adapts", "terminal-ide: Keyboard", "terminal-ide: Mouse", "terminal-ide: Files and folders", "terminal-ide: Help", "terminal-ide: The form designer", "terminal-ide: Differences from the windowed IDE", "terminal-ide: Limits", "terminal-ide: Troubleshooting", "A visual form designer in a terminal", "newer-features: The terminal IDE"]
+sample = "samples/tui"
+state = "tmux session"
+sources = ["guides/newer-features", "guides/terminal-ide"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["guide.terminal-ide.starting-it", "guide.terminal-ide.what-you-need", "guide.terminal-ide.how-the-layout-adapts", "guide.terminal-ide.keyboard", "guide.terminal-ide.mouse", "guide.terminal-ide.files-and-folders", "guide.terminal-ide.help", "guide.terminal-ide.the-form-designer", "guide.terminal-ide.differences-from-the-windowed-ide", "guide.terminal-ide.limits", "guide.terminal-ide.troubleshooting", "readme.terminal-ide", "guide.newer-features.the-terminal-ide"]
+story = "Problem: no desktop on a server. Why: the whole IDE, designer included, runs in a terminal. How: start, mouse, designer in text mode. Limit: experimental."
+
+[[chapter]]
+id = "71"
+file = "71-help-notifications-and-what-is-new.cast"
+title = "Help, notifications and what is new"
+batch = 8
+minutes = 3
+goal = "Problem: learning more and staying informed. Why: help, tips, notifications and the change log in the IDE. How: Help menu, notifications, tour. Limit: help is offline text."
+covers = ["Help: About Final Forge", "Help: Build Manuals (PDF, EPUB)", "Help: Check Environment", "Help: Check System", "Help: Component Reference", "Help: Contents", "Help: Context Help", "Help: Documentation for Symbol", "Help: Getting Started Checklist", "Help: Getting Started", "Help: Key Assist", "Help: Keyboard Shortcuts", "Help: Language Tours: Check Lesson's Exercises", "Help: Language Tours: Lessons", "Help: Language Tours: Next Lesson", "Help: Language Tours: Open a Language Tour", "Help: Language Tours: Previous Lesson", "Help: Language Tours: Run Lesson", "Help: Print Keyboard Shortcuts", "Help: Product Tour", "Help: Project Documentation (cargo doc)", "Help: Rebuild the Help", "Help: Sample Database Walkthrough", "Help: Search Help", "Help: Standard Library Documentation", "Help: What's New", "Notifications: Clear All", "Notifications: Copy Selected"]
+sample = "none"
+state = "fresh profile"
+sources = ["gui-inventory.txt"]
+visuals = "the story first (a slide: the problem), then the feature running; callouts and keycaps for commands; zoom on results"
+status = "todo"
+features = ["cmd.help.about-final-forge", "cmd.help.build-manuals-pdf-epub", "cmd.help.check-environment", "cmd.help.check-system", "cmd.help.component-reference", "cmd.help.contents", "cmd.help.context-help", "cmd.help.documentation-for-symbol", "cmd.help.getting-started-checklist", "cmd.help.getting-started", "cmd.help.key-assist", "cmd.help.keyboard-shortcuts", "cmd.help.language-tours-check-lesson-s-exercises", "cmd.help.language-tours-lessons", "cmd.help.language-tours-next-lesson", "cmd.help.language-tours-open-a-language-tour", "cmd.help.language-tours-previous-lesson", "cmd.help.language-tours-run-lesson", "cmd.help.print-keyboard-shortcuts", "cmd.help.product-tour", "cmd.help.project-documentation-cargo-doc", "cmd.help.rebuild-the-help", "cmd.help.sample-database-walkthrough", "cmd.help.search-help", "cmd.help.standard-library-documentation", "cmd.help.what-s-new", "cmd.notifications.clear-all", "cmd.notifications.copy-selected"]
+story = "Problem: learning more and staying informed. Why: help, tips, notifications and the change log in the IDE. How: Help menu, notifications, tour. Limit: help is offline text."
+
+[[chapter]]
+id = "72"
+file = "72-tour-1-commands-file.cast"
+title = "Tour: commands: File"
+batch = 9
+minutes = 8
+goal = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+covers = ["File: Change End of Line Sequence...", "File: Change File Encoding...", "File: Change Language Mode...", "File: Close All", "File: Close Project", "File: Close Tab", "File: Compare Active File with Clipboard", "File: Compare Active File with Saved", "File: Compare Active File with...", "File: Compare Projects Tree File with the One Selected for Compare", "File: Copy Path of Active File", "File: Copy Relative Path of Active File", "File: Database: Connect to Database", "File: Database: Database Explorer", "File: Database: Live Data in the Designer", "File: Database: Refresh from Database", "File: Database: Use Demo Database (Harbor Foods)", "File: Delete Scratch File...", "File: Exit", "File: Local History: Compare with a Version...", "File: Local History: Restore a Version...", "File: Open File", "File: Open Folder", "File: Open Project", "File: Open Scratch File...", "File: Open the .editorconfig of the Active File", "File: Rename Scratch File...", "File: Reopen Closed Editor", "File: Reopen with Encoding...", "File: Reopen"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["gui-inventory.txt"]
+visuals = "lower third with the menu path; keycap with the shortcut"
+status = "todo"
+features = ["cmd.file.change-end-of-line-sequence", "cmd.file.change-file-encoding", "cmd.file.change-language-mode", "cmd.file.close-all", "cmd.file.close-project", "cmd.file.close-tab", "cmd.file.compare-active-file-with-clipboard", "cmd.file.compare-active-file-with-saved", "cmd.file.compare-active-file-with", "cmd.file.compare-projects-tree-file-with-the-one-selected-for-compare", "cmd.file.copy-path-of-active-file", "cmd.file.copy-relative-path-of-active-file", "cmd.file.database-connect-to-database", "cmd.file.database-database-explorer", "cmd.file.database-live-data-in-the-designer", "cmd.file.database-refresh-from-database", "cmd.file.database-use-demo-database-harbor-foods", "cmd.file.delete-scratch-file", "cmd.file.exit", "cmd.file.local-history-compare-with-a-version", "cmd.file.local-history-restore-a-version", "cmd.file.open-file", "cmd.file.open-folder", "cmd.file.open-project", "cmd.file.open-scratch-file", "cmd.file.open-the-editorconfig-of-the-active-file", "cmd.file.rename-scratch-file", "cmd.file.reopen-closed-editor", "cmd.file.reopen-with-encoding", "cmd.file.reopen", "cmd.file.restore-unsaved-changes", "cmd.file.reveal-active-file-in-file-manager", "cmd.file.revert-changes", "cmd.file.save-all", "cmd.file.save-as", "cmd.file.save-behavior-auto-save-after-delay", "cmd.file.save-behavior-auto-save-off", "cmd.file.save-behavior-auto-save-on-focus-change", "cmd.file.save-behavior-tidy-on-save-restore-the-last-project-on-start", "cmd.file.save-behavior-tidy-on-save-trim-trailing-whitespace", "cmd.file.save-with-encoding", "cmd.file.save", "cmd.file.select-projects-tree-file-for-compare", "cmd.file.tidy-on-save-back-up-unsaved-changes", "cmd.file.use-data-module", "cmd.file.workspace-trust", "cmd.file.workspace-add-folder-to-workspace"]
+story = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+
+[[chapter]]
+id = "73"
+file = "73-tour-2-commands-file-edit-view.cast"
+title = "Tour: commands: File, Edit, View"
+batch = 9
+minutes = 8
+goal = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+covers = ["File: Workspace: Close Workspace", "File: Workspace: Open Workspace", "File: Workspace: Remove Folder from Workspace", "File: Workspace: Save Workspace As", "Edit: Format Document", "Edit: Format on Save", "Edit: Insert Snippet", "Edit: Quick Fix", "Edit: Rename Symbol", "Edit: Tab Order", "Edit: Text Selection: Cycle Expand Word", "Edit: Text Selection: Duplicate Selection or Line", "Edit: Text Selection: Expand Selection", "Edit: Text Selection: Format Selection", "Edit: Text Selection: Shrink Selection", "Edit: Text Selection: Surround With", "Edit: Text Selection: Surround with Statement", "Edit: Transform Case: Camel Case", "Edit: Transform Case: Kebab Case", "Edit: Transform Case: Pascal Case", "Edit: Transform Case: Snake Case", "Edit: Transform Case: Title Case", "Edit: Transform Case: Toggle Case", "View: AI Assistant", "View: Breadcrumbs", "View: Close Editors to the Right", "View: Close Other Editors", "View: Close Saved Editors", "View: Command Palette", "View: Appearance: Density: Comfortable"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["gui-inventory.txt"]
+visuals = "lower third with the menu path; keycap with the shortcut"
+status = "todo"
+features = ["cmd.file.workspace-close-workspace", "cmd.file.workspace-open-workspace", "cmd.file.workspace-remove-folder-from-workspace", "cmd.file.workspace-save-workspace-as", "cmd.edit.format-document", "cmd.edit.format-on-save", "cmd.edit.insert-snippet", "cmd.edit.quick-fix", "cmd.edit.rename-symbol", "cmd.edit.tab-order", "cmd.edit.text-selection-cycle-expand-word", "cmd.edit.text-selection-duplicate-selection-or-line", "cmd.edit.text-selection-expand-selection", "cmd.edit.text-selection-format-selection", "cmd.edit.text-selection-shrink-selection", "cmd.edit.text-selection-surround-with", "cmd.edit.text-selection-surround-with-statement", "cmd.edit.transform-case-camel-case", "cmd.edit.transform-case-kebab-case", "cmd.edit.transform-case-pascal-case", "cmd.edit.transform-case-snake-case", "cmd.edit.transform-case-title-case", "cmd.edit.transform-case-toggle-case", "cmd.view.ai-assistant", "cmd.view.breadcrumbs", "cmd.view.close-editors-to-the-right", "cmd.view.close-other-editors", "cmd.view.close-saved-editors", "cmd.view.command-palette", "cmd.view.density-comfortable", "cmd.view.density-compact", "cmd.view.editor-groups-close-group", "cmd.view.editor-groups-equal-group-sizes", "cmd.view.editor-groups-focus-next-group", "cmd.view.editor-groups-focus-previous-group", "cmd.view.editor-groups-join-groups", "cmd.view.editor-groups-move-editor-to-next-group", "cmd.view.editor-groups-move-editor-to-previous-group", "cmd.view.editor-groups-split-editor-down", "cmd.view.editor-groups-split-editor-right", "cmd.view.editor-bracket-pair-colors", "cmd.view.editor-camelhump-word-stops", "cmd.view.editor-code-lens", "cmd.view.editor-format-on-paste", "cmd.view.editor-format-on-type", "cmd.view.editor-inlay-hints-parameters", "cmd.view.editor-inlay-hints-types"]
+story = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+
+[[chapter]]
+id = "74"
+file = "74-tour-3-commands-view.cast"
+title = "Tour: commands: View"
+batch = 9
+minutes = 8
+goal = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+covers = ["View: Editor: Minimap", "View: Editor: Overwrite Mode", "View: Editor: Quick Fix Light Bulb", "View: Editor: Render Whitespace", "View: Editor: Reset Zoom", "View: Editor: Rulers", "View: Editor: Semantic Colors", "View: Editor: Smart Paste (Indent Block)", "View: Editor: Sticky Scroll", "View: Editor: Word Wrap", "View: Editor: Zoom In", "View: Editor: Zoom Out", "View: Focus First Editor Group", "View: Focus Fourth Editor Group", "View: Focus Second Editor Group", "View: Focus Third Editor Group", "View: Focus: Editor", "View: Focus: Messages", "View: Focus: Next Pane", "View: Focus: Output", "View: Focus: Previous Pane", "View: Focus: Projects", "View: Focus: Structure", "View: Focus: Tool Palette", "View: Form Designer: Alignment Guides", "View: Form Designer: Bindings Designer", "View: Form Designer: Bindings Manager", "View: Form Designer: Data Diagram", "View: Form Designer: Show Anchors", "View: Form Designer: Show Code Beside Designer"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["gui-inventory.txt"]
+visuals = "lower third with the menu path; keycap with the shortcut"
+status = "todo"
+features = ["cmd.view.editor-minimap", "cmd.view.editor-overwrite-mode", "cmd.view.editor-quick-fix-light-bulb", "cmd.view.editor-render-whitespace", "cmd.view.editor-reset-zoom", "cmd.view.editor-rulers", "cmd.view.editor-semantic-colors", "cmd.view.editor-smart-paste-indent-block", "cmd.view.editor-sticky-scroll", "cmd.view.editor-word-wrap", "cmd.view.editor-zoom-in", "cmd.view.editor-zoom-out", "cmd.view.focus-first-editor-group", "cmd.view.focus-fourth-editor-group", "cmd.view.focus-second-editor-group", "cmd.view.focus-third-editor-group", "cmd.view.focus-editor", "cmd.view.focus-messages", "cmd.view.focus-next-pane", "cmd.view.focus-output", "cmd.view.focus-previous-pane", "cmd.view.focus-projects", "cmd.view.focus-structure", "cmd.view.focus-tool-palette", "cmd.view.form-designer-alignment-guides", "cmd.view.form-designer-bindings-designer", "cmd.view.form-designer-bindings-manager", "cmd.view.form-designer-data-diagram", "cmd.view.form-designer-show-anchors", "cmd.view.form-designer-show-code-beside-designer", "cmd.view.form-designer-show-grid", "cmd.view.form-designer-snap-to-grid", "cmd.view.form-preview", "cmd.view.inlay-type-hints", "cmd.view.keep-editor-open-not-a-preview", "cmd.view.markdown-preview", "cmd.view.maximize-editor", "cmd.view.maximize-tool-window", "cmd.view.next-tab", "cmd.view.object-inspector", "cmd.view.pin-editor", "cmd.view.previous-tab", "cmd.view.reset-window-layout", "cmd.view.show-view", "cmd.view.start-page", "cmd.view.theme-choose-theme", "cmd.view.theme-dark"]
+story = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+
+[[chapter]]
+id = "75"
+file = "75-tour-4-commands-view-search-run.cast"
+title = "Tour: commands: View, Search, Run"
+batch = 9
+minutes = 8
+goal = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+covers = ["View: Theme: Follow System", "View: Theme: High Contrast Dark", "View: Theme: High Contrast Light", "View: Theme: Import VS Code Theme", "View: Theme: Light", "View: Theme: Open Themes Folder", "View: Theme: Reload Themes", "View: Toggle Form/Unit", "View: Tool Windows: Analysis Windows: Coverage", "View: Tool Windows: Analysis Windows: Profiler", "View: Tool Windows: Analysis Windows: Refactor Preview", "View: Tool Windows: Analysis Windows: Timeline", "View: Tool Windows: Database Explorer", "View: Tool Windows: Notifications: Show", "View: Tool Windows: Outline", "View: Tool Windows: Problems", "View: Tool Windows: References", "View: Tool Windows: SQL", "View: Tool Windows: Terminal", "View: Tool Windows: Test Explorer", "View: Toolbar", "View: Unpin Editor", "View: View Form as Text", "View: Zen Mode", "Search: More Search Tools: Next Search Result", "Search: More Search Tools: Open Search Results in Editor", "Search: More Search Tools: Previous Search Result", "Search: More Search Tools: Recent Locations", "Search: More Search Tools: Structural Search and Replace", "Search: Navigate: Last Edit Location"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["gui-inventory.txt"]
+visuals = "lower third with the menu path; keycap with the shortcut"
+status = "todo"
+features = ["cmd.view.theme-follow-system", "cmd.view.theme-high-contrast-dark", "cmd.view.theme-high-contrast-light", "cmd.view.theme-import-vs-code-theme", "cmd.view.theme-light", "cmd.view.theme-open-themes-folder", "cmd.view.theme-reload-themes", "cmd.view.toggle-form-unit", "cmd.view.tool-windows-analysis-windows-coverage", "cmd.view.tool-windows-analysis-windows-profiler", "cmd.view.tool-windows-analysis-windows-refactor-preview", "cmd.view.tool-windows-analysis-windows-timeline", "cmd.view.tool-windows-database-explorer", "cmd.view.tool-windows-notifications-show", "cmd.view.tool-windows-outline", "cmd.view.tool-windows-problems", "cmd.view.tool-windows-references", "cmd.view.tool-windows-sql", "cmd.view.tool-windows-terminal", "cmd.view.tool-windows-test-explorer", "cmd.view.toolbar", "cmd.view.unpin-editor", "cmd.view.view-form-as-text", "cmd.view.zen-mode", "cmd.search.more-search-tools-next-search-result", "cmd.search.more-search-tools-open-search-results-in-editor", "cmd.search.more-search-tools-previous-search-result", "cmd.search.more-search-tools-recent-locations", "cmd.search.more-search-tools-structural-search-and-replace", "cmd.search.navigate-last-edit-location", "cmd.search.navigate-link-with-editor", "cmd.search.navigate-next-member", "cmd.search.navigate-next-usage-in-file", "cmd.search.navigate-previous-member", "cmd.search.navigate-previous-usage-in-file", "cmd.search.navigate-quick-documentation", "cmd.search.navigate-recent-files", "cmd.search.navigate-select-in-projects", "cmd.search.navigate-type-hierarchy", "cmd.search.next-problem", "cmd.search.peek-definition", "cmd.search.previous-problem", "cmd.search.replace", "cmd.search.search-everywhere", "cmd.run.rerun-last-task", "cmd.run.restart-rust-analyzer"]
+story = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+
+[[chapter]]
+id = "76"
+file = "76-tour-5-commands-run-debug-project-tools.cast"
+title = "Tour: commands: Run, Debug, Project, Tools"
+batch = 9
+minutes = 8
+goal = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+covers = ["Run: Run Active Configuration", "Run: Run Target Matrix: Create Android Emulator", "Run: Run Target Matrix: Manage Devices", "Run: Run Target Matrix: Refresh Devices", "Run: Run Target Matrix: Run on Android Emulator", "Run: Run Target Matrix: Select Run Target", "Run: Run Target Matrix: Set Up Android Support", "Run: Run Target Matrix: Start Android Emulator", "Run: Run Target Matrix: This Computer (GTK window)", "Run: Run Target Matrix: This Computer (Qt window)", "Run: Run Target Matrix: This Computer (Skia window)", "Run: Run Target Matrix: This Computer (Terminal, TUI)", "Run: Run Target Matrix: This Computer (Win32 window)", "Run: Run Target Matrix: This Computer (native window)", "Run: Run Task", "Run: Run Without Compiling (Craw interpreter)", "Run: Run in Terminal", "Run: SQL: Run Script", "Run: SQL: Run Statement or Selection", "Run: Select Run Configuration", "Run: Select Target (Local or WSL)", "Run: Show Launch Steps of the Active Configuration", "Run: Stop All Launched Configurations", "Run: Stop Profiling", "Run: Stop Web Servers", "Run: rust-analyzer Start Mode", "Debug: Windows: Modules", "Debug: Windows: Threads", "Debug: Windows: Watches", "Project: Add Python Language Server to Project"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["gui-inventory.txt"]
+visuals = "lower third with the menu path; keycap with the shortcut"
+status = "todo"
+features = ["cmd.run.run-active-configuration", "cmd.run.run-target-matrix-create-android-emulator", "cmd.run.run-target-matrix-manage-devices", "cmd.run.run-target-matrix-refresh-devices", "cmd.run.run-target-matrix-run-on-android-emulator", "cmd.run.run-target-matrix-select-run-target", "cmd.run.run-target-matrix-set-up-android-support", "cmd.run.run-target-matrix-start-android-emulator", "cmd.run.run-target-matrix-this-computer-gtk-window", "cmd.run.run-target-matrix-this-computer-qt-window", "cmd.run.run-target-matrix-this-computer-skia-window", "cmd.run.run-target-matrix-this-computer-terminal-tui", "cmd.run.run-target-matrix-this-computer-win32-window", "cmd.run.run-target-matrix-this-computer-native-window", "cmd.run.run-task", "cmd.run.run-without-compiling-craw-interpreter", "cmd.run.run-in-terminal", "cmd.run.sql-run-script", "cmd.run.sql-run-statement-or-selection", "cmd.run.select-run-configuration", "cmd.run.select-target-local-or-wsl", "cmd.run.show-launch-steps-of-the-active-configuration", "cmd.run.stop-all-launched-configurations", "cmd.run.stop-profiling", "cmd.run.stop-web-servers", "cmd.run.rust-analyzer-start-mode", "cmd.debug.windows-modules", "cmd.debug.windows-threads", "cmd.debug.windows-watches", "cmd.project.add-python-language-server-to-project", "cmd.project.application-style", "cmd.project.apply-clippy-fixes-in-file", "cmd.project.c-c-project-settings", "cmd.project.fetch-gtk-runtime", "cmd.project.fix-all-with-cargo-clippy-fix", "cmd.project.remove-from-project", "cmd.project.run-clippy", "cmd.project.sync-python-environment-uv-sync-pixi-install", "cmd.project.use-gtk-widgetset", "cmd.project.view-forms", "cmd.tools.c-cmake-clean", "cmd.tools.c-cmake-configure-compile-commands-json", "cmd.tools.c-ctest-run-tests", "cmd.tools.c-create-clang-format", "cmd.tools.c-make-generate-compile-commands-json-bear", "cmd.tools.c-switch-header-source"]
+story = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+
+[[chapter]]
+id = "77"
+file = "77-tour-6-commands-tools.cast"
+title = "Tour: commands: Tools"
+batch = 9
+minutes = 8
+goal = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+covers = ["Tools: Check Dependencies", "Tools: Check Form Accessibility", "Tools: Craw: Craw: Add Event Handler Stub to the Paired File", "Tools: Craw: Craw: Cycle the Run Mode (Interpreted, Compiled)", "Tools: Craw: Craw: Open REPL (craw repl)", "Tools: Craw: Craw: Show Form Components", "Tools: Database: Query Editor", "Tools: Database: SQL: Open in Query Editor", "Tools: Extract Strings", "Tools: Go: Go: Environment (go env)", "Tools: Go: Go: Generate (go generate ./...)", "Tools: Go: Go: Mod Download (go mod download)", "Tools: Go: Go: Mod Tidy (go mod tidy)", "Tools: Go: Go: Mod Vendor (go mod vendor)", "Tools: Go: Go: Mod Verify (go mod verify)", "Tools: Go: Go: Organize Imports (gopls)", "Tools: Go: Go: Profile (open a pprof file)", "Tools: Go: Go: Vet Packages (go vet ./...)", "Tools: Haskell: Haskell: Build All (cabal build all)", "Tools: Haskell: Haskell: Cycle the Run Mode (Native, Bytecode, Interpreted)", "Tools: Haskell: Haskell: Hoogle Search", "Tools: Haskell: Haskell: Restart Language Server", "Tools: Haskell: Haskell: Run Benchmarks (cabal bench)", "Tools: Haskell: Haskell: Run Tests (cabal test)", "Tools: Haskell: Haskell: Show HLS Log", "Tools: Haskell: Haskell: Start GHCi (cabal repl)", "Tools: Haskell: Haskell: Update the Package List (cabal update)", "Tools: Localize Form", "Tools: OCaml: Create .ocamlformat", "Tools: OCaml: OCaml: Cycle the Run Mode (Native, Bytecode, Interpreted)"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["gui-inventory.txt"]
+visuals = "lower third with the menu path; keycap with the shortcut"
+status = "todo"
+features = ["cmd.tools.check-dependencies", "cmd.tools.check-form-accessibility", "cmd.tools.craw-craw-add-event-handler-stub-to-the-paired-file", "cmd.tools.craw-craw-cycle-the-run-mode-interpreted-compiled", "cmd.tools.craw-craw-open-repl-craw-repl", "cmd.tools.craw-craw-show-form-components", "cmd.tools.database-query-editor", "cmd.tools.database-sql-open-in-query-editor", "cmd.tools.extract-strings", "cmd.tools.go-go-environment-go-env", "cmd.tools.go-go-generate-go-generate", "cmd.tools.go-go-mod-download-go-mod-download", "cmd.tools.go-go-mod-tidy-go-mod-tidy", "cmd.tools.go-go-mod-vendor-go-mod-vendor", "cmd.tools.go-go-mod-verify-go-mod-verify", "cmd.tools.go-go-organize-imports-gopls", "cmd.tools.go-go-profile-open-a-pprof-file", "cmd.tools.go-go-vet-packages-go-vet", "cmd.tools.haskell-haskell-build-all-cabal-build-all", "cmd.tools.haskell-haskell-cycle-the-run-mode-native-bytecode-interpreted", "cmd.tools.haskell-haskell-hoogle-search", "cmd.tools.haskell-haskell-restart-language-server", "cmd.tools.haskell-haskell-run-benchmarks-cabal-bench", "cmd.tools.haskell-haskell-run-tests-cabal-test", "cmd.tools.haskell-haskell-show-hls-log", "cmd.tools.haskell-haskell-start-ghci-cabal-repl", "cmd.tools.haskell-haskell-update-the-package-list-cabal-update", "cmd.tools.localize-form", "cmd.tools.ocaml-create-ocamlformat", "cmd.tools.ocaml-ocaml-cycle-the-run-mode-native-bytecode-interpreted", "cmd.tools.ocaml-ocaml-generate-mli-from-ml", "cmd.tools.ocaml-ocaml-next-typed-hole", "cmd.tools.ocaml-ocaml-previous-typed-hole", "cmd.tools.ocaml-ocaml-restart-language-server", "cmd.tools.ocaml-ocaml-show-type-of-selection", "cmd.tools.ocaml-ocaml-show-type-less-detail", "cmd.tools.ocaml-ocaml-show-type-more-detail-expand-aliases", "cmd.tools.ocaml-ocaml-switch-between-ml-and-mli", "cmd.tools.ocaml-show-ocaml-lsp-log", "cmd.tools.ocaml-dune-build-all", "cmd.tools.ocaml-dune-build", "cmd.tools.ocaml-dune-clean", "cmd.tools.ocaml-dune-exec", "cmd.tools.ocaml-dune-format-ocamlformat", "cmd.tools.ocaml-dune-promote-accept-the-new-output-of-failing-expect-and-cram-tests", "cmd.tools.ocaml-dune-test-watch-rebuild-on-every-change"]
+story = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+
+[[chapter]]
+id = "78"
+file = "78-tour-7-commands-tools-background-tasks-data-vie.cast"
+title = "Tour: commands: Tools, Background Tasks, Data Viewer, Database and more"
+batch = 9
+minutes = 8
+goal = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+covers = ["Tools: OCaml: dune Test", "Tools: OCaml: opam: Show Environment", "Tools: Options", "Tools: Performance Report", "Tools: Preview Form in Culture", "Tools: Remote: Add Host", "Tools: Remote: Connect to Host", "Tools: Remote: Disconnect", "Tools: Remote: Import Hosts from ~/.ssh/config", "Tools: Remote: Open a Terminal on the Remote", "Tools: Remote: Rebuild and Reopen in Container", "Tools: Remote: Reconnect Now", "Tools: Remote: Reopen Folder Locally", "Tools: Remote: Reopen in Container", "Tools: Remote: SSH Keys and Agent", "Tools: Remote: Show Forwarded Ports", "Tools: Remote: Show Remote Hosts", "Tools: Set Up Languages", "Tools: UI Stall Detector (log blocks over 100 ms)", "Tools: User Snippets", "Background Tasks: Show", "Data Viewer: Next Page", "Data Viewer: Paste Rows", "Data Viewer: Previous Page", "Data Viewer: Record View", "Data Viewer: Refresh", "Data Viewer: Revert the Changes", "Data Viewer: Roll Back", "Data Viewer: Set the Cell to NULL", "Data Viewer: Show Referencing Rows"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["gui-inventory.txt"]
+visuals = "lower third with the menu path; keycap with the shortcut"
+status = "todo"
+features = ["cmd.tools.ocaml-dune-test", "cmd.tools.ocaml-opam-show-environment", "cmd.tools.options", "cmd.tools.performance-report", "cmd.tools.preview-form-in-culture", "cmd.tools.remote-add-host", "cmd.tools.remote-connect-to-host", "cmd.tools.remote-disconnect", "cmd.tools.remote-import-hosts-from-ssh-config", "cmd.tools.remote-open-a-terminal-on-the-remote", "cmd.tools.remote-rebuild-and-reopen-in-container", "cmd.tools.remote-reconnect-now", "cmd.tools.remote-reopen-folder-locally", "cmd.tools.remote-reopen-in-container", "cmd.tools.remote-ssh-keys-and-agent", "cmd.tools.remote-show-forwarded-ports", "cmd.tools.remote-show-remote-hosts", "cmd.tools.set-up-languages", "cmd.tools.ui-stall-detector-log-blocks-over-100-ms", "cmd.tools.user-snippets", "cmd.background-tasks.show", "cmd.data-viewer.next-page", "cmd.data-viewer.paste-rows", "cmd.data-viewer.previous-page", "cmd.data-viewer.record-view", "cmd.data-viewer.refresh", "cmd.data-viewer.revert-the-changes", "cmd.data-viewer.roll-back", "cmd.data-viewer.set-the-cell-to-null", "cmd.data-viewer.show-referencing-rows", "cmd.data-viewer.show-the-sql-of-the-changes", "cmd.data-viewer.value-viewer", "cmd.database.open-a-saved-visual-query", "cmd.database.preview-the-selected-table-s-rows", "cmd.database.properties-of-the-selected-object", "cmd.database.query-the-selected-table-visually", "cmd.database.refresh-the-database-explorer", "cmd.database.rename-the-selected-object", "cmd.database.reset-sample-database", "cmd.database.sample-database-tour", "cmd.database.search-the-data-of-all-tables", "cmd.database.server-information-sessions-locks-variables-users", "cmd.database.show-sample-database-script", "cmd.database.test-the-selected-connection", "cmd.database.view-and-edit-the-data-of-the-selected-table", "cmd.edit-host."]
+story = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+
+[[chapter]]
+id = "79"
+file = "79-tour-8-commands-editor-notifications-query-buil.cast"
+title = "Tour: commands: Editor, Notifications, Query Builder, Remove Host and more"
+batch = 10
+minutes = 8
+goal = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+covers = ["Editor: Fold Level 5", "Editor: Fold Level 6", "Editor: Fold Level 7", "Editor: Fold Recursively", "Editor: Indent Lines", "Editor: Indent Using Spaces...", "Editor: Indent Using Tabs...", "Editor: Insert Line Above", "Editor: Insert Line Below", "Editor: Move Line Down", "Editor: Move Line Up", "Editor: Outdent Lines", "Editor: Parameter Hints", "Editor: Select Line", "Editor: To Lower Case", "Editor: To Upper Case", "Editor: Toggle Block Comment", "Editor: Toggle Fold", "Editor: Toggle Line Comment", "Editor: Trigger Completion", "Editor: Unfold Recursively", "Notifications: Dismiss Selected", "Notifications: Mark All Read", "Notifications: Run Action of Selected", "Query Builder: Save the Diagram as an Image...", "Query Builder: Save the Query...", "Query Builder: Show Only the Joined and Shown Columns", "Query Builder: Show or Hide the Schema Browser", "Query Builder: Split View with the SQL Below", "Query Builder: Split View with the SQL Beside the Grid"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["gui-inventory.txt"]
+visuals = "lower third with the menu path; keycap with the shortcut"
+status = "todo"
+features = ["cmd.editor.fold-level-5", "cmd.editor.fold-level-6", "cmd.editor.fold-level-7", "cmd.editor.fold-recursively", "cmd.editor.indent-lines", "cmd.editor.indent-using-spaces", "cmd.editor.indent-using-tabs", "cmd.editor.insert-line-above", "cmd.editor.insert-line-below", "cmd.editor.move-line-down", "cmd.editor.move-line-up", "cmd.editor.outdent-lines", "cmd.editor.parameter-hints", "cmd.editor.select-line", "cmd.editor.to-lower-case", "cmd.editor.to-upper-case", "cmd.editor.toggle-block-comment", "cmd.editor.toggle-fold", "cmd.editor.toggle-line-comment", "cmd.editor.trigger-completion", "cmd.editor.unfold-recursively", "cmd.notifications.dismiss-selected", "cmd.notifications.mark-all-read", "cmd.notifications.run-action-of-selected", "cmd.query-builder.save-the-diagram-as-an-image", "cmd.query-builder.save-the-query", "cmd.query-builder.show-only-the-joined-and-shown-columns", "cmd.query-builder.show-or-hide-the-schema-browser", "cmd.query-builder.split-view-with-the-sql-below", "cmd.query-builder.split-view-with-the-sql-beside-the-grid", "cmd.query-builder.subquery-condition-on-the-selected-field-in-exists", "cmd.query-builder.toggle-distinct", "cmd.query-builder.undo", "cmd.query-builder.use-the-selected-result-cell-as-a-criterion", "cmd.query-builder.view-the-sql-only", "cmd.query-builder.view-the-visual-query-only", "cmd.query-builder.zoom-in", "cmd.query-builder.zoom-out", "cmd.query-builder.zoom-to-100", "cmd.remove-host.", "cmd.search-editor.open-the-result-at-the-caret", "cmd.source.fix-all-on-save", "cmd.source.organize-imports-on-save", "cmd.structural-search.cancel", "cmd.structural-search.find-matches", "cmd.structural-search.preview-replacement"]
+story = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+
+[[chapter]]
+id = "80"
+file = "80-tour-9-tool-windows-and-view-menu-entries.cast"
+title = "Tour: tool windows and View menu entries"
+batch = 10
+minutes = 7
+goal = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+covers = ["Background Tasks", "Database", "Breakpoints", "Debug Console", "Locals", "Memory", "Modules", "Call Stack", "Threads", "Data Visualizer", "Watches", "SQL", "Structural Search", "Tasks", "Timeline", "TODO Tracker", "View > Tool Windows > AI Assistant", "View > Tool Windows > Analysis Windows > Background Tasks", "View > Tool Windows > Debug Windows > Breakpoints", "View > Tool Windows > Debug Windows > Call Stack", "View > Tool Windows > Debug Windows > Data Visualizer", "View > Tool Windows > Debug Windows > Debug Console", "View > Tool Windows > Debug Windows > Locals", "View > Tool Windows > Debug Windows > Memory", "View > Tool Windows > Debug Windows > Modules", "View > Tool Windows > Debug Windows > Threads", "View > Tool Windows > Debug Windows > Watches", "View > Tool Windows > Designer Windows > Object Inspector", "View > Tool Windows > Designer Windows > Structure", "View > Tool Windows > Designer Windows > Tool Palette"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["gui-inventory.txt"]
+visuals = "lower third with the pane name; zoom on its contents"
+status = "todo"
+features = ["pane.bgtasks", "pane.dbexplorer", "pane.debug-breakpoints", "pane.debug-console", "pane.debug-locals", "pane.debug-memory", "pane.debug-modules", "pane.debug-stack", "pane.debug-threads", "pane.debug-visual", "pane.debug-watches", "pane.sql", "pane.structural", "pane.tasks", "pane.timeline", "pane.todo", "menu.view-tool-windows-ai-assistant", "menu.view-tool-windows-analysis-windows-background-tasks", "menu.view-tool-windows-debug-windows-breakpoints", "menu.view-tool-windows-debug-windows-call-stack", "menu.view-tool-windows-debug-windows-data-visualizer", "menu.view-tool-windows-debug-windows-debug-console", "menu.view-tool-windows-debug-windows-locals", "menu.view-tool-windows-debug-windows-memory", "menu.view-tool-windows-debug-windows-modules", "menu.view-tool-windows-debug-windows-threads", "menu.view-tool-windows-debug-windows-watches", "menu.view-tool-windows-designer-windows-object-inspector", "menu.view-tool-windows-designer-windows-structure", "menu.view-tool-windows-designer-windows-tool-palette", "menu.view-tool-windows-form-preview", "menu.view-tool-windows-git", "menu.view-tool-windows-messages", "menu.view-tool-windows-notifications", "menu.view-tool-windows-output", "menu.view-tool-windows-ports", "menu.view-tool-windows-projects", "menu.view-tool-windows-remote", "menu.view-tool-windows-search-results", "menu.view-tool-windows-source-control", "menu.view-tool-windows-structural-search", "menu.view-tool-windows-todo-tracker", "menu.view-tool-windows-tasks"]
+story = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+
+[[chapter]]
+id = "81"
+file = "81-tour-10-tool-bar-buttons.cast"
+title = "Tour: tool bar buttons"
+batch = 10
+minutes = 7
+goal = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+covers = ["Align lefts", "Align tops", "Bring to front", "Copy", "Cut", "Database Explorer: show it and its connections (File > Database)", "Pause the program", "Restart: stop, build and debug again", "Start debugging: build with debug information and run under the debugger", "Step into the call on this line", "Step out: run until this function returns", "Step over: run the current line", "Stop debugging (Run > Program Reset, Ctrl+F2, too)", "Toggle a breakpoint on the caret's line", "Delete", "New form", "Open...", "Open the project in VS Code (changes saved there show here at once)", "Paste", "Stop the running build or program (kills the whole process tree)", "Redo", "Profile: build optimized and see where the time goes", "Run the project", "Same height", "Same width", "Save", "Save all: the form and its code file", "Send to back", "Run the statement at the caret or the selection (Ctrl+Enter or Ctrl+Alt+Enter)", "New terminal (Shift+Ctrl+`)"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["gui-inventory.txt"]
+visuals = "callout on each button"
+status = "todo"
+features = ["toolbar.alignlefts", "toolbar.aligntops", "toolbar.bringtofront", "toolbar.copy", "toolbar.cut", "toolbar.dbexplorer-show", "toolbar.debug-pause", "toolbar.debug-restart", "toolbar.debug-start", "toolbar.debug-stepinto", "toolbar.debug-stepout", "toolbar.debug-stepover", "toolbar.debug-stop", "toolbar.debug-togglebreakpoint", "toolbar.delete", "toolbar.new", "toolbar.open", "toolbar.openprojectinvscode", "toolbar.paste", "toolbar.programreset", "toolbar.redo", "toolbar.run-profile", "toolbar.runapp", "toolbar.sameheight", "toolbar.samewidth", "toolbar.save", "toolbar.saveall", "toolbar.sendtoback", "toolbar.sqleditor-run", "toolbar.terminal-new", "toolbar.toggleanchors", "toolbar.toggleborrowexplainer", "toolbar.togglegrid", "toolbar.toggleinlayhints", "toolbar.togglelivedata", "toolbar.toggleownershipview", "toolbar.togglesnap", "toolbar.undo", "toolbar.view-formpreview"]
+story = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+
+[[chapter]]
+id = "82"
+file = "82-tour-11-editor-keys.cast"
+title = "Tour: editor keys"
+batch = 10
+minutes = 7
+goal = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+covers = ["Alt+/: CycleExpandWord", "Alt+Down: MoveLinesDown", "Alt+Left: Command(\"NavigateBack\")", "Alt+Right: Command(\"NavigateForward\")", "Alt+Up: MoveLinesUp", "Ctrl++: Command(\"Editor.ZoomIn\")", "Ctrl+,: Command(\"Problems.Previous\")", "Ctrl+-: Command(\"Editor.ZoomOut\")", "Ctrl+.: Command(\"Problems.Next\")", "Ctrl+/: ToggleComment", "Ctrl+0: Command(\"Editor.ZoomReset\")", "Ctrl+1: Command(\"QuickFix\")", "Ctrl+A: SelectAll", "Ctrl+Alt+Down: CopyLinesDown", "Ctrl+Alt+F3: Command(\"Search.NextResult\")", "Ctrl+Alt+H: Command(\"CallHierarchy\")", "Ctrl+Alt+J: JoinLines", "Ctrl+Alt+Up: CopyLinesUp", "Ctrl+C: Copy", "Ctrl+D: DeleteLines", "Ctrl+E: Command(\"Nav.RecentFiles\")", "Ctrl+F: Command(\"Find\")", "Ctrl+F12: Command(\"GotoImplementation\")", "Ctrl+H: Command(\"FindInFiles\")", "Ctrl+I: AutoIndentLines", "Ctrl+Ins: Copy", "Ctrl+J: Command(\"Editor.InsertSnippet\")", "Ctrl+K: Command(\"FindNext\")", "Ctrl+L: Command(\"GotoLine\")", "Ctrl+Num*: UnfoldAll"]
+sample = "samples/todo"
+state = "a Rust file open"
+sources = ["gui-inventory.txt"]
+visuals = "keycap overlay for every chord"
+status = "todo"
+features = ["key.alt-cycleexpandword", "key.alt-down-movelinesdown", "key.alt-left-command-navigateback", "key.alt-right-command-navigateforward", "key.alt-up-movelinesup", "key.ctrl-command-editor-zoomin", "key.ctrl-command-problems-previous", "key.ctrl-command-editor-zoomout", "key.ctrl-command-problems-next", "key.ctrl-togglecomment", "key.ctrl-0-command-editor-zoomreset", "key.ctrl-1-command-quickfix", "key.ctrl-a-selectall", "key.ctrl-alt-down-copylinesdown", "key.ctrl-alt-f3-command-search-nextresult", "key.ctrl-alt-h-command-callhierarchy", "key.ctrl-alt-j-joinlines", "key.ctrl-alt-up-copylinesup", "key.ctrl-c-copy", "key.ctrl-d-deletelines", "key.ctrl-e-command-nav-recentfiles", "key.ctrl-f-command-find", "key.ctrl-f12-command-gotoimplementation", "key.ctrl-h-command-findinfiles", "key.ctrl-i-autoindentlines", "key.ctrl-ins-copy", "key.ctrl-j-command-editor-insertsnippet", "key.ctrl-k-command-findnext", "key.ctrl-l-command-gotoline", "key.ctrl-num-unfoldall", "key.ctrl-num-unfold", "key.ctrl-num-fold", "key.ctrl-o-command-gotosymbol", "key.ctrl-shift-toggleblockcomment", "key.ctrl-shift-alt-f3-command-search-previousresult", "key.ctrl-shift-bksp-command-nav-lasteditlocation", "key.ctrl-shift-del-deleteallright", "key.ctrl-shift-down-command-nav-nextmember", "key.ctrl-shift-enter-insertlineabove"]
+story = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+
+[[chapter]]
+id = "83"
+file = "83-tour-12-editor-keys.cast"
+title = "Tour: editor keys"
+batch = 10
+minutes = 7
+goal = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+covers = ["Ctrl+Shift+F: Command(\"FormatDocument\")", "Ctrl+Shift+G: Command(\"FindReferences\")", "Ctrl+Shift+K: Command(\"FindPrevious\")", "Ctrl+Shift+L: Command(\"Help.KeyAssist\")", "Ctrl+Shift+Num/: FoldAll", "Ctrl+Shift+O: Command(\"Refactor.OrganizeImports\")", "Ctrl+Shift+R: Command(\"QuickOpen\")", "Ctrl+Shift+Space: TriggerParameterHints", "Ctrl+Shift+T: Command(\"WorkspaceSymbol\")", "Ctrl+Shift+Up: Command(\"Nav.PreviousMember\")", "Ctrl+Shift+X: UpperCase", "Ctrl+Shift+Y: LowerCase", "Ctrl+Shift+Z: Redo", "Ctrl+Shift+\\: GoToBracket", "Ctrl+Space: TriggerCompletion", "Ctrl+T: Command(\"Nav.TypeHierarchy\")", "Ctrl+V: Paste", "Ctrl+X: Cut", "Ctrl+Y: Redo", "Ctrl+Z: Undo", "Ctrl+[: Outdent", "Ctrl+]: Indent", "F2: Command(\"Nav.QuickDocumentation\")", "F3: Command(\"Nav.GotoDefinition\")", "Ins: ToggleOverwrite", "Shift+Alt+/: CycleExpandWordBack", "Shift+Alt+Down: Command(\"Editor.ShrinkSelection\")", "Shift+Alt+F12: Command(\"Nav.PeekDefinition\")", "Shift+Alt+I: AddCursorsToLineEnds", "Shift+Alt+L: Command(\"Refactor.ExtractVariable\")"]
+sample = "samples/todo"
+state = "a Rust file open"
+sources = ["gui-inventory.txt"]
+visuals = "keycap overlay for every chord"
+status = "todo"
+features = ["key.ctrl-shift-f-command-formatdocument", "key.ctrl-shift-g-command-findreferences", "key.ctrl-shift-k-command-findprevious", "key.ctrl-shift-l-command-help-keyassist", "key.ctrl-shift-num-foldall", "key.ctrl-shift-o-command-refactor-organizeimports", "key.ctrl-shift-r-command-quickopen", "key.ctrl-shift-space-triggerparameterhints", "key.ctrl-shift-t-command-workspacesymbol", "key.ctrl-shift-up-command-nav-previousmember", "key.ctrl-shift-x-uppercase", "key.ctrl-shift-y-lowercase", "key.ctrl-shift-z-redo", "key.ctrl-shift-gotobracket", "key.ctrl-space-triggercompletion", "key.ctrl-t-command-nav-typehierarchy", "key.ctrl-v-paste", "key.ctrl-x-cut", "key.ctrl-y-redo", "key.ctrl-z-undo", "key.ctrl-outdent", "key.ctrl-indent", "key.f2-command-nav-quickdocumentation", "key.f3-command-nav-gotodefinition", "key.ins-toggleoverwrite", "key.shift-alt-cycleexpandwordback", "key.shift-alt-down-command-editor-shrinkselection", "key.shift-alt-f12-command-nav-peekdefinition", "key.shift-alt-i-addcursorstolineends", "key.shift-alt-l-command-refactor-extractvariable", "key.shift-alt-m-command-refactor-extractfunction", "key.shift-alt-r-command-renamesymbol", "key.shift-alt-up-command-editor-expandselection", "key.shift-alt-w-command-nav-selectinprojects", "key.shift-alt-y-command-editor-wordwrap", "key.shift-del-cut", "key.shift-enter-insertlinebelow", "key.shift-f2-command-docs-symbol", "key.shift-ins-paste"]
+story = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+
+[[chapter]]
+id = "84"
+file = "84-tour-13-guide-sections.cast"
+title = "Tour: guide sections"
+batch = 10
+minutes = 5
+goal = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."
+covers = ["code-editor: A CodeEdit in your own program", "code-editor: Restricted Mode", "code-editor: Working in VS Code too", "newer-features: Refactoring", "newer-features: Performance", "whats-new: November 2026: the terminal IDE, icons everywhere, View > Toolbar", "whats-new: Forms and components", "whats-new: Languages and tasks", "whats-new: The same starting points in every language", "whats-new: Remote and containers", "whats-new: Go", "whats-new: First run and help", "whats-new: Looks", "whats-new: Running, debugging, testing", "whats-new: Writing code and forms", "whats-new: The editor, saving and history", "whats-new: Discoverability and navigation"]
+sample = "samples/todo"
+state = "samples/todo"
+sources = ["gui-inventory.txt"]
+visuals = "one slide per section: the idea, the limit, where it is in the IDE"
+status = "todo"
+features = ["guide.code-editor.a-codeedit-in-your-own-program", "guide.code-editor.restricted-mode", "guide.code-editor.working-in-vs-code-too", "guide.newer-features.refactoring", "guide.newer-features.performance", "guide.whats-new.november-2026-the-terminal-ide-icons-everywhere-view-toolbar", "guide.whats-new.forms-and-components", "guide.whats-new.languages-and-tasks", "guide.whats-new.the-same-starting-points-in-every-language", "guide.whats-new.remote-and-containers", "guide.whats-new.go", "guide.whats-new.first-run-and-help", "guide.whats-new.looks", "guide.whats-new.running-debugging-testing", "guide.whats-new.writing-code-and-forms", "guide.whats-new.the-editor-saving-and-history", "guide.whats-new.discoverability-and-navigation"]
+story = "A fast tour: for each item, show it (open the menu entry, dialog or window, say in one sentence what it is for and when you would use it), tag it with `feature:` the moment it is shown, and move on. Items that cannot be run on dn1 are shown as menu entries or on one slide of equivalent items."

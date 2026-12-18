@@ -1,0 +1,32 @@
+[package]
+name = "ccl-gallery"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# CCL's folder: Final Forge sets this path to CCL_PATH when it saves or builds.
+ccl = { path = "../../crates/ccl", default-features = false, features = ["accessibility", "activityindicator", "animation", "app-events", "app-lifecycle", "app-services", "avatar", "badge", "binding", "breadcrumb", "buttongroup", "buttonpanel", "calcedit", "captionpanel", "cardpanel", "categorypanel", "chip", "code-editor-core", "code-editor-diff", "code-editor-markdown", "code-editor-rust", "colorbutton", "comboex", "command-palette", "commands", "controllist", "dateedit", "db", "db-csv", "db-sqlite", "domainupdown", "embeddedform", "empty-state", "ext-dialogs", "file-storage", "filteredit", "fswatch", "gantt", "gauge", "grid-extras", "heatmap", "help-provider", "hotkey", "i18n", "icons", "image-png", "image-webp", "kpi-card", "log-view", "lottie", "markuplabel", "media-player", "native-notifications", "navpane", "notifications", "numberbox", "pagelist", "pairsplitter", "print-document", "print-preview", "process", "prop-meta", "property-grid", "rating", "searchbox", "settings", "skeleton", "sparkline", "splitview", "std-actions", "stepper", "tabbar", "toggleswitch", "undo", "uniform-grid", "validation", "viewbox", "webview", "wizard", "styles-bundled"] }
+
+# Debug builds: your code keeps full debug info; CCL and the other crates
+# carry none, so linking (most of a rebuild) is fast.
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+# Optimized, but quick to rebuild (no link-time optimization): for testing
+# release behavior while you edit.  Ship with the release configuration.
+[profile.release-fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+
+[target."cfg(not(windows))".dependencies]
+ccl = { path = "../../crates/ccl", default-features = false, features = ["gtk"] }
+
+[workspace]

@@ -1,0 +1,157 @@
+# Lesson 04: Control flow: if, loops, ranges and comprehensions
+# =============================================================
+#
+# * `if` / `else` as a statement and as an expression (two spellings);
+# * `while`, `for`, `break`, `continue`;
+# * ranges: `range(a, b)` (stop exclusive) and `a..b` (inclusive);
+# * list comprehensions;
+# * destructuring in `for`.
+#
+# Craw differences from Python worth knowing:
+# * there is NO `elif`: nest an `if` inside the `else:` block;
+# * there is no `pass`: every block needs at least one real statement.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# if / else
+# ---------------------------------------------------------------------------
+def classify(n):
+    if n < 0:
+        return "negative"
+    else:
+        if n == 0:
+            return "zero"
+        else:
+            return "positive"
+
+print("== if ==")
+print(classify(-5), classify(0), classify(7))
+
+# if as an expression, in two spellings:
+age = 20
+status = if age >= 18 then "adult" else "minor"
+status2 = "adult" if age >= 18 else "minor"
+print(status, status2)
+
+# `and` / `or` / `not` short-circuit; `??` gives a default for None.
+nothing = None
+print(nothing ?? "default", 5 ?? "unused")
+
+# ---------------------------------------------------------------------------
+# while, break, continue
+# ---------------------------------------------------------------------------
+print("== while ==")
+number = 0
+odd_sum = 0
+while True:
+    number += 1
+    if number > 10:
+        break                    # leave the loop
+    if number % 2 == 0:
+        continue                 # next iteration
+    odd_sum += number
+print("sum of the odd numbers up to 10:", odd_sum)
+
+# ---------------------------------------------------------------------------
+# for and ranges
+# ---------------------------------------------------------------------------
+print("== for ==")
+for i in range(3):               # 0, 1, 2  (stop is exclusive)
+    print("range", i)
+for i in 1..3:                   # 1, 2, 3  (inclusive on both ends)
+    print("inclusive", i)
+# Write `a..b` with literals (or parenthesised expressions): when the right
+# side is a bare name, as in `1..n`, Craw reads `..` as the field-gather
+# operator of lesson 08. `range(1, n + 1)` always works.
+print(range(2, 5), range(0, 10, 3))      # range(start, stop, step) is a list
+
+for ch in "hi":                  # strings iterate per character
+    print("char", ch)
+for key in {"only": 1}:          # dicts iterate over their keys
+    print("key", key)
+for [i, item] in enumerate(["a", "b"]):  # enumerate gives [index, item] pairs
+    print(i, item)
+for [name, score] in [["ann", 3], ["bob", 5]]:   # destructuring in the loop
+    print(name, score)
+
+
+# ---------------------------------------------------------------------------
+# List comprehensions
+# ---------------------------------------------------------------------------
+# Only LIST comprehensions exist (no dict or set comprehensions).
+print("== comprehensions ==")
+squares = [k * k for k in range(5)]
+evens = [k for k in range(10) if k % 2 == 0]
+print(squares, evens, [c for c in "xy"])
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("classify", classify(3), "positive")
+check("squares", squares, [0, 1, 4, 9, 16])
+check("inclusive range has both ends", [i for i in 1..3], [1, 2, 3])
+check("exclusive range stops early", range(1, 4), [1, 2, 3])
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+
+def fizzbuzz(n):
+    # TODO 1: return "FizzBuzz" if n is divisible by 3 and 5, "Fizz" if by 3,
+    # "Buzz" if by 5, otherwise str(n). Remember: no elif! Test the "both"
+    # case first, then nest the others inside else: blocks.
+    return None
+
+def sum_to(n):
+    # TODO 2: return 1 + 2 + ... + n with a loop. sum_to(4) is 10. Hint:
+    # range(1, n + 1). (Do not write 1..n: when the right side of `..` is a
+    # name, Craw reads it as the "gather a field" operator of lesson 08.
+    # `1..3` with literals on both sides is fine.)
+    return None
+
+def count_vowels(text):
+    # TODO 3: return how many of the characters of `text` are in "aeiou".
+    # Hint: a comprehension with an `if`, then len(), or a for loop.
+    return None
+
+def collatz_steps(n):
+    # TODO 4: how many steps does it take to reach 1 if you repeat: halve n
+    # when it is even (use //), otherwise replace n by 3 * n + 1?
+    # collatz_steps(6) is 8 (6 3 10 5 16 8 4 2 1). Use a while loop.
+    return None
+
+def test_exercises():
+    check("exercise: fizzbuzz 15", fizzbuzz(15), "FizzBuzz")
+    check("exercise: fizzbuzz 9", fizzbuzz(9), "Fizz")
+    check("exercise: fizzbuzz 10", fizzbuzz(10), "Buzz")
+    check("exercise: fizzbuzz 7", fizzbuzz(7), "7")
+    check("exercise: sum_to", sum_to(4), 10)
+    check("exercise: count_vowels", count_vowels("craw is fun"), 3)
+    check("exercise: collatz", collatz_steps(6), 8)
+
+print()
+test_exercises()
+finish("lesson04")

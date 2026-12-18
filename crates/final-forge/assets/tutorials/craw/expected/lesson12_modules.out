@@ -1,0 +1,17 @@
+== a one-file module ==
+MODULES! AGAIN!
+--------
+Craw
+--------
+== a package ==
+1
+Rect(2, 3) 6 16
+11 Rect(2, 3)
+a rectangle 2 by 3
+[OK] module function
+[OK] package function
+[OK] renamed import
+
+[OK] exercise: title_case
+[OK] exercise: smallest
+lesson12: 5 passed, 0 failed, 0 skipped

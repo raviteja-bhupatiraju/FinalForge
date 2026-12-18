@@ -1,0 +1,180 @@
+# Craw chapter 63: the 21-lesson tour, lessons 7 to 12.  Slide-only; every output comes from the real craw.
+title: The 21-lesson tour, part 2 of 4
+goal: Use the middle lessons of the tour: patterns, records, classes, components, templates and modules.
+mode: slides
+covers: tour, lesson, pattern, match, case, guard, data class, record, gather, mask, class, inheritance, property, component, event, handler, template, macro, module, package, import, exercise, check
+
+say: After this chapter you will be able to use lessons 7 to 12 of the tour, from pattern matching to modules.
+slide: code
+  title: Lesson 7: pattern matching
+  lang: craw
+  run: yes
+  stages: 1-3, 4-8, 9, output
+  > def shape(v):
+  >     match v:
+  >         case []:
+  >             return "empty list"
+  >         case [x]:
+  >             return "one: " + str(x)
+  >         case [first, *rest]:
+  >             return "first " + str(first)
+  > print(shape([]), shape([7]), shape([1, 2, 3, 4]))
+say: Branching on the shape of a value with chains of conditions is long and easy to get wrong. Lesson 7 teaches match and case instead.
+feature: lesson.07
+next:
+say: Each case is a pattern. A list pattern matches by length, and it can bind the first item and collect the rest with a star.
+next:
+say: The first case that matches runs. Here the three calls print three different descriptions.
+next:
+say: The lesson then adds guards, patterns for data classes, and string patterns, and its exercises use them for a sign function and a command parser.
+slide: code
+  title: A string pattern
+  lang: craw
+  run: yes
+  > def route(path):
+  >     match path:
+  >         case "/api/" + endpoint:
+  >             return "api call to " + endpoint
+  >         case _:
+  >             return "unknown"
+  > print(route("/api/users"), "|", route("x"))
+say: A string pattern with a plus matches a prefix and binds the rest of the text to a name. The underscore case catches everything else.
+slide: code
+  title: Lesson 8: data classes
+  lang: craw
+  run: yes
+  stages: 1-4, 5-6, 7-8, output
+  > data Person(name, age)
+  > a = Person("ann", 31)
+  > b = Person("bob", 12)
+  > people = [a, b, Person("cy", 40)]
+  > print(people[0], Person("ann", 31) == people[0])
+  > print(people..name, people..age)
+  > adults = people[.age > 18]
+  > print(adults..name)
+say: Records are the usual way to group values, and lesson 8 introduces the data class. One line declares its name and its fields.
+feature: lesson.08
+next:
+say: Data classes compare by value, so two persons with equal fields are equal.
+next:
+say: A double dot gathers one field from every record in a list, and a field mask keeps only the records that pass a test.
+next:
+say: The exercises compute a total cost, filter names by price, and make a birthday copy that leaves the original record unchanged.
+slide: code
+  title: Lesson 9: classes
+  lang: craw
+  run: yes
+  stages: 1-7, 8-13, output
+  > class Animal:
+  >     name = ""
+  >     sound = "..."
+  >     def init(self, name):
+  >         self.name = name
+  >     def speak(self):
+  >         return self.name + " says " + self.sound
+  > class Dog extends Animal:
+  >     sound = "woof"
+  >     def speak(self):
+  >         return super.speak() + "!"
+  > print(Animal("generic").speak())
+  > print(Dog("Rex").speak())
+say: When records need behavior, lesson 9 uses a class. The class Animal has fields and a speak method, and the init method runs when you create one.
+feature: lesson.09
+next:
+say: A class extends another class to inherit its fields and methods. Dog overrides speak, and calls the base class method to reuse the version of Animal.
+next:
+say: The output shows both calls. The lesson also covers a shortcut form of a class that takes its fields from the constructor arguments.
+slide: code
+  title: A computed property
+  lang: craw
+  run: yes
+  > class Rectangle:
+  >     w = 1
+  >     h = 1
+  >     def init(self, w, h):
+  >         self.w = w
+  >         self.h = h
+  >     property area:
+  >         get:
+  >             return self.w * self.h
+  > print(Rectangle(3, 4).area)
+say: A property with only a get block is computed and read-only. A set block can validate the value, and lesson 9 ends with exercises on a counter and a bank account.
+slide: code
+  title: Lesson 10: components and events
+  lang: craw
+  run: yes
+  stages: 1-5, 6-9, 10-11, output
+  > component Button:
+  >     published property caption = ""
+  >     event Click(sender)
+  >     def press(self):
+  >         self.Click(self)
+  > log = []
+  > ok = Button()
+  > ok.caption = "OK"
+  > ok.Click += (s) => log.append(s.caption)
+  > ok.press()
+  > print(log, properties(ok), events(ok))
+say: Interface code is built from objects that publish properties and raise events. Lesson 10 shows the component, the building block of forms.
+feature: lesson.10
+next:
+say: Plus equals subscribes a handler to the Click event, and the handler can be a function or a lambda. Minus equals removes it again.
+next:
+say: Reflection lists the published properties and the events of any component, which is how the designer reads them.
+next:
+say: The output shows the log that the handler wrote, then the property and the event of the component.
+slide: code
+  title: Lesson 11: templates and macros
+  lang: craw
+  run: yes
+  stages: 1-5, 6-7, 8-13, output
+  > template repeat(count, body):
+  >     i = 0
+  >     while i < count:
+  >         body
+  >         i = i + 1
+  > repeat 3:
+  >     print("hello")
+  > macro expect(cond, msg):
+  >     if not cond:
+  >         print("expectation FAILED:", msg)
+  >     if cond:
+  >         print("expectation ok:", msg)
+  > @expect(1 + 1 == 2, "arithmetic")
+say: A function cannot take a block of code, but a template can. Lesson 11 defines repeat, whose body parameter is pasted wherever it is named.
+feature: lesson.11
+next:
+say: Writing repeat 3 followed by a block uses the template as a new statement of your own. The block runs three times.
+next:
+say: A macro takes expressions and writes code around them. The at sign calls the expect macro.
+next:
+say: The lesson warns that a block runs in its own scope. An assignment inside the block creates a new variable instead of updating an outer one.
+slide: code
+  title: Lesson 12: modules
+  lang: craw
+  run: yes
+  via: shell
+  stages: 1-4, 5-10, output
+  > cat > textutil.craw <<'X'
+  > def shout(text):
+  >     return text.upper() + "!"
+  > X
+  > cat > main.craw <<'X'
+  > import textutil
+  > from textutil import shout
+  > print(textutil.shout("modules"), shout("again"))
+  > X
+  > craw repl main.craw
+say: Real programs are split across files. In lesson 12, any Craw file in the program folder is a module, named without its extension.
+feature: lesson.12
+next:
+say: Import loads the module and keeps its name. The from form takes single names out of it, so both calls reach the same function.
+next:
+say: The lesson also builds a package, a folder with an init file, and its exercises write a title case function and a smallest function.
+slide: bullets
+  title: What to keep
+  - match and case take values apart by shape
+  - Data classes hold records; classes add methods
+  - Components publish properties and raise events
+  - Templates and macros write code; modules split files
+say: In summary, lessons 7 to 12 teach you to take values apart with patterns, model data with records and classes, and organize code with templates and modules.

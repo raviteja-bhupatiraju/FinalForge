@@ -1,0 +1,12 @@
+[package]
+name = "twoforms"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ccl = { path = "../../crates/ccl", default-features = false }
+
+[target."cfg(not(windows))".dependencies]
+ccl = { path = "../../crates/ccl", default-features = false, features = ["gtk"] }
+
+[workspace]

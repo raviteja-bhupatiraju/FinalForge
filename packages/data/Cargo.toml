@@ -1,0 +1,42 @@
+[package]
+name = "ccl-data"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+authors = ["Ravi Teja Bhupatiraju"]
+license = "MIT"
+description = "The storage engines of CCL's data components (SQLite, Parquet, CSV, PostgreSQL, MySQL, ODBC), as the library Final Forge loads."
+publish = false
+
+# Final Forge loads this library; programs do not use it (they take the
+# engines they need from CCL's `db-*` features).
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ccl = { path = "../../crates/ccl", default-features = false, features = ["db-all", "db-postgres", "db-mysql", "db-postgres-tls", "db-mysql-tls", "db-decimal", "db-datetime", "db-async"] }
+
+# ODBC through Windows' own driver manager.  Linux links unixODBC's
+# libodbc: add `db-odbc` above where it is installed.
+[target.'cfg(windows)'.dependencies]
+ccl = { path = "../../crates/ccl", default-features = false, features = ["db-odbc"] }
+
+# Linux builds the TLS backend (OpenSSL) from source so the package needs no
+# system libssl-dev; Windows uses SChannel and needs nothing.
+[target.'cfg(not(windows))'.dependencies]
+native-tls = { version = "0.2", features = ["vendored"] }
+
+[profile.release]
+strip = true
+
+[workspace]
+
+# Fast test-install profile (see the root Cargo.toml and scripts/build-windows-on-dn1.sh --fast).
+[profile.release-fast]
+inherits = "release"
+opt-level = 1
+lto = false
+codegen-units = 32
+incremental = true
+debug = 0
+strip = true

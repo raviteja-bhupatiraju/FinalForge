@@ -1,0 +1,3 @@
+title = "To-do List (Model, View, Update)"
+pitch = "A list on a form with the same loop as the counter: records and variants for the model, List functions for update, a filter, and a view that rebuilds a ListBox; the model is tested without a window."
+open = "bin/unit1.ml"

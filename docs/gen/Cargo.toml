@@ -1,0 +1,30 @@
+# The help generator: turns docs/src (Markdown guides) and CCL's own
+# reflection (every registered class, its properties, events and
+# defaults) into the offline HTML help in docs/out/html.
+#
+#   cargo run --manifest-path docs/gen/Cargo.toml -- build
+#
+# Its own workspace (not the root's), like examples/size-baseline.
+[package]
+name = "ccl-docs-gen"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+# Every component the IDE's palette offers; `code-editor-nim` so code
+# blocks are highlighted in every language the editor knows (highlight.rs).
+ccl = { path = "../../crates/ccl", default-features = false, features = ["ext-all", "material", "code-editor", "code-editor-nim", "db", "db-classes"] }
+# The Charts package: its classes are in the component reference too (a default package of the IDE).
+ccl-charts = { path = "../../packages/charts" }
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+
+[workspace]
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+opt-level = 1

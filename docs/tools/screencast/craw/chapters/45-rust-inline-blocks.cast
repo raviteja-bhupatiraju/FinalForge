@@ -1,0 +1,138 @@
+# Craw chapter 45 (batch 6): inline Rust blocks (rust:), as an expression and as a statement, the convertible types and the i32 literal error.
+# Features: rust.block-expression, rust.block-statement, rust.convertible-types, rust.untyped-literal-error.
+# Snippets run compiled (craw run); the Rust slide is the real craw transpile.
+title: Rust inside Craw: blocks
+goal: Write a block of Rust inside a Craw file, use its result as a value, and know which types can cross.
+mode: slides
+covers: Rust, block, rust:, expression, statement, value, convertible types, literal, i64, f64, bool, usize, String, Vec, HashMap, thread
+
+say: After this chapter you will be able to write a block of Rust inside Craw, use its result as a value, and know which types can cross.
+slide: diagram
+  title: A way through the wall
+  flow: Craw program -[rust: block]-> Rust code -[final value]-> Craw variable
+say: A high-level language always has a wall. Somewhere there is a function in the Rust standard library, or a crate, that the language does not offer.
+next:
+say: Craw allows you to step over the wall. A block that starts with the word rust and a colon holds plain Rust code, in the middle of your Craw file.
+next:
+say: When the block ends, its value comes back as an ordinary Craw value.
+slide: code
+  title: A rust: block that gives a value
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1-3, 4, output
+  > cores = rust:
+  >     let t = std::thread::available_parallelism().unwrap().get();
+  >     t as i64
+  > print(cores > 0)
+say: This block asks the Rust standard library how many threads the machine can run. Craw has no builtin for that.
+next:
+say: The indented lines are Rust. The last line has no semicolon, so it is the value of the block, and the variable cores receives it.
+next:
+say: The program is compiled and run, and the comparison prints true. The block needs the compiler, so it runs with the command run and not in a plain file check.
+feature: rust.block-expression
+slide: rust
+  title: The block is copied into the generated Rust
+  > n = rust:
+  >     let t: i64 = 42;
+  >     t
+  > print(n)
+say: Here is what happens to a block. On the left is a Craw program with a small block.
+next:
+say: On the right is the generated Rust. Your Rust lines sit unchanged inside the program, and the final value becomes a Craw value.
+slide: code
+  title: A rust: block as a statement
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1-3, output
+  > rust:
+  >     let greeting = "hi";
+  >     println!("{greeting}");
+say: A block does not have to give a value. Used alone on its own line, it is a statement and does its work.
+next:
+say: Every line of a statement block ends in a semicolon. This block prints a line with the Rust macro println.
+feature: rust.block-statement
+slide: code
+  title: A statement block must end in a semicolon
+  lang: craw
+  run: yes
+  via: compiled
+  expect: error "mismatched types"
+  > rust:
+  >     let greeting = "hi";
+  >     greeting.len()
+say: The last line of a statement block must end in a semicolon as well. Here it does not, so the block has a value that nothing receives.
+slide: table
+  title: Which types come back
+  reveal: rows
+  cols: Rust type | Craw value | Example
+  row: i64 | integer | 42i64
+  row: f64 | float | 2.5f64
+  row: bool | boolean | true
+  row: String | string | String::from("text")
+  row: usize | integer | 3usize
+  row: Vec<_> | list | vec![1i64, 2, 3]
+  row: HashMap<String, _> | dict | one entry per key
+say: The value of a block must be a type that the Craw runtime can convert. An i64 becomes an integer.
+next:
+say: An f64 becomes a Craw float, with the same value.
+next:
+say: A bool becomes a Craw boolean, true or false.
+next:
+say: A String becomes a Craw string, with its text copied.
+next:
+say: A usize becomes a Craw integer, like an i64.
+next:
+say: A Vec becomes a Craw list of converted values.
+next:
+say: A HashMap with string keys becomes a dict. The values inside a Vec or a HashMap follow the same rule.
+slide: code
+  title: Three of the types in one program
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1-3, 4-5, 6-8, output
+  > n = rust:
+  >     let t: i64 = 42;
+  >     t
+  > s = rust:
+  >     String::from("text")
+  > v = rust:
+  >     vec![1i64, 2, 3]
+  > print(n, s, v)
+say: This program receives an integer, a string and a list from three blocks. The first block writes the type of its variable.
+next:
+say: The second block builds a Rust String from a literal.
+next:
+say: The third block builds a vector of integers, and every element is marked as an i64.
+next:
+say: Craw prints the three values as a number, a string and a list.
+feature: rust.convertible-types
+slide: code
+  title: The limit: an untyped literal is an i32
+  lang: sh
+  run: yes
+  via: shell
+  expect: error "From<i32>"
+  stages: 1-6, 7, output
+  > cat > main.craw <<'EOF'
+  > n = rust:
+  >     let t = 42;
+  >     t
+  > print(n)
+  > EOF
+  > craw run main.craw 2>&1 | fold -s -w 56
+say: The limit is the type of a number literal. Rust infers a plain forty two as a thirty two bit integer, and that type is not on the list.
+next:
+say: Craw compiles the program, and the Rust compiler refuses it.
+next:
+say: The message, folded to fit the slide, says that the Craw value cannot be made from an i32. The fix is a type on the literal. Write the let with i64, or the literal with the suffix i64, and the block works.
+feature: rust.untyped-literal-error
+slide: bullets
+  title: What to keep
+  - rust: opens a block of plain Rust inside a Craw file
+  - A final expression gives the value; statements end in a semicolon
+  - Only i64, f64, bool, String, usize, Vec and HashMap convert
+  - Give number literals a type: 42i64
+say: In summary, a rust block gives Craw access to any Rust code, and its value must be one of seven types.

@@ -1,0 +1,35 @@
+# The Craw Skia / Material Gallery: the full control set in a form designed in main.crawform (a Material app bar and
+# navigation bar over a scrolling stage with the Material, Modern, Classic, Data and Dialogs controls).
+# The functions below are its handlers: `on Click = filled_button_click` in the form finds filled_button_click here.
+#
+#   F9 with the Run target "This Computer (Skia window)"  -> a Skia window on this computer
+#   F9 with an Android device or emulator as the target    -> an APK built with `craw build --target android`
+import ui
+
+PAGES = ["Material", "Modern", "Classic", "Data", "Dialogs"]
+clicks = [0]
+MIN_WIDTH = 320    # narrower, the controls no longer fit between their 16 dp margins
+MIN_HEIGHT = 400   # shorter, the bars leave the stage nothing to show
+
+def filled_button_click(sender):
+    # The Filled button counts its clicks in the app bar's title.
+    clicks[0] = clicks[0] + 1
+    sender.form().find("AppBar").caption = "Filled clicked " + str(clicks[0]) + "x"
+
+def dark_switch_change(sender):
+    # The Material look, dark or light.
+    ui.set_dark(sender.on)
+
+def nav_select(sender, index):
+    # The navigation bar shows the name of the page it selects.
+    sender.form().find("AppBar").caption = PAGES[index]
+
+def keep_min_size(sender):
+    # A form has no size constraints in Craw: the window is put back to the smallest size the layout works at.
+    if sender.width < MIN_WIDTH:
+        sender.width = MIN_WIDTH
+    if sender.height < MIN_HEIGHT:
+        sender.height = MIN_HEIGHT
+
+form = ui.load_form("main.crawform")
+ui.run(form)

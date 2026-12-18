@@ -1,0 +1,3 @@
+key = "harbor_cli"
+title = "Command-Line Tool (optparse)"
+pitch = "A real command-line program: subcommands, options with defaults, flags, validation and generated --help, described as an Applicative value. The parser is pure, so the tests run it on argument lists."

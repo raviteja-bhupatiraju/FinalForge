@@ -1,0 +1,84 @@
+# Chapter 50: data binding: a data module from Harbor Foods, a table dragged onto a form, live data and the Bindings Manager.
+title: Data binding and the Bindings Manager
+goal: Bindings connect form controls to table columns, with live data in the designer.
+project: samples/todo
+covers: command palette, data module, data source, dataset, binding, Bindings Manager, DBGrid, live data, Active, Database Explorer, Harbor Foods, customers, form, workbench, SourcePath
+setup: exec Add Sample Database
+theme: light
+
+say: After this chapter you will be able to bind a form to a table. You will see live data in the designer and review every binding.
+cmd: exec Database Explorer
+wait-idle: 1.2 20
+click: 82 114
+key: Right
+wait-idle: 1.2 8
+sync:
+say: Wiring a control to a column by hand means a connection, a dataset, a data source and code that copies values both ways. A binding states the link once. The control follows the current record, and an edit goes back to the table.
+slide: diagram for 12
+  title: From a column to a control
+  flow: Table column -> Dataset field -> Data source -> Binding -> Control
+sync:
+say: Right-click Harbor Foods and choose Create Data Module. It makes a connection, a dataset and a data source for every table, with lookups for the foreign keys and links between orders and their lines.
+lower: "Database: Create a Data Module from the Selected Connection" for 5
+click: 82 114
+cmd: exec Database: Create a Data Module from the Selected Connection
+wait-idle: 3 20
+feature: guide.sql-database.bindings
+sync:
+say: Add All Tables to the Data Module adds the tables the module does not have yet. In a module made from the connection, every table is already there.
+lower: "Database: Add All Tables to the Data Module" for 4
+cmd: exec Database: Add All Tables to the Data Module
+wait-idle: 2.5 15
+feature: cmd.database.add-all-tables-to-the-data-module
+key: ctrl+s
+wait-idle: 1.5 8
+sync:
+say: Open the form of the application. Drag the customers table from the Database Explorer onto it, and a grid appears, bound to the table through a data source.
+dblclick: text "main_form.rfm" in 1385 100 215 160
+wait-idle: 2 10
+click: 397 69
+wait-idle: 1.5 8
+click: 110 191
+drag: 110 191 -> 600 300
+wait-idle: 2.5 10
+sync:
+say: The Object Inspector shows the grid. Its DataSource property names the data source that was made for the table, and the columns come from the dataset.
+zoom: 0 285 340 200 for 4
+pause: 1
+zoom: out
+sync:
+say: The designer can also show live rows from datasets whose Active property is true. It never writes them back or saves them. Here the dataset stays closed, so the grid shows only its columns.
+highlight: 600 295 215 170 3
+pause: 3
+key: ctrl+s
+wait-idle: 1.5 8
+sync:
+say: The gallery sample has a form with bindings of its own. Choose View, then Form Designer, then Bindings Manager. It lists every binding of the form, grouped by source, with its mode, its format and its status.
+shell: cp -r ~/code/FinalForge-sc/samples/gallery /tmp/Projects/gallery
+cmd: root /tmp/Projects/gallery
+wait-idle: 4 25
+wait-idle: 4 30
+cmd: edit src/gallery_form.rfm 1
+wait-idle: 3 30
+lower: "View > Form Designer > Bindings Manager..." for 5
+menu: View > Form Designer > Bindings Manager... => "Bindings"
+wait-idle: 2 10
+pause: 3
+sync:
+say: A binding has a source and a path, a target control and a property, and a direction. The converter and the format string shape what is shown. You add and edit them here without writing code.
+zoom: 330 360 900 140 for 5
+zoom: out
+sync:
+say: Bindings are a feature of the CCL forms that Final Forge designs. A form that is not a CCL form does not use them.
+key: Escape
+sync:
+say: The guide lists modeling, query plans and test data generation as the newer database features. Each has its own command in the command palette, under Database.
+slide: bullets for 10
+  title: The database workbench
+  - Explorer, tables, schema and data diagrams
+  - Data viewer, SQL editor and visual Query Builder
+  - Compare, transfer, import, test data and bindings
+feature: guide.sql-database.newer-database-features readme.database-workbench
+sync:
+say: In summary, a data module and bindings connect a form to a database, and the Bindings Manager shows every link in one place.
+sync:

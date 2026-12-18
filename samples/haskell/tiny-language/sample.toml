@@ -1,0 +1,3 @@
+key = "tiny_language"
+title = "Tiny Language, Two Parsers"
+pitch = "One small language (variables, arithmetic, print) parsed twice: a hand-built parser from a dozen lines of combinators, and the same grammar with megaparsec. Plus an interpreter."

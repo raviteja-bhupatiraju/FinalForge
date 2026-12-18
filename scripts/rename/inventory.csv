@@ -1,0 +1,24 @@
+file,variant,count,class
+.dn1-build,RustStudio,1,user-visible or data path
+README.md,RustStudio,1,user-visible or data path
+docs/craw-showcase-handoff.md,RustStudio,1,docs/help
+docs/layout-managers-design.md,RustStudio,1,docs/help
+docs/split-baseline.md,RustStudio,4,docs/help
+docs/src/guides/building-running.markdown,RustStudio,2,docs/help
+docs/tools/dn1-shots/apps-look.sh,RustStudio,1,docs/help
+docs/tools/dn1-shots/craw-login.py,RustStudio,1,docs/help
+docs/tools/dn1-shots/data2-env.sh,RustStudio,1,docs/help
+docs/tools/dn1-shots/data2-live.sh,RustStudio,1,docs/help
+docs/tools/dn1-shots/ide-basic.sh,RustStudio,1,docs/help
+docs/tools/dn1-shots/lib.sh,RustStudio,2,docs/help
+docs/tools/dn1-shots/tools.sh,RustStudio,2,docs/help
+ide/core/src/remote/wsl.rs,RustStudio,2,user-visible or data path
+ide/shell/src/perf/bench.rs,RustStudio,1,user-visible or data path
+ide/tests/fixtures/dbservers.sh,RustStudio,1,tests
+ide/tests/suite/templates_pro.rs,RustStudio,1,tests
+tools/build-android-on-dn1.sh,RustStudio,3,installer/scripts
+tools/build-windows-on-dn1.sh,RustStudio,5,installer/scripts
+tools/perf/run.sh,RustStudio,2,installer/scripts
+tools/split/rules_test.sh,studio-crate,2,installer/scripts
+tools/split/split_lang.py,RustStudio,1,installer/scripts
+tools/split/split_lang.py,studio-crate,1,installer/scripts

@@ -1,0 +1,116 @@
+# Craw chapter 1 (expert voice, pilot): the pitch to a Rust and Python programmer, then one program run three ways.
+# Primitives shown: slide (diagram, code with output, compare), lower, callout, zoom, keys (automatic).
+title: Why Craw
+goal: What Craw buys, what it costs, and where it sits next to Python and Rust.
+style: expert
+project: craw/samples/scores
+covers: Craw, Rust, Python, pipeline, interpreter, native program, Release, form, handler, library, label, experimental
+setup: edit main.craw 1
+
+say: A Rust program costs a lot to write. There's a type on every binding, lifetimes the moment a function returns a reference, and a compile before you see any output. Craw is an experiment in not paying that for programs that don't need it.
+sync:
+say: It's a language that transpiles to Rust. The syntax is close to Python, type annotations are optional, and the generated code goes through rustc like any other crate. It is experimental, and I'll show what that costs before we finish.
+slide: diagram for 8
+  title: What Craw does
+  flow: Craw source -> Rust -> native program
+  flow: Craw source -> interpreter -> result
+feature: intro.rust-door
+sync:
+say: When you do want Rust, you write it inline in the Craw file. Inline Rust gets its own chapters later.
+sync:
+say: Here's the whole idea. Keep the passing scores, add five to each. The underscore is an implicit lambda, and in Python this would be a comprehension.
+slide: code for 9
+  title: A pipeline in Craw
+  lang: craw
+  run: yes
+  highlight: 2
+  > scores = [72, 95, 58, 88, 41, 67]
+  > passed = scores |> filter((_ >= 60)) |> map((_ + 5))
+  > print("passed:", passed)
+  > print("total:", sum(passed))
+sync:
+say: In Rust it's an iterator chain. Iter, filter with a closure, map with another, and a collect that needs the collection type spelled out. Filter sees a reference to a reference, hence the double ampersand. Ten lines against four, and the same output.
+slide: code for 18
+  title: The same job in Rust
+  lang: craw
+  label2: RUST (rustc, run for real)
+  run: yes
+  run2: rust
+  > scores = [72, 95, 58, 88, 41, 67]
+  > passed = scores |> filter((_ >= 60)) |> map((_ + 5))
+  > print("passed:", passed)
+  > print("total:", sum(passed))
+  >> fn main() {
+  >>     let scores = [72, 95, 58, 88, 41, 67];
+  >>     let passed = scores
+  >>         .iter()
+  >>         .filter(|&&s| s >= 60)
+  >>         .map(|&s| s + 5)
+  >>         .collect::<Vec<_>>();
+  >>     println!("passed: {:?}", passed);
+  >>     println!("total: {}", passed.iter().sum::<i32>());
+  >> }
+sync:
+say: F9 runs it in the interpreter. There's no compile step, so the answer is there straight away.
+lower: "Interpreter" "Debug configuration: craw repl" for 5
+click: 800 300
+key: F9
+wait-text: "exited with code" 60
+feature: intro.interpreter-run pipe.forward lam.implicit
+highlight: 345 700 1030 120 3
+sync:
+say: Switch Debug to Release and the same file goes through the transpiler and then rustc. You get a native executable and the same output. The first release build is slow, because it also builds the Craw runtime once and caches it.
+click: 1538 881
+callout: "Debug or Release" @ 1538 881 for 3
+pause: 2
+key: Down
+pause: 0.5
+key: Return
+pause: 1
+key: F9
+pause: 3
+wait-idle: 2 120
+feature: intro.native-release
+lower: "Release build" "native program through rustc" for 5
+sync:
+say: About a megabyte for this program. The documentation puts Craw binaries between Rust and Go in size, and I'd measure that on your own code before believing it.
+click: ui "New terminal"
+pause: 4
+type: ls -lhgG .craw
+key: Return
+pause: 2
+feature: intro.binary-size
+zoom: 345 760 700 90 for 3.5
+sync:
+say: Forms are the other half of the idea. The designer saves a form as a text file, and the program only holds the handlers.
+click: text "Design" in 345 60 500 60
+wait-idle: 1.5 20
+sync:
+say: This version has a button and a label. The form names its handler, and the handler runs the same pipeline.
+shell: cp $HERE/craw/samples/scores-form/main.craw $PROJ/main.craw
+click: text "main.craw" in 345 60 500 60 #2
+wait-idle: 1.5 20
+click: 800 400
+sync:
+say: Run it and click Total.
+click: 800 400
+key: F9
+fast: 8
+wait-window: "=Scores" 120
+wait-idle: 1.5 20
+fast: off
+click: win "=Scores" 70 68
+pause: 1.5
+feature: ui.event-click ui.handler-lookup ui.load-crawform
+zoom: win "=Scores" for 3
+pause: 3.4
+sync:
+say: The costs are real. Without annotations, Craw compiles to Rust that carries a tagged value for everything. That's slower than typed Craw, and a good deal slower than Rust you'd write yourself. The libraries are Rust's crates, not Craw's.
+key: alt+F4
+slide: compare for 9
+  title: Choosing Craw
+  left: Craw | Python-shaped, no required annotations | Interpreter for quick runs | Native program through rustc | Experimental
+  right: Hand-written Rust | Types and ownership on every value | Compiled every time | Fastest code | The libraries Craw borrows
+sync:
+say: I'd reach for Craw where I'd have used Python, for scripts, tools and small forms, with Rust one inline block away. I'd stay with Rust for anything that lives for years or has a hot loop.
+sync:

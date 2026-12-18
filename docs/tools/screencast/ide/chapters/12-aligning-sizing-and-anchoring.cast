@@ -1,0 +1,212 @@
+# Chapter 12: Align and Size commands for the design, Align and Anchors for resizing; the Preview Form window shows the anchors at work.
+title: Aligning, sizing and anchoring
+goal: Line components up with the Align and Size commands, then make the layout follow the window with Align and Anchors.
+project: ide/batch2/layout
+covers: Edit menu, Align, Size, Space Equally, Grow to Largest, Shrink to Smallest, anchored, anchors, button, reference, Tab Order, Anchors, Align property, pins, Preview Form, FlowPanel, GridPanel, StackPanel, Panel, Object Inspector
+theme: light
+
+say: After this chapter you will be able to line components up with the Edit menu, and to make a layout follow the window when the user resizes it.
+sync:
+say: A layout that looks right at one window size can fall apart at another. Two tools prevent that, one for the design and one for the running window.
+slide: compare for 10
+  title: Two tools for a layout
+  left: At design time | The Edit menu: Align and Size | Line up, space out, match sizes
+  right: At run time | The Align and Anchors properties | Dock, stretch, follow a corner
+sync:
+say: Select several components, and the first one you select becomes the reference. The others are moved or sized to match it.
+click: 441 179
+keys: "Shift+click" for 3
+move: 601 231
+shell: xdotool keydown shift click 1 keyup shift
+move: 489 303
+shell: xdotool keydown shift click 1 keyup shift
+move: 717 335
+shell: xdotool keydown shift click 1 keyup shift
+pause: 1
+sync:
+say: Align Lefts moves every selected component to the left edge of the reference. Align Rights, Tops and Bottoms do the same for the other edges.
+lower: "Edit > Align > Align Lefts" for 3
+menu: Edit > Align > Align Lefts
+pause: 1.2
+feature: guide.form-designer.aligning-several-components cmd.edit.align-align-lefts
+snap: a1
+cmd: undo
+lower: "Align Rights" for 2.5
+cmd: exec Edit: Align: Align Rights
+pause: 1.2
+feature: cmd.edit.align-align-rights
+cmd: undo
+lower: "Align Tops" for 2.5
+cmd: exec Edit: Align: Align Tops
+pause: 1.2
+feature: cmd.edit.align-align-tops
+cmd: undo
+lower: "Align Bottoms" for 2.5
+cmd: exec Edit: Align: Align Bottoms
+pause: 1.2
+feature: cmd.edit.align-align-bottoms
+cmd: undo
+sync:
+say: Align Horizontal Centers and Align Vertical Centers line up the centers instead of the edges.
+lower: "Align Horizontal Centers" for 2.5
+cmd: exec Edit: Align: Align Horizontal Centers
+pause: 1.2
+feature: cmd.edit.align-align-horizontal-centers
+cmd: undo
+lower: "Align Vertical Centers" for 2.5
+cmd: exec Edit: Align: Align Vertical Centers
+pause: 1.2
+feature: cmd.edit.align-align-vertical-centers
+cmd: undo
+sync:
+say: Space Equally Horizontally and Space Equally Vertically spread the selection evenly between its outermost components.
+lower: "Space Equally Horizontally" for 2.5
+cmd: exec Edit: Align: Space Equally Horizontally
+pause: 1.2
+feature: cmd.edit.align-space-equally-horizontally
+cmd: undo
+lower: "Space Equally Vertically" for 2.5
+cmd: exec Edit: Align: Space Equally Vertically
+pause: 1.2
+feature: cmd.edit.align-space-equally-vertically
+cmd: undo
+sync:
+say: Center Horizontally in Window and Center Vertically in Window put the selection in the middle of the form instead of aligning it to a reference.
+lower: "Center Horizontally in Window" for 2.5
+cmd: exec Edit: Align: Center Horizontally in Window
+pause: 1.2
+feature: cmd.edit.align-center-horizontally-in-window
+cmd: undo
+lower: "Center Vertically in Window" for 2.5
+cmd: exec Edit: Align: Center Vertically in Window
+pause: 1.2
+feature: cmd.edit.align-center-vertically-in-window
+cmd: undo
+sync:
+say: The Size commands match sizes. Same Width and Same Height give every selected component the size of the reference.
+lower: "Same Width" for 2.5
+cmd: exec Edit: Size: Same Width
+pause: 1.2
+feature: cmd.edit.size-same-width
+cmd: undo
+lower: "Same Height" for 2.5
+cmd: exec Edit: Size: Same Height
+pause: 1.2
+feature: cmd.edit.size-same-height
+cmd: undo
+sync:
+say: Grow to Largest and Shrink to Smallest use the extremes of the selection, once for the width and once for the height.
+lower: "Grow Width to Largest" for 2.5
+cmd: exec Edit: Size: Grow Width to Largest
+pause: 1.1
+feature: cmd.edit.size-grow-width-to-largest
+cmd: undo
+lower: "Grow Height to Largest" for 2.5
+cmd: exec Edit: Size: Grow Height to Largest
+pause: 1.1
+feature: cmd.edit.size-grow-height-to-largest
+cmd: undo
+lower: "Shrink Width to Smallest" for 2.5
+cmd: exec Edit: Size: Shrink Width to Smallest
+pause: 1.1
+feature: cmd.edit.size-shrink-width-to-smallest
+cmd: undo
+lower: "Shrink Height to Smallest" for 2.5
+cmd: exec Edit: Size: Shrink Height to Smallest
+pause: 1.1
+feature: cmd.edit.size-shrink-height-to-smallest
+cmd: undo
+sync:
+say: Size opens one dialog for the width and the height, where you can also type an exact value.
+menu: Edit > Size > Size... => "Size"
+click: text "Width:" in 600 420 200 60
+click: 722 451
+key: ctrl+a
+type: 112
+click: text "OK" in 800 500 250 60
+pause: 1.2
+feature: cmd.edit.size-size
+snap: a2
+cmd: undo
+sync:
+say: Scale multiplies the size of every selected component by a percentage.
+menu: Edit > Size > Scale... => "Scale"
+key: ctrl+a
+type: 120
+click: text "OK" in 700 460 300 80
+pause: 1.5
+feature: cmd.edit.size-scale
+snap: a3
+cmd: undo
+sync:
+say: Tab Order opens a list of the components in the order that the Tab key visits them. You move a component up or down to change its place.
+menu: Edit > Tab Order... => "Tab"
+pause: 2
+snap: a4
+key: Escape
+sync:
+say: Aligning the design does not change what happens when the window is resized. Two properties decide that, Align and Anchors.
+click: 500 470
+sync:
+say: Add a Panel, and set its Align property to alTop. The panel now sticks to the top edge and stretches over the full width of the form.
+click: 1438 708
+drag: 385 440 -> 840 490
+wait-idle: 0.8 6
+zoom: 0 285 340 280 3.5
+dblclick: 250 411
+wait-idle: 0.8 5
+click: 170 469
+wait-idle: 0.8 6
+snap: a5
+zoom: out
+sync:
+say: Align can also be alBottom for a status bar, alLeft or alRight for a side pane, and alClient to fill whatever space is left. Remove the panel again to keep the anchors easy to see.
+pause: 1.5
+cmd: delete
+wait-idle: 0.8 6
+sync:
+say: Anchors keep a control's distance to the sides of its parent. A selected control shows its anchors as pins. A filled pin is an anchor, and a click on a pin switches it.
+click: 601 231
+zoom: 500 190 220 90 4
+snap: a6
+sync:
+say: By default a control is anchored to the top and the left, so it stays where it is. Other combinations change what happens when the window grows.
+slide: bullets for 13
+  title: What the anchors do when the window grows
+  - Top and left: the control stays in place
+  - Left and right: it stretches with the width
+  - Top and bottom: it stretches with the height
+  - Right and bottom only: it keeps its distance to the corner
+sync:
+say: Click the right pin of the wide button to anchor it left and right. Set the third button to the left and bottom anchors, and the fourth to the right and bottom anchors.
+zoom: out
+click: 681 231
+click: 489 303
+click: 489 278
+click: 489 327
+click: 717 335
+click: 656 335
+click: 717 294
+click: 777 335
+click: 717 375
+wait-idle: 0.8 6
+feature: guide.form-designer.making-the-layout-follow-the-window-align-and-anchors
+snap: a7
+sync:
+say: Choose Run, then Preview Form, to see the form as a real window without building. Drag the window larger and the anchors do their work.
+key: ctrl+shift+F9
+wait-window: "Layout" 20
+pause: 1
+shell: for i in $(seq 1 24); do w=$((960 + i * 14)); h=$((720 + i * 8)); xdotool search --name '^Layout$' | head -1 | xargs -I{} xdotool windowsize {} $w $h; sleep 0.06; done
+pause: 2
+snap: a8
+zoom: 201 121 640 450 4
+sync:
+say: The wide button stretched with the width. The third button followed the bottom edge, and the fourth followed the corner.
+zoom: out
+key: alt+F4
+sync:
+say: Align and Anchors suit forms of modest size. For rows and columns that must flow, use a FlowPanel, a GridPanel or a StackPanel instead.
+sync:
+say: In summary, the Edit menu arranges the design, and Align and Anchors keep it right when the window changes size.
+sync:

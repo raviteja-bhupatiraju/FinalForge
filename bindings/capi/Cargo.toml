@@ -1,0 +1,98 @@
+# ccl-capi: a small, stable C ABI over CCL, for programs in other
+# languages (Nim, Zig, C) that load forms designed in Final Forge.
+# Its own workspace (not the root's).
+[package]
+name = "ccl-capi"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+authors = ["Ravi Teja Bhupatiraju"]
+license = "MIT"
+publish = false
+build = "build.rs"
+
+[lib]
+name = "ccl"
+crate-type = ["staticlib", "cdylib"]
+
+# `reflect-methods`: component methods by name (`ccl_call`), every event's
+# arguments by field (`ccl_args_*`), the paint-time canvas
+# (`ccl_canvas_call`).  A class's method table is linked only when the
+# program registers the class (`ccl_register_<Name>`).  `binding`: the
+# `Binding`, `ListBinding` and `BindingSource` components a form may hold.
+# `dashboard`: the dashboard components (Sparkline, the gauges, KpiCard,
+# HeatMap, Gantt), each linked only when its `ccl_register_<Name>` is called.
+# `richtext` (`RichView`) and `code-editor-core` (`MarkdownView`, no grammars)
+# likewise: the linker drops them from a program that does not register them.
+# The other classes come with the cargo features of this crate, below.
+[dependencies]
+ccl_core = { package = "ccl", path = "../../crates/ccl", default-features = false, features = ["reflect-methods", "binding", "dashboard"] }
+
+# GTK is the widgetset on Linux (loaded with dlopen at start-up, so nothing
+# GTK appears in the link line).
+[target.'cfg(not(any(windows, target_os = "android")))'.dependencies]
+ccl_core = { package = "ccl", path = "../../crates/ccl", default-features = false, features = ["gtk", "reflect-methods", "binding", "dashboard"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+libc = "0.2"
+
+[features]
+# `static-link`: the crate is linked as an rlib into a Rust program (Craw); the C symbols are then ordinary Rust items, so the linker can drop every function the program does not call.
+static-link = []
+default = ["db", "ext", "richtext", "code-editor"]
+# Opt-out gates for the smallest static library (docs/reports/2026-11-12-ccl-size.txt; scripts/build-ccl-staticlib.sh):
+# `richtext` is `RichView` (RTF); `code-editor` is `CodeEdit` and `MarkdownView` and brings the code-editor core
+# (tree-sitter runtime, regex, pulldown-cmark, ropey, nucleo: about 1 MB of a program that registers every class;
+# no grammars either way).  Both are on by default; `--no-default-features --features db,ext` leaves them out
+# (`ext` still turns `richtext` on inside CCL, so only `code-editor` is saved then).
+richtext = ["ccl_core/richtext"]
+code-editor = ["ccl_core/code-editor-core"]
+# `skia`: the Skia widgetset (`--widgetset=skia` / `ccl_app_new(0, "skia")` on Windows, Linux and
+# macOS; on Android the library is the activity: it has `android_main`, which loads the program's
+# library (`libapp.so`) and calls its `ccl_app_main`).  `material`: the Material controls (`Md*`).
+# Final Forge builds the runtime with both for a project whose run target is Skia.
+skia = ["ccl_core/skia"]
+# `tui`: the terminal widgetset (`--widgetset=tui` / `CCL_WIDGETSET=tui` / `ccl_app_new(0, "tui")`; the text widgetset when the program is not in a terminal).
+tui = ["ccl_core/tui"]
+material = ["ccl_core/material", "ccl_core/icons"]
+# `ext`: the extended controls, containers, modern controls, dialogs,
+# services, storages, validation and property grid, the notifiers (all
+# classes marked `feature=ext` in classes.txt).
+ext = ["ccl_core/ext-all", "ccl_core/validation", "ccl_core/property-grid", "ccl_core/undo", "ccl_core/settings", "ccl_core/app-lifecycle", "ccl_core/viewbox", "ccl_core/uniform-grid", "ccl_core/domainupdown", "ccl_core/animation", "ccl_core/help-provider", "ccl_core/log-view", "ccl_core/print-document", "ccl_core/native-notifications"]
+# `db`: the data components that need no engine library at link time
+# (DataSource, MemDataSet, CSVDataSet, the DB controls, transactions,
+# scripts, exporter, batch move, update SQL, stored procedures, meta info,
+# event alerter, trace file).  A dataset opens once an engine below is on.
+db = ["ccl_core/db", "ccl_core/db-csv", "ccl_core/db-batchmove", "ccl_core/db-localsql-component", "ccl_core/db-updatesql", "ccl_core/db-storedproc", "ccl_core/db-metainfo", "ccl_core/db-events", "ccl_core/db-trace"]
+# One storage engine each, opt-in: they bring native code or client
+# libraries (SQLite is compiled in, Parquet pulls
+# Arrow, ODBC links the system's driver manager).
+db-sqlite = ["db", "ccl_core/db-sqlite"]
+db-parquet = ["db", "ccl_core/db-parquet"]
+db-postgres = ["db", "ccl_core/db-postgres"]
+db-mysql = ["db", "ccl_core/db-mysql"]
+db-odbc = ["db", "ccl_core/db-odbc"]
+db-engines = ["db-sqlite", "db-parquet", "db-postgres", "db-mysql", "db-odbc"]
+# `LottieView` and `MediaPlayer`.
+lottie = ["ccl_core/lottie"]
+media-player = ["ccl_core/media-player"]
+
+[workspace]
+
+[profile.release]
+# Size first: a UI library is not compute-bound, and the DLL ships beside every program that loads it.
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+debug = false
+
+# Fast test-install profile (see the root Cargo.toml and scripts/build-windows-on-dn1.sh --fast).
+[profile.release-fast]
+inherits = "release"
+opt-level = 1
+lto = false
+codegen-units = 32
+incremental = true
+debug = 0
+strip = true

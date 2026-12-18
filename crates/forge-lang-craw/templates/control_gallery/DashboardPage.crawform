@@ -1,0 +1,346 @@
+object dashboard_page: Form
+    caption = "Dashboard"
+    width = 1150
+    height = 690
+    object dashboard_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 105
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object dashboard_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "Dashboard"
+            anchors = "left,top,right"
+        object dashboard_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 16
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "KPI cards, sparklines, gauges, a heat map and a Gantt chart, all bound to sample data. Tab through them; drag the Gantt's bars."
+            anchors = "left,top,right"
+        object dashboard_page_classes: Label
+            left = 16
+            top = 53
+            width = 1118
+            height = 14
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            caption = "KpiCard, RadialGauge, LinearGauge, HeatMap, Sparkline, Gantt"
+            anchors = "left,top,right"
+    object kpi_row: Panel
+        left = 0
+        top = 105
+        width = 1150
+        height = 146
+        tab_order = 1
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object revenue_card: KpiCard
+            left = 16
+            top = 0
+            width = 200
+            height = 134
+            tab_order = 0
+            on Click = kpi_card_click
+            title = "Revenue"
+            value = 1284500.0
+            value_format = "$#,##0"
+            delta = 0.084
+            delta_caption = "vs last month"
+            values = "820, 860, 845, 910, 940, 925, 990, 1010, 1060, 1105, 1170, 1284"
+            icon_name = "circle-dollar-sign"
+            anchors = "left,top,bottom"
+        object users_card: KpiCard
+            left = 232
+            top = 0
+            width = 200
+            height = 134
+            tab_order = 1
+            on Click = kpi_card_click
+            title = "Active users"
+            value = 48210.0
+            value_format = "compact"
+            delta = -0.021
+            delta_caption = "vs last month"
+            values = "51, 50.4, 50.8, 49.9, 49.6, 50.1, 49.2, 48.8, 49.1, 48.6, 48.4, 48.2"
+            icon_name = "users"
+            anchors = "left,top,bottom"
+        object conversion_card: KpiCard
+            left = 448
+            top = 0
+            width = 200
+            height = 134
+            tab_order = 2
+            on Click = kpi_card_click
+            title = "Conversion"
+            value = 0.0362
+            value_format = "0.00%"
+            delta = 0.041
+            delta_caption = "vs last month"
+            values = "3.1, 3.2, 3.15, 3.3, 3.28, 3.35, 3.4, 3.38, 3.47, 3.52, 3.5, 3.62"
+            icon_name = "target"
+            anchors = "left,top,bottom"
+        object latency_card: KpiCard
+            left = 664
+            top = 0
+            width = 200
+            height = 134
+            tab_order = 3
+            on Click = kpi_card_click
+            title = "Response time"
+            value = 182.0
+            value_format = "0 ms"
+            delta = -0.12
+            higher_is_better = False
+            delta_caption = "p95, vs last week"
+            values = "240, 232, 236, 221, 215, 219, 204, 199, 196, 190, 188, 182"
+            icon_name = "timer"
+            anchors = "left,top,bottom"
+    object middle_row: Panel
+        left = 0
+        top = 251
+        width = 1150
+        height = 196
+        tab_order = 2
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object health_card: Panel
+            left = 16
+            top = 0
+            width = 330
+            height = 184
+            color = "window"
+            tab_order = 0
+            bevel_outer = "none"
+            anchors = "left,top,bottom"
+            object health_card_title: Label
+                left = 14
+                top = 12
+                width = 302
+                height = 16
+                font_bold = True
+                tab_order = 0
+                caption = "Server health"
+                anchors = "left,top,right"
+            object cpu_gauge: RadialGauge
+                left = 8
+                top = 34
+                width = 150
+                height = 148
+                tab_order = 1
+                value = 72.0
+                title = "CPU"
+                units = "%"
+            object memory_gauge: LinearGauge
+                left = 166
+                top = 34
+                width = 150
+                height = 46
+                tab_order = 2
+                value = 58.0
+                title = "Memory"
+                units = "%"
+                show_ticks = False
+            object disk_gauge: LinearGauge
+                left = 166
+                top = 84
+                width = 150
+                height = 46
+                tab_order = 3
+                value = 87.0
+                title = "Disk"
+                units = "%"
+                show_ticks = False
+            object queue_gauge: LinearGauge
+                left = 166
+                top = 134
+                width = 150
+                height = 46
+                tab_order = 4
+                max = 200.0
+                value = 23.0
+                style = "pointer"
+                title = "Queue"
+                show_ticks = False
+        object regions_card: Panel
+            left = 882
+            top = 0
+            width = 252
+            height = 184
+            color = "window"
+            tab_order = 1
+            bevel_outer = "none"
+            anchors = "top,right,bottom"
+            object regions_card_title: Label
+                left = 14
+                top = 12
+                width = 224
+                height = 16
+                font_bold = True
+                tab_order = 0
+                caption = "Sales by region"
+                anchors = "left,top,right"
+            object north_america_label: Label
+                left = 14
+                top = 40
+                width = 92
+                height = 16
+                tab_order = 1
+                caption = "North America"
+            object north_america_trend: Sparkline
+                left = 128
+                top = 36
+                width = 66
+                height = 22
+                tab_order = 2
+                kind = "area"
+                values = "31, 33, 32, 35, 37, 36, 39, 41"
+            object north_america_total: Label
+                left = 196
+                top = 40
+                width = 45
+                height = 16
+                font_bold = True
+                tab_order = 3
+                caption = "$412K"
+            object europe_label: Label
+                left = 14
+                top = 64
+                width = 49
+                height = 16
+                tab_order = 4
+                caption = "Europe"
+            object europe_trend: Sparkline
+                left = 128
+                top = 60
+                width = 66
+                height = 22
+                tab_order = 5
+                kind = "area"
+                values = "28, 29, 31, 30, 32, 34, 33, 36"
+            object europe_total: Label
+                left = 196
+                top = 64
+                width = 45
+                height = 16
+                font_bold = True
+                tab_order = 6
+                caption = "$356K"
+            object asia_pacific_label: Label
+                left = 14
+                top = 88
+                width = 76
+                height = 16
+                tab_order = 7
+                caption = "Asia Pacific"
+            object asia_pacific_trend: Sparkline
+                left = 128
+                top = 84
+                width = 66
+                height = 22
+                tab_order = 8
+                kind = "area"
+                values = "18, 20, 23, 22, 25, 27, 29, 30"
+            object asia_pacific_total: Label
+                left = 196
+                top = 88
+                width = 45
+                height = 16
+                font_bold = True
+                tab_order = 9
+                caption = "$298K"
+            object latin_america_label: Label
+                left = 14
+                top = 112
+                width = 88
+                height = 16
+                tab_order = 10
+                caption = "Latin America"
+            object latin_america_trend: Sparkline
+                left = 128
+                top = 108
+                width = 66
+                height = 22
+                tab_order = 11
+                kind = "area"
+                values = "12, 11, 12, 10, 11, 10, 9, 10"
+            object latin_america_total: Label
+                left = 196
+                top = 112
+                width = 44
+                height = 16
+                font_bold = True
+                tab_order = 12
+                caption = "$118K"
+        object orders_card: Panel
+            left = 362
+            top = 0
+            width = 504
+            height = 184
+            color = "window"
+            tab_order = 2
+            bevel_outer = "none"
+            anchors = "left,top,right,bottom"
+            object orders_card_title: Label
+                left = 14
+                top = 12
+                width = 476
+                height = 16
+                font_bold = True
+                tab_order = 0
+                caption = "Orders by weekday and hour"
+                anchors = "left,top,right"
+            object orders_heat_map: HeatMap
+                left = 10
+                top = 32
+                width = 484
+                height = 142
+                tab_order = 1
+                row_labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+                column_labels = ["8a", "10a", "12p", "2p", "4p", "6p", "8p"]
+                values = ["12 31 58 47 40 52 28", "15 34 61 50 43 55 30", "14 30 63 49 41 58 33", "16 36 66 54 47 61 37", "18 38 70 57 52 74 49", "9 21 44 46 48 63 51", "7 18 39 41 44 57 45"]
+                show_values = False
+                legend = "none"
+                on CellClick = orders_heat_map_cell_click
+                anchors = "left,top,right,bottom"
+    object plan_card: Panel
+        left = 16
+        top = 447
+        width = 1118
+        height = 227
+        color = "window"
+        tab_order = 3
+        bevel_outer = "none"
+        anchors = "left,top,right,bottom"
+        object plan_card_title: Label
+            left = 14
+            top = 12
+            width = 1090
+            height = 16
+            font_bold = True
+            tab_order = 0
+            caption = "Release plan"
+            anchors = "left,top,right"
+        object release_plan: Gantt
+            left = 10
+            top = 32
+            width = 1098
+            height = 185
+            tab_order = 1
+            row_height = 22
+            task_column_width = 110
+            on TaskChange = release_plan_task_change
+            anchors = "left,top,right,bottom"

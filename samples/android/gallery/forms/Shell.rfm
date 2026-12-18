@@ -1,0 +1,29 @@
+object ShellForm: Form
+  Width = 411
+  Height = 891
+  StyleName = 'Material Light'
+  Caption = 'CCL Gallery'
+  ClientWidth = 411
+  ClientHeight = 891
+  object AppBar: MdAppBar
+    Width = 411
+    TabOrder = 0
+    Caption = 'Material'
+    Actions = 'moon'
+    NavIcon = 'layers'
+  end
+  object Nav: MdNavBar
+    Top = 811
+    Width = 411
+    TabOrder = 1
+    Items = 'palette:Material|sparkles:Modern|layout-grid:Classic|chart-bar:Data|layers:Dialogs|boxes:All'
+  end
+  object Stage: Panel
+    Top = 64
+    Width = 411
+    Height = 747
+    Align = alClient
+    TabOrder = 2
+    BevelOuter = bvNone
+  end
+end

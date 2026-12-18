@@ -1,0 +1,5 @@
+# Which scores passed, and what do they add up to?
+scores = [72, 95, 58, 88, 41, 67]
+passed = scores |> filter((_ >= 60)) |> map((_ + 5))
+print("passed:", passed)
+print("total:", sum(passed))

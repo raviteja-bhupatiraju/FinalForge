@@ -1,0 +1,277 @@
+{
+  "haskell": {
+    "lang_mods": [
+      "haskell",
+      "haskell_forms",
+      "haskell_runtime",
+      "haskell_samples",
+      "haskell_templates",
+      "haskell_tests"
+    ],
+    "feature_mods": [
+      "haskell"
+    ],
+    "statics": [
+      "haskell::Haskell"
+    ],
+    "features": [
+      "haskell::HaskellFeature::default()"
+    ]
+  },
+  "zig": {
+    "lang_mods": [
+      "zig",
+      "zig_debug"
+    ],
+    "lang_files": [
+      "zig.rs",
+      "zig_debug.rs"
+    ],
+    "statics": [
+      "zig::Zig"
+    ],
+    "shadows": [
+      {
+        "module": "testing",
+        "mods": [
+          "zig"
+        ]
+      }
+    ]
+  },
+  "web": {
+    "lang_dirs": [
+      "web"
+    ],
+    "feature_files": [
+      "web.rs"
+    ],
+    "feature_mods": [
+      "web"
+    ],
+    "statics": [
+      "web::Html",
+      "web::Css",
+      "web::JavaScript",
+      "web::Json"
+    ],
+    "features": [
+      "web::WebFeature::default()"
+    ],
+    "lang_mods": []
+  },
+  "python": {
+    "lang_mods": [
+      "python",
+      "python_project",
+      "python_tests"
+    ],
+    "lang_files": [
+      "python.rs",
+      "python_project.rs",
+      "python_tests.rs"
+    ],
+    "ide_files": [
+      "python.rs"
+    ],
+    "ide_mods": [
+      "python"
+    ],
+    "feature_files": [
+      "python_env.rs"
+    ],
+    "feature_mods": [
+      "python_env"
+    ],
+    "statics": [
+      "python::Python"
+    ],
+    "features": [
+      "python_env::PythonEnvFeature::default()"
+    ]
+  },
+  "ocaml": {
+    "lang_mods": [
+      "ocaml",
+      "ocaml_diag",
+      "ocaml_dune",
+      "ocaml_forms",
+      "ocaml_project",
+      "ocaml_samples",
+      "ocaml_tests"
+    ],
+    "lang_files": [
+      "ocaml.rs",
+      "ocaml_diag.rs",
+      "ocaml_dune.rs",
+      "ocaml_forms.rs",
+      "ocaml_project.rs",
+      "ocaml_samples.rs",
+      "ocaml_tests.rs"
+    ],
+    "feature_files": [
+      "ocaml.rs"
+    ],
+    "feature_mods": [
+      "ocaml"
+    ],
+    "statics": [
+      "ocaml::Ocaml"
+    ],
+    "features": [
+      "ocaml::OcamlFeature::default()"
+    ]
+  },
+  "go": {
+    "lang_mods": [
+      "go",
+      "go_debug",
+      "go_forms",
+      "go_tests",
+      "go_tour"
+    ],
+    "lang_files": [
+      "go.rs",
+      "go_debug.rs",
+      "go_forms.rs",
+      "go_tests.rs",
+      "go_tour.rs"
+    ],
+    "feature_files": [
+      "go.rs"
+    ],
+    "feature_mods": [
+      "go"
+    ],
+    "statics": [
+      "go::Go"
+    ],
+    "features": [
+      "go::GoFeature::default()"
+    ],
+    "shadows": [
+      {
+        "module": "coverage",
+        "mods": [
+          "go"
+        ]
+      }
+    ]
+  },
+  "nim": {
+    "lang_mods": [
+      "nim",
+      "nim_debug"
+    ],
+    "lang_files": [
+      "nim.rs",
+      "nim_debug.rs"
+    ],
+    "feature_files": [],
+    "feature_mods": [],
+    "statics": [
+      "nim::Nim"
+    ],
+    "features": [],
+    "shadows": [
+      {
+        "module": "testing",
+        "mods": [
+          "nim"
+        ]
+      }
+    ]
+  },
+  "cpp": {
+    "lang_mods": [
+      "cpp",
+      "cpp_forms",
+      "cpp_tests",
+      "cpp_toolchain"
+    ],
+    "lang_files": [
+      "cpp.rs",
+      "cpp_forms.rs",
+      "cpp_tests.rs",
+      "cpp_toolchain.rs"
+    ],
+    "feature_files": [
+      "cpp.rs"
+    ],
+    "feature_mods": [
+      "cpp"
+    ],
+    "statics": [
+      "cpp::Cpp"
+    ],
+    "features": [
+      "cpp::CppFeature::default()"
+    ]
+  },
+  "rust": {
+    "lang_dirs": [
+      "rust"
+    ],
+    "lang_files": [],
+    "feature_files": [],
+    "feature_mods": [],
+    "statics": [
+      "rust::Rust"
+    ],
+    "features": [],
+    "shadows": [
+      {
+        "module": "testing",
+        "mods": [
+          "rust"
+        ]
+      }
+    ],
+    "register_extra": [
+      "forge_shell::designer::codegen::set_provider(&lang::rust::codegen::RustCodegen);"
+    ]
+  },
+  "craw": {
+    "lang_mods": [
+      "craw",
+      "craw_debug",
+      "craw_forms",
+      "craw_highlight",
+      "craw_tests"
+    ],
+    "lang_files": [
+      "craw.rs",
+      "craw_debug.rs",
+      "craw_forms.rs",
+      "craw_highlight.rs",
+      "craw_tests.rs"
+    ],
+    "ide_files": [
+      "craw_forms.rs"
+    ],
+    "ide_mods": [
+      "craw_forms"
+    ],
+    "feature_files": [
+      "craw.rs"
+    ],
+    "feature_mods": [
+      "craw"
+    ],
+    "statics": [
+      "craw::Craw"
+    ],
+    "features": [
+      "craw::CrawFeature::default()"
+    ],
+    "shadows": [
+      {
+        "module": "lsp",
+        "mods": [],
+        "test_mods": [
+          "craw_real"
+        ]
+      }
+    ]
+  }
+}

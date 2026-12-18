@@ -1,0 +1,272 @@
+# Chapter 30: watches, Evaluate, visualizer, disassembly, adapters.  Ledger sample; adapter on dn1 is lldb-dap 19 (no memory read, no Set Next Statement).
+# The Debug Console's first lines hold the home folder: the bottom pane is kept out of frame (zoom) at session start, and scrolled up by evaluations.
+title: Debugging in depth
+goal: Watch values, inspect memory and machine code, and choose a debug adapter.
+project: ide/batch4/ledger
+covers: Add Watch, Evaluate, Debug Console, Data Visualizer, Disassembly, Memory, Modules, Locals, inline values, Set Next Statement, skip files, library frames, debug adapter, Debugger Setup, CodeLLDB, Craw, Run Without Debugging, Attach to Process, keyboard scheme, lldb-dap, Call Stack, Debug menu
+cmd: edit src/main.rs 15
+shell: $HOME/screencast/bin/tools/craw --version > /dev/null 2>&1 || true
+
+say: After this chapter you will be able to watch values, inspect machine code, and choose a debug adapter.
+slide: bullets for 9
+  title: A wrong value, and the line looks right
+  - A breakpoint shows one place
+  - You need to ask questions about values
+  - And look below the source line
+sync:
+say: A breakpoint shows the program at one place. Finding out why a value is wrong means asking about values, memory and machine code.
+sync:
+say: Click the margin on the line that calls average, and start debugging. The program stops on that line.
+click: 357 395
+zoom: 400 0 720 400
+key: shift+F9
+wait-text: "Paused" 90
+sync:
+say: Add Watch, on Control F5, keeps an expression that is evaluated at every stop. Type sum divided by 100 and press Enter, and the Watches pane shows it.
+key: ctrl+F5
+pause: 1
+type: sum / 100
+key: Return
+pause: 1
+zoom: out
+click: 748 630
+pause: 2.5
+feature: cmd.debug.add-watch
+sync:
+say: Evaluate, on Control F7, evaluates an expression once. The results go to the Debug Console, and each one adds a line there.
+zoom: 400 0 720 400
+key: ctrl+F7
+pause: 1
+type: items.len()
+key: Return
+pause: 1.2
+key: ctrl+F7
+pause: 0.8
+type: sum
+key: Return
+pause: 1.2
+key: ctrl+F7
+pause: 0.8
+type: sum * 2
+key: Return
+pause: 1.2
+key: ctrl+F7
+pause: 0.8
+type: sum + 1
+key: Return
+pause: 1.2
+key: ctrl+F7
+pause: 0.8
+type: sum / 2
+key: Return
+pause: 1.2
+key: ctrl+F7
+pause: 0.8
+type: sum / 100
+key: Return
+pause: 1.5
+move: 700 740
+scroll: 8
+pause: 1
+sync:
+zoom: out
+pause: 3.5
+feature: cmd.debug.code-and-data-views-evaluate cmd.debug.windows-debug-console
+say: The Data Visualizer shows a value as a table. Select items in Locals and choose Visualize Data, under Code and Data Views.
+click: 668 630
+click: 404 679
+pause: 0.5
+click: 315 21
+pause: 0.6
+click: 400 368
+pause: 0.5
+move: 780 368
+click: 780 437
+pause: 3
+feature: cmd.debug.code-and-data-views-visualize-data cmd.debug.windows-data-visualizer guide.debugging.visualizing-data
+zoom: 345 610 1030 290 for 4
+sync:
+zoom: out
+say: Go To Disassembly, on Control Alt D, shows the paused code as machine instructions. The yellow arrow marks the next instruction, with the source line above it.
+click: 315 21
+pause: 0.6
+click: 400 368
+pause: 0.5
+move: 780 368
+click: 780 483
+pause: 3
+feature: cmd.debug.code-and-data-views-go-to-disassembly cmd.debug.windows-disassembly guide.debugging.disassembly-memory-and-modules
+sync:
+say: The Modules window lists the programs and libraries the process loaded, and whether their debug symbols were found.
+click: 315 21
+pause: 0.6
+click: 400 485
+pause: 0.5
+move: 780 485
+click: 780 625
+pause: 2.5
+zoom: 345 610 1030 290 for 3
+feature: guide.debugging.disassembly-memory-and-modules
+sync:
+zoom: out
+say: The Memory window shows bytes in hex. The adapter on this server, lldb-dap, cannot read memory, so the window and the View Memory command say so.
+click: 315 21
+pause: 0.6
+click: 400 485
+pause: 0.5
+move: 780 485
+click: 780 648
+pause: 1.5
+click: 668 630
+click: 404 699
+key: ctrl+shift+p
+type: view memory of the selected
+key: Return
+pause: 2
+zoom: 0 840 900 60 for 3
+feature: cmd.debug.windows-memory cmd.debug.view-memory-of-the-selected-variable
+sync:
+zoom: out
+say: Debug, then Windows, lists every pane of the debugger, with Call Stack, Locals, Watches and the Debug Console. Call Stack shows the frames of the stopped thread.
+click: 315 21
+pause: 0.6
+click: 400 485
+pause: 0.5
+move: 780 485
+click: 780 509
+pause: 3
+feature: cmd.debug.windows-call-stack
+sync:
+say: Show Inline Values, under Code and Data Views, turns the gray values at the ends of the lines off and on.
+cmd: edit src/main.rs 15
+pause: 1
+click: 315 21
+pause: 0.6
+click: 400 368
+pause: 0.5
+move: 780 368
+click: 780 506
+pause: 2
+click: 315 21
+pause: 0.6
+click: 400 368
+pause: 0.5
+move: 780 368
+click: 780 506
+pause: 1.5
+feature: cmd.debug.code-and-data-views-show-inline-values
+sync:
+say: Set Next Statement moves the arrow without running the code between. lldb-dap cannot do that, so the command stays gray here.
+click: 315 21
+pause: 0.6
+click: 400 368
+pause: 0.5
+move: 780 368
+pause: 3
+feature: cmd.debug.code-and-data-views-set-next-statement-shift-ctrl-f10
+sync:
+key: Escape
+key: Escape
+say: Step Into can wander into the standard library. Skipping library frames is on by default, and the command palette turns it off and on.
+key: ctrl+shift+p
+type: toggle skipping
+pause: 1
+key: Return
+pause: 2
+feature: cmd.debug.toggle-skipping-library-frames guide.debugging.skipping-library-code-when-stepping
+sync:
+say: Edit Skip Files opens the debug dot json file of the project, where a list of patterns skips more files.
+key: ctrl+shift+p
+type: edit skip files
+pause: 1
+key: Return
+pause: 2.5
+feature: cmd.debug.edit-skip-files-forge-debug-json
+sync:
+say: Stop Debugging, on Shift plus F5, ends the session.
+key: shift+F5
+pause: 1.5
+sync:
+say: Final Forge talks to debuggers through the Debug Adapter Protocol. Debug Adapters, then Debugger Setup, lists which adapters it found.
+zoom: 700 205 200 20
+click: 315 21
+pause: 0.6
+click: 400 509
+pause: 0.5
+move: 780 509
+click: 780 509
+pause: 4
+feature: cmd.debug.debug-adapters-debugger-setup
+sync:
+key: Escape
+pause: 0.5
+zoom: out
+say: Download Debug Adapter fetches CodeLLDB from GitHub. It shows the address, the size and the checksum first, and asks before it downloads anything.
+click: 315 21
+pause: 0.6
+click: 400 509
+pause: 0.5
+move: 780 509
+click: 780 532
+wait-window: "Download Debug Adapter" 20
+pause: 3
+feature: cmd.debug.debug-adapters-download-debug-adapter-codelldb
+sync:
+key: Escape
+pause: 1
+say: Each language has its own adapters, in an order that fits it. The adapters differ in what they can do.
+slide: bullets for 12
+  title: Debug adapters
+  - Rust: CodeLLDB, lldb-dap, GDB
+  - Nim: GDB first; Zig: lldb-dap first
+  - Craw: its own adapter, craw dap
+  - What each can do differs: grayed commands say so
+feature: guide.debugging.debug-adapters
+sync:
+say: Craw has its own adapter. Debug, then Craw, Debug Current File, starts it for the open Craw file. The recording server did not offer its Craw tools to the IDE, so this video shows no Craw session.
+cmd: edit tools/check.craw 1
+pause: 1
+click: 315 21
+pause: 0.6
+move: 400 438
+pause: 4
+feature: cmd.debug.craw-debug-current-file-craw-dap
+key: Escape
+sync:
+say: The keyboard scheme in Tools, Options, Debugger switches the run and debug keys as a group, to Delphi keys, Visual Studio keys or Final Forge keys.
+slide: bullets for 11
+  title: Keyboard schemes
+  - Final Forge: Shift+F9 debugs, F8 steps over
+  - Delphi / Lazarus: F9 debugs
+  - Visual Studio: F5 debugs, F10 steps over
+feature: guide.debugging.keyboard-schemes
+sync:
+say: Run Without Debugging starts the program the fast way. Attach to Process lists the programs running on the machine, and you type part of a name to find one.
+cmd: edit src/main.rs 15
+click: 315 21
+pause: 0.6
+click: 400 90
+pause: 3
+feature: cmd.debug.run-without-debugging
+click: 315 21
+pause: 0.6
+move: 400 113
+pause: 3
+feature: cmd.debug.attach-to-process guide.debugging.attaching-to-a-running-program
+sync:
+key: Escape
+say: The Attach to Process list is not opened in this recording, because it names every program on the shared recording server. Stop the ledger with Control plus F2.
+key: ctrl+F2
+pause: 1.5
+sync:
+say: When nothing stops, check that the program was built with debug information and that a debug adapter was found.
+slide: bullets for 10
+  title: When something goes wrong
+  - Nothing stops: debug the Debug configuration
+  - No adapter found: Debugger Setup says what to install
+  - Variable not available: its let has not run yet
+  - Adapter problems: set FINAL_FORGE_DAP_LOG to a file
+feature: guide.debugging.when-something-goes-wrong
+sync:
+say: In summary, watches, the visualizer and the disassembly answer questions a breakpoint cannot, and the adapter decides which of them your program offers.
+sync:

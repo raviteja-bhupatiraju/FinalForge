@@ -1,0 +1,12 @@
+title: Scratch one a
+goal: Exploring.
+project: samples/todo
+covers: Start page
+say: After this chapter you will be able to see the Start page.
+click: 30 21
+wait-idle: 0.6 4
+snap: m1
+click: 100 44
+wait-idle: 1.5 5
+snap: m2
+sync:

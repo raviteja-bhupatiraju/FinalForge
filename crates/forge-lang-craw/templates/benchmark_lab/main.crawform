@@ -1,0 +1,228 @@
+object BenchmarkLab: Form
+    caption = "Craw Benchmark Lab"
+    width = 1120
+    height = 840
+    position = "screen_center"
+
+    object Header: Panel
+        align = "top"
+        height = 64
+        bevel_outer = "none"
+
+        object Title: Label
+            caption = "Craw Benchmark Lab"
+            left = 16
+            top = 8
+            width = 500
+            height = 24
+            font_size = 15
+            font_bold = True
+
+        object Mode: Label
+            left = 16
+            top = 36
+            width = 1080
+            height = 20
+            anchors = "left,top,right"
+
+    object Toolbar: Panel
+        align = "top"
+        top = 64
+        height = 84
+        bevel_outer = "none"
+
+        object WorkLabel: Label
+            caption = "Work (N)"
+            left = 16
+            top = 8
+            width = 72
+            height = 20
+
+        object Work: ComboBox
+            left = 88
+            top = 4
+            width = 96
+            height = 26
+            read_only = True
+
+        object TrialsLabel: Label
+            caption = "Trials"
+            left = 204
+            top = 8
+            width = 48
+            height = 20
+
+        object Trials: ComboBox
+            left = 252
+            top = 4
+            width = 80
+            height = 26
+            read_only = True
+
+        object WarmupsLabel: Label
+            caption = "Warmups"
+            left = 352
+            top = 8
+            width = 76
+            height = 20
+
+        object Warmups: ComboBox
+            left = 428
+            top = 4
+            width = 80
+            height = 26
+            read_only = True
+
+        object RunSelected: Button
+            caption = "Run selected"
+            left = 16
+            top = 42
+            width = 132
+            height = 30
+            on Click = run_selected
+
+        object RunSuite: Button
+            caption = "Run suite"
+            left = 158
+            top = 42
+            width = 110
+            height = 30
+            on Click = run_suite
+
+        object Cancel: Button
+            caption = "Cancel"
+            left = 278
+            top = 42
+            width = 90
+            height = 30
+            enabled = False
+            on Click = cancel
+
+        object Clear: Button
+            caption = "Clear"
+            left = 378
+            top = 42
+            width = 90
+            height = 30
+            on Click = clear
+
+        object Export: Button
+            caption = "Export CSV"
+            left = 478
+            top = 42
+            width = 120
+            height = 30
+            enabled = False
+            on Click = export
+
+    object Footer: Panel
+        align = "bottom"
+        top = 744
+        height = 62
+        bevel_outer = "none"
+
+        object Progress: Label
+            caption = "Ready. No timings have been recorded."
+            left = 12
+            top = 4
+            width = 1080
+            height = 20
+            anchors = "left,top,right"
+
+        object Method: Label
+            caption = "Whole-call timing includes clock/interop overhead. GUI and warmups excluded. Small-sample p95 is coarse."
+            left = 12
+            top = 30
+            width = 1080
+            height = 20
+            anchors = "left,top,right"
+
+    object Body: Panel
+        align = "client"
+        bevel_outer = "none"
+
+        object CasePanel: Panel
+            align = "left"
+            width = 210
+            bevel_outer = "none"
+
+            object CasesTitle: Label
+                caption = "  Benchmarks"
+                align = "top"
+                height = 28
+                font_bold = True
+
+            object Cases: ListBox
+                align = "client"
+                on SelectionChange = show_source
+
+        object DetailPanel: Panel
+            align = "client"
+            bevel_outer = "none"
+
+            object SourceHeader: Panel
+                align = "top"
+                height = 72
+                bevel_outer = "none"
+
+                object SourceLabel: Label
+                    caption = "Actual source"
+                    left = 12
+                    top = 10
+                    width = 120
+                    height = 20
+                    font_bold = True
+
+                object SourceLanguage: ComboBox
+                    left = 144
+                    top = 6
+                    width = 160
+                    height = 26
+                    read_only = True
+                    on Select = show_source
+
+                object CaseDescription: Label
+                    left = 12
+                    top = 40
+                    width = 860
+                    height = 24
+                    anchors = "left,top,right"
+
+            object ResultPanel: Panel
+                align = "bottom"
+                top = 340
+                height = 260
+                bevel_outer = "none"
+
+                object ResultsHeader: Panel
+                    align = "top"
+                    height = 32
+                    bevel_outer = "none"
+
+                    object ResultsTitle: Label
+                        caption = "  Checked results (whole-call durations)"
+                        align = "client"
+                        font_bold = True
+
+                    object ResultView: ComboBox
+                        align = "right"
+                        width = 160
+                        height = 26
+                        read_only = True
+                        on Select = show_results
+
+                object Results: Memo
+                    align = "client"
+                    read_only = True
+                    word_wrap = False
+                    scroll_bars = "both"
+                    font_name = "Consolas"
+                    font_size = 10
+
+            object Source: Memo
+                align = "client"
+                read_only = True
+                word_wrap = False
+                scroll_bars = "both"
+                font_name = "Consolas"
+                font_size = 10

@@ -1,0 +1,26 @@
+# Known security advisories in the dependencies of everything that ships: the programs, the C library and the
+# component packages (workspaces of their own).  A workflow of its own, because an advisory published today must not
+# fail an unrelated change: it runs every week and when dependencies change.
+name: advisories
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+  push:
+    paths: ["**/Cargo.lock", "deny.toml", ".github/workflows/advisories.yml"]
+
+jobs:
+  advisories:
+    strategy:
+      fail-fast: false
+      matrix:
+        manifest: [Cargo.toml, bindings/capi/Cargo.toml, packages/charts/Cargo.toml, packages/data/Cargo.toml, packages/gauges/Cargo.toml, packages/net/Cargo.toml, packages/python/Cargo.toml]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          manifest-path: ${{ matrix.manifest }}
+          arguments: --all-features --config ${{ github.workspace }}/deny.toml
+          command: check advisories

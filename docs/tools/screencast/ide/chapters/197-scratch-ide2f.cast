@@ -1,0 +1,19 @@
+title: Scratch ide two f
+goal: Exploring.
+project: ide/batch2/todo-preview
+covers: form
+say: After this chapter you will be able to see the form.
+wait-idle: 2 10
+key: shift+alt+p
+wait-idle: 3 20
+snap: b1
+click: 1589 69
+wait-idle: 3 20
+snap: b2
+click: 60 280
+wait-idle: 3 20
+snap: b3
+scroll: 6
+wait-idle: 2 10
+snap: b4
+sync:

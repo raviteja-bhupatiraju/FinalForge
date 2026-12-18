@@ -1,0 +1,90 @@
+object text_page: Form
+    caption = "Text and Code"
+    width = 1150
+    height = 690
+    object text_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 90
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object text_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "Text and Code"
+            anchors = "left,top,right"
+        object text_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 16
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "Formatted text in a rich edit, and source code in a code editor with highlighting, folding and completion."
+            anchors = "left,top,right"
+        object text_page_classes: Label
+            left = 16
+            top = 53
+            width = 1118
+            height = 14
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            caption = "RichEdit, LogView, CodeEdit"
+            anchors = "left,top,right"
+    object rich_edit_group: GroupBox
+        left = 16
+        top = 90
+        width = 1118
+        height = 206
+        tab_order = 1
+        caption = "Rich edit (RTF: fonts, colors, paragraphs)"
+        anchors = "left,top,right"
+        object rich_edit1: RichEdit
+            left = 8
+            top = 6
+            width = 1098
+            height = 172
+            tab_order = 0
+            anchors = "left,top,right,bottom"
+    object log_view_group: GroupBox
+        left = 16
+        top = 534
+        width = 1118
+        height = 140
+        tab_order = 2
+        caption = "Log view (levels, search, follow the tail; double-click a record)"
+        anchors = "left,right,bottom"
+        object log_view1: LogView
+            left = 8
+            top = 6
+            width = 1098
+            height = 106
+            tab_order = 0
+            on RecordDblClick = log_view1_record_dbl_click
+            anchors = "left,top,right,bottom"
+    object code_edit_group: GroupBox
+        left = 16
+        top = 312
+        width = 1118
+        height = 206
+        tab_order = 3
+        caption = "Code editor (Rust)"
+        anchors = "left,top,right,bottom"
+        object code_edit1: CodeEdit
+            left = 8
+            top = 6
+            width = 1098
+            height = 172
+            tab_order = 0
+            lines = ["// A code editor: highlighting, folding, completion.", "fn main() {", "    let names = [\"Ada\", \"Grace\", \"Niklaus\"];", "    for name in names {", "        println!(\"Hello, {name}!\");", "    }", "}"]
+            language = "rust"
+            anchors = "left,top,right,bottom"

@@ -1,0 +1,70 @@
+[package]
+name = "forge-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+authors = ["Ravi Teja Bhupatiraju"]
+description = "Final Forge's library: languages, designer, tools and the IDE shell (split into crates step by step)"
+license = "MIT"
+publish = false
+build = "build.rs"
+
+[dependencies]
+forge-kit = { path = "../forge-kit" }
+forge-l10n = { path = "../forge-l10n" }
+forge-vsctheme = { path = "../forge-vsctheme" }
+forge-pkg = { path = "../forge-pkg" }
+forge-sql = { path = "../forge-sql" }
+# The component library the IDE is built from (and designs with): the GUI
+# core, the code editor and the data components without their storage
+# engines (those are the data package, a library the IDE loads).
+ccl = { path = "../ccl", default-features = false, features = ["code-editor", "code-editor-nim", "db", "db-classes", "db-batchmove", "db-localsql-component", "db-macros", "db-storedproc", "db-array-dml", "db-metainfo", "db-events", "db-updatesql", "db-delta", "db-trace", "db-reconnect", "db-login", "db-async", "db-fetch", "db-pool", "db-decimal", "db-datetime", "gtk", "ext-all", "images", "image-svg", "terminal", "validation", "accessibility", "prop-meta", "binding", "property-grid", "commands", "undo", "native-notifications", "settings", "app-lifecycle", "log-view", "viewbox", "uniform-grid", "graph-view", "grid-extras", "domainupdown", "animation", "help-provider", "i18n", "print-document", "styles-bundled", "image-webp", "lottie", "media-player", "material"] }
+# The rust-analyzer client.
+lsp-types = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+# Build configurations: the project's Cargo.toml edited in place.
+toml_edit = { workspace = true }
+# Component packages: their design-time libraries, loaded at run time.
+png = { workspace = true }
+zip = { workspace = true }
+libloading = { workspace = true }
+# Deployment: extra files by glob, the Alpine package's data hash.
+sha2 = { workspace = true }
+getrandom = { workspace = true }
+# The credential store: AES-256-GCM and a PBKDF2 key from the master password.
+aes-gcm = { workspace = true }
+pbkdf2 = { workspace = true }
+# Project files (honoring .gitignore) for the explorer, quick open and
+# find in files.
+ignore = { workspace = true }
+regex = { workspace = true }
+nucleo-matcher = { workspace = true }
+# The code model behind the UML views (the same grammar the editor uses).
+tree-sitter = { workspace = true }
+tree-sitter-rust = { workspace = true }
+
+[dev-dependencies]
+# The tests open real databases: SQLite always, PostgreSQL and MySQL when
+# their test servers are named (the IDE itself takes the engines from the
+# data package, never from its own build).
+ccl = { path = "../ccl", default-features = false, features = ["db-sqlite", "db-postgres", "db-mysql"] }
+
+# The timing tests read the thread's CPU time.
+[target.'cfg(unix)'.dev-dependencies]
+libc = "0.2"
+
+[features]
+# GTK on Windows too (instead of Win32).
+prefer-gtk = ["ccl/prefer-gtk"]
+# The Qt 6 widgetset too (choose it with --widgetset=qt or CCL_WIDGETSET=qt).
+qt = ["ccl/qt"]
+# Qt first.
+prefer-qt = ["ccl/prefer-qt"]
+# `WebView` with a real browser engine (WebView2 on Windows, through wry).
+webview = ["ccl/webview"]
+
+[lib]
+name = "forge_core"
+path = "src/lib.rs"
+

@@ -1,0 +1,28 @@
+cabal-version:      2.4
+name:               tiny-language
+version:            0.1.0.0
+synopsis:           A small language parsed twice: by hand and with megaparsec
+build-type:         Simple
+
+common shared
+    default-language: Haskell2010
+    ghc-options:      -Wall
+
+library
+    import:           shared
+    exposed-modules:  Lang, HandParser, MegaParser
+    hs-source-dirs:   src
+    build-depends:    base >=4.14 && <5, containers, megaparsec, parser-combinators
+
+executable tiny-language
+    import:           shared
+    main-is:          Main.hs
+    hs-source-dirs:   app
+    build-depends:    base >=4.14 && <5, tiny-language, containers, megaparsec, parser-combinators
+
+test-suite tiny-language-test
+    import:           shared
+    type:             exitcode-stdio-1.0
+    main-is:          Spec.hs
+    hs-source-dirs:   test
+    build-depends:    base >=4.14 && <5, tiny-language, hspec

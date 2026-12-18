@@ -1,0 +1,3 @@
+title = "Modules and Functors"
+pitch = "Module signatures and a functor: one priority queue (a leftist heap) written once and used for integers and strings."
+open = "lib/pqueue.ml"

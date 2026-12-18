@@ -1,0 +1,3 @@
+key = "lens_lab"
+title = "Lenses by Hand"
+pitch = "Nested records without the pain: lenses and traversals built from one idea (a function and a Functor), composed with plain (.), plus a small prism. The lens package's core in 80 lines."

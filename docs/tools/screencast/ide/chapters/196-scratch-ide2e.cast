@@ -1,0 +1,25 @@
+title: Scratch ide two e
+goal: Exploring.
+project: ide/batch2/twoforms
+covers: form
+say: After this chapter you will be able to see the form.
+wait-idle: 2 10
+menu: File > New Items... => "New Items"
+click: 455 462
+wait-idle: 1 8
+snap: b0
+click: text "Inherited Form" in 585 240 340 400
+wait-idle: 1 8
+snap: b1
+click: 1054 652
+wait-idle: 2 10
+snap: b2
+dblclick: 800 260
+wait-idle: 2.5 15
+snap: c1
+click: 600 190
+key: Delete
+snap: h1
+wait-idle: 1 5
+snap: h2
+sync:

@@ -1,0 +1,117 @@
+# Craw chapter 17: broadcasting part 2.  Slide-only.  Features: bc.call, bc.records, bc.matrix, op.broadcast-table.
+title: Broadcasting operators (part 2 of 2)
+goal: Broadcast a function call, gathered record fields and matrices, and read the whole broadcasting family at a glance.
+mode: slides
+covers: broadcast, call, function, record, field, gather, matrix, element-wise, scalar, list, operator, shape
+
+say: After this chapter you will be able to broadcast a function call, use broadcasting on record fields and matrices, and read the whole operator family.
+slide: code
+  title: The problem: operators are not functions
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > def double(x) = x * 2
+  > print(double([1, 2, 3]))
+say: The dotted operators cover arithmetic. A function you wrote is different, because a function that expects a number gets a whole list.
+next:
+say: Here double receives the list itself, and multiplying a list by 2 repeats it instead of doubling each element. That is a different idea than the one we wanted.
+slide: code
+  title: The idea: a dot before the parentheses
+  lang: craw
+  run: yes
+  highlight: 3
+  stages: 1-2, 3, output
+  > def double(x) = x * 2
+  > nums = [1, 2, 3]
+  > print(double.(nums))
+say: A dot between the function name and the parentheses is a broadcast call. The function is applied to each element, not to the list.
+next:
+say: The function double is called once for every element of nums, and the results are collected into a new list.
+next:
+say: The call prints 2, 4 and 6. The same dot that made plus element-wise now works for any function you define.
+feature: bc.call
+slide: steps
+  title: How a broadcast call walks a list
+  > def double(x) = x * 2
+  step: double(1) | the first element | @
+  step: double(2) | the second element | @
+  step: double(3) | the third element | @
+  step: double.([1, 2, 3]) | the results, collected into a list | @
+say: The broadcast call takes the first element and calls the function with it.
+next:
+say: The broadcast call does the same for the second element.
+next:
+say: It then calls the function for the third element, always in element order.
+next:
+say: The results come back as one new list with the same length as the input.
+slide: code
+  title: Gathered record fields broadcast too
+  lang: craw
+  run: yes
+  highlight: 3
+  stages: 1-2, 3, output
+  > data Reading(t, value)
+  > rs = [Reading(1, 10.0), Reading(2, 20.0)]
+  > print(rs..value .* 2)
+say: Real data often arrives as records. This list holds two readings, each with a time and a value.
+next:
+say: Two dots followed by a field name gather that field from every record into a list. The gathered field is an ordinary list of numbers.
+next:
+say: The multiply operator then broadcasts over that list, and the result is 20.0 and 40.0. You gather a field, then broadcast, with no loop.
+feature: bc.records
+slide: steps
+  title: Gather first, then broadcast
+  > data Reading(t, value)
+  > rs = [Reading(1, 10.0), Reading(2, 20.0)]
+  step: rs..value | gather the value field of every record | @
+  step: rs..value .* 2 | broadcast the multiplication over it | @
+say: The gather step collects the value of each reading into a plain list.
+next:
+say: The broadcast step then treats that list like any other, and scales every value by 2.
+slide: code
+  title: Matrices broadcast element by element
+  lang: craw
+  run: yes
+  highlight: 1
+  stages: 1-2, output
+  > M = [1, 2; 3, 4]
+  > print(M .* 10)
+say: A matrix literal separates rows with a semicolon. This matrix has two rows and two columns.
+next:
+say: The multiply operator with the scalar 10 reaches every element of both rows. The result is again a matrix with the same shape.
+feature: bc.matrix
+slide: table
+  title: The broadcasting family
+  reveal: rows
+  cols: Operator | Meaning | Example | Result
+  row: .+ | add element by element | [1, 2] .+ [10, 20] | @
+  row: .- | subtract element by element | [10, 20] .- [1, 2] | @
+  row: .* | multiply element by element | [1, 2] .* [3, 4] | @
+  row: ./ | divide element by element | [2, 4] ./ [1, 2] | @
+  row: f.(xs) | call f on every element | abs.([-1, 2, -3]) | @
+say: Here is the whole family. The four dotted operators combine two lists element by element, or a list with a scalar.
+next:
+say: Subtraction takes the right list from the left list.
+next:
+say: Multiplication multiplies pairs and never forms a matrix product.
+next:
+say: Division always gives floating point results, like the ordinary divide operator.
+next:
+say: The broadcast call applies any function to each element, including the built-in function for absolute values.
+feature: op.broadcast-table
+slide: code
+  title: The limit: shapes must agree
+  lang: craw
+  run: yes
+  expect: error "IndexError"
+  > print([1, 2, 3] .* [4, 5])
+say: Broadcasting stretches a scalar, and nothing else. Two lists of different lengths do not match, and Craw reports an error.
+next:
+say: The error names an index problem. Check that both operands have the same length or shape, or that one of them is a scalar.
+slide: bullets
+  title: What to keep
+  - f.(xs) calls a function on every element
+  - Gather a field with two dots, then broadcast
+  - A matrix broadcasts element by element
+  - Scalars stretch, lists must match
+say: In summary, a dot before the parentheses broadcasts a function call, and gathered record fields and matrices broadcast like lists, as long as the shapes agree.

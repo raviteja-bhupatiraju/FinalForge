@@ -1,0 +1,120 @@
+# Slide-only chapter 39 (batch 5).  Outputs are real; the Rust panel is the real output of craw transpile.
+# Features: macro.call, macro.not-decorator, macro.expansion.
+title: Macros
+goal: Define a macro and call it with the at sign, and know what it expands to and what it is not.
+mode: slides
+covers: macro, call, argument, expansion, expand, decorator, template, check, condition, message, Rust, textual, evaluate, paste
+
+say: After this chapter you will be able to define a macro and call it with an at sign, and know what it expands to.
+slide: code
+  title: The problem: the same statements for every check
+  lang: craw
+  run: yes
+  stages: 1-4, 5-8, output
+  > if not 1 < 2:
+  >     print("FAIL:", "math")
+  > if 1 < 2:
+  >     print("OK:", "math")
+  > if not 2 < 1:
+  >     print("FAIL:", "order")
+  > if 2 < 1:
+  >     print("OK:", "order")
+say: A check reports whether a condition holds. Written out, every check is the same four lines with a different condition and message.
+next:
+say: The second check repeats those four lines with new values. The output is right, but the pattern is copied by hand.
+next:
+say: The macro keeps the pattern in one place, and the call supplies the two values that change.
+slide: code
+  title: The idea: a macro is called with an at sign
+  lang: craw
+  run: yes
+  stages: 1-5, 7, 8, output
+  > macro check(cond, msg):
+  >     if not cond:
+  >         print("FAIL:", msg)
+  >     if cond:
+  >         print("OK:", msg)
+  >
+  > @check(1 < 2, "math")
+  > @check(2 < 1, "order")
+say: A macro is defined with the word macro, a name and parameters. The body holds the four lines once, written with the parameters cond and msg.
+next:
+say: A macro is called with an at sign, the name and arguments in parentheses. The first call checks that 1 is less than 2.
+next:
+say: The second call checks the opposite condition.
+next:
+say: The output has one line per call: a pass line for math, and a failure line for order.
+feature: macro.call
+slide: compare
+  title: Template or macro
+  left: Template | Called as a block: name arguments, colon, indented block | The last parameter receives the block | Builds new statements such as repeat
+  right: Macro | Called as a call: at sign, name, arguments | Arguments are expressions | Works in both backends
+say: A macro is the same textual expansion as a template. The difference is the call. A template is invoked with a block header, and a macro is invoked with call syntax.
+next:
+say: A macro takes expression arguments, and it works in the interpreter and in compiled programs.
+slide: steps
+  title: How a macro call expands
+  step: @check(1 < 2, "math") | the call: its arguments are the expression and the string |
+  step: cond becomes 1 < 2 | each use of a parameter is replaced by its argument |
+  step: msg becomes "math" | the second argument is pasted in the same way |
+  step: both if statements stand at the call | the body is inlined where the call was |
+say: The expansion has four parts. The call carries two arguments.
+next:
+say: Each use of the parameter cond in the body is replaced by the first argument.
+next:
+say: Each use of the parameter msg is replaced by the second argument.
+next:
+say: The body of the macro then stands in place of the call, with its two if statements.
+slide: rust
+  title: The expansion, in the Rust that Craw generates
+  > macro check(cond, msg):
+  >     if not cond:
+  >         print("FAIL:", msg)
+  >     if cond:
+  >         print("OK:", msg)
+  >
+  > @check(1 < 2, "math")
+say: Here is the macro with one call.
+next:
+say: On the right is the real output of craw transpile. The macro becomes a Rust macro with the parameters cond and msg, and the call below it passes the two arguments. The condition appears in both if statements of the macro, which matters for the limit.
+feature: macro.expansion
+slide: code
+  title: The limit: an argument is pasted, so it is evaluated each time
+  lang: craw
+  run: yes
+  stages: 1-5, 7-9, 11, output
+  > macro check(cond, msg):
+  >     if not cond:
+  >         print("FAIL:", msg)
+  >     if cond:
+  >         print("OK:", msg)
+  >
+  > def noisy():
+  >     print("evaluating")
+  >     return True
+  >
+  > @check(noisy(), "once?")
+say: Because arguments are pasted as text, an argument is evaluated once for every place the parameter appears. The macro uses cond twice.
+next:
+say: The function noisy prints a line each time the call runs it, and it returns True.
+next:
+say: The call passes noisy as the condition.
+next:
+say: The line evaluating appears twice before the okay line. Pass a plain value or a variable, not a call with side effects.
+slide: code
+  title: The limit: an at sign is not a decorator
+  lang: craw
+  run: yes
+  expect: error "no macro named"
+  > @memo
+  > def f(x) = x
+say: If you have used decorators in Python, the at sign on the line before a def looks like one. In Craw it is never a decorator.
+say: It is always a call to a macro with that name. No macro called memo is defined, so the interpreter stops with a name error, and the message adds that attributes such as this one are not built in.
+feature: macro.not-decorator
+slide: bullets
+  title: What to keep
+  - macro name(params) defines a textual expansion; @name(args) calls it
+  - The call expands into the body, with the arguments pasted in
+  - An argument is evaluated once per use of its parameter
+  - @name is never a decorator; it is always a macro call
+say: In summary, a macro is a textual expansion called with an at sign, and the at sign never means a decorator.

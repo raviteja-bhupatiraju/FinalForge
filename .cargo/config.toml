@@ -1,0 +1,10 @@
+# Every Cargo build under this folder (the workspace and the standalone
+# crates in bindings/, docs/ and samples/) writes to the one `target`.
+[build]
+target-dir = "target"
+
+# Integration tests are one binary (tests/suite), so a test run links a
+# handful of executables, not one per file.  rust-lld links them with a
+# fraction of link.exe's memory and time.
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld"

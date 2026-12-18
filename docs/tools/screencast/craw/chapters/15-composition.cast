@@ -1,0 +1,117 @@
+# Craw chapter 15: composition.  Slide-only.  Features: compose.circle, compose.forward, compose.backward.
+title: Composition
+goal: Build a new function out of two existing ones with one operator, in either direction.
+mode: slides
+covers: composition, compose, circle, forward, backward, function, argument, pipeline, operator
+
+say: After this chapter you will be able to join two functions into a new one with an operator, and choose the direction it reads.
+slide: code
+  title: The problem: gluing functions together by hand
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, output
+  > def double(x) = x * 2
+  > def inc(x) = x + 1
+  > def double_of_inc(x) = double(inc(x))
+  > print(double_of_inc(5))
+say: Two small functions often belong together, such as add one and then double. Each function is simple, and each already has a name.
+next:
+say: To combine them you write a third function that spells out the arguments and calls both. The glue is longer than the idea.
+next:
+say: The combined function prints 12. Every new pairing of functions needs another definition like this one.
+slide: code
+  title: The idea: compose with a circle
+  lang: craw
+  run: yes
+  highlight: 3
+  stages: 1-2, 3-4, output
+  > def double(x) = x * 2
+  > def inc(x) = x + 1
+  > h = double ∘ inc
+  > print(h(5))
+say: The circle operator composes two functions. Composition builds a new function, and it does not call anything yet.
+next:
+say: The new function h applies the function on the right first, then the function on the left. The reading order is the same as in mathematics.
+next:
+say: The call h of 5 adds one and then doubles, and it prints 12. The composition needed no third function definition.
+feature: compose.circle
+slide: steps
+  title: How h of 5 is computed
+  > def double(x) = x * 2
+  > def inc(x) = x + 1
+  step: inc(5) | the right function runs first | @
+  step: double(inc(5)) | the left function receives its result | @
+say: The argument 5 goes first to the function on the right of the circle, which is inc, and its result is 6.
+next:
+say: That result goes to the function on the left, which is double, and the composed function returns 12.
+slide: code
+  title: Forward composition reads in order
+  lang: craw
+  run: yes
+  highlight: 3
+  stages: 1-2, 3-4, output
+  > def double(x) = x * 2
+  > def inc(x) = x + 1
+  > g = inc >> double
+  > print(g(5))
+say: The circle runs right to left, which suits a mathematician and surprises other readers. Forward composition reads in the order the functions run.
+next:
+say: The expression inc forward double means add one, then double. It is the same function as before.
+next:
+say: The call g of 5 prints 12. The operator points in the direction the data moves.
+feature: compose.forward
+slide: code
+  title: Backward composition is the circle again
+  lang: craw
+  run: yes
+  highlight: 3
+  stages: 1-2, 3-4, output
+  > def double(x) = x * 2
+  > def inc(x) = x + 1
+  > k = double << inc
+  > print(k(5))
+say: The backward composition operator points the other way. It composes the same way as the circle, with the right function running first.
+next:
+say: The expression double backward inc therefore means double after inc. The call k of 5 prints 12, the same result as the circle.
+next:
+say: Pick the operator whose direction matches how you read, because all three build a function that behaves the same way.
+feature: compose.backward
+slide: table
+  title: Three operators, one idea
+  reveal: rows
+  > def double(x) = x * 2
+  > def inc(x) = x + 1
+  cols: Operator | Reads as | Example | Result for 5
+  row: ∘ | right function first | (double ∘ inc)(5) | @
+  row: >> | left function first | (inc >> double)(5) | @
+  row: << | right function first | (double << inc)(5) | @
+say: The circle composes as it does in mathematics, so the function on the right runs first.
+next:
+say: The forward operator runs the left function first, so a chain of functions reads like a pipeline.
+next:
+say: The backward operator runs the right function first, the same as the circle does.
+slide: compare
+  title: Composition and pipes
+  left: Composition | Builds a new function | Nothing runs until you call it | Reused many times
+  right: Pipe | Runs at once on a value | Reads as a sequence of steps | Used for one result
+say: A pipe applies functions to a value now. Composition builds a function that you can store, pass around and apply later.
+slide: code
+  title: The limit: functions of one argument
+  lang: craw
+  run: yes
+  stages: 1-4, output
+  > def add(a, b) = a + b
+  > def inc(x) = x + 1
+  > h = (inc ∘ add$(1))
+  > print(h(5))
+say: A composed function passes a single value from one function to the next. Every function in the chain therefore takes one argument.
+next:
+say: A function with two arguments needs a partial application first, as add with 1 fixed shows here. The composed function then prints 7.
+slide: bullets
+  title: What to keep
+  - double ∘ inc runs inc first
+  - inc >> double reads in running order
+  - double << inc is the same as the circle
+  - Composition builds a function without calling it
+  - Each function takes one argument
+say: In summary, the composition operators join two one-argument functions into a new function, and the direction of the operator says which runs first.

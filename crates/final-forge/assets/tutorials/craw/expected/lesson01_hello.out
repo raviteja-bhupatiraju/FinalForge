@@ -1,0 +1,29 @@
+== print ==
+Hello, world!
+several arguments 42 3.14 True
+== values ==
+42 255 10 1000000
+3.14 1000.0 0.0025
+text also text
+True False None
+== variables ==
+Craw 12
+a + b = 3
+== arithmetic ==
+9 5 14
+3.5 3 1 -1 1024
+0.30000000000000004
+True
+== comparisons ==
+True True True False True
+[OK] integer division
+[OK] float division
+[OK] remainder keeps the sign of the dividend
+[OK] power
+[OK] approximately equal
+
+[OK] exercise: seconds per day
+[OK] exercise: / gives a float
+[OK] exercise: // gives an integer
+[OK] exercise: swap
+lesson01: 9 passed, 0 failed, 0 skipped

@@ -1,0 +1,146 @@
+object system_page: Form
+    caption = "System and Services"
+    width = 1150
+    height = 690
+    object system_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 90
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object system_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "System and Services"
+            anchors = "left,top,right"
+        object system_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 16
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "Timers, the tray icon and notifications, and the components that work without a face: listed below with what they do."
+            anchors = "left,top,right"
+        object system_page_classes: Label
+            left = 16
+            top = 53
+            width = 1118
+            height = 28
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            anchors = "left,top,right"
+            caption = "Timer, IdleTimer, TrayIcon, BalloonHint, DesktopAlert, PopupNotifier, CheckBox, Toast, Button, ApplicationEvents, ApplicationProperties, ClipboardMonitor, Thread, Process, ChangeNotify, AppInstances, MRUManager,\nSearchFiles, ..."
+    object system_top_row: Panel
+        left = 0
+        top = 90
+        width = 1150
+        height = 103
+        tab_order = 1
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object timer_group: GroupBox
+            left = 16
+            top = 0
+            width = 416
+            height = 87
+            tab_order = 0
+            caption = "Timer"
+            anchors = "left,top,bottom"
+            object clock_label: Label
+                left = 10
+                top = 6
+                width = 394
+                height = 27
+                font_size = 15
+                font_color = "#005499"
+                tab_order = 0
+                caption = "The timer shows the time here"
+            object idle_label: Label
+                left = 10
+                top = 42
+                width = 394
+                height = 16
+                tab_order = 1
+                caption = "An idle timer reports here after 3 s of quiet."
+        object notify_group: GroupBox
+            left = 448
+            top = 0
+            width = 686
+            height = 87
+            tab_order = 1
+            caption = "Tray icon and notifications"
+            anchors = "left,top,right,bottom"
+            object tray_check: CheckBox
+                left = 10
+                top = 6
+                width = 206
+                height = 16
+                tab_order = 0
+                caption = "Show the tray icon (with a balloon)"
+                on Change = tray_check_change
+            object balloon_button: Button
+                left = 10
+                top = 32
+                width = 92
+                height = 25
+                tab_order = 1
+                on Click = balloon_button_click
+                caption = "&Balloon hint"
+            object alert_button: Button
+                left = 110
+                top = 32
+                width = 92
+                height = 25
+                tab_order = 2
+                on Click = alert_button_click
+                caption = "&Desktop alert"
+            object notifier_button: Button
+                left = 210
+                top = 32
+                width = 92
+                height = 25
+                tab_order = 3
+                on Click = notifier_button_click
+                caption = "&Popup notifier"
+            object toast_button: Button
+                left = 310
+                top = 32
+                width = 92
+                height = 25
+                tab_order = 4
+                on Click = toast_button_click
+                caption = "&Toast"
+    object services_group: GroupBox
+        left = 16
+        top = 193
+        width = 1118
+        height = 481
+        tab_order = 2
+        caption = "Components without a face, on this form"
+        anchors = "left,top,right,bottom"
+        object animated_bar: ProgressBar
+            left = 8
+            top = 6
+            width = 1098
+            height = 14
+            tab_order = 0
+            anchors = "left,top,right"
+        object services_list: ListView
+            left = 8
+            top = 26
+            width = 1098
+            height = 427
+            tab_order = 1
+            items = ["Timer1 (Timer)\tTicks every second: the clock above", "IdleTimer1 (IdleTimer)\tFires after three seconds without input", "TrayIcon1 (TrayIcon)\tAn icon in the notification area, with a balloon", "BalloonHint1 (BalloonHint)\tA hint balloon pointing at a control", "DesktopAlert1 (DesktopAlert)\tA message that slides in at the corner of the screen", "PopupNotifier1 (PopupNotifier)\tA small notification window", "ApplicationEvents1 (ApplicationEvents)\tThe application's events: activation reports in the status bar", "ApplicationProperties1 (ApplicationProperties)\tThe application's title and hint settings", "ClipboardMonitor1 (ClipboardMonitor)\tReports when the clipboard changes (copy something)", "Thread1 (Thread)\tRuns work off the user interface thread", "Process1 (Process)\tStarts and talks to another program", "ChangeNotify1 (ChangeNotify)\tWatches folders for changes", "AppInstances1 (AppInstances)\tKeeps the program to one instance (off here)", "MRUManager1 (MRUManager)\tA list of recently used files", "SearchFiles1 (SearchFiles)\tFinds files by pattern", "StrHolder1 (StrHolder)\tKeeps text in the form", "MultiStringHolder1 (MultiStringHolder)\tKeeps named texts in the form", "Toast1 (Toast)\tA native notification (the Toast button above)", "UndoStack1 (UndoStack)\tUndo and redo of commands and property changes", "AppSettings1 (AppSettings)\tTyped settings in the user's config folder (not saved here)", "AppLifecycle1 (AppLifecycle)\tRestart, restart after a crash, the panic dialog", "HelpProvider1 (HelpProvider)\tF1 help: press F1 in the name edit on the Standard page", "Animator1 (Animator)\tMoves the bar above back and forth"]
+            row_select = True
+            anchors = "left,top,right,bottom"

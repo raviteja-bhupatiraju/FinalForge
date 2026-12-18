@@ -1,0 +1,88 @@
+# Craw chapter 56: the language server and the debug adapter.  Slide-only with real captures of the Final Forge editor (the recorded version
+# was not feasible on dn1 under load: see the report); the code slides run the real craw.  Craw build: settings.toml [craw] bin.
+title: The IDE for Craw (part 1 of 2)
+goal: A language server and a debug adapter give Craw completion, navigation, refactoring, error reports and a debugger in the editor.
+mode: slides
+covers: language server, debug adapter, component, property, event, completion, hover, definition, references, rename, refactoring, runtime error, breakpoint, debugger, editor
+
+say: After this chapter you will be able to use the language server and the debug adapter for Craw in the editor.
+say: A young language has little tooling. Without a language server an editor shows plain text, and you learn about a mistake only when the program runs.
+slide: diagram
+  title: Two programs behind the editor
+  flow: Final Forge -[questions]-> craw lsp -> completion, hover, rename
+  flow: Final Forge -[commands]-> craw dap -> breakpoints, steps, variables
+say: Craw answers with two small programs that speak open protocols. The language server reads your code and answers questions. The debug adapter runs it under a debugger.
+slide: code
+  title: The object model the server understands
+  lang: craw
+  run: yes
+  highlight: 1-4
+  > component Counter:
+  >     event Changed(sender)
+  >     published property label = "Count"
+  >     property total = 0
+  >
+  > c = Counter()
+  > print(properties(c))
+  > print(events(c))
+say: The server understands Craw's object model. A component is a class the designer can use, and a published property is one the Object Inspector shows.
+feature: ide.object-model
+say: An event can have many handlers, and the plain property is for code only. The server knows both kinds, so it can complete them and check them.
+slide: image
+  title: Hover shows the signature
+  file: craw/images/c56-hover.png
+  caption: Final Forge editing the sample project
+say: This is the sample project in the editor. Rest the pointer on a method name, and the hover popup shows its signature and the class it belongs to.
+slide: image
+  title: Completion lists the members
+  file: craw/images/c56-complete.png
+say: Type the name of an object and a dot, and the completion list offers its properties, its events and its methods, with the class beside each. The detail pane shows the declaration.
+feature: ide.lsp-completion-hover
+slide: image
+  title: Go to definition
+  file: craw/images/c56-definition.png
+say: Press F 12 on a call, and the editor jumps to the definition. Here the caret has landed on the method, and the breadcrumb above the code names the class and the method.
+slide: image
+  title: Find all references
+  file: craw/images/c56-refs.png
+say: Find All References lists every use of a name, and you open one by double-clicking it. Here the list holds the definition of the function third, and its one call.
+feature: ide.lsp-definition-references
+slide: code
+  title: The standard components are Craw code
+  lang: craw
+  run: yes
+  > from ui import *
+  > names = [p["name"] for p in class_info("Button")["properties"]]
+  > print(names[:8])
+  > print(is_a(Button(), "Control"))
+say: The server reaches beyond your own files. A library file, ui dot craw, defines the standard components, such as a form, a button, a label and an edit box.
+feature: ide.standard-components
+say: Because they are components with published properties, the designer reads its palette and the Object Inspector reads its rows from this one file.
+slide: image
+  title: Rename with preview
+  file: craw/images/c56-rename-dialog.png
+say: Rename is the refactoring to trust. Place the caret on the method name, choose Refactor, then Rename Symbol with Preview, and type the new name.
+slide: image
+  title: The rename preview
+  file: craw/images/c56-rename-preview.png
+say: The rename preview lists each place that changes, the definition and the two calls, and you can clear a checkbox to skip one. Apply makes the checked changes as one undoable step.
+feature: ide.refactoring
+say: A rename that cannot tell which class a variable belongs to does not guess. The server lists those uses as skipped, and leaves them unchanged.
+slide: image
+  title: A runtime error, where it happens
+  file: craw/images/c56-runerr.png
+say: When a program fails, the error appears where it happens. Choose Run, then Run Without Compiling, and the interpreter runs the file. The editor marks the failing line and shows the message beside it.
+feature: ide.runtime-errors
+say: The Messages pane shows the error as a headline, and the call stack as notes under it. Each note is a place you can open.
+slide: image
+  title: The debugger stops at a breakpoint
+  file: craw/images/c56-debug1.png
+say: To stop before the failure, click a line and press F 5 to set a breakpoint. Choose Debug, then Start Debugging, and the debugger runs the file through the debug adapter.
+feature: ide.debugging-dap
+say: The debugger stops on the marked line. The values of the local variables appear in the Locals pane and beside the line, and an instance expands into its properties.
+slide: image
+  title: Step over
+  file: craw/images/c56-debug2.png
+say: Step Over runs one line and stops at the next. Continue runs on to the next breakpoint or to the end of the program.
+say: The debugger runs the interpreter, so it does not debug the compiled program. A breakpoint inside a generator is not hit, and pause and setting a variable are not supported.
+say: In summary, a language server and a debug adapter give Craw completion, navigation, rename, error reports and a debugger, within the limits they state.

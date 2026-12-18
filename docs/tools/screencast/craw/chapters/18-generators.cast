@@ -1,0 +1,136 @@
+# Craw chapter 18: generators.  Slide-only; every output is produced by the real craw at render time.
+# Features: gen.yield, gen.for-loop, gen.safe-call, gen.identity.
+title: Generators
+goal: Produce values on demand with gen and yield, and drive them with next or a for loop.
+mode: slides
+covers: generator, gen, yield, next, list, for loop, safe call, identity, on demand, exhausted, take
+
+say: After this chapter you will be able to write a generator with gen and yield, and drive it with next or a for loop.
+slide: code
+  title: The problem: a whole list for a few items
+  lang: craw
+  run: yes
+  stages: 1, 2, output
+  > squares = [n * n for n in range(100000)]
+  > print(squares[0], squares[1], squares[2])
+say: Sometimes you need only the first few items of a long sequence. A list builds every item before you can look at any of them.
+next:
+say: This list holds one hundred thousand squares, and the program reads three of them.
+next:
+say: The work and the memory are spent on items that nobody asks for. Some sequences have no end at all, so no list can hold them.
+slide: diagram for 10
+  title: The idea: compute one value, then wait
+  flow: next(g) -[resumes]-> Runs to a yield -[returns]-> Waits for the next call
+say: A generator is a function that produces its values one at a time. You write it with the keyword gen instead of def.
+say: Each time the caller asks for a value, the body runs up to the next yield. The yield hands the value back and pauses the function.
+say: The local variables stay as they were, so the next request continues where the function stopped.
+slide: code
+  title: An endless sequence of numbers
+  lang: craw
+  run: yes
+  stages: 1-5, 6, 7, output
+  > gen naturals():
+  >     n = 0
+  >     while True:
+  >         yield n
+  >         n = n + 1
+  > g = naturals()
+  > print([next(g) for _ in range(5)])
+say: This generator counts upward forever. The loop never finishes, and that is fine, because the body runs only when someone asks.
+next:
+say: Calling naturals does not run the body. It returns a generator object, which the program stores in g.
+next:
+say: The built-in next asks g for a value. Here a comprehension calls it five times and collects the results.
+next:
+say: The output shows the first five numbers. The generator paused after each yield and never computed a sixth.
+feature: gen.yield
+slide: code
+  title: A finite generator in a for loop
+  lang: craw
+  run: yes
+  stages: 1-4, 5-6, output
+  > gen three():
+  >     yield 1
+  >     yield 2
+  >     yield 3
+  > for x in three():
+  >     print(x)
+say: A generator with an end works directly in a for loop. This one yields three values.
+next:
+say: The loop asks the generator for a value each round, and it stops when the generator finishes.
+next:
+say: Each yielded value arrives in x and is printed. You never call next yourself, and the loop needs no list.
+feature: gen.for-loop
+slide: code
+  title: Asking too often
+  lang: craw
+  run: yes
+  expect: error "StopIteration"
+  > gen one():
+  >     yield 1
+  > g = one()
+  > print(next(g))
+  > print(next(g))
+say: A finite generator runs out. A second call to next on this one has no value to give.
+say: The program stops with a StopIteration error, and the message says that the generator is exhausted.
+slide: code
+  title: safe_call turns the stop into a value
+  lang: craw
+  run: yes
+  stages: 1-3, 4, 5, output
+  > gen one():
+  >     yield 1
+  > g = one()
+  > print(next(g))
+  > print(safe_call(next, g))
+say: When a stop is expected, wrap the call in safe call. It takes the function and its arguments, and it returns a result instead of aborting.
+next:
+say: The first call to next returns the value 1, as before.
+next:
+say: The second request goes through safe call, and by now the generator is exhausted.
+next:
+say: Instead of aborting, safe call returns an error value that names StopIteration, and the program goes on.
+feature: gen.safe-call
+slide: code
+  title: A yielded list is the same list
+  lang: craw
+  run: yes
+  stages: 1-5, 6-8, 9, output
+  caption: A yielded mutable object keeps its identity: it is not copied
+  > gen boxes():
+  >     xs = [0]
+  >     while True:
+  >         yield xs
+  >         xs.append(1)
+  > g = boxes()
+  > a = next(g)
+  > b = next(g)
+  > print(a is b, len(a))
+say: A generator can yield a mutable object, such as a list. This one yields the same list xs each time and grows it between requests.
+next:
+say: The program calls next twice and keeps both results, as a and b.
+next:
+say: The last line uses the is operator, which compares identity, not contents. It asks whether a and b are one object.
+next:
+say: The output says True, so a and b are one object, and the list has grown to two items. A yielded object keeps its identity.
+feature: gen.identity
+slide: code
+  title: The limit: there is no take
+  lang: craw
+  run: yes
+  expect: error "NameError"
+  > gen naturals():
+  >     n = 0
+  >     while True:
+  >         yield n
+  >         n = n + 1
+  > print(take(naturals(), 3))
+say: Craw has no take built-in that cuts a generator after a given number of items. The name is undefined, and the program reports a NameError.
+say: Write the loop yourself, or use a comprehension that calls next, as in the first example.
+slide: bullets
+  title: What to keep
+  - gen and yield: a function that produces values one at a time
+  - for loop: runs a finite generator to its end
+  - next: asks for one value, and safe_call catches the end
+  - A yielded list keeps its identity
+say: In summary, a generator computes its values on demand, and you drive it with next or a for loop.

@@ -1,0 +1,20 @@
+== rust: as an expression ==
+at least one core: True
+[alpha, beta] 2
+== functions with a Rust body ==
+49 3
+== escapes ==
+42 10 2.5
+1 + 2 = 3
+the line form splices one statement
+== shell ==
+hello from the shell 20
+[OK] rust: block value
+[OK] native HashMap in a block
+[OK] escape
+[OK] shell
+
+[OK] exercise: rust_factorial
+[OK] exercise: rust_reverse
+[OK] exercise: shell
+lesson18: 7 passed, 0 failed, 0 skipped

@@ -1,0 +1,83 @@
+== form 400x300 client 400x300 ==
+Cp 0 0 400 300
+  Card1 0 0 400 300 hidden
+    K1 250 200 75 25
+  Card2 0 0 400 300
+    K2 250 200 75 25
+    K2b 0 0 400 30
+== form 640x480 client 640x480 ==
+Cp 0 0 640 480
+  Card1 0 0 640 480 hidden
+    K1 490 380 75 25
+  Card2 0 0 640 480
+    K2 490 380 75 25
+    K2b 0 0 640 30
+== form 320x240 client 320x240 ==
+Cp 0 0 320 240
+  Card1 0 0 320 240 hidden
+    K1 170 140 75 25
+  Card2 0 0 320 240
+    K2 170 140 75 25
+    K2b 0 0 320 30
+== form 1024x768 client 1024x768 ==
+Cp 0 0 1024 768
+  Card1 0 0 1024 768 hidden
+    K1 874 668 75 25
+  Card2 0 0 1024 768
+    K2 874 668 75 25
+    K2b 0 0 1024 30
+== form 640x480 client 640x480 ==
+Cp 0 0 640 480
+  Card1 0 0 640 480 hidden
+    K1 490 380 75 25
+  Card2 0 0 640 480
+    K2 490 380 75 25
+    K2b 0 0 640 30
+== stream ==
+object F: Form
+  Width = 640
+  Height = 480
+  Visible = True
+  ClientWidth = 640
+  ClientHeight = 480
+  ActiveControl = K2
+  object Cp: CardPanel
+    Width = 640
+    Height = 480
+    Align = alClient
+    TabOrder = 0
+    ActiveCard = Card2
+    object Card1: Card
+      Width = 640
+      Height = 480
+      Visible = False
+      TabOrder = 0
+      Caption = 'One'
+      object K1: Button
+        Left = 490
+        Top = 380
+        Anchors = [akRight, akBottom]
+        TabOrder = 0
+      end
+    end
+    object Card2: Card
+      Width = 640
+      Height = 480
+      TabOrder = 1
+      Caption = 'Two'
+      object K2: Button
+        Left = 490
+        Top = 380
+        Anchors = [akRight, akBottom]
+        TabOrder = 0
+      end
+      object K2b: Panel
+        Width = 640
+        Height = 30
+        Align = alTop
+        TabOrder = 1
+        BevelOuter = bvNone
+      end
+    end
+  end
+end

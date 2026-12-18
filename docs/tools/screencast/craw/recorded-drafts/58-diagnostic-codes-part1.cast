@@ -1,0 +1,74 @@
+# Craw chapter 58: the six error codes, in the real IDE (recorded): squiggle and hover, the Problems pane, a quick fix, related information.
+title: Diagnostic codes (part 1 of 2)
+goal: Every diagnostic has a code, a place and often a fix, and the six error codes cover syntax, names, duplicates, calls, misplaced statements and imports.
+project: craw/samples/diagnostics
+covers: diagnostic, code, squiggle, hover, Problems pane, quick fix, syntax, name, duplicate, call, import, break, related information
+setup: edit main.craw 1
+
+say: After this chapter you will be able to read the code of a diagnostic and say what it means and where to look.
+sync:
+say: A message that only says something is wrong does not tell you where to look or what to do. Craw gives every diagnostic a code, a place in the file, and often a fix.
+sync:
+say: A code is a letter and four digits. The letter E marks an error, and the digits group the codes by kind. Editors link each code to a page that explains it.
+sync:
+say: This file has six mistakes. Click the error count in the status bar, and the Problems pane lists each one with its code, its line and its message.
+click: 22 879
+pause: 2
+highlight: 355 730 1000 115 4
+sync:
+say: The first mistake is on line 2. The import names a module that the project does not have, so the code is E 0 1 0 6. The codes up to E 0 1 1 0 cover import problems of every kind.
+move: 480 135
+pause: 2.5
+zoom: 350 105 700 60 for 4
+feature: diag.e0106-imports
+sync:
+zoom: out
+say: Line 7 defines the name area a second time. The code is E 0 1 0 1, and the hover shows the first definition as related information, so you can compare the two.
+move: 459 275
+pause: 3
+feature: diag.e0101-duplicate
+sync:
+say: Line 10 calls area with three arguments, and the function takes one. The code is E 0 1 0 2, and the related information points at the definition that the call must match.
+move: 491 335
+pause: 3
+feature: diag.e0102-arity
+sync:
+say: Line 12 has a break outside a loop. The codes from E 0 1 0 3 to E 0 1 0 5 cover a return, a break, a continue or a nonlocal in the wrong place.
+move: 431 375
+pause: 3
+feature: diag.e0103-misplaced
+sync:
+say: Line 13 has two equals signs in a row. The code is E 0 0 0 1, a syntax error, and the message says what the parser expected and what it found.
+move: 447 395
+pause: 3
+feature: diag.e0001-syntax
+sync:
+say: The interpreter reports the same syntax error. This is the real message from the run, with the line, the column and the same words.
+slide: code for 8
+  title: The interpreter agrees on E0001
+  lang: craw
+  run: yes
+  expect: error "expected expression"
+  > y = = 3
+sync:
+say: Line 11 uses the name totl, which is not defined, imported or built in. The code is E 0 1 0 0. Press Alt plus Enter on it, and the quick fix offers the nearest name.
+click: 476 356
+key: alt+Return
+pause: 2
+feature: diag.e0100-name
+sync:
+say: The name is now total, and the squiggle is gone. Other quick fixes import a name from another module of the project, or create the missing function from the call.
+pause: 2
+sync:
+say: The interpreter finds the same mistake only when the line runs, and it reports a name error with no code.
+slide: code for 8
+  title: The interpreter finds it late
+  lang: craw
+  run: yes
+  expect: error "NameError"
+  > print(totl)
+sync:
+say: Two of these codes, E 0 1 0 0 and E 0 1 0 1, are warnings and not errors, because the program may still run. The language server also reads the code without running it, so it can miss or misjudge a mistake.
+sync:
+say: In summary, a diagnostic code names what went wrong, the squiggle shows where it is, and a quick fix often corrects it for you.
+sync:

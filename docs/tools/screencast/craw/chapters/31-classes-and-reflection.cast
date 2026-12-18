@@ -1,0 +1,186 @@
+# Craw chapter 31, slide-only: classes, fields, init, constructor fields, extends and super, reflection builtins, component and published.
+# Every output is produced by the real craw at render time (run: yes, or @ in a table).
+# Craw build: settings.toml [craw].  Features: cls.fields-init, cls.constructor-fields, cls.extends-super, cls.reflection, cls.component-published.
+title: Classes, inheritance and reflection
+goal: Declare a class with fields, a constructor and a base class, and ask an object about itself at run time.
+mode: slides
+covers: extends, base class, inherited, fields init, constructor fields, extends super, reflection, component published, class, field, constructor, init, extends, super, inheritance, component, published, object, method
+
+say: After this chapter you will be able to declare a class with fields and a constructor, extend it, and inspect an object with the reflection functions.
+slide: code
+  title: The problem: state that changes
+  lang: craw
+  run: yes
+  stages: 1-2, 3-5, output
+  > data Count(n)
+  > c = Count(5)
+  > d = c
+  > c = Count(c.n + 1)
+  > print(d.n, c.n)
+say: A record cannot change, so an update builds a new record. Here the variable c holds a Count of five, and d is a second name for that record. The field n is read-only.
+next:
+say: Counting up replaces the record in c. The name d still holds the old record, with the old field value.
+next:
+say: The output is 5 and 6. For state that several parts of a program share and update, replacing values is the wrong tool. You need an object that changes in place.
+slide: code
+  title: The idea: a class bundles fields and methods
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, 5-6, 7-9, output
+  > class Counter:
+  >     count = 0
+  >     def init(self, start):
+  >         self.count = start
+  >     def bump(self):
+  >         self.count = self.count + 1
+  > c = Counter(5)
+  > c.bump()
+  > print(c.count)
+say: A class declares an object type. Its fields are listed inside the class, each with a default value, so count starts at zero.
+next:
+say: The method named init is the constructor. Craw calls it when you create an object, and self is the new object.
+next:
+say: Another method, bump, changes the field in place.
+next:
+say: Creating a Counter with five runs init, and bump adds one. The field changes inside the same object, so every name that refers to it sees the change.
+next:
+say: The output is 6. A class gives you shared state that changes, where a record gives you a fixed value.
+feature: cls.fields-init
+slide: code
+  title: Constructor fields without an init
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, output
+  > class Pt(a, b):
+  >     pass
+  > p = Pt(1, 2)
+  > print(p.a, p.b)
+say: Often the constructor only stores its arguments. A class can list its fields in parentheses after the name, and then it needs no init method.
+next:
+say: Pt declares the fields a and b. Calling Pt with two values sets them in order.
+next:
+say: The output reads both fields back. Use an init method when the constructor must compute something, and constructor fields when it only stores values.
+feature: cls.constructor-fields
+slide: code
+  title: Inheritance: extends and super
+  lang: craw
+  run: yes
+  stages: 1-3, 4, 5-7, 8, output
+  > class Animal:
+  >     def speak(self):
+  >         print("...")
+  > class Dog extends Animal:
+  >     def speak(self):
+  >         super.speak()
+  >         print("woof")
+  > Dog().speak()
+say: A class can build on another class. Animal has a method named speak that prints three dots.
+next:
+say: The word extends makes Dog a subclass of Animal, so Dog inherits what Animal has.
+next:
+say: Dog replaces the method speak. Its first line calls the method of the base class, so the Animal line prints first, and then Dog prints its own line.
+next:
+say: Calling speak on a new Dog runs the Dog method.
+next:
+say: The output shows the base class line, then the new line. A base class call adds to the inherited method instead of rewriting it.
+feature: cls.extends-super
+slide: code
+  title: Reflection: a small class to ask about
+  lang: craw
+  stages: 1-3, 4-5, 6
+  > class Box:
+  >     w = 1
+  >     property size = 5
+  > class Crate extends Box:
+  >     pass
+  > c = Crate()
+say: Reflection means a program can ask an object what it is. This Box has a field w and a property named size.
+next:
+say: The class Crate extends Box, so it inherits the field and the property, and it adds nothing.
+next:
+say: The variable c holds an object of the class Crate, and the next slide asks it questions.
+slide: table
+  title: Reflection: ask an object about itself
+  reveal: rows
+  cols: Function | Meaning | Example | Result
+  > class Box:
+  >     w = 1
+  >     property size = 5
+  > class Crate extends Box:
+  >     pass
+  > c = Crate()
+  row: class_of | the name of the class | class_of(c) | @
+  row: is_a | is it this class or a subclass | is_a(c, "Box") | @
+  row: properties | the names of its properties | properties(c) | @
+  row: get_property | read a property by name | get_property(c, "size") | @
+  row: classes | every class in the program | classes() | @
+say: Each question is one function call. The function class_of returns the class name, so the object c is a Crate.
+next:
+say: The function is_a is true for the class and for any base class. Pass the class name as a string.
+next:
+say: The function properties lists the property names, and it includes the ones inherited from the base class.
+next:
+say: The function get_property reads a property by a name held in a string. This is how generic code, such as a form designer, reads any object.
+next:
+say: The function classes lists every class that the program declares.
+feature: cls.reflection
+slide: code
+  title: A component is a class the designer can use
+  lang: craw
+  run: yes
+  stages: 1-2, 3, 4-5, 6-7, output
+  > component Control:
+  >     published property caption = ""
+  > c = Control()
+  > c.caption = "OK"
+  > print(get_property(c, "caption"))
+  > set_property(c, "caption", "Cancel")
+  > print(c.caption)
+say: The keyword component declares a class that the form designer can place on a form. Its published properties appear in the Object Inspector.
+next:
+say: You use a component like any class. Setting the caption stores a value in the property.
+next:
+say: The function get_property reads the same property of the component by name, and set_property writes it by name.
+next:
+say: Setting the caption to Cancel through the function changes the property that c dot caption reads, because it is the same property of the component.
+next:
+say: The output shows OK, then Cancel. The designer uses the same two functions to read and write the published properties of a component.
+feature: cls.component-published
+slide: code
+  title: Where you meet them: every ui control
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, output
+  > import ui
+  > b = ui.Button()
+  > print(class_of(b), is_a(b, "Control"))
+  > print(is_a(b, "Component"), is_a(b, "Edit"))
+say: The UI library is built from this feature. Each window element is a component class, and a Button is a Control, which is a Component, which is a class.
+next:
+say: The reflection functions work on them. The class is Button, and it is a Control.
+next:
+say: It is also a Component, and it is not an Edit. Forms use these checks to find the right property of a component.
+slide: code
+  title: The limit: no fields that are not declared
+  lang: craw
+  run: yes
+  expect: error "AttributeError"
+  stages: 1-3, 4-5, output
+  > class Box:
+  >     w = 1
+  >     h = 2
+  > b = Box()
+  > b.depth = 3
+say: A class fixes its fields. The class Box declares the fields w and h, and nothing else.
+next:
+say: Assigning to a field that the class does not declare, such as depth, is an error. Craw reports that the field is not found, and the program stops.
+next:
+say: There are no ad hoc attributes. A misspelled field name is caught at the assignment, and the fix is to declare the field in the class.
+slide: bullets
+  title: What to keep
+  - A class holds fields and methods, and changes in place
+  - init is the constructor, or list the fields after the name
+  - extends builds on a class, and a base class call runs its method
+  - Reflection functions inspect an object at run time
+  - Only declared fields can be set
+say: In summary, a class bundles declared fields, methods and a constructor, extends reuses a base class, and reflection inspects any object.

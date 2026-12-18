@@ -1,0 +1,41 @@
+== form 400x300 client 400x300 ==
+N 10 12 80 40
+Cu 100 60 70 30
+== form 640x480 client 640x480 ==
+N 10 12 80 40
+Cu 340 240 70 30
+== form 320x240 client 320x240 ==
+N 10 12 80 40
+Cu 20 0 70 30
+== form 1024x768 client 1024x768 ==
+N 10 12 80 40
+Cu 724 528 70 30
+== form 640x480 client 640x480 ==
+N 10 12 80 40
+Cu 340 240 70 30
+== stream ==
+object F: Form
+  Width = 640
+  Height = 480
+  Visible = True
+  ClientWidth = 640
+  ClientHeight = 480
+  object N: Panel
+    Left = 10
+    Top = 12
+    Width = 80
+    Height = 40
+    TabOrder = 0
+    BevelOuter = bvNone
+  end
+  object Cu: Panel
+    Left = 340
+    Top = 240
+    Width = 70
+    Height = 30
+    Align = alCustom
+    Anchors = [akRight, akBottom]
+    TabOrder = 1
+    BevelOuter = bvNone
+  end
+end

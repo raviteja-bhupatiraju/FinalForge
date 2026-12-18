@@ -1,0 +1,161 @@
+# Chapter 5: the finders. Start page, F1, command bar (files, commands, modes, settings), Problems, Outline, References, related file, tour.
+title: Finding your way
+goal: Find any file, command, symbol or setting from the keyboard, and open help for whatever has the focus.
+project: samples/todo
+covers: Start page, F1, command bar, Go to File, command palette, Outline, References, Problems, breadcrumbs, product tour, Options, tool windows, file, theme, mode, language server, status bar, Tour, Final Forge
+theme: light
+
+say: After this chapter you will be able to find any file, command, symbol or setting from the keyboard, and open help for whatever has the focus.
+sync:
+say: A large IDE has hundreds of commands, many tool windows and thousands of files. Remembering where each one lives does not scale.
+slide: bullets for 8
+  title: The problem
+  - Hundreds of commands in menus
+  - Many tool windows
+  - Thousands of files and symbols
+  - Nobody remembers where everything lives
+sync:
+say: Final Forge gives you four finders: the Start page, F1 help, the command bar, and the navigation windows.
+sync:
+say: Choose View, then Start Page, and the Start page opens again. It lists recent projects, templates, a tip of the day, and the toolchains found on this machine.
+menu: View > Start Page
+wait-text: "Recent projects" 20
+feature: guide.finding-your-way.the-start-page
+highlight: 372 345 450 60 3
+move: 1000 450
+pause: 2
+highlight: 868 520 420 120 3
+move: 1000 580
+pause: 2
+sync:
+click: 641 70
+wait-idle: 1 8
+say: Press F1 with the Caption property selected, and Final Forge opens the help for that property. The help opens in your browser, and this recording machine has no help installed, so you see only a notice.
+click: 40 411
+key: F1
+wait-window: "Final Forge Help" 10
+feature: guide.finding-your-way.f1-help-on-whatever-has-the-focus
+sync:
+click: 800 492
+wait-idle: 1 8
+key: Escape
+click: 396 70
+wait-idle: 1 8
+say: The Problems window lists the errors and warnings of the project by file, and this project has none. Check boxes filter by severity, and a box filters by text.
+keys: "Ctrl+Shift+M" for 2
+cmd: exec View: Tool Windows: Problems
+wait-idle: 1.5 8
+highlight: 350 706 840 24 3
+feature: guide.finding-your-way.problems
+sync:
+say: Press Ctrl+P for the command bar. It is not a dialog: it opens over the window, finds as you type, and gives the focus back when you close it.
+key: ctrl+p
+wait-idle: 1 8
+feature: guide.finding-your-way.the-command-bar
+sync:
+say: Type a few letters of a file name, and the matching files appear. The letters must come in order, but they need not be next to each other.
+type: mnfm
+wait-idle: 1 8
+highlight: 480 95 640 100 3
+feature: cmd.command-bar.go-to-file guide.command-bar.files
+sync:
+say: Add a colon and a number, and Enter opens the file at that line.
+key: ctrl+a
+type: main_form.rs:90
+wait-idle: 1 8
+key: Return
+wait-idle: 1.5 10
+sync:
+say: Press Ctrl+Shift+P to search commands in the command bar. Every menu item is in this list, with its key at the right, so you learn the key while you find the command.
+key: ctrl+shift+p
+type: save all
+wait-idle: 1 8
+feature: cmd.command-bar.commands guide.command-bar.commands guide.command-bar.keys guide.finding-your-way.keys
+zoom: 470 90 660 120 4
+sync:
+zoom: out
+say: Typing greater than and the word theme lists every color theme. Enter would apply the one you pick.
+key: ctrl+a
+type: >theme
+wait-idle: 1 8
+feature: guide.command-bar.tips
+sync:
+say: The first character picks a mode. Type a question mark to list them all.
+key: ctrl+a
+type: ?
+wait-idle: 1 8
+feature: guide.command-bar.modes
+sync:
+say: At sign lists the symbols of the open file. A colon goes to a line, and percent searches the text of every file in the project.
+key: ctrl+a
+type: @form
+wait-idle: 1 8
+pause: 1.5
+key: ctrl+a
+type: %TODO
+wait-idle: 2 8
+pause: 1.5
+sync:
+say: Tilde searches the settings, and Enter opens the Options page that holds the one you chose. The Command Bar page controls the bar itself.
+key: ctrl+a
+type: ~key
+wait-idle: 1.5 8
+key: Return
+wait-idle: 1.5 10
+click: text "Command Bar" in 395 180 200 500
+wait-idle: 1 8
+feature: guide.command-bar.settings
+pause: 3
+sync:
+key: Escape
+wait-idle: 1 8
+say: The Outline, the References window and the breadcrumbs need a language server. Click rust-analyzer in the status bar to start it, and the Outline lists the symbols of the open file.
+click: 122 69
+highlight: 1015 868 260 22 3
+click: 1130 879
+sync:
+fast: 8
+wait-text: "form_close" 150
+fast: off
+feature: guide.finding-your-way.navigating-code pane.outline
+highlight: 0 95 340 190 3
+sync:
+say: The breadcrumbs above the editor show the file and the symbol around the caret. Click a symbol in the Outline, and the editor goes there.
+click: 130 190
+wait-idle: 1 8
+highlight: 350 87 500 20 3
+sync:
+say: Choose Search, then Find All References, and the References window lists every use of the symbol at the caret.
+click: 530 275
+menu: Search > Find All References
+wait-idle: 2 20
+feature: pane.references
+sync:
+say: Go to Related Test or Source jumps between a file and its test. This project has no test, so the status bar says so.
+key: ctrl+shift+p
+type: related
+wait-idle: 1 8
+key: Return
+wait-idle: 1 8
+feature: cmd.navigate.go-to-related-test-or-source
+zoom: 0 866 700 30 4
+sync:
+zoom: out
+say: Choose Help, then Product Tour, and a guided tour starts. Next Step, Previous Step and Stop are the three buttons at the bottom of the tour window.
+move: 1000 790
+menu: Help > Product Tour
+wait-window: "Tour" 10
+click: win "Tour" 50 187
+pause: 1.5
+feature: cmd.tour.next-step
+click: win "Tour" 25 187
+pause: 1.5
+feature: cmd.tour.previous-step
+click: win "Tour" 84 187
+pause: 1
+feature: cmd.tour.stop
+sync:
+say: The command bar finds what you can name. You need the first letters of a file, a command or a symbol, and the symbol modes need a running language server.
+sync:
+say: In summary, one box finds files, commands, symbols and settings, F1 explains the focus, and the navigation windows take you to the code.
+sync:

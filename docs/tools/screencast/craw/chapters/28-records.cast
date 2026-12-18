@@ -1,0 +1,122 @@
+# Craw chapter 28, slide-only: data records.  Every output is produced by the real craw at render time (run: yes).
+# Craw build: settings.toml [craw] bin.  Features: rec.data, rec.replace, rec.field-defaults, rec.readonly.
+title: Records
+goal: Define an immutable data record with defaults, and know that a list inside a record stays mutable.
+mode: slides
+covers: data, replace, field defaults, readonly, record, field, list, class, mutation, default
+
+say: After this chapter you will be able to define a data record, change it by building a new one, and know what a record cannot protect.
+slide: code
+  title: The problem: a change you did not expect
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, output
+  > a = [1, 2]
+  > b = a
+  > b.append(3)
+  > print(a)
+say: A mutation surprise starts with sharing. Here b is not a copy of the list, it is a second name for the same list.
+next:
+say: Appending through b changes that list, so printing a shows the new item. In a large program, finding who changed a value takes a long time.
+next:
+say: A record is a value whose fields cannot change after it is made. The design idea is that no other code can alter it behind your back.
+slide: code
+  title: The idea: data declares a record
+  lang: craw
+  run: yes
+  stages: 1, 2, 3-4, output
+  > data Person(name, age)
+  > p = Person("Amy", 30)
+  > print(p.name, p.age)
+  > print(p)
+say: The data keyword declares a record type. Person has two fields, name and age, and the parentheses list them in order.
+next:
+say: Calling Person with two values creates a record. Each value goes to the field in the same position.
+next:
+say: You read a field with a dot, as in p dot name. Printing the record shows its type name and its field values.
+next:
+say: The output shows both reads and the printed record.
+feature: rec.data
+slide: code
+  title: Changing a record means replacing it
+  lang: craw
+  run: yes
+  stages: 1-3, 4, 5-6, output
+  > data Person(name, age)
+  > p = Person("Amy", 30)
+  > old = p
+  > p = Person(p.name, 31)
+  > print(old)
+  > print(p)
+say: A record has no setter, so Amy stays 30 inside that record. To record a birthday, you replace the whole record. The name old keeps a second reference to the first one.
+next:
+say: The new Person copies the name from the old one and gives the age 31. The name p now refers to the new record.
+next:
+say: Printing old and p shows the two records side by side.
+next:
+say: The old record is untouched, and the new record carries the change. Any code that still holds the old one sees the old values.
+feature: rec.replace
+slide: code
+  title: Records compare by value
+  lang: craw
+  run: yes
+  stages: 1-2, 3, output
+  > data Person(name, age)
+  > print(Person("Amy", 30) == Person("Amy", 30))
+  > print(Person("Amy", 30) == Person("Amy", 31))
+say: Because a record never changes, two records with the same field values are the same value. Craw compares a record by its fields.
+next:
+say: The second comparison differs in one field, the age.
+next:
+say: The output is True for equal fields and False for different ones. Two equal records can stand in for each other.
+slide: code
+  title: Field defaults
+  lang: craw
+  run: yes
+  stages: 1, 2-3, output
+  > data User(name, id=0)
+  > print(User("a").id)
+  > print(User("b", 7).id)
+say: A field can have a default value. In this declaration, id is 0 unless the caller gives another number.
+next:
+say: The first User leaves out the id and takes the default. The second User passes 7 for the same field.
+next:
+say: The output shows the default for the first record and the explicit value for the second. Field defaults work the same in the interpreter and in compiled programs.
+feature: rec.field-defaults
+slide: code
+  title: Fields are read-only
+  lang: craw
+  run: yes
+  expect: error "AttributeError"
+  stages: 1-2, 3, output
+  caption: Fields are read-only: replace the record instead
+  > data P(x)
+  > p = P(1)
+  > p.x = 2
+say: Assigning to a field is the surprise a record is built to stop. First a record P holds the number 1 in its field x.
+next:
+say: The assignment of 2 to that field is rejected.
+next:
+say: Craw reports an attribute error that names the immutable record. The field is read-only, so the program stops at the assignment instead of changing the value silently.
+feature: rec.readonly
+slide: code
+  title: The limit: a list inside a record is still mutable
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, output
+  > data Team(name, members)
+  > t = Team("core", ["a"])
+  > t.members.append("b")
+  > print(t)
+say: A record protects its fields, not the values they refer to. This Team holds a list in the field members.
+next:
+say: The field still points to the same list, but the list itself can grow. Appending to it works, and the record now prints two members.
+next:
+say: For a value you want to change in place, use a class instead, which the next chapters cover. Keep a record for values that should stay fixed.
+slide: bullets
+  title: What to keep
+  - data declares a record with named fields
+  - Fields are read-only: replace the whole record
+  - A default gives a field a value when it is left out
+  - A list inside a record can still change
+say: In summary, a data record has fixed fields and optional defaults, you change it by building a new record, and any list inside it stays mutable.

@@ -1,0 +1,18 @@
+# Made by Final Forge (Project > Deployment).
+# Build on Alpine with: abuild -r   (the program is already built, in root/)
+pkgname=todo-app
+pkgver=1.2.0
+pkgrel=0
+pkgdesc="Tasks, done"
+url="https://example.com/todo"
+arch="x86_64"
+license="MIT"
+depends="gtk+3.0 libgcc"
+makedepends=""
+source=""
+options="!check !strip"
+
+package() {
+	mkdir -p "$pkgdir"
+	cp -a "$startdir/root/." "$pkgdir/"
+}

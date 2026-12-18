@@ -1,0 +1,151 @@
+# Craw chapter 7: decisions and loops, with indentation and the inclusive range literal.  Slide-only, real output.
+# Features: ctl.if-else, ctl.ternary, ctl.while, ctl.for-collections, ctl.range-literal.
+title: Decide and repeat (part 1 of 2)
+goal: Write decisions and loops with indentation, expression forms and an inclusive range.
+mode: slides
+covers: if, else, elif, ternary, while, for, loop, indentation, range, inclusive, collection, condition, block, nest, branch
+
+say: After this chapter you will be able to write a decision with if and else, choose a value with a ternary, and repeat code with while and for.
+slide: compare
+  title: The problem: control-flow noise
+  left: Rust | if x > 10 { ... } else { ... } | for i in 1..=4 { ... } | Braces and parentheses everywhere
+  right: Craw | if x > 10: and an indented block | for i in 1..4: | The layout carries the structure
+say: Control flow is where a program fills up with punctuation. In Rust, every block needs braces, and an inclusive loop range needs an equals sign.
+next:
+say: Craw uses the layout of the code instead. A colon opens a block, and the indentation of the lines below it marks the block as the branch or the body of the loop.
+slide: code
+  title: if and else
+  lang: craw
+  run: yes
+  stages: 1-2, 3-5, output
+  > x = 5
+  > if x > 10:
+  >     print("big")
+  > else:
+  >     print("small")
+say: An if statement has a condition, a colon, and an indented block. The block runs only when the condition is true.
+next:
+say: The else branch, also indented, runs when the condition is false. Here x is 5, so the else branch prints small.
+next:
+say: The output shows only the branch that ran. No parentheses are needed around the condition, and no braces around the block.
+feature: ctl.if-else
+slide: code
+  title: The limit: there is no elif
+  lang: craw
+  run: yes
+  expect: error "expected expression"
+  > x = 5
+  > if x > 10:
+  >     print("big")
+  > elif x > 3:
+  >     print("medium")
+  > else:
+  >     print("small")
+say: Craw has no elif keyword, so a program that uses elif fails to parse, and the message points at the line that follows it.
+slide: code
+  title: Nest another if in the else
+  lang: craw
+  run: yes
+  stages: 1-8, output
+  > x = 5
+  > if x > 10:
+  >     print("big")
+  > else:
+  >     if x > 3:
+  >         print("medium")
+  >     else:
+  >         print("small")
+say: The replacement is to nest an if inside the else branch. The inner if has its own condition and its own else.
+next:
+say: Each level adds one step of indentation, so a chain of checks reads as a staircase. The output is medium, because x is greater than 3.
+slide: code
+  title: The limit: there is no pass
+  lang: craw
+  run: yes
+  expect: error "NameError"
+  > x = 5
+  > if x > 3:
+  >     pass
+say: The language has no pass statement either. Craw reads the word pass as a variable name, and it reports that the variable is undefined. Every block must contain at least one real statement.
+slide: code
+  title: The ternary: a choice as a value
+  lang: craw
+  run: yes
+  stages: 1, 2-3, output
+  > x = 3
+  > print(if x > 0 then "pos" else "non-pos")
+  > print("yes" if x > 0 else "no")
+say: Sometimes you need a value, not a statement, and a ternary expression chooses between two values. Here x is set to 3.
+next:
+say: The first form reads like English, with if, then and else. The second form uses the Python order, with the value first and the condition after it, and both are accepted.
+next:
+say: The output shows pos and yes, because each ternary is an expression that you can pass to print or assign to a variable.
+feature: ctl.ternary
+slide: code
+  title: while repeats while a condition holds
+  lang: craw
+  run: yes
+  stages: 1, 2-4, output
+  > n = 0
+  > while n < 3:
+  >     print(n)
+  >     n += 1
+say: A while loop repeats its block as long as its condition is true, and the counter n starts at 0.
+next:
+say: Each pass prints n and adds one to it, with the plus and equals operator. The loop stops when n reaches 3, so the condition is false.
+next:
+say: The output is 0, 1 and 2. If the body never changed n, the loop would never end.
+feature: ctl.while
+slide: code
+  title: for walks a collection
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, 5-6, output
+  > for item in [10, 20]:
+  >     print(item)
+  > for ch in "ab":
+  >     print(ch)
+  > for k in {"x": 1}:
+  >     print(k)
+say: A for loop visits each element of a collection. Over a list, it gives the elements in order, here 10 and 20.
+next:
+say: Over a string, it gives one character at a time. The loop variable ch takes the values a and b.
+next:
+say: Over a dict, it gives the keys. The dict has the single key x, so the loop body runs once. Tuples work the same way as lists.
+next:
+say: The output lists the six values that the three loops visited.
+feature: ctl.for-collections
+slide: code
+  title: A range literal counts up
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > for i in 1..4:
+  >     print(i)
+say: Loops often count, and two dots between two numbers make a range literal that the loop visits number by number.
+next:
+say: The range is inclusive of both ends, so the output is 1, 2, 3 and 4. The upper bound is part of the range, unlike the range function of the next chapter.
+feature: ctl.range-literal
+slide: steps
+  title: What a range literal holds
+  step: 1..4 | both ends are included | @
+  step: 2..4 | the start can be any number | @
+  step: 4..1 | a start above the end is empty | @
+say: A range literal describes a sequence of whole numbers. Written alone, the range from 1 to 4 holds all four values.
+next:
+say: The start can be any whole number, so the range from 2 to 4 holds three values.
+next:
+say: When the start is above the end, the range is empty, and a loop over it runs zero times.
+slide: bullets
+  title: The limits
+  - No elif: nest an if in the else
+  - No pass: a block needs a real statement
+  - A range literal has no step
+say: Three limits matter: there is no elif, there is no pass, and a range literal has no step form. Part 2 covers the range function with a step.
+slide: bullets
+  title: What to keep
+  - Indentation makes the block
+  - if/else statement, ternary expression
+  - while repeats on a condition, for walks a collection
+  - 1..4 is inclusive
+say: In summary, Craw marks blocks with indentation, offers a ternary for values, loops with while and for, and writes an inclusive range as two numbers with two dots.

@@ -1,0 +1,141 @@
+# Craw chapter 49: windows in code.  Slide-only.  Snippets run with the nogui widgetset (no window opens on the server); the real window is a
+# capture from the IDE (craw/images/craw-form-window.png).  Features: ui.form-in-code, ui.component-properties, ui.geometry-convention.
+title: Windows in code
+goal: Build a window in Craw code, set the properties of its components and place them by geometry.
+mode: slides
+covers: form in code, component properties, geometry convention, window, form, component, property, properties, geometry, button, edit, toolkit, library, children, parent, caption, bounds
+
+say: After this chapter you will be able to build a window in Craw code, set the properties of its components, and place them with the geometry convention.
+slide: diagram
+  title: One library for windows
+  flow: Your Craw program -> ui library -> CCL -> Window
+say: Every language and every operating system has its own toolkit for windows. A program written for one toolkit does not carry over to another.
+next:
+say: Craw answers with one library. The ui library is written in Craw, and it drives CCL, the Common Component Library behind Final Forge.
+next:
+next:
+say: The window you build in code is made by the same components that the form designer draws.
+slide: code
+  title: A window in code
+  lang: craw
+  run: yes
+  stages: 1-4, 5-8, 9-13, output
+  > import ui
+  > form = ui.Form()
+  > form.caption = "Greeter"
+  > form.width = 300
+  > form.height = 110
+  > name = ui.Edit()
+  > name.set_bounds(16, 16, 268, 23)
+  > form.add_child(name)
+  > go = ui.Button()
+  > go.caption = "Greet"
+  > go.set_bounds(16, 56, 100, 28)
+  > form.add_child(go)
+  > print(form.caption, len(form.children))
+say: A form is the window. Its caption is the title, and its width and height are the size of the client area.
+next:
+say: An edit is a one-line text box. The set bounds method gives it a left, a top, a width and a height.
+next:
+say: A button is placed the same way, and adding both to the form makes them its children.
+next:
+say: The program prints the caption and the number of children. This run uses the widgetset without a screen, so no window opens on the server.
+feature: ui.form-in-code
+slide: image
+  file: craw/images/craw-form-window.png
+say: This capture shows a similar program on a real screen, a form with a label, a button and a second label. Showing the form in a program takes one more call, to run, which returns when the window is closed. The video does not run it.
+slide: code
+  title: Properties describe a component
+  lang: craw
+  run: yes
+  stages: 1-2, 3-8, output
+  > import ui
+  > b = ui.Button()
+  > b.caption = "OK"
+  > b.left = 10
+  > b.top = 20
+  > b.width = 80
+  > b.height = 24
+  > print(b.caption, b.left, b.width)
+say: Every component is described by properties, and you set them like fields. A button has a caption, a place and a size.
+next:
+next:
+say: The values read back as you set them. Before the form is shown, they are stored, and the window is made from them when it opens.
+feature: ui.component-properties
+slide: table
+  title: Properties every control has
+  reveal: rows
+  cols: Property | Meaning | Example | Result
+  > import ui
+  > b = ui.Button()
+  > b.caption = "OK"
+  > b.set_bounds(10, 20, 80, 24)
+  row: caption | the text on the control | b.caption | @
+  row: left | pixels from the left edge of the parent | b.left | @
+  row: top | pixels from the top edge of the parent | b.top | @
+  row: width | width in pixels | b.width | @
+  row: visible | shown or hidden | b.visible | @
+  row: align | docking in the parent | b.align | @
+say: Caption is the text. Left and top are measured from the edges of the parent.
+next:
+next:
+say: Width is a number of pixels, and the property called visible is true unless you hide the control.
+next:
+next:
+next:
+say: The align property docks a control to a side of its parent. The value none keeps the place that you gave it.
+slide: code
+  title: Default sizes
+  lang: craw
+  run: yes
+  > import ui
+  > print("Button", ui.Button().width, ui.Button().height)
+  > print("Edit", ui.Edit().width, ui.Edit().height)
+  > print("Form", ui.Form().width, ui.Form().height)
+say: Each class has default sizes of its own, so a component that you never size still has a reasonable shape.
+slide: code
+  title: The geometry convention
+  lang: craw
+  run: yes
+  highlight: 4-5
+  > import ui
+  > f = ui.Form()
+  > l = ui.Label()
+  > l.set_bounds(5, 5, 100, 17)
+  > f.add_child(l)
+  > print(l.left, l.top, l.parent is f)
+say: The form designer relies on one geometry convention, and it holds in code as well. Left, top, width and height are whole pixels, measured from the parent.
+feature: ui.geometry-convention
+slide: bullets
+  title: The geometry convention
+  - Whole pixels, relative to the parent
+  - Absolute layout unless align or anchors say otherwise
+  - Non-visual components have no geometry
+  - Class and property names never change once published
+say: Layout is absolute by default. Align and anchors are plain text properties that the designer writes only when they differ from the default.
+next:
+say: Components such as the timer, the menus and the dialogs are children of the form but have no geometry at all.
+next:
+next:
+say: The published names of classes, properties and events stay as they are, so a form file keeps working.
+slide: code
+  title: The limit: no new components after show
+  lang: craw
+  run: yes
+  expect: error "already shown"
+  > import ui
+  > f = ui.Form()
+  > f.show()
+  > f.add_child(ui.Label())
+say: The first limit is that a form is built from its text. Adding a component to a form that is already shown stops the program with an error that says so.
+slide: bullets
+  title: What to keep
+  - A Form is the window; components are its children
+  - Properties are set like fields
+  - Left, top, width and height are pixels in the parent
+  - Windows need CCL's C library at run time
+say: The second limit is that opening a window needs CCL's C library on the machine. Chapter 54 shows how a program finds it.
+next:
+next:
+next:
+say: In summary, import the ui library, set properties on a form and its components, and place them with whole pixels measured from the parent.

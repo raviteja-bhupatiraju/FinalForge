@@ -1,0 +1,3 @@
+key = "form_todo"
+title = "Form To-Do List (Elm-style)"
+pitch = "A to-do list window in the Elm architecture: the model is a list of items, every user action is a message, update and view are pure and tested without a window. Shows the one IORef at the edge, and how a view is diffed into a ListBox."

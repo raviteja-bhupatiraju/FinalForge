@@ -1,0 +1,17 @@
+== events ==
+[clicked OK, lambda, second handler]
+[clicked OK, lambda]
+[]
+[clicked OK]
+== a property that raises an event ==
+[0->5, 5->8] 8
+== reflection ==
+[caption, enabled] [Click]
+OK
+Cancel Button True
+[OK] handlers run in subscription order
+[OK] get_property
+
+[OK] exercise: Switch raises Toggled
+[OK] exercise: Thermostat raises TooHot
+lesson10: 4 passed, 0 failed, 0 skipped

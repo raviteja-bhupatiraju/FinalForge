@@ -1,0 +1,3 @@
+key = "typed_gadt"
+title = "Typed Expressions (GADTs)"
+pitch = "Ill-typed programs that cannot be written: a GADT expression type whose evaluator never fails, plus a checker that turns untyped text trees into typed ones."

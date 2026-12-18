@@ -1,0 +1,11 @@
+== a workload ==
+primes below 1000: 168
+primes below 20000: 2262
+[OK] is_prime
+[OK] count_primes
+
+[OK] exercise: rust block needs craw
+[OK] exercise: lists run anywhere
+[OK] exercise: sum_of_primes
+[OK] exercise: twin_primes
+lesson17: 6 passed, 0 failed, 0 skipped

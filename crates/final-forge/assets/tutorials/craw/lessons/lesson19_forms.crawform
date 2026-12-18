@@ -1,0 +1,18 @@
+# Lesson 19: the form of the counter window.
+# Open this file in the IDE to see it in the form designer; edit it as text
+# if you prefer. The code that goes with it is lesson19_forms.craw (the same
+# name, the extension .craw): its functions are the event handlers.
+object MainForm: Window
+    caption = "Counter"
+    width = 300
+
+    object CounterLabel: Caption
+        caption = "0"
+
+    object AddButton: PushButton
+        caption = "Add"
+        on Click = add_click
+
+    object ResetButton: PushButton
+        caption = "Reset"
+        on Click = reset_click

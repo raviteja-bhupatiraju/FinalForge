@@ -1,0 +1,14 @@
+[package]
+name = "ccl-gauges"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+authors = ["Ravi Teja Bhupatiraju"]
+license = "MIT"
+description = "A sample Final Forge component package: gauge, counter, LED, segmented display, dial and clock."
+publish = false
+
+[dependencies]
+ccl = { path = "../../crates/ccl", default-features = false }
+
+[workspace]

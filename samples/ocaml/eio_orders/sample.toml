@@ -1,0 +1,3 @@
+title = "Eio: Concurrent Order Server"
+pitch = "A TCP order server and several clients running concurrently in one program with Eio: a pure protocol core, structured concurrency, no oversold stock."
+open = "lib/protocol.ml"

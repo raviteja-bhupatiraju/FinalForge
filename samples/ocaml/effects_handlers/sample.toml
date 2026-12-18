@@ -1,0 +1,3 @@
+title = "Effects and Handlers (OCaml 5)"
+pitch = "Resumable effects in four steps: swap a logger for tests, turn a loop into a lazy generator, write a cooperative scheduler, then async/await."
+open = "lib/console.ml"

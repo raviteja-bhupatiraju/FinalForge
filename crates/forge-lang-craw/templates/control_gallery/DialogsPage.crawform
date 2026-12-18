@@ -1,0 +1,284 @@
+object dialogs_page: Form
+    caption = "Dialogs"
+    width = 1150
+    height = 690
+    object dialogs_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 90
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object dialogs_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "Dialogs"
+            anchors = "left,top,right"
+        object dialogs_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 16
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "Every dialog, a button each. What a dialog answers shows on the right; find, replace and font work on the memo."
+            anchors = "left,top,right"
+        object dialogs_page_classes: Label
+            left = 16
+            top = 53
+            width = 1118
+            height = 28
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            anchors = "left,top,right"
+            caption = "OpenDialog, Button, SaveDialog, SelectDirectoryDialog, ColorDialog, FontDialog, FindDialog, ReplaceDialog, PrintDialog, PrinterSetupDialog, PageSetupDialog, PrintDocument, TaskDialog, DSADialog, LoginDialog,\nCalendarDialog, ..."
+    object dialogs_column1: Panel
+        left = 0
+        top = 90
+        width = 288
+        height = 600
+        tab_order = 1
+        bevel_outer = "none"
+        anchors = "left,top,bottom"
+        object file_dialog_group: GroupBox
+            left = 16
+            top = 0
+            width = 272
+            height = 127
+            tab_order = 0
+            caption = "Files and folders"
+            anchors = "left,top,right"
+            object open_dialog_button: Button
+                left = 10
+                top = 6
+                width = 248
+                height = 25
+                tab_order = 0
+                on Click = open_button_click
+                caption = "&Open..."
+            object save_dialog_button: Button
+                left = 10
+                top = 39
+                width = 248
+                height = 25
+                tab_order = 1
+                on Click = save_button_click
+                caption = "&Save as..."
+            object select_directory_dialog_button: Button
+                left = 10
+                top = 72
+                width = 248
+                height = 25
+                tab_order = 2
+                on Click = folder_button_click
+                caption = "Choose a fol&der..."
+        object text_dialog_group: GroupBox
+            left = 16
+            top = 143
+            width = 272
+            height = 160
+            tab_order = 1
+            caption = "Color, font and text"
+            anchors = "left,top,right"
+            object color_dialog_button: Button
+                left = 10
+                top = 6
+                width = 248
+                height = 25
+                tab_order = 0
+                on Click = color_button_click
+                caption = "&Color..."
+            object font_dialog_button: Button
+                left = 10
+                top = 39
+                width = 248
+                height = 25
+                tab_order = 1
+                on Click = font_button_click
+                caption = "&Font..."
+            object find_dialog_button: Button
+                left = 10
+                top = 72
+                width = 248
+                height = 25
+                tab_order = 2
+                on Click = find_button_click
+                caption = "F&ind..."
+            object replace_dialog_button: Button
+                left = 10
+                top = 105
+                width = 248
+                height = 25
+                tab_order = 3
+                on Click = replace_button_click
+                caption = "&Replace..."
+        object print_dialog_group: GroupBox
+            left = 16
+            top = 319
+            width = 272
+            height = 193
+            tab_order = 2
+            caption = "Printing"
+            anchors = "left,top,right"
+            object print_dialog_button: Button
+                left = 10
+                top = 6
+                width = 248
+                height = 25
+                tab_order = 0
+                on Click = print_button_click
+                caption = "&Print..."
+            object printer_setup_dialog_button: Button
+                left = 10
+                top = 39
+                width = 248
+                height = 25
+                tab_order = 1
+                on Click = printer_setup_button_click
+                caption = "Printer se&tup..."
+            object page_setup_dialog_button: Button
+                left = 10
+                top = 72
+                width = 248
+                height = 25
+                tab_order = 2
+                on Click = page_setup_button_click
+                caption = "Pa&ge setup..."
+            object preview_button: Button
+                left = 10
+                top = 105
+                width = 248
+                height = 25
+                tab_order = 3
+                on Click = preview_button_click
+                caption = "Print pre&view..."
+            object print_document_button: Button
+                left = 10
+                top = 138
+                width = 248
+                height = 25
+                tab_order = 4
+                on Click = print_doc_button_click
+                caption = "Print the &memo (PrintDocument)..."
+    object dialogs_column2: Panel
+        left = 288
+        top = 90
+        width = 288
+        height = 600
+        tab_order = 2
+        bevel_outer = "none"
+        anchors = "left,top,bottom"
+        object message_dialog_group: GroupBox
+            left = 16
+            top = 0
+            width = 272
+            height = 160
+            tab_order = 0
+            caption = "Messages and questions"
+            anchors = "left,top,right"
+            object message_button: Button
+                left = 10
+                top = 6
+                width = 248
+                height = 25
+                tab_order = 0
+                on Click = message_button_click
+                caption = "&Message, then input..."
+            object task_dialog_button: Button
+                left = 10
+                top = 39
+                width = 248
+                height = 25
+                tab_order = 1
+                on Click = task_button_click
+                caption = "Tas&k dialog..."
+            object dsa_dialog_button: Button
+                left = 10
+                top = 72
+                width = 248
+                height = 25
+                tab_order = 2
+                on Click = dsa_button_click
+                caption = "Don't show a&gain..."
+            object login_dialog_button: Button
+                left = 10
+                top = 105
+                width = 248
+                height = 25
+                tab_order = 3
+                on Click = login_button_click
+                caption = "&Login..."
+        object picker_dialog_group: GroupBox
+            left = 16
+            top = 176
+            width = 272
+            height = 160
+            tab_order = 1
+            caption = "Pickers and progress"
+            anchors = "left,top,right"
+            object calendar_dialog_button: Button
+                left = 10
+                top = 6
+                width = 248
+                height = 25
+                tab_order = 0
+                on Click = calendar_button_click
+                caption = "C&alendar..."
+            object calculator_dialog_button: Button
+                left = 10
+                top = 39
+                width = 248
+                height = 25
+                tab_order = 1
+                on Click = calculator_button_click
+                caption = "Calc&ulator..."
+            object dual_list_dialog_button: Button
+                left = 10
+                top = 72
+                width = 248
+                height = 25
+                tab_order = 2
+                on Click = dual_list_button_click
+                caption = "Dual &list..."
+            object progress_dialog_button: Button
+                left = 10
+                top = 105
+                width = 248
+                height = 25
+                tab_order = 3
+                on Click = progress_button_click
+                caption = "Pro&gress..."
+    object result_group: GroupBox
+        left = 592
+        top = 90
+        width = 542
+        height = 584
+        tab_order = 3
+        caption = "What the dialogs answer"
+        anchors = "left,top,right,bottom"
+        object dialog_result: Label
+            left = 8
+            top = 6
+            width = 522
+            height = 16
+            font_bold = True
+            tab_order = 0
+            caption = "Press a button: the answer shows here."
+            anchors = "left,top,right"
+        object dialog_memo: Memo
+            left = 8
+            top = 26
+            width = 522
+            height = 530
+            tab_order = 1
+            lines = ["The find and replace dialogs work on this text.", "", "Find a word, replace it, or all of them.", "", "The font dialog sets this memo's font."]
+            scroll_bars = "vertical"
+            anchors = "left,top,right,bottom"

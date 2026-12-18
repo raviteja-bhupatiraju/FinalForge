@@ -1,0 +1,64 @@
+# Chapter 1: the map of the window.  Primitives shown: highlight, lower, callout (numbered), zoom, slide (bullets).
+title: A first look
+goal: Name the parts of the window and what each is for.
+project: samples/todo
+covers: menu bar, tool bar, Structure, Object Inspector, Tool Palette, Projects pane, editor area, Messages pane, status bar, tool windows
+
+say: After this chapter you will be able to name every part of the Final Forge window and say what each part is for.
+sync:
+say: The menu bar and the tool bar run across the top. Every command is in a menu, and the tool bar keeps the ones you use all day.
+highlight: 0 8 1600 52 5
+lower: "Menu bar and tool bar" "every command; one click for the common ones" for 5
+move: 640 45
+sync:
+say: On the right, the Projects pane lists the files of the open project. Below it, the Tool Palette holds every component you can place on a form.
+highlight: 1380 58 220 250 3
+move: 1490 180
+pause: 1.5
+highlight: 1380 315 220 550 3
+move: 1480 520
+feature: pane.projects pane.palette
+sync:
+say: On the left, Structure shows the form as a tree of components. Below it, the Object Inspector shows the properties and events of the selected component.
+highlight: 0 58 340 225 3
+move: 170 170
+pause: 1.5
+highlight: 0 285 340 580 3
+move: 170 600
+feature: pane.structure pane.inspector
+sync:
+say: Select a component on the form and all three follow it: the tree in Structure, the Object Inspector, and the size and position in the status bar.
+click: 751 158
+callout: 1 "Structure" @ 100 148 for 3
+pause: 1.2
+callout: 2 "Object Inspector" @ 170 410 for 3
+pause: 1.2
+callout: 3 "Status bar" @ 150 879 for 3
+zoom: 0 856 700 34 for 3.5
+sync:
+say: The editor area in the middle holds the Design tab, the form as text, and your code. Each file opens in its own tab.
+click: text "main_form.rfm" in 345 60 400 60
+pause: 1.5
+dblclick: text "main_form.rs" in 1380 60 220 160
+wait-idle: 1 20
+pause: 1
+click: text "Design" in 345 60 400 60
+sync:
+say: The Messages pane at the bottom shares its space with Output and Problems. Build results appear in Messages, and anything your program prints appears in Output.
+menu: View > Bottom Pane
+highlight: 345 680 1030 190 3
+move: 860 790
+feature: pane.messages cmd.view.bottom-pane guide.ide-tour.the-panes
+sync:
+say: These panes are tool windows. You can hide, move or resize any of them, and Final Forge remembers the layout.
+sync:
+say: In summary, tools sit at the sides, your work is in the middle, and messages are at the bottom.
+slide: bullets for 8
+  title: The parts of the window
+  - Menu bar and tool bar: every command
+  - Structure and Object Inspector: the selected form and component
+  - Projects pane and Tool Palette: your files and what you can add
+  - Editor area: the form, its text and your code
+  - Messages, Output and Problems: results
+  - Status bar: position, size and state
+sync:

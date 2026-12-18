@@ -1,0 +1,126 @@
+# Craw chapter 10: functions.  Slide-only.  Features: fn.one-liner, fn.block-return, fn.annotations, fn.recursion, fn.nested-def, fn.fn-keyword-is-rust.
+title: Functions
+goal: Define a function in one line or a block, add types when you want them, and know why the keyword is def.
+mode: slides
+covers: def, function, one-liner, block, return, annotation, recursion, nested, closure, fn, Rust
+
+say: After this chapter you will be able to define a function in one line or as a block, and to tell def from fn.
+slide: rust
+  title: The problem: ceremony around a tiny function
+  > def add(a, b) = a + b
+say: A function that adds two numbers is one small idea that deserves one line of code. In Rust, even this small function needs a signature with a type for every parameter and for the result.
+next:
+say: Craw leaves that ceremony out. The Rust on the right is what Craw writes for you, and your source stays one line.
+slide: code
+  title: The idea: def with an equals sign
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > def add(a, b) = a + b
+  > print(add(2, 3))
+say: The keyword is def. When the body is a single expression, an equals sign follows the parameters, and the value of the expression is the result.
+next:
+say: There is no return statement and no braces. Calling add with 2 and 3 prints 5, so a one-liner is a complete function.
+feature: fn.one-liner
+slide: code
+  title: A block body needs an explicit return
+  lang: craw
+  run: yes
+  highlight: 2
+  stages: 1-2, 3, output
+  > def greet(name):
+  >     return "hello, " + name
+  > print(greet("Craw"))
+say: When a function needs several statements, the body becomes an indented block after a colon. This block has a single statement, the return line.
+next:
+say: A block hands back a value only through the return statement. Craw does not return the last expression of a block by itself.
+next:
+say: The call prints the greeting. A block without a return gives back nothing, so write the return even when it feels redundant.
+feature: fn.block-return
+slide: code
+  title: Annotations are optional
+  lang: craw
+  run: yes
+  highlight: 1
+  stages: 1, 2, output
+  > def square(x: Int) -> Int = x * x
+  > print(square(7))
+say: Types are optional in a function. A colon after a parameter writes its type annotation, and an arrow writes the type of the result.
+next:
+say: Annotations document the function. The compiler can also specialize plain scalar functions without them, and other calls use the dynamic function.
+next:
+say: The call prints 49. You can add annotations to the functions that matter and leave all the other functions without them.
+feature: fn.annotations
+slide: code
+  title: Recursion
+  lang: craw
+  run: yes
+  stages: 1-4, 5, output
+  > def fact(n):
+  >     if n <= 1:
+  >         return 1
+  >     return n * fact(n - 1)
+  > print(fact(10))
+say: A function can call itself. This factorial returns 1 for small values, and otherwise multiplies n by the factorial of the number below it.
+next:
+say: Recursion works in the interpreter and in compiled programs. The program calls fact with 10, and the calls multiply all the way down.
+next:
+say: The result is 3628800, the product of the numbers from 1 to 10. The base case stops the recursion.
+feature: fn.recursion
+slide: steps
+  title: How the recursive calls unfold
+  > def fact(n):
+  >     if n <= 1:
+  >         return 1
+  >     return n * fact(n - 1)
+  step: fact(1) | the base case returns 1 | @
+  step: 2 * fact(1) | the call for 2 waits for the call for 1 | @
+  step: 3 * fact(2) | the call for 3 waits for the call for 2 | @
+  step: fact(3) | the whole chain gives the final value | @
+say: Each recursive call waits for the call below it. The call with 1 returns at once, because it reaches the base case.
+next:
+say: The recursion unwinds one level. The call for 2 multiplies its own value by that result.
+next:
+say: The recursion unwinds again. The call for 3 does the same one level up, with the result of the call for 2.
+next:
+say: The outermost call returns 6. A recursion whose base case never triggers would go on until the program fails.
+slide: code
+  title: A def inside a def
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, output
+  > def adder(n):
+  >     return x => x + n
+  > add5 = adder(5)
+  > print(add5(1))
+say: Functions are values, so one function can build another. The function adder returns a small nested function that remembers its argument n.
+next:
+say: Calling adder with 5 gives a new function that adds 5. This remembered value is a closure, and a later chapter covers it in detail.
+next:
+say: The call with 1 prints 6. A nested def works the same way, with a name instead of an arrow.
+feature: fn.nested-def
+slide: code
+  title: def, not fn
+  lang: craw
+  run: yes
+  highlight: 1
+  stages: 1-2, output
+  > def twice(x) = x * 2
+  > print(twice(21))
+say: The keyword for a Craw function is def and never fn, because in a Craw file the word fn belongs to Rust.
+next:
+say: Text after a bare fn is copied into the generated Rust unchanged, not parsed as Craw. This definition of twice prints 42.
+feature: fn.fn-keyword-is-rust
+slide: compare
+  title: What functions cost you
+  left: Craw | def name(args) = expression | def with an indented block and return | Annotations are optional
+  right: Limits | No implicit return in a block | fn is inline Rust, not a function | A lambda holds one expression
+say: The limits are plain. A block needs an explicit return, and fn is reserved for Rust, so a function you write with fn will not be parsed as Craw.
+slide: bullets
+  title: What to keep
+  - def with = is a one-line function
+  - A block body needs return
+  - Annotations are optional
+  - Recursion and nested def work
+  - fn is Rust, not Craw
+say: In summary, def defines a function in one line or as a block, types are optional, and fn is reserved for inline Rust.

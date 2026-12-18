@@ -1,0 +1,119 @@
+# Visual Studio 2022: the General development settings, as Final Forge's
+# commands have them.
+#
+# One `Command = Key` per line; `Command =` means no key; two strokes are a
+# chord (`Ctrl+K Ctrl+D`, `Ctrl+R A`).  A command not named keeps Final
+# Forge's own key.  The Object Inspector is the Properties window (F4), the
+# Tool Palette the Toolbox, the Projects pane the Solution Explorer, and F7
+# (View Code) toggles form and code.
+@name = Visual Studio
+
+[ide]
+NewItems = Shift+Ctrl+N
+New = Ctrl+N
+Open = Ctrl+O
+OpenProject = Shift+Ctrl+O
+Save = Ctrl+S
+SaveAll = Shift+Ctrl+S
+CloseTab = Ctrl+F4
+NextTab = Ctrl+Tab
+Palette.SearchEverywhere = Ctrl+Q
+ToggleInspector = F4
+OpenCode = F7
+FocusProjects = Ctrl+Alt+L
+FocusPalette = Ctrl+Alt+X
+FocusOutput = Ctrl+Alt+O
+FocusStructure = Ctrl+Alt+T
+Problems.Show = Ctrl+\ E
+Git.ShowChanges = Ctrl+0 Ctrl+G
+Terminal.Toggle = Ctrl+`
+SqlEditor.Run = Ctrl+Alt+Enter
+SqlEditor.RunScript = Shift+Ctrl+Alt+Enter
+Test.ShowExplorer = Ctrl+E T
+Test.RunAll = Ctrl+R A
+Test.RunAtCursor = Ctrl+R T
+Test.DebugAtCursor = Ctrl+R Ctrl+T
+Test.RunFailed = Ctrl+R F
+Compile = Shift+Ctrl+B
+Run.RunTask =
+Run.Profile = Alt+F2
+Bookmarks.Next = Ctrl+K Ctrl+N
+Bookmarks.Previous = Ctrl+K Ctrl+P
+RunApp = Ctrl+F5
+Debug.Start = F5
+Debug.Stop = Shift+F5
+Debug.Restart = Shift+Ctrl+F5
+Debug.Attach = Ctrl+Alt+P
+Debug.ToggleBreakpoint = F9
+Debug.StepOver = F10
+Debug.StepInto = F11
+Debug.StepOut = Shift+F11
+Debug.RunToCursor = Ctrl+F10
+Debug.Evaluate = Shift+F9
+Debug.AddWatch =
+Debug.ShowBreakpoints = Ctrl+Alt+B
+Debug.ShowCallStack = Ctrl+Alt+C
+Debug.ShowLocals = Ctrl+Alt+V L
+Debug.ShowWatches = Ctrl+Alt+W 1
+Debug.ShowThreads = Ctrl+Alt+H
+Debug.ShowModules = Ctrl+Alt+U
+Debug.ShowMemory = Ctrl+Alt+M 1
+Debug.ShowDisassembly = Ctrl+Alt+D
+Debug.ExceptionSettings = Ctrl+Alt+E
+Debug.ShowConsole = Ctrl+Alt+I
+ToggleInlayHints =
+Help.Context = F1
+
+# Final Forge's own: the project, or the file at the caret, in VS Code.
+OpenProjectInVsCode = Shift+Ctrl+Alt+V
+OpenInVsCode = Shift+Alt+V
+
+[editor]
+Editor.DeleteLine = Shift+Ctrl+L
+Editor.DuplicateLineDown = Ctrl+D
+Editor.MoveLineUp = Alt+Up
+Editor.MoveLineDown = Alt+Down
+Editor.ToggleComment = Ctrl+K Ctrl+/
+Editor.ToggleBlockComment = Shift+Ctrl+/
+Editor.InsertLineAbove = Ctrl+Enter
+Editor.InsertLineBelow = Shift+Ctrl+Enter
+Editor.UpperCase = Shift+Ctrl+U
+Editor.LowerCase = Ctrl+U
+Editor.GoToBracket = Ctrl+]
+Editor.Indent =
+Editor.SelectLine =
+Editor.TriggerCompletion = Ctrl+Space
+Editor.ParameterHints = Shift+Ctrl+Space
+Editor.InsertSnippet = Ctrl+K Ctrl+X
+Editor.NextOccurrence = Shift+Alt+.
+Editor.AllOccurrences = Shift+Alt+;
+Editor.Fold = Ctrl+M Ctrl+S
+Editor.Unfold = Ctrl+M Ctrl+E
+Editor.FoldAll = Ctrl+M Ctrl+O
+Editor.UnfoldAll = Ctrl+M Ctrl+X
+Editor.WordWrap = Ctrl+E Ctrl+W
+# Ctrl+E starts the word wrap chord: Recent Files has no key here.
+Nav.RecentFiles =
+Editor.ZoomIn = Shift+Ctrl+.
+Editor.ZoomOut = Shift+Ctrl+,
+Editor.ZoomReset =
+FormatDocument = Ctrl+K Ctrl+D
+QuickFix = Ctrl+.
+RenameSymbol = Ctrl+R Ctrl+R
+Nav.GotoDefinition = F12
+Nav.PeekDefinition = Alt+F12
+GotoImplementation = Ctrl+F12
+FindReferences = Shift+F12
+CallHierarchy = Ctrl+K Ctrl+T
+QuickOpen = Shift+Ctrl+T
+WorkspaceSymbol = Ctrl+T
+GotoSymbol = Alt+\
+GotoLine = Ctrl+G
+Find = Ctrl+F
+Replace = Ctrl+H
+FindNext = F3
+FindPrevious = Shift+F3
+FindInFiles = Shift+Ctrl+F
+NavigateBack = Ctrl+-
+NavigateForward = Shift+Ctrl+-
+Problems.Next = Shift+Ctrl+F12

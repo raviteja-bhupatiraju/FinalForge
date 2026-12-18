@@ -1,0 +1,115 @@
+# Craw chapter 57: Craw in Final Forge, recorded: finding craw, the project, the templates, completion with auto-import, docstrings,
+# deprecation, running, debugging, and the parity table against rust-analyzer.  Adopted from recorded-drafts/ on 2026-12-16
+# (the slide-only version is recorded-drafts/57-the-ide-for-craw-part2.slide-only-backup.cast).
+title: The IDE for Craw (part 2 of 2)
+goal: How Final Forge finds and runs craw, what the language server adds to the editor, and where it falls short of rust-analyzer.
+style: expert
+project: craw/samples/editing
+covers: craw program, project, craw.toml, template, docstring, deprecated, import, completion, interpreter, debugger, breakpoint, rust-analyzer
+setup: edit main.craw 1
+
+say: Everything Final Forge does with Craw goes through one program, craw. It's the compiler, and with a mode word it's also the interpreter, the language server and the debug adapter.
+slide: diagram for 12
+  title: One program, four roles
+  flow: craw -> compiler: craw build
+  flow: craw -> interpreter: craw repl
+  flow: craw -> language server: craw lsp
+  flow: craw -> debug adapter: craw dap
+sync:
+say: The IDE looks for it in five places, in this order. Only the compiler needs rustc. On a machine that's only there to edit, the other three run without a Rust toolchain.
+slide: bullets for 13
+  title: Where the IDE looks for craw
+  - The path set in Tools > Options > Languages
+  - The CRAW_BIN_DIR environment variable
+  - The craw folder beside the IDE
+  - The PATH
+  - The cargo bin folder
+sync:
+say: The status bar says the server is up. When craw is missing, Help, then Check Environment tells you, and so does the first Craw file you open.
+highlight: text "Craw: ready" in 700 800 900 100 for 4
+feature: guide.craw.what-you-need
+sync:
+say: A project is a folder with a craw dot toml. This one has two keys, the name and the entry file. That's the whole manifest.
+highlight: 1378 82 165 76 3
+dblclick: 1463 110
+wait-idle: 1 15
+zoom: 345 85 640 360 for 4
+feature: guide.craw.projects-and-files
+sync:
+say: File, then New Items has the templates. Type Craw and fourteen are left, from a console application to Android and a Python extension. A loose dot craw file runs without any project.
+menu: File > New Items... => "New Items"
+wait-idle: 1 15
+type: Craw
+pause: 2
+highlight: 585 245 340 290 4
+sync:
+click: 1150 650
+wait-idle: 1 15
+click: text "main.craw" in 345 60 500 60
+wait-idle: 1 15
+say: The server indexes every file of the project in the background. Completion knows names from files you haven't opened.
+feature: guide.craw.editing
+sync:
+say: Type d o u in main, and it offers double from helpers, with the module beside it and the docstring underneath. A string as the first statement of a def is the docstring, as in Python. A comment block above the def wins over it.
+click: 800 400
+key: ctrl+End
+key: Return
+type: dou
+pause: 3
+zoom: 345 85 640 360 for 4
+sync:
+say: Accept it and the from import goes in at the top, the way rust-analyzer adds a use line.
+key: Return
+pause: 2
+sync:
+say: A comment line that starts with at deprecated marks twice as outdated. Completion strikes it through and shows the reason. Rust's deprecated attribute warns at every compile. This is a comment, so the interpreter runs the call without a word, and only the editor complains.
+key: ctrl+a
+key: Delete
+type: tw
+pause: 3
+zoom: 345 85 640 360 for 4
+feature: ide.editor-conventions
+sync:
+key: Escape
+zoom: out
+key: ctrl+a
+key: Delete
+type: values = [1, 2, 3]
+key: Return
+type: total = sum(values)
+key: Return
+type: print(total)
+pause: 1
+say: Run, then Run Without Compiling, hands the file to the interpreter, so there's no rustc and no wait. F9 does the same in a Debug configuration, by default. Release always goes through the compiler.
+menu: Run > Run Without Compiling
+pause: 3
+sync:
+say: Debugging uses the interpreter too, under craw dap. Put a breakpoint on line two with F5 and start it from the Debug menu. It stops there, with values in Locals.
+click: 540 135
+key: F5
+pause: 1
+click: 315 20
+pause: 0.7
+click: 370 44
+pause: 9
+feature: guide.craw.running-and-debugging
+sync:
+key: shift+F5
+say: You step through your Craw source. The generated Rust never shows up in the debugger, because none was generated.
+sync:
+say: I measured the server against rust-analyzer, row by row. Completion, hover, rename, references and diagnostics hold up. The gaps are the last four rows.
+slide: table
+  title: Parity with rust-analyzer: what is and is not there
+  reveal: rows
+  cols: Area | Craw
+  row: Completion, hover, go to definition | at parity, with auto-import and documentation
+  row: Rename, references, symbols | at parity, with conflict checks
+  row: Diagnostics and quick fixes | codes, related information, import and create function
+  row: Types | from annotations and literals, not a static type system
+  row: Refactors | no extract function, change signature or move
+  row: Standard library completion | none for std and native crates
+  row: Broken brackets | an unclosed bracket hides the rest of the file
+feature: ide.parity
+say: There's no static type system behind any of it. Hover on an unannotated parameter has little to say, and inference stops at the return type of an imported function.
+say: The bracket one you'll hit first. Leave a bracket open, and the server sees nothing after it.
+sync:

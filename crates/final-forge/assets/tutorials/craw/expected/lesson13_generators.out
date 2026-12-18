@@ -1,0 +1,20 @@
+== for over a generator ==
+1
+2
+3
+[1, 2, 3, 4, 5]
+== next ==
+0 1 2
+3
+[0, 1, 2, 3, 4]
+== a lazy pipeline ==
+[0, 4, 16, 36, 64]
+[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+[OK] finite generator
+[OK] infinite generator, first five
+[OK] composed generators
+
+[OK] exercise: countdown
+[OK] exercise: primes
+[OK] exercise: take_while_small
+lesson13: 6 passed, 0 failed, 0 skipped

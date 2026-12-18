@@ -1,0 +1,80 @@
+# Chapter 45: the data diagram of a connection, the schema diagram of a table, and ER models.
+title: The data diagram and ER models
+goal: A data diagram draws the tables and foreign keys of a connection, and an ER model can be reverse engineered, saved and compared.
+project: samples/todo
+covers: data diagram, ERD, ER model, schema diagram, foreign key, reverse engineer, Harbor Foods, table, Database Explorer, filter
+setup: exec Add Sample Database
+theme: light
+
+say: After this chapter you will be able to draw a connection as a data diagram, find one table in the schema diagram, and reverse engineer an ER model.
+cmd: exec Database Explorer
+wait-idle: 1.2 20
+click: 82 114
+key: Right
+wait-idle: 1.2 8
+sync:
+say: A list of tables does not show how they relate. A data diagram, also called an ERD, draws every table as a box and every foreign key as a line. It is read from the connection, so it is never out of date.
+slide: diagram for 11
+  title: From a list of tables to a diagram
+  flow: Connection -> Tables and foreign keys -> Data diagram
+sync:
+say: Right-click Harbor Foods and choose Show Data Diagram. The tables appear as boxes with their columns, and the lines are the foreign keys.
+lower: "Database: Show the Data Diagram of the Selected Connection" "right-click the connection" for 5
+click: 82 114
+cmd: exec Database: Show the Data Diagram of the Selected Connection
+wait-idle: 3 20
+feature: cmd.database.show-the-data-diagram-of-the-selected-connection
+sync:
+say: The order details table has a key of two columns, and the employees table points at itself through the reports to column. The diagram shows both.
+zoom: 1420 300 380 340 for 5
+pause: 1
+zoom: out
+sync:
+say: The toolbar zooms and fits the diagram. Click a box to select it, and double-click it to open its fields in a query.
+click: 1200 320
+pause: 1.5
+sync:
+say: A single table has its own entry. Right-click it, choose Utilities, then Show Table Diagram, which is the schema diagram command for one table.
+click: 110 191
+rightclick: 110 191
+wait-idle: 1 5
+lower: "Database: Show the Selected Table in the Schema Diagram" "right-click a table, Utilities" for 5
+click: text "Utilities" in 100 200 300 400
+wait-idle: 0.8 5
+click: text "Show Table Diagram" in 300 540 400 150
+wait-idle: 2.5 15
+pause: 1.5
+feature: cmd.database.show-the-selected-table-in-the-schema-diagram
+sync:
+say: An ER model is a file that describes a schema without any server. Reverse Engineer reads a connection into a model, and you choose which schemas and tables to include.
+click: 82 114
+cmd: exec Database: Reverse Engineer a Connection into an ER Model
+wait-window: "Reverse Engineer" 8
+pause: 2
+highlight: 655 345 420 70 3
+sync:
+say: Here the table filter is empty and the model takes every table. For a large schema, name a pattern, or a single table with the number of links to follow around it.
+pause: 2
+click: text "Reverse" in 600 500 500 120
+wait-idle: 3 20
+feature: cmd.database.reverse-engineer-a-connection-into-an-er-model
+sync:
+say: The model opens as a diagram you can edit. Save Model writes it to a file, and Open an ER Model File reads such a file back.
+wait-idle: 1 5
+pause: 2
+highlight: 210 70 800 30 3
+pause: 2
+click: 1327 789
+wait-idle: 1.5 8
+sync:
+say: A model is compared with a connection through Compare with an ER Model, which produces the migration script that would bring the database up to the model.
+cmd: exec Database: Open an ER Model File
+wait-window: "Open ER Model" 8
+pause: 2
+feature: cmd.database.open-an-er-model-file
+key: Escape
+sync:
+say: The tables are drawn in clusters of tables linked by foreign keys. Very large schemas are better filtered by pattern or by distance from one table, because a diagram of hundreds of boxes is hard to read.
+sync:
+say: In summary, the data diagram draws a connection, and an ER model keeps the schema in a file that you can edit and compare.
+sync:

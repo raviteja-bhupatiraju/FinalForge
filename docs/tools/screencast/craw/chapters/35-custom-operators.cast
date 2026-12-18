@@ -1,0 +1,101 @@
+# Slide-only chapter 35 (batch 5).  Output comes from the real craw: custom operators run compiled (craw run); the interpreter run shows both backends agree (2026-12-16 build).
+# Features: ops.infix, ops.prefix, ops.interpreter-limit.
+title: Your own operators
+goal: Define an infix or prefix operator with a backtick def, and know which spelling works in both backends.
+mode: slides
+covers: operator, infix, prefix, backtick, def, symbol, parameter, interpreter, compiled, transpiler, Rust, function, Unicode, built-in
+
+say: After this chapter you will be able to define your own infix or prefix operator, and know which spelling works in both backends.
+slide: code
+  title: The problem: a function name where a symbol would read better
+  lang: craw
+  run: yes
+  stages: 1, 2, output
+  > def combine(a, b) = a + b
+  > print(combine(1, 2))
+say: Some ideas have a natural operator symbol, like combining two values or taking a root. Without one you write a function name and parentheses every time.
+next:
+say: The function works, but the call reads as a name, not as the idea. Craw can give a function a symbol for a name instead.
+next:
+say: The output is correct. Only the notation is heavier than an operator would be.
+slide: diagram
+  title: The idea: a backtick name makes an operator
+  flow: def `⊕`(a, b) -[two parameters]-> 1 ⊕ 2
+  flow: def `√`(x) -[one parameter]-> √64
+say: The design idea is small. A def whose name is a symbol in backticks defines an operator. No new syntax is needed.
+next:
+say: With two parameters the symbol is an infix operator, written between its operands.
+next:
+say: A second def has one parameter, so its symbol is a prefix operator, written before its operand.
+next:
+say: The use of the prefix operator is the symbol followed by one value.
+slide: code
+  title: An infix operator
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1, 2, output
+  > def `⊕`(a, b) = a + b
+  > print(1 ⊕ 2)
+say: The first line defines the operator, with two parameters and a one line body. The symbol is the circled plus sign.
+next:
+say: The second line uses it between 1 and 2, and the compiled program prints 3.
+next:
+say: The operator is an ordinary function with a symbol for a name, so any expression can be its body.
+feature: ops.infix
+slide: code
+  title: A prefix operator
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1, 2, output
+  > def `√`(x) = sqrt(x)
+  > print(√64)
+say: A prefix operator has one parameter. This def names the radical sign and calls the square root function.
+next:
+say: The use writes the sign before 64, and the compiled program prints 8.0, a float, because the square root function returns a float.
+next:
+say: The two kinds of operator cover most needs: a symbol between two values, or a symbol before one.
+feature: ops.prefix
+slide: code
+  title: Where an infix operator ranks, and a block body
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1-3, 4, output
+  > def `⊕`(a, b):
+  >     total = a + b
+  >     return total * 10
+  > print(1 + 2 ⊕ 3)
+say: The body of an operator does not have to be one line. This def uses an indented block with a local variable, like any other function.
+next:
+say: In this use, the addition happens first and the operator receives 3 and 3. Here the custom infix operator ranks below arithmetic, so add parentheses when you want another order.
+next:
+say: The sum of 3 and 3 is 6, and the body multiplies it by 10, so the compiled program prints 60.
+slide: rust
+  title: What the operator becomes in Rust
+  > def `⊕`(a, b) = a + b
+  > print(1 ⊕ 2)
+say: The transpiler turns the definition into a function in the Rust program. Here is the Craw on the left, ready to be translated.
+next:
+say: On the right is the real output of craw transpile. The symbol cannot be a Rust name, so the closure is stored under a mangled name, and the call uses it.
+slide: code
+  title: The interpreter runs it too
+  lang: craw
+  run: yes
+  > def `⊕`(a, b) = a + b
+  > print(1 ⊕ 2)
+say: The same program runs in the interpreter and prints 3, so a custom operator works in quick runs and in compiled programs alike.
+say: The limit is the other spelling. The operator statement form, with the word operator before the symbol, is still broken in both backends, so use the backtick def.
+feature: ops.interpreter-limit
+slide: compare
+  title: Which operators work where
+  left: Built in, both backends | The division sign, integer division | The sum sign, a prefix sum | The subset sign, for sets | The composition sign, joins functions
+  right: Your own, both backends | A backtick def with two parameters: infix | A backtick def with one parameter: prefix | The operator statement form fails in both
+say: Some Unicode operators are built in: the division sign, the sum sign, the subset sign and the composition sign. Your own operators come from a backtick def, and both backends run them.
+slide: bullets
+  title: What to keep
+  - A def named by a backtick symbol defines an operator
+  - Two parameters give an infix operator, one gives a prefix operator
+  - The interpreter and compiled programs both run it
+say: In summary, a backtick def gives any function a symbol as an infix or prefix operator, in the interpreter and in compiled programs.

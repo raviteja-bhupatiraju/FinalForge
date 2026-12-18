@@ -1,0 +1,27 @@
+== calling ==
+5 Hello, Craw! Hi, Craw! 3628800
+0 6 15
+7 [2, 1]
+None
+Hello, Ann!
+== closures ==
+6 11
+1
+2
+3
+hits: 2
+== where ==
+5.0
+30
+[OK] one-line def
+[OK] default parameter
+[OK] varargs
+[OK] closure
+[OK] where
+
+[OK] exercise: fib
+[OK] exercise: power default
+[OK] exercise: power
+[OK] exercise: make_multiplier
+[OK] exercise: call_counter
+lesson05: 10 passed, 0 failed, 0 skipped

@@ -1,0 +1,29 @@
+[package]
+name = "polyglot-showcase"
+version = "0.1.0"
+edition = "2024"
+description = "A Rust form whose pixels Zig filters and whose text Nim analyzes: three native languages in one program, through the C ABI."
+build = "build.rs"
+
+# The Zig and Nim parts: build.rs compiles them when their compilers are
+# found and the program falls back to Rust for a part that was not built,
+# so `cargo build --no-default-features` (or a machine with neither) still
+# makes a working program.
+[features]
+default = ["zig", "nim"]
+zig = []
+nim = []
+
+[dependencies]
+ccl = { path = "../../../crates/ccl", default-features = false }
+
+[target."cfg(not(windows))".dependencies]
+ccl = { path = "../../../crates/ccl", default-features = false, features = ["gtk"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[workspace]

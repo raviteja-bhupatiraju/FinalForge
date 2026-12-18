@@ -1,0 +1,1776 @@
+object AllPage: Form
+  Width = 360
+  Height = 9284
+  StyleName = 'Material Light'
+  Caption = 'All'
+  ClientWidth = 360
+  ClientHeight = 9284
+  object Section1: Panel
+    Width = 360
+    Height = 447
+    TabOrder = 0
+    BevelOuter = bvNone
+    object MdText1001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'AvatarGroup'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object AvatarGroup1002: AvatarGroup
+      Left = 16
+      Top = 34
+      Width = 36
+      Anchors = [akTop, akLeft]
+      TabOrder = 1
+      Items = <
+        item
+          Name = 'Ada Lovelace'
+        end
+        item
+          Name = 'Grace Hopper'
+        end
+        item
+          Name = 'Linus Torvalds'
+        end
+        item
+          Name = 'Margaret Hamilton'
+        end
+      >
+    end
+    object MdText1003: MdText
+      Left = 16
+      Top = 78
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'Bevel'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Bevel1004: Bevel
+      Left = 16
+      Top = 108
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+    end
+    object MdText1005: MdText
+      Left = 16
+      Top = 166
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Caption = 'ButtonGroup'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ButtonGroup1006: ButtonGroup
+      Left = 16
+      Top = 196
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+      ButtonWidth = 84
+      ButtonHeight = 40
+      Items = <
+        item
+          Caption = 'Bold'
+        end
+        item
+          Caption = 'Italic'
+        end
+        item
+          Caption = 'Underline'
+        end
+        item
+          Caption = 'Strike'
+        end
+      >
+    end
+    object MdText1007: MdText
+      Left = 16
+      Top = 309
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 6
+      Caption = 'ButtonPanel'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ButtonPanel1008: ButtonPanel
+      Top = 409
+      Width = 360
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 7
+    end
+    object MdText1009: MdText
+      Left = 16
+      Top = 385
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 8
+      Caption = 'CalcEdit'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object CalcEdit1010: CalcEdit
+      Left = 16
+      Top = 415
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 9
+    end
+  end
+  object Section2: Panel
+    Top = 459
+    Width = 360
+    Height = 964
+    TabOrder = 1
+    BevelOuter = bvNone
+    object MdText2001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'CaptionPanel'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object CaptionPanel2002: CaptionPanel
+      Left = 16
+      Top = 34
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Caption = 'Caption panel'
+      CaptionColor = $00A45067
+      CaptionFontColor = clWhite
+      CaptionHeight = 36
+      object CapL: Label
+        Left = 16
+        Top = 12
+        Caption = 'A header bar with a close button'
+      end
+      object CapL2: Label
+        Left = 16
+        Top = 40
+        Caption = 'and the content below it.'
+      end
+    end
+    object MdText2003: MdText
+      Left = 16
+      Top = 182
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'Card'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Card2004: Card
+      Width = 360
+      Height = 964
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+    end
+    object MdText2005: MdText
+      Left = 16
+      Top = 370
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Caption = 'CardPanel'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object CardPanel2006: CardPanel
+      Left = 16
+      Top = 400
+      Width = 328
+      Height = 160
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+      object CardA: Card
+        Caption = 'One'
+        object CardAL: Label
+          Left = 16
+          Top = 12
+          Caption = 'First card'
+        end
+        object CardAM: Label
+          Left = 16
+          Top = 44
+          Caption = 'Only one card shows at a time'
+        end
+      end
+      object CardB: Card
+        Caption = 'Two'
+        object CardBL: Label
+          Left = 16
+          Top = 12
+          Caption = 'Second card'
+        end
+        object CardBM: Label
+          Left = 16
+          Top = 44
+          Caption = 'Only one card shows at a time'
+        end
+      end
+    end
+    object MdText2007: MdText
+      Left = 16
+      Top = 568
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 6
+      Caption = 'CategoryButtons'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object CategoryButtons2008: CategoryButtons
+      Left = 16
+      Top = 598
+      Width = 328
+      Height = 160
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 7
+      Categories.Strings = (
+        'File'
+        '  New'
+        '  Open'
+        '  Save'
+        'Edit'
+        '  Cut'
+        '  Copy'
+        '  Paste'
+      )
+    end
+    object MdText2009: MdText
+      Left = 16
+      Top = 766
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 8
+      Caption = 'CategoryPanel'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object CategoryPanel2010: CategoryPanel
+      Left = 16
+      Top = 796
+      Width = 328
+      Height = 160
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 9
+      Caption = 'Details'
+      ExpandedHeight = 160
+        object CPL: Label
+          Left = 16
+          Top = 40
+          Caption = 'Panel content'
+        end
+    end
+  end
+  object Section3: Panel
+    Top = 1435
+    Width = 360
+    Height = 571
+    TabOrder = 2
+    BevelOuter = bvNone
+    object MdText3001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'CategoryPanelGroup'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object CategoryPanelGroup3002: CategoryPanelGroup
+      Left = 16
+      Top = 34
+      Width = 328
+      Height = 160
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      object CPG1: CategoryPanel
+        Caption = 'First'
+        object CPG1L: Label
+          Left = 16
+          Top = 40
+          Caption = 'Panels expand and collapse'
+        end
+      end
+      object CPG2: CategoryPanel
+        Caption = 'Second'
+        object CPG2L: Label
+          Left = 16
+          Top = 40
+          Caption = 'one below the other'
+        end
+      end
+    end
+    object MdText3003: MdText
+      Left = 16
+      Top = 202
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'CheckComboBox'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object CheckComboBox3004: CheckComboBox
+      Left = 16
+      Top = 232
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      Items.Strings = (
+        'Red'
+        'Green'
+        'Blue'
+        'Yellow'
+      )
+    end
+    object MdText3005: MdText
+      Left = 16
+      Top = 264
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Caption = 'CheckGroup'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object CheckGroup3006: CheckGroup
+      Left = 16
+      Top = 294
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+      Caption = 'Style'
+      Items.Strings = (
+        'Bold'
+        'Italic'
+        'Underline'
+      )
+    end
+    object MdText3007: MdText
+      Left = 16
+      Top = 407
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 6
+      Caption = 'ChipGroup'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ChipGroup3008: ChipGroup
+      Left = 16
+      Top = 437
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 7
+      Items = <
+        item
+          Caption = 'Design'
+        end
+        item
+          Caption = 'Code'
+        end
+        item
+          Caption = 'Test'
+        end
+        item
+          Caption = 'Ship'
+        end
+      >
+    end
+    object MdText3009: MdText
+      Left = 16
+      Top = 509
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 8
+      Caption = 'ColorBox'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ColorBox3010: ColorBox
+      Left = 16
+      Top = 539
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 9
+    end
+  end
+  object Section4: Panel
+    Top = 2018
+    Width = 360
+    Height = 587
+    TabOrder = 3
+    BevelOuter = bvNone
+    object MdText4001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'ColorButton'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ColorButton4002: ColorButton
+      Left = 16
+      Top = 34
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+    end
+    object MdText4003: MdText
+      Left = 16
+      Top = 67
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'ColorListBox'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ColorListBox4004: ColorListBox
+      Left = 16
+      Top = 97
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+    end
+    object MdText4005: MdText
+      Left = 16
+      Top = 265
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Caption = 'ComboBoxEx'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ComboBoxEx4006: ComboBoxEx
+      Left = 16
+      Top = 295
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+      ItemsEx = <
+        item
+          Caption = 'Dog'
+        end
+        item
+          Caption = 'Cat'
+        end
+        item
+          Caption = 'Bird'
+        end
+      >
+      ItemIndex = 0
+    end
+    object MdText4007: MdText
+      Left = 16
+      Top = 327
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 6
+      Caption = 'ControlList'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ControlList4008: ControlList
+      Left = 16
+      Top = 357
+      Width = 328
+      Height = 160
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 7
+      ItemCount = 5
+      ItemHeight = 40
+        object CL1: Label
+          Left = 16
+          Top = 10
+          Caption = 'List item'
+        end
+    end
+    object MdText4009: MdText
+      Left = 16
+      Top = 525
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 8
+      Caption = 'DateEdit'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object DateEdit4010: DateEdit
+      Left = 16
+      Top = 555
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 9
+      DefaultToday = True
+    end
+  end
+  object Section5: Panel
+    Top = 2617
+    Width = 360
+    Height = 526
+    TabOrder = 4
+    BevelOuter = bvNone
+    object MdText5001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'DirectoryEdit'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object DirectoryEdit5002: DirectoryEdit
+      Left = 16
+      Top = 34
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+    end
+    object MdText5003: MdText
+      Left = 16
+      Top = 66
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'DividerBevel'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object DividerBevel5004: DividerBevel
+      Left = 16
+      Top = 96
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+    end
+    object MdText5005: MdText
+      Left = 16
+      Top = 128
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Caption = 'DrawGrid'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object DrawGrid5006: DrawGrid
+      Left = 16
+      Top = 158
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+    end
+    object MdText5007: MdText
+      Left = 16
+      Top = 266
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 6
+      Caption = 'EditButton'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object EditButton5008: EditButton
+      Left = 16
+      Top = 296
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 7
+    end
+    object MdText5009: MdText
+      Left = 16
+      Top = 328
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 8
+      Caption = 'EmbeddedFormPanel'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object EmbeddedFormPanel5010: EmbeddedFormPanel
+      Left = 16
+      Top = 358
+      Width = 328
+      Height = 160
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 9
+    end
+  end
+  object Section6: Panel
+    Top = 3155
+    Width = 360
+    Height = 467
+    TabOrder = 5
+    BevelOuter = bvNone
+    object MdText6001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'ErrorControl'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ErrorControl6002: ErrorControl
+      Left = 16
+      Top = 34
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+    end
+    object MdText6003: MdText
+      Left = 16
+      Top = 66
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'FileNameEdit'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object FileNameEdit6004: FileNameEdit
+      Left = 16
+      Top = 96
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+    end
+    object MdText6005: MdText
+      Left = 16
+      Top = 128
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Caption = 'FloatSpinEdit'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object FloatSpinEdit6006: FloatSpinEdit
+      Left = 16
+      Top = 158
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+    end
+    object MdText6007: MdText
+      Left = 16
+      Top = 190
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 6
+      Caption = 'FlowPanel'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object FlowPanel6008: FlowPanel
+      Left = 16
+      Top = 220
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 7
+      object FB1: Button
+        Caption = 'One'
+      end
+      object FB2: Button
+        Caption = 'Two'
+      end
+      object FB3: Button
+        Caption = 'Three'
+      end
+    end
+    object MdText6009: MdText
+      Left = 16
+      Top = 269
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 8
+      Caption = 'Gantt'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Gantt6010: Gantt
+      Left = 16
+      Top = 299
+      Width = 328
+      Height = 160
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 9
+    end
+  end
+  object Section7: Panel
+    Top = 3634
+    Width = 360
+    Height = 515
+    TabOrder = 6
+    BevelOuter = bvNone
+    object MdText7001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'GridPanel'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object GridPanel7002: GridPanel
+      Left = 16
+      Top = 34
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      object GB1: Button
+        Caption = 'One'
+      end
+      object GB2: Button
+        Caption = 'Two'
+      end
+      object GB3: Button
+        Caption = 'Three'
+      end
+    end
+    object MdText7003: MdText
+      Left = 16
+      Top = 131
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'GroupHeader'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object GroupHeader7004: DividerBevel
+      Left = 16
+      Top = 161
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+    end
+    object MdText7005: MdText
+      Left = 16
+      Top = 193
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Caption = 'HeaderControl'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object HeaderControl7006: HeaderControl
+      Width = 360
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+      Sections = <
+        item
+          Text = 'Name'
+          Width = 110
+        end
+        item
+          Text = 'Size'
+          Width = 110
+        end
+        item
+          Text = 'Date'
+          Width = 110
+        end
+      >
+    end
+    object MdText7007: MdText
+      Left = 16
+      Top = 255
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 6
+      Caption = 'HeatMap'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object HeatMap7008: HeatMap
+      Left = 16
+      Top = 285
+      Width = 328
+      Height = 160
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 7
+    end
+    object MdText7009: MdText
+      Left = 16
+      Top = 453
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 8
+      Caption = 'HotKey'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object HotKey7010: HotKey
+      Left = 16
+      Top = 483
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 9
+    end
+  end
+  object Section8: Panel
+    Top = 4161
+    Width = 360
+    Height = 470
+    TabOrder = 7
+    BevelOuter = bvNone
+    object MdText8001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Image'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Image8002: Image
+      Left = 16
+      Top = 34
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+    end
+    object MdText8003: MdText
+      Left = 16
+      Top = 132
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'ImageListBox'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ImageListBox8004: ImageListBox
+      Left = 16
+      Top = 162
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      Items = <
+        item
+          Caption = 'Inbox'
+        end
+        item
+          Caption = 'Drafts'
+        end
+        item
+          Caption = 'Sent'
+        end
+        item
+          Caption = 'Trash'
+        end
+      >
+    end
+    object MdText8005: MdText
+      Left = 16
+      Top = 267
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Caption = 'LabeledEdit'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object LabeledEdit8006: LabeledEdit
+      Left = 16
+      Top = 297
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+      EditLabel.Caption = 'Label'
+    end
+    object MdText8007: MdText
+      Left = 16
+      Top = 346
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 6
+      Caption = 'ListFilterEdit'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ListFilterEdit8008: ListFilterEdit
+      Left = 16
+      Top = 376
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 7
+      TextHint = 'Filter the list'
+    end
+    object MdText8009: MdText
+      Left = 16
+      Top = 408
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 8
+      Caption = 'ListViewFilterEdit'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ListViewFilterEdit8010: ListViewFilterEdit
+      Left = 16
+      Top = 438
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 9
+      TextHint = 'Filter the table'
+    end
+  end
+  object Section9: Panel
+    Top = 4643
+    Width = 360
+    Height = 838
+    TabOrder = 8
+    BevelOuter = bvNone
+    object MdText9001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'MarkupLabel'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object MarkupLabel9002: MarkupLabel
+      Left = 16
+      Top = 34
+      Width = 0
+      Height = 16
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Caption = '<b>Bold</b>, <i>italic</i> and a <a href="x">link</a>'
+    end
+    object MdText9003: MdText
+      Left = 16
+      Top = 66
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'NavigationPane'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object NavigationPane9004: NavigationPane
+      Left = 16
+      Top = 96
+      Width = 328
+      Height = 160
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      ExpandedWidth = 328
+      object NP1: NavPanePage
+        Caption = 'Mail'
+        object NP1L: Label
+          Left = 16
+          Top = 12
+          Caption = 'Inbox'
+        end
+      end
+      object NP2: NavPanePage
+        Caption = 'Calendar'
+        object NP2L: Label
+          Left = 16
+          Top = 12
+          Caption = 'Today'
+        end
+      end
+    end
+    object MdText9005: MdText
+      Left = 16
+      Top = 264
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Caption = 'NavPanePage'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object NavPanePage9006: NavPanePage
+      Width = 360
+      Height = 838
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+    end
+    object MdText9007: MdText
+      Left = 16
+      Top = 452
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 6
+      Caption = 'Notebook'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Notebook9008: Notebook
+      Left = 16
+      Top = 482
+      Width = 328
+      Height = 160
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 7
+      object NB1: Page
+        Caption = 'One'
+        object NB1L: Label
+          Left = 16
+          Top = 12
+          Caption = 'First page'
+        end
+      end
+      object NB2: Page
+        Caption = 'Two'
+        object NB2L: Label
+          Left = 16
+          Top = 12
+          Caption = 'Second page'
+        end
+      end
+    end
+    object MdText9009: MdText
+      Left = 16
+      Top = 650
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 8
+      Caption = 'Page'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Page9010: Page
+      Width = 360
+      Height = 838
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 9
+    end
+  end
+  object Section10: Panel
+    Top = 5493
+    Width = 360
+    Height = 799
+    TabOrder = 9
+    BevelOuter = bvNone
+    object MdText10001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'PageList'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object PageList10002: PageList
+      Left = 16
+      Top = 34
+      Width = 328
+      Height = 160
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      object PL1: Page
+        Caption = 'One'
+        object PL1L: Label
+          Left = 16
+          Top = 12
+          Caption = 'First page'
+        end
+      end
+      object PL2: Page
+        Caption = 'Two'
+        object PL2L: Label
+          Left = 16
+          Top = 12
+          Caption = 'Second page'
+        end
+      end
+    end
+    object MdText10003: MdText
+      Left = 16
+      Top = 202
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'PageListTreeView'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object PageListTreeView10004: PageListTreeView
+      Width = 328
+      Height = 799
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+    end
+    object MdText10005: MdText
+      Left = 16
+      Top = 400
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Caption = 'PaintBox'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object PaintBox10006: PaintBox
+      Left = 16
+      Top = 430
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+    end
+    object MdText10007: MdText
+      Left = 16
+      Top = 543
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 6
+      Caption = 'PairSplitter'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object PairSplitter10008: PairSplitter
+      Left = 16
+      Top = 573
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 7
+    end
+    object MdText10009: MdText
+      Left = 16
+      Top = 671
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 8
+      Caption = 'PairSplitterSide'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object PairSplitterSide10010: PairSplitterSide
+      Left = 16
+      Top = 701
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 9
+    end
+  end
+  object Section11: Panel
+    Top = 6304
+    Width = 360
+    Height = 708
+    TabOrder = 10
+    BevelOuter = bvNone
+    object MdText11001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Panel'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Panel11002: Panel
+      Left = 16
+      Top = 34
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+    end
+    object MdText11003: MdText
+      Left = 16
+      Top = 92
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'RichEdit'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object RichEdit11004: RichEdit
+      Left = 16
+      Top = 122
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+    end
+    object MdText11005: MdText
+      Left = 16
+      Top = 219
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Caption = 'RollOut'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object RollOut11006: CategoryPanel
+      Left = 16
+      Top = 249
+      Width = 328
+      Height = 160
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+      Caption = 'Roll out'
+      ExpandedHeight = 160
+        object ROL: Label
+          Left = 16
+          Top = 40
+          Caption = 'Rolled out content'
+        end
+    end
+    object MdText11007: MdText
+      Left = 16
+      Top = 417
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 6
+      Caption = 'ScrollBox'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ScrollBox11008: ScrollBox
+      Left = 16
+      Top = 447
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 7
+      object ScrollLabel: Label
+        Left = 16
+        Top = 12
+        Caption = 'Scrolls its content'
+      end
+    end
+    object MdText11009: MdText
+      Left = 16
+      Top = 605
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 8
+      Caption = 'Shape'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Shape11010: Shape
+      Left = 16
+      Top = 635
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 9
+      Shape = stCircle
+    end
+  end
+  object Section12: Panel
+    Top = 7024
+    Width = 360
+    Height = 798
+    TabOrder = 11
+    BevelOuter = bvNone
+    object MdText12001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'SkeletonPanel'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object SkeletonPanel12002: SkeletonPanel
+      Left = 16
+      Top = 34
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+    end
+    object MdText12003: MdText
+      Left = 16
+      Top = 202
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'SpeedButton'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object SpeedButton12004: SpeedButton
+      Left = 16
+      Top = 232
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+    end
+    object MdText12005: MdText
+      Left = 16
+      Top = 264
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Caption = 'Splitter'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Splitter12006: Splitter
+      Width = 328
+      Height = 798
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+    end
+    object MdText12007: MdText
+      Left = 16
+      Top = 402
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 6
+      Caption = 'SplitView'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object SplitView12008: SplitView
+      Left = 328
+      Width = 328
+      Height = 798
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 7
+    end
+    object MdText12009: MdText
+      Left = 16
+      Top = 600
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 8
+      Caption = 'StackPanel'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object StackPanel12010: StackPanel
+      Left = 16
+      Top = 630
+      Width = 328
+      Height = 160
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 9
+      object SB1: Button
+        Caption = 'One'
+      end
+      object SB2: Button
+        Caption = 'Two'
+      end
+      object SB3: Button
+        Caption = 'Three'
+      end
+    end
+  end
+  object Section13: Panel
+    Top = 7834
+    Width = 360
+    Height = 576
+    TabOrder = 12
+    BevelOuter = bvNone
+    object MdText13001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'StatusBar'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object StatusBar13002: StatusBar
+      Top = 528
+      Width = 360
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      SimplePanel = True
+      SimpleText = 'Ready'
+    end
+    object MdText13003: MdText
+      Left = 16
+      Top = 66
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'TabBar'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object TabBar13004: TabBar
+      Width = 360
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      Tabs = <
+        item
+          Caption = 'Home'
+        end
+        item
+          Caption = 'Files'
+        end
+        item
+          Caption = 'Settings'
+        end
+      >
+    end
+    object MdText13005: MdText
+      Left = 16
+      Top = 128
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Caption = 'TabControl'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object TabControl13006: TabControl
+      Left = 16
+      Top = 158
+      Width = 328
+      Height = 160
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+      Tabs.Strings = (
+        'One'
+        'Two'
+        'Three'
+      )
+    end
+    object MdText13007: MdText
+      Left = 16
+      Top = 326
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 6
+      Caption = 'TabSet'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object TabSet13008: TabSet
+      Top = 552
+      Width = 360
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 7
+      Tabs.Strings = (
+        'One'
+        'Two'
+        'Three'
+      )
+    end
+    object MdText13009: MdText
+      Left = 16
+      Top = 388
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 8
+      Caption = 'TabSheet'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object TabSheet13010: TabSheet
+      Top = 24
+      Width = 360
+      Height = 504
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 9
+    end
+  end
+  object Section14: Panel
+    Top = 8422
+    Width = 360
+    Height = 317
+    TabOrder = 13
+    BevelOuter = bvNone
+    object MdText14001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'TimeEdit'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object TimeEdit14002: TimeEdit
+      Left = 16
+      Top = 34
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Time = '09:30'
+    end
+    object MdText14003: MdText
+      Left = 16
+      Top = 66
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'ToggleBox'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ToggleBox14004: ToggleBox
+      Left = 16
+      Top = 96
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      Caption = 'Toggle'
+    end
+    object MdText14005: MdText
+      Left = 16
+      Top = 129
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Caption = 'ToolBar'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ToolBar14006: ToolBar
+      Width = 360
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+      object TB1: ToolButton
+        Caption = 'Open'
+      end
+      object TB2: ToolButton
+        Caption = 'Save'
+      end
+      object TB3: ToolButton
+        Caption = 'Print'
+      end
+    end
+    object MdText14007: MdText
+      Left = 16
+      Top = 193
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 6
+      Caption = 'ToolButton'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ToolButton14008: ToolButton
+      Left = 16
+      Top = 223
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 7
+    end
+    object MdText14009: MdText
+      Left = 16
+      Top = 255
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 8
+      Caption = 'TreeFilterEdit'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object TreeFilterEdit14010: TreeFilterEdit
+      Left = 16
+      Top = 285
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 9
+      TextHint = 'Filter the tree'
+    end
+  end
+  object Section15: Panel
+    Top = 8751
+    Width = 360
+    Height = 521
+    TabOrder = 14
+    BevelOuter = bvNone
+    object MdText15001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'UpDown'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object UpDown15002: UpDown
+      Left = 16
+      Top = 34
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+    end
+    object MdText15003: MdText
+      Left = 16
+      Top = 73
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'ValidateEdit'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ValidateEdit15004: ValidateEdit
+      Left = 16
+      Top = 103
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+    end
+    object MdText15005: MdText
+      Left = 16
+      Top = 135
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Caption = 'ValueListEditor'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ValueListEditor15006: ValueListEditor
+      Left = 16
+      Top = 165
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+      Strings.Strings = (
+        'Name=CCL'
+        'Platform=Android'
+        'Renderer=Skia'
+      )
+    end
+    object MdText15007: MdText
+      Left = 16
+      Top = 323
+      Width = 328
+      Height = 22
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 6
+      Caption = 'WizardPage'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object WizardPage15008: WizardPage
+      Width = 360
+      Height = 521
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 7
+    end
+  end
+end

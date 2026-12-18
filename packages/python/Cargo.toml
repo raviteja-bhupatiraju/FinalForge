@@ -1,0 +1,15 @@
+[package]
+name = "python4rust"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+authors = ["Ravi Teja Bhupatiraju"]
+license = "MIT"
+description = "Python4Rust: Python embedded in CCL programs (after Python4Delphi), using the Python installed on the machine."
+publish = false
+
+[dependencies]
+ccl = { path = "../../crates/ccl", default-features = false }
+libloading = "0.9"
+
+[workspace]

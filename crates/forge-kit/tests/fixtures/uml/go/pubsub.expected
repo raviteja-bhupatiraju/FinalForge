@@ -1,0 +1,197 @@
+broker::Broker <<struct>>
+  - mu: std::RWMutex
+  - opts: Options
+  - subs: HashMap<Topic, Vec<&subscription>>
+  - queue: Chan<&Message>
+  - done: Chan<struct{}>
+  - stats: &Stats
+  - filter: Filter
+  + Publish(ctx: std::Context, m: &Message): error
+  + Subscribe(t: Topic, h: Handler, f: Filter): (Subscriber, error)
+  + Use(mw: Middleware)
+  + Stats(): Stats
+  impl Publisher
+broker::Cache <<struct>> <K comparable, V any>
+  - mu: std::Mutex
+  - data: HashMap<K, &entry<K, V>>
+  - order: Vec<K>
+  - cap: int
+  + Get(k: K): (V, bool)
+  + Put(k: K, v: V)
+broker::Cloner <<interface>> <T any>
+  + Clone(): T abstract
+broker::Filter <<interface>>
+  + Match(m: &Message): bool abstract
+broker::Handler <<interface>>
+  + Handle(ctx: std::Context, m: &Message): error abstract
+broker::HandlerFunc <<type>> = func(ctx context.Context, m *Message) error
+  + Handle(ctx: std::Context, m: &Message): error
+  impl Handler
+broker::Header <<type>> = HashMap<string, Vec<string>>
+broker::Message <<struct>>
+  + ID: string
+  + Topic: Topic
+  + Payload: Vec<byte>
+  + Header: Header
+  + Priority: Priority
+  + CreatedAt: std::Time
+  - ctx: std::Context
+  - ack: func
+  + Ack(): error
+  + Context(): std::Context
+broker::Middleware <<type>> = func(Handler) Handler
+broker::Options <<struct>>
+  + Buffer: int
+  + Codec: codec::Codec
+  + Transport: transport::Transport
+  + Middleware: Vec<Middleware>
+  + OnError: func
+broker::Ordered <<interface>>
+broker::Priority <<enum>> = uint8
+  variant Low
+  variant Normal
+  variant High
+  variant Urgent
+  + String(): string
+broker::Publisher <<interface>>
+  + Publish(ctx: std::Context, m: &Message): error abstract
+broker::Result <<struct>> <T any>
+  + Val: T
+  + Err: error
+broker::Set <<type>> = map[T]struct{}
+  + Add(v: T)
+broker::Stats <<struct>> : std::Mutex
+  + Published: uint64
+  + Delivered: uint64
+  + Dropped: uint64
+  - perTopic: HashMap<Topic, &topicStats>
+broker::Subscriber <<interface>> : Handler
+  + Topics(): Vec<Topic> abstract
+  + Close(): error abstract
+broker::Topic <<type>> = string
+broker::entry <<struct>> <K comparable, V any>
+  - key: K
+  - val: V
+broker::subscription <<struct>>
+  - id: int
+  - topic: Topic
+  - handler: Handler
+  - filter: Filter
+  - broker: &Broker
+  + Handle(ctx: std::Context, m: &Message): error
+  + Topics(): Vec<Topic>
+  + Close(): error
+  impl Handler
+  impl Subscriber
+broker::topicStats <<struct>>
+  - count: int
+  - last: &Message
+cmd::pubsubd::config <<struct>>
+  + Addr: string
+  + Workers: int
+cmd::pubsubd::daemon <<struct>>
+  - b: &broker::Broker
+  - tr: transport::Transport
+  - cfg: config
+codec::Codec <<interface>>
+  + Encode(w: std::Writer, v: any): error abstract
+  + Decode(r: std::Reader, v: any): error abstract
+  + ContentType(): string abstract
+codec::Gob <<struct>>
+  + ContentType(): string
+  + Encode(w: std::Writer, v: any): error
+  + Decode(r: std::Reader, v: any): error
+  impl Codec
+codec::JSON <<struct>>
+  + Indent: string
+  + ContentType(): string
+  + Encode(w: std::Writer, v: any): error
+  + Decode(r: std::Reader, v: any): error
+  impl Codec
+codec::Registry <<struct>>
+  - codecs: HashMap<string, Codec>
+  - def: Codec
+transport::HTTP <<struct>> : std::Client
+  + BaseURL: string
+  + Headers: std::Header
+  + Send(topic: string, payload: Vec<byte>): error
+  + Recv(): Chan<Vec<byte>>
+  + Close(): error
+  impl Transport
+transport::Loopback <<struct>>
+  - ch: Chan<Vec<byte>>
+  + Send(topic: string, payload: Vec<byte>): error
+  + Recv(): Chan<Vec<byte>>
+  + Close(): error
+  impl Transport
+transport::Multi <<struct>>
+  - targets: Vec<Transport>
+  - primary: Transport
+  + Send(topic: string, payload: Vec<byte>): error
+  + Recv(): Chan<Vec<byte>>
+  + Close(): error
+  impl Transport
+transport::TCP <<struct>>
+  - conn: std::Conn
+  - mu: std::Mutex
+  - in: Chan<Vec<byte>>
+  + Send(topic: string, payload: Vec<byte>): error
+  + Recv(): Chan<Vec<byte>>
+  + Close(): error
+  impl Transport
+transport::Transport <<interface>> : std::Closer
+  + Send(topic: string, payload: Vec<byte>): error abstract
+  + Recv(): Chan<Vec<byte>> abstract
+--
+broker::Broker -Association-> broker::Message .queue [1]
+broker::Broker -Association-> broker::Stats .stats [1]
+broker::Broker -Association-> broker::Topic .subs [*]
+broker::Broker -Association-> broker::subscription .subs [*]
+broker::Broker -Composition-> broker::Filter .filter [1]
+broker::Broker -Composition-> broker::Options .opts [1]
+broker::Broker -Dependency-> broker::Handler
+broker::Broker -Dependency-> broker::Middleware
+broker::Broker -Dependency-> broker::Subscriber
+broker::Broker -Realization-> broker::Publisher
+broker::Cache -Association-> broker::entry .data [*]
+broker::Filter -Dependency-> broker::Message
+broker::Handler -Dependency-> broker::Message
+broker::HandlerFunc -Dependency-> broker::Message
+broker::HandlerFunc -Realization-> broker::Handler
+broker::Message -Composition-> broker::Header .Header [1]
+broker::Message -Composition-> broker::Priority .Priority [1]
+broker::Message -Composition-> broker::Topic .Topic [1]
+broker::Options -Composition-> broker::Middleware .Middleware [*]
+broker::Options -Composition-> codec::Codec .Codec [1]
+broker::Options -Composition-> transport::Transport .Transport [1]
+broker::Publisher -Dependency-> broker::Message
+broker::Stats -Association-> broker::Topic .perTopic [*]
+broker::Stats -Association-> broker::topicStats .perTopic [*]
+broker::Subscriber -Dependency-> broker::Topic
+broker::Subscriber -Generalization-> broker::Handler
+broker::subscription -Association-> broker::Broker .broker [1]
+broker::subscription -Composition-> broker::Filter .filter [1]
+broker::subscription -Composition-> broker::Handler .handler [1]
+broker::subscription -Composition-> broker::Topic .topic [1]
+broker::subscription -Dependency-> broker::Message
+broker::subscription -Realization-> broker::Handler
+broker::subscription -Realization-> broker::Subscriber
+broker::topicStats -Association-> broker::Message .last [1]
+cmd::pubsubd::daemon -Association-> broker::Broker .b [1]
+cmd::pubsubd::daemon -Composition-> cmd::pubsubd::config .cfg [1]
+cmd::pubsubd::daemon -Composition-> transport::Transport .tr [1]
+codec::Gob -Realization-> codec::Codec
+codec::JSON -Realization-> codec::Codec
+codec::Registry -Composition-> codec::Codec .codecs [*]
+codec::Registry -Composition-> codec::Codec .def [1]
+transport::HTTP -Realization-> transport::Transport
+transport::Loopback -Realization-> transport::Transport
+transport::Multi -Composition-> transport::Transport .primary [1]
+transport::Multi -Composition-> transport::Transport .targets [*]
+transport::Multi -Realization-> transport::Transport
+transport::TCP -Realization-> transport::Transport
+--
+broker => codec
+broker => transport
+cmd::pubsubd => broker
+cmd::pubsubd => transport

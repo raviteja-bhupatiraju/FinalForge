@@ -1,0 +1,140 @@
+# Lesson 06: Lambdas, higher-order functions and partial application
+# ==================================================================
+#
+# * lambdas: `x => x + 1`, `(a, b) => a + b`, `lambda x: x + 1`;
+# * implicit lambdas: `(_ + 1)` and `(? > 0)`;
+# * map, filter, reduce, sum, any, all;
+# * partial application with `f$(...)`;
+# * uniform function call syntax (UFCS): `5.double()` calls `double(5)`.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Lambdas
+# ---------------------------------------------------------------------------
+inc = x => x + 1                 # the canonical short form
+mul = (a, b) => a * b            # several parameters
+sq = lambda x: x * x             # the Python spelling (one expression only)
+print("== lambdas ==")
+print(inc(1), mul(3, 4), sq(5))
+
+# ---------------------------------------------------------------------------
+# Implicit lambdas: a parenthesised expression with a placeholder
+# ---------------------------------------------------------------------------
+# `_` and `?` both stand for the single argument. Every placeholder in one
+# implicit lambda is the SAME argument: (_ + _) is x => x + x, not a function
+# of two arguments. For two arguments use (a, b) => ... or partial
+# application (below).
+double = (_ * 2)
+is_positive = (? > 0)
+triple = (_ + _ + _)             # x => x + x + x
+print("== implicit lambdas ==")
+print(double(4), is_positive(-1), is_positive(3), triple(2))
+
+# Always give an implicit lambda its own parentheses when it is an
+# argument: filter((_ > 1), xs), not filter(_ > 1, xs).
+
+# ---------------------------------------------------------------------------
+# map, filter, reduce
+# ---------------------------------------------------------------------------
+nums = [1, 2, 3, 4, 5, 6]
+print("== higher-order functions ==")
+print(map(sq, nums))
+print(filter((_ % 2 == 0), nums))
+print(reduce((a, b) => a + b, nums), reduce(mul, [1, 2, 3, 4]))
+print(sum(nums), any(map((_ > 5), nums)), all(map((_ > 0), nums)))
+print(nums |> filter((_ > 2)) |> map(sq))     # with pipes (lesson 14)
+
+# Functions can be stored in lists and dicts and returned from functions.
+ops = [inc, double, sq]
+print([f(3) for f in ops])
+
+# ---------------------------------------------------------------------------
+# Partial application: f$(args)
+# ---------------------------------------------------------------------------
+# Arguments given now are fixed; `_` holes are filled by the later call.
+def add(a, b):
+    return a + b
+
+def greet(greeting, name):
+    return greeting + ", " + name
+
+add_ten = add$(10)               # waits for the second argument
+greet_ann = greet$(_, "Ann")     # fixes the SECOND argument
+print("== partial application ==")
+print(add_ten(5), greet_ann("Hi"))
+
+# ---------------------------------------------------------------------------
+# UFCS: x.f(args) is f(x, args) when x has no method f
+# ---------------------------------------------------------------------------
+def halve(x):
+    return x / 2
+
+print("== ufcs ==")
+print(10.halve(), [1, 2, 3].len(), (3 - 5).abs())
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("lambda", mul(3, 4), 12)
+check("implicit lambda", double(4), 8)
+check("map", map(sq, [1, 2, 3]), [1, 4, 9])
+check("filter", filter((_ % 2 == 0), nums), [2, 4, 6])
+check("partial application", add_ten(5), 15)
+check("ufcs", 10.halve(), 5.0)
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+
+# TODO 1: define `negate` as a lambda that returns the negative of its
+# argument: negate(5) is -5.
+negate = x => 0 - x
+
+def sum_of_squares(xs):
+    # TODO 2: the sum of the squares of the numbers, with map and sum (or
+    # reduce): sum_of_squares([1, 2, 3]) is 14.
+    return sum(map((_ * _), xs))
+
+def keep_long(words, n):
+    # TODO 3: the words with MORE than n characters: use filter and a
+    # lambda that captures n: keep_long(["a", "abc", "ab"], 1) is
+    # ["abc", "ab"].
+    return filter(w => len(w) > n, words)
+
+# TODO 4: `add_hello` is a function that puts "Hello, " in front of a name:
+# add_hello("Ann") is "Hello, Ann". Build it from `greet` with partial
+# application.
+add_hello = greet$("Hello", _)
+
+def test_exercises():
+    check("exercise: negate", None if negate is None else negate(5), -5)
+    check("exercise: sum_of_squares", sum_of_squares([1, 2, 3]), 14)
+    check("exercise: keep_long", keep_long(["a", "abc", "ab"], 1), ["abc", "ab"])
+    check("exercise: add_hello", None if add_hello is None else add_hello("Ann"), "Hello, Ann")
+
+print()
+test_exercises()
+finish("lesson06")

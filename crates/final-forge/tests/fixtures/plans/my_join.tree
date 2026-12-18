@@ -1,0 +1,8 @@
+-> Sort: count(*) DESC
+    -> Table scan on <temporary>
+        -> Aggregate using temporary table
+            -> Nested loop inner join  (cost=218 rows=333)
+                -> Filter: ((o.total > 100.00) and (o.cust_id is not null))  (cost=101 rows=333)
+                    -> Table scan on o  (cost=101 rows=1000)
+                -> Single-row index lookup on c using PRIMARY (id = o.cust_id)  (cost=0.25 rows=1)
+

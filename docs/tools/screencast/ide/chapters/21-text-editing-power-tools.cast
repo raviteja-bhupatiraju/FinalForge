@@ -1,0 +1,219 @@
+# Chapter 21: Edit menu groups: multiple cursors, sort and join, folding, clipboard history, text selection.
+title: Text editing power tools
+goal: Make one edit in many places, reshape lines, fold code and reuse what you copied.
+project: samples/todo
+theme: light
+covers: Transpose Characters, Delete All Left, multiple cursors, cursor, selection, Sort and Join, Folding, bracket, clipboard history, Edit menu, lines, occurrence, whitespace, indentation, fold
+setup: edit src/main_form.rs 1
+
+say: After this chapter you will be able to make one edit in many places, reshape lines, fold code and reuse what you copied.
+sync:
+say: Many edits repeat one change in several places. The Edit menu groups the tools for that: Multiple Cursors, Sort and Join, Folding, Clipboard and Text Selection. Each one works on text, not on syntax.
+slide: bullets for 11
+  title: Repetitive edits
+  - The same change in ten lines: type it once
+  - Lines in the wrong order or duplicated: let the editor fix them
+  - A long function in the way: fold it
+  - Something you copied ten minutes ago: bring it back
+sync:
+shell: printf 'todo: buy milk\ntodo: call Anna\ntodo: pay rent\ntodo: book train\n' > $PROJ/names.txt; printf 'pear\napple   \nfig\napple\ncherry\nbanana  \nfig\n' > $PROJ/fruit.txt
+cmd: edit names.txt 1:3
+wait-idle: 1.5 10
+say: A multiple cursor edits several places at once. Put the caret in a word and press Control plus D. The word is selected, and each further press adds the next occurrence.
+keys: "Ctrl+D" for 1.2
+cmd: exec Edit: Multiple Cursors: Add Next Occurrence
+pause: 1
+cmd: exec Edit: Multiple Cursors: Add Next Occurrence
+pause: 1
+cmd: exec Edit: Multiple Cursors: Add Next Occurrence
+pause: 1
+feature: cmd.edit.multiple-cursors-add-next-occurrence
+sync:
+say: Control plus U undoes the last cursor move, and Cursor Redo moves it forward again.
+keys: "Ctrl+U" for 1.2
+cmd: exec Edit: Multiple Cursors: Cursor Undo
+pause: 1.5
+feature: cmd.edit.multiple-cursors-cursor-undo
+cmd: exec Edit: Multiple Cursors: Cursor Redo
+pause: 1.5
+feature: cmd.edit.multiple-cursors-cursor-redo
+sync:
+say: Type once and every selection changes.
+type: task
+pause: 1
+zoom: 345 100 600 120 for 3
+sync:
+zoom: out
+cmd: exec File: Revert Changes
+wait-idle: 1 5
+key: Return
+wait-idle: 1.5 10
+say: Select All Occurrences, on Shift plus Control plus L, selects every match at once. Move Last Selection to Next Match skips one and goes on.
+cmd: edit names.txt 1:3
+cmd: exec Edit: Multiple Cursors: Add Next Occurrence
+keys: "Shift+Ctrl+L" for 1.2
+cmd: exec Edit: Multiple Cursors: Select All Occurrences
+pause: 2
+feature: cmd.edit.multiple-cursors-select-all-occurrences
+sync:
+key: Escape
+cmd: edit names.txt 1:3
+cmd: exec Edit: Multiple Cursors: Add Next Occurrence
+lower: "Edit > Multiple Cursors > Move Last Selection to Next Match" for 4
+cmd: exec Edit: Multiple Cursors: Move Last Selection to Next Match
+pause: 2
+feature: cmd.edit.multiple-cursors-move-last-selection-to-next-match
+sync:
+say: Control plus Alt plus Down adds a cursor on the line below, and Control plus Alt plus Up adds one above. Typing now writes a dash at the start of every line the cursors cover.
+key: Escape
+cmd: edit names.txt 1:1
+keys: "Ctrl+Alt+Down" for 1.2
+cmd: exec Edit: Multiple Cursors: Add Cursor Below
+cmd: exec Edit: Multiple Cursors: Add Cursor Below
+cmd: exec Edit: Multiple Cursors: Add Cursor Below
+keys: "Ctrl+Alt+Up" for 1.2
+cmd: exec Edit: Multiple Cursors: Add Cursor Above
+pause: 1
+type: - 
+pause: 1.5
+feature: cmd.edit.multiple-cursors-add-cursor-below cmd.edit.multiple-cursors-add-cursor-above
+sync:
+cmd: exec File: Revert Changes
+wait-idle: 1 5
+key: Return
+wait-idle: 1.5 10
+say: Select the lines and press Shift plus Alt plus I to put a cursor at the end of each line.
+key: ctrl+a
+keys: "Shift+Alt+I" for 1.2
+cmd: exec Edit: Multiple Cursors: Add Cursors to Line Ends
+pause: 1
+type: .
+pause: 1.5
+feature: cmd.edit.multiple-cursors-add-cursors-to-line-ends
+sync:
+cmd: exec File: Revert Changes
+wait-idle: 1 5
+key: Return
+wait-idle: 1.5 10
+say: Hold Shift and Alt and drag to select a column, here the first four characters of the lines. Typing or deleting then acts on every line.
+shell: xdotool keydown shift keydown alt mousemove 411 115 mousedown 1 mousemove 443 175 mouseup 1 keyup alt keyup shift
+pause: 2
+feature: cmd.edit.multiple-cursors-column-selection-shift-alt-drag
+key: BackSpace
+pause: 1.5
+sync:
+cmd: exec File: Revert Changes
+wait-idle: 1 5
+key: Return
+wait-idle: 1.5 10
+say: Sort and Join works on whole lines. This list has duplicates, trailing blanks and no order.
+cmd: edit fruit.txt 1
+wait-idle: 1.5 10
+key: ctrl+a
+sync:
+say: Sort Lines Ascending puts the lines in order, and Sort Lines Descending reverses that order.
+lower: "Edit > Sort and Join" "Sort Lines Ascending" for 3
+menu: Edit > Sort and Join > Sort Lines Ascending
+pause: 1.5
+feature: cmd.edit.sort-and-join-sort-lines-ascending
+menu: Edit > Sort and Join > Sort Lines Descending
+pause: 1.5
+feature: cmd.edit.sort-and-join-sort-lines-descending
+sync:
+say: Trim Trailing Whitespace removes the blanks at the end of lines. Two lines that differ only in blanks then become equal.
+cmd: exec Edit: Sort and Join: Trim Trailing Whitespace
+pause: 1.5
+feature: cmd.edit.sort-and-join-trim-trailing-whitespace
+sync:
+say: Delete Duplicate Lines keeps one copy of each line, and Reverse Lines turns the block upside down. Join Lines then makes the block one line.
+cmd: exec Edit: Sort and Join: Delete Duplicate Lines
+pause: 1.8
+feature: cmd.edit.sort-and-join-delete-duplicate-lines
+cmd: exec Edit: Sort and Join: Reverse Lines
+pause: 1.8
+feature: cmd.edit.sort-and-join-reverse-lines
+cmd: exec Edit: Sort and Join: Join Lines
+pause: 1.8
+feature: cmd.edit.sort-and-join-join-lines
+sync:
+say: Transpose Characters swaps the two characters at the caret. Delete All Left and Delete All Right remove everything on that side of the caret.
+cmd: edit fruit.txt 1:4
+cmd: exec Edit: Sort and Join: Transpose Characters
+pause: 1.5
+feature: cmd.edit.sort-and-join-transpose-characters
+cmd: exec Edit: Sort and Join: Delete All Left
+pause: 1.5
+feature: cmd.edit.sort-and-join-delete-all-left
+cmd: exec Edit: Sort and Join: Delete All Right
+pause: 1.5
+feature: cmd.edit.sort-and-join-delete-all-right
+sync:
+say: Folding hides a block of code behind its first line. The code in main_form dot R S has blocks to fold.
+cmd: edit src/main_form.rs 41
+wait-idle: 1.5 10
+sync:
+say: Fold, on Shift plus Control plus open bracket, folds the block at the caret. Unfold opens it again. Fold All and Unfold All do the same for the whole file.
+keys: "Shift+Ctrl+[" for 1.2
+cmd: exec Edit: Folding: Fold
+pause: 1.5
+feature: cmd.edit.folding-fold
+keys: "Shift+Ctrl+]" for 1.2
+cmd: exec Edit: Folding: Unfold
+pause: 1
+feature: cmd.edit.folding-unfold
+lower: "Edit > Folding > Fold All" for 3
+menu: Edit > Folding > Fold All
+pause: 2
+feature: cmd.edit.folding-fold-all
+menu: Edit > Folding > Unfold All
+pause: 1.5
+feature: cmd.edit.folding-unfold-all
+sync:
+say: Go to Bracket jumps to the bracket that matches the one at the caret. Select to Bracket selects everything between the pair.
+cmd: edit src/main_form.rs 41:10
+keys: "Shift+Ctrl+\\" for 1.2
+cmd: exec Edit: Folding: Go to Bracket
+pause: 1.5
+feature: cmd.edit.folding-go-to-bracket
+cmd: exec Edit: Folding: Select to Bracket
+pause: 2
+feature: cmd.edit.folding-select-to-bracket
+sync:
+say: Copy and cut keep a history. Clipboard History lists the last twenty entries, newest first, and Enter pastes the one you pick.
+cmd: edit src/main_form.rs 8:1
+key: shift+End
+key: ctrl+c
+cmd: edit src/main_form.rs 10:1
+key: shift+End
+key: ctrl+c
+cmd: edit src/main_form.rs 1
+keys: "Shift+Ctrl+Alt+Y" for 1.2
+cmd: exec Edit: Clipboard: Clipboard History
+wait-idle: 1.5 10
+pause: 2
+feature: cmd.edit.clipboard-clipboard-history
+sync:
+key: Escape
+say: Clear Clipboard History empties the list. The history lives in memory only, so it is gone when the IDE closes.
+cmd: exec Edit: Clipboard: Clear Clipboard History
+pause: 1.5
+feature: cmd.edit.clipboard-clear-clipboard-history
+sync:
+say: Under Text Selection, Auto-Indent Lines fixes the indentation of the selected lines. Cycle Expand Word Back completes a word from the file, going backwards through the candidates.
+cmd: edit fruit.txt 1
+key: ctrl+a
+cmd: exec Edit: Text Selection: Auto-Indent Lines
+pause: 1.5
+feature: cmd.edit.text-selection-auto-indent-lines
+cmd: edit fruit.txt 1:2
+type: ap
+keys: "Shift+Alt+/" for 1.2
+cmd: exec Edit: Text Selection: Cycle Expand Word Back
+pause: 1.5
+feature: cmd.edit.text-selection-cycle-expand-word-back
+sync:
+say: These commands act on characters and lines, not on the meaning of the code, so they work the same in any file.
+pause: 1
+sync:
+say: In summary, a cursor for each place, a command for each reshaping, and folding and history keep the edit short.
+sync:

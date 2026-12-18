@@ -1,0 +1,3 @@
+key = "game_of_life"
+title = "Game of Life"
+pitch = "Conway's Game of Life on an unbounded grid, as one pure function on a Set. Gliders, a blinker, the R-pentomino (1103 generations to settle) and Gosper's glider gun, drawn as text."

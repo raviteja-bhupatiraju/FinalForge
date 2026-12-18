@@ -1,0 +1,3 @@
+# The `geom` package. Its own code (if any) lives in this file, which runs
+# the first time anything in the package is imported.
+UNIT = 1

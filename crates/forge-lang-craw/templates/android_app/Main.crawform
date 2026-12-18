@@ -1,0 +1,223 @@
+# The main screen, designed in the form designer (Material Light on the Skia widgetset).
+# The bars are aligned (top, bottom) and the cards stretch with the width (anchors), so the screen
+# follows a rotation or a larger phone; the code is main.craw (its functions are the handlers).
+object MainForm: Form
+    caption = "Craw Notes"
+    width = 360
+    height = 720
+    on Resize = keep_min_size
+    object AppBar: MdAppBar
+        left = 0
+        top = 0
+        width = 360
+        height = 64
+        align = "top"
+        caption = "Craw Notes"
+        nav_icon = "menu"
+        actions = "search|settings"
+    object Nav: MdNavBar
+        left = 0
+        top = 640
+        width = 360
+        height = 80
+        align = "bottom"
+        items = "home:Home|list-checks:Tasks|user:Profile"
+        on Select = nav_select
+    object Content: ScrollBox
+        left = 0
+        top = 64
+        width = 360
+        height = 576
+        align = "client"
+        object HelloCard: MdCard
+            left = 16
+            top = 16
+            width = 328
+            height = 140
+            anchors = "left,top,right"
+            kind = "elevated"
+            object HelloTitle: MdText
+                left = 16
+                top = 12
+                width = 296
+                height = 28
+                anchors = "left,top,right"
+                caption = "Hello from Craw"
+                role = "title"
+            object HelloBody: MdText
+                left = 16
+                top = 44
+                width = 296
+                height = 32
+                anchors = "left,top,right"
+                caption = "Designed in Final Forge, handlers in Craw."
+                secondary = True
+            object HelloButton: MdButton
+                left = 16
+                top = 84
+                width = 160
+                height = 44
+                caption = "Say hello"
+                icon_name = "smile"
+                on Click = say_hello
+        object StatusText: MdText
+            left = 16
+            top = 168
+            width = 328
+            height = 24
+            anchors = "left,top,right"
+            caption = "Tap the button"
+            role = "label"
+        object SettingsTitle: MdText
+            left = 16
+            top = 204
+            width = 328
+            height = 24
+            anchors = "left,top,right"
+            caption = "Settings"
+            role = "label"
+            secondary = True
+        object NotifyTile: MdListTile
+            left = 16
+            top = 232
+            width = 328
+            height = 56
+            anchors = "left,top,right"
+            caption = "Notifications"
+            subtitle = "A daily summary"
+            leading = "bell"
+        object NotifySwitch: MdSwitch
+            left = 288
+            top = 244
+            width = 56
+            height = 32
+            anchors = "top,right"
+            on = True
+            on Change = notify_change
+        object RememberCheck: MdCheck
+            left = 16
+            top = 296
+            width = 328
+            height = 40
+            anchors = "left,top,right"
+            caption = "Remember my choice"
+            checked = True
+        object NameField: MdTextField
+            left = 16
+            top = 344
+            width = 328
+            height = 76
+            anchors = "left,top,right"
+            label = "Your name"
+            supporting = "Shown in the greeting"
+            leading_icon = "user"
+        object VolumeLabel: MdText
+            left = 16
+            top = 444
+            width = 328
+            height = 24
+            anchors = "left,top,right"
+            caption = "Volume"
+            role = "label"
+            secondary = True
+        object Volume: MdSlider
+            left = 16
+            top = 468
+            width = 328
+            height = 40
+            anchors = "left,top,right"
+            value = 40.0
+            on Change = volume_change
+        object Level: MdProgress
+            left = 16
+            top = 516
+            width = 328
+            height = 8
+            anchors = "left,top,right"
+            value = 0.4
+        object Mode: MdSegmented
+            left = 16
+            top = 540
+            width = 328
+            height = 40
+            anchors = "left,top,right"
+            items = "Day|Night|Auto"
+            on Select = mode_select
+        object TaskCard: MdCard
+            left = 16
+            top = 596
+            width = 328
+            height = 150
+            anchors = "left,top,right"
+            kind = "outlined"
+            object TaskTitle: MdText
+                left = 16
+                top = 12
+                width = 296
+                height = 28
+                anchors = "left,top,right"
+                caption = "Tasks"
+                role = "title"
+            object TaskOne: MdCheck
+                left = 16
+                top = 48
+                width = 296
+                height = 40
+                anchors = "left,top,right"
+                caption = "Design the form"
+                checked = True
+            object TaskTwo: MdCheck
+                left = 16
+                top = 90
+                width = 296
+                height = 40
+                anchors = "left,top,right"
+                caption = "Write the handlers"
+        object RustCard: MdCard
+            left = 16
+            top = 762
+            width = 328
+            height = 206
+            anchors = "left,top,right"
+            kind = "filled"
+            object RustTitle: MdText
+                left = 16
+                top = 12
+                width = 296
+                height = 28
+                anchors = "left,top,right"
+                caption = "Rust interop"
+                role = "title"
+            object RustInline: MdText
+                left = 16
+                top = 44
+                width = 296
+                height = 32
+                anchors = "left,top,right"
+                caption = "..."
+                secondary = True
+            object RustFile: MdText
+                left = 16
+                top = 80
+                width = 296
+                height = 48
+                anchors = "left,top,right"
+                caption = "..."
+                secondary = True
+            object RustButton: MdButton
+                left = 16
+                top = 140
+                width = 200
+                height = 44
+                caption = "Call Rust again"
+                icon_name = "cpu"
+                kind = "tonal"
+                on Click = rust_click
+    object Fab: MdFab
+        left = 284
+        top = 564
+        width = 56
+        height = 56
+        anchors = "right,bottom"
+        icon_name = "plus"
+        on Click = fab_click

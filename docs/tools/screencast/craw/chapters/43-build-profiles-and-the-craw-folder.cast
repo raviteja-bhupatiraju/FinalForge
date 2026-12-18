@@ -1,0 +1,89 @@
+# Craw chapter 43 (batch 6): debug and release profiles, the .craw folder and what a release build leaves out of an error.
+# Features: cli.debug-flag, build.craw-folder.  Slide-only; shell snippets run the real craw.
+title: Debug and release builds
+goal: Choose between a build for fast iteration and a build for fast code, and know what each leaves in the .craw folder.
+mode: slides
+covers: debug, release, profile, .craw folder, stack, error, build, program, size, marker, Rust file
+
+say: After this chapter you will be able to choose between a debug build and a release build, and read what each one leaves in the dot craw folder.
+slide: compare
+  title: Two profiles, two goals
+  left: Debug (the default of craw run) | Built for debugging | Errors show the full call stack
+  right: Release (craw run --release) | Optimized by the Rust compiler | Errors show only the failing line
+say: A program can be built for two goals. While you write it, you want errors that explain themselves. Once it works, you want it fast and small.
+next:
+say: Craw names the two goals profiles. The debug profile is the default, and the flag release selects the other one.
+slide: code
+  title: Each profile has its own build in .craw
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-3, 4-5, output
+  > echo 'print(1)' > a.craw
+  > craw run a.craw
+  > ls -sh .craw
+  > craw run a.craw --release
+  > ls -sh .craw
+say: Two builds of one file show what the profiles change. First the debug build, and a listing of the folder that Craw creates beside the source.
+next:
+say: The release build of the same file comes next, and the same listing.
+next:
+say: The folder holds three things. The Rust file is the program that Craw wrote, and the compiled program shares the name of your source file.
+feature: build.craw-folder
+slide: steps
+  title: What the listing says
+  step: a.rs | the Rust that Craw wrote | rewritten on each build
+  step: a | the compiled program | rebuilt when the profile changes
+  step: a.debug or a.release | an empty marker file | the profile of the program
+say: The Rust file is regenerated every time you build.
+next:
+say: The program is the same name for both profiles. Craw rebuilds it when you switch profile, so it never reuses a debug program for a release run.
+next:
+say: An empty marker file records which profile made the program. In the listing, the release program is far smaller than the debug one.
+slide: code
+  title: A runtime error in the debug profile
+  lang: sh
+  run: yes
+  via: shell
+  expect: error "IndexError"
+  stages: 1-5, 6, output
+  > cat > e.craw <<'EOF'
+  > def f(n):
+  >     return [1][n]
+  > print(f(3))
+  > EOF
+  > craw run e.craw
+say: The cost of the release profile shows in an error. This program asks for the item at index 3 of a list that has one item.
+next:
+say: The command run builds the debug profile, and the program fails with an error.
+next:
+say: The message names the error, the source line, and a caret under the failing index. Below it is the call stack, innermost call first: the function f, then the module that called it.
+slide: code
+  title: The same error in a release build
+  lang: sh
+  run: yes
+  via: shell
+  expect: error "IndexError"
+  stages: 1-5, 6, output
+  > cat > e.craw <<'EOF'
+  > def f(n):
+  >     return [1][n]
+  > print(f(3))
+  > EOF
+  > craw run e.craw --release
+say: The flag release builds the same file for speed.
+next:
+say: The error message is the same, and so are the line and the caret.
+next:
+say: The call stack is gone. Keeping it costs a push and a pop on every call, and a release build leaves that work out.
+feature: cli.debug-flag
+slide: bullets
+  title: The limit: release keeps less error detail
+  - Debug: full call stack, larger and slower program
+  - Release: failing line only, smaller and faster program
+  - Build with release when the program works
+say: The limit is the stack. A release program still reports the failing line, but it cannot tell you which calls led there.
+next:
+say: Use the debug profile while you write and fix, and use release when the program works and speed matters.
+next:
+say: In summary, debug explains errors and release runs faster, and the dot craw folder keeps one program and a marker for its profile.

@@ -1,0 +1,1 @@
+struct Vendored { int x; };

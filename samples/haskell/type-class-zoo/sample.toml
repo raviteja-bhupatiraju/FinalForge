@@ -1,0 +1,3 @@
+key = "type_class_zoo"
+title = "Type Class Zoo"
+pitch = "Type classes in action: a Shape class with a mixed list, your own Functor, Foldable and Monoid instances on a tree, and deriving. Small, no libraries."

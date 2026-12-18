@@ -1,0 +1,150 @@
+# Craw chapter 54: testing UI without a screen, and how a program reaches CCL.  Slide-only.  Shell snippets run the real craw on dn1 with the nogui widgetset; the error
+# messages and the Rust line counts are real output.  Features: ui.nogui, ui.ccl-loading, ui.compiled-program, ui.shake.
+title: Testing UI and linking CCL
+goal: Test a window without a screen, and know how a program finds CCL and which parts of the ui library it carries.
+mode: slides
+covers: nogui, ccl loading, compiled program, shake, headless, widgetset, display, libccl, library, CCL, tree shaking, craw run, test, window, program
+
+say: After this chapter you will be able to test a window without a screen, and explain how a Craw program finds CCL's C library.
+slide: bullets
+  title: Two problems
+  - A test machine has no screen
+  - A toolkit linked into every program makes it large
+  - Windows must still run from source and from a compiled program
+say: A test machine usually has no screen, and a window needs one. A toolkit linked into every program would also make every program large.
+next:
+next:
+say: Craw handles both with one choice. The window library is a separate library, and a headless widgetset draws nothing at all.
+slide: code
+  title: The problem: a window needs a display
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-2, 3-4, output
+  > printf 'import ui\nf = ui.Form()\nf.show()\n' > t.craw
+  > env -u DISPLAY -u CRAW_UI_WIDGETSET craw repl t.craw 2>&1 |
+  >   grep -o "there is no display"
+  > CRAW_UI_WIDGETSET=nogui craw repl t.craw && echo shown
+say: This script writes a small program that shows a form. The first run has no display, so the program stops.
+next:
+next:
+say: The error message also names the fix. Setting the widgetset variable to nogui runs the program without any window, and the second run succeeds.
+feature: ui.nogui
+slide: code
+  title: Everything except the pixels
+  lang: craw
+  run: yes
+  stages: 1-5, 6-13, output
+  > import ui
+  > form = ui.Form()
+  > name = ui.Edit()
+  > form.add_child(name)
+  > greet = ui.Button()
+  > def on_greet(sender):
+  >     print("Hello, " + name.text)
+  >     ui.quit()
+  > greet.Click += on_greet
+  > form.add_child(greet)
+  > name.text = "Craw"
+  > ui.after(50, greet.click)
+  > ui.run(form)
+say: With the headless widgetset, events fire and properties read back. A test can fill an edit, click a button, and check what the handler did.
+next:
+say: The run call ends when the handler calls quit, so the test finishes instead of waiting for a person to close a window.
+next:
+say: Every example in these chapters ran in this way, on a test machine without a display.
+slide: bullets
+  title: What headless tests cannot see
+  - Layout and drawing: no pixels exist
+  - Key presses and mouse moves from a person
+  - How a control looks on a given platform
+say: The limit follows from the name. Nothing is drawn, so a test cannot see the layout, the colors or the look of a control on a platform.
+next:
+next:
+say: Keyboard and mouse events also need a real window. The library documentation says a real window was checked by hand under a virtual display.
+slide: diagram
+  title: How a program reaches CCL
+  flow: Program opens a window -> Finds the CCL library -> Loads it at run time
+next:
+next:
+say: The second problem is how the program reaches CCL. CCL is a C library, and a Craw program opens it only when it first needs a window. The call is the system loader, so nothing is linked in advance.
+say: The consequence is that a program which never opens a window never touches CCL, and a compiled program stays small.
+slide: diagram
+  title: Where the library is searched
+  flow: CRAW_CCL_LIB -> Folder of the executable -> CRAW_HOME -> Working folder
+next:
+next:
+say: The library file is looked for in order. First the path in the library variable, then the folder of the executable, then the folders of the craw tools.
+feature: ui.ccl-loading
+next:
+say: The working folder comes last. The name is ccl dot D L L on Windows, libccl dot so on Linux, and a dylib file on a Mac.
+slide: code
+  title: When the library is missing
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-3, output
+  > printf 'import ui\nui.Form().show()\n' > t.craw
+  > CRAW_CCL_LIB=/nowhere/libccl.so craw repl t.craw 2>&1 |
+  >   grep -oE "cannot find the CCL C library|/nowhere/libccl.so" | uniq
+say: When the library is missing, the program stops with an error that lists every place that it looked. The first line of the list is the path from the variable.
+next:
+say: A program that you ship to another machine needs the library beside it, or the variable set.
+slide: table
+  title: Why load it at run time
+  reveal: rows
+  cols: Option | Result
+  row: Link the ccl crate into every program | rejected: a Cargo build of CCL on every machine
+  row: Link the C library statically | rejected: about five megabytes more per program
+  row: Load the library at run time | chosen: one shared library, a small native layer
+say: The project compared three ways to reach CCL. Linking the whole crate would need a full build of CCL on every machine that compiles a Craw program.
+next:
+say: Linking the C library statically failed with duplicate symbols from Rust, and it would add about five megabytes to each program.
+next:
+say: Loading the library at run time was chosen. One shared library serves every program, and the loader costs about seventy five kilobytes.
+slide: code
+  title: A compiled program
+  lang: craw
+  run: yes
+  via: compiled
+  > import ui
+  > f = ui.Form()
+  > f.caption = "Compiled"
+  > f.show()
+  > print(f.caption)
+say: The command craw run builds a native program from this source and starts it. The same code that the interpreter ran now runs as compiled Rust.
+say: The note on the first line says that CCL is loaded as a library at run time, because the CCL sources are not on this machine.
+feature: ui.compiled-program
+say: When the sources are there, the build links the few functions that the program uses, and the program is one file. The video does not show that path.
+slide: code
+  title: The ui library is generated by use
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-3, 4-5, output
+  > printf 'import ui\nb = ui.Button()\n' > a.craw
+  > craw transpile a.craw small.rs
+  > wc -l small.rs
+  > CRAW_UI_ALL=1 craw transpile a.craw all.rs
+  > wc -l all.rs
+say: The ui library has hundreds of classes, and a program does not need them all. The build keeps only the classes that the program names, their base classes and what they call.
+next:
+say: This program names the button, so the generated Rust holds the button and its bases. The line count shows the size of that small program.
+next:
+say: Setting the variable for all classes keeps the whole library. The same program then produces several times more Rust.
+feature: ui.shake
+slide: bullets
+  title: The limit of shaking
+  - Classes named only at run time are dropped
+  - A form file outside the project folder is not read
+  - The interpreter always has the whole library
+say: Shaking has a limit. A class chosen by a name built at run time is not seen, and neither is one named in a form file in another folder. The all classes variable keeps the whole library.
+next:
+next:
+say: The interpreter and the language server always have the whole library, so the problem shows only in compiled programs.
+slide: bullets
+  title: What to keep
+  - The headless widgetset runs everything except the pixels
+  - CCL is loaded at run time; CRAW_CCL_LIB overrides the search
+  - A compiled program uses only the part of the ui library it names
+say: In summary, the headless widgetset tests a window without a screen, and CCL loads at run time, so a compiled program carries only the ui classes it uses.

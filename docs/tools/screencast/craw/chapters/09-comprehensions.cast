@@ -1,0 +1,114 @@
+# Craw chapter 9: list comprehensions, the lazy form that only the compiled program runs, and the dict and set limit.  Slide-only, real output.
+# Features: comp.list, comp.filter, comp.string, comp.lazy, comp.dict-set-limit.
+title: Comprehensions
+goal: Build a list from another sequence in one expression, and know which forms exist.
+mode: slides
+covers: comprehension, list, filter, string, lazy, generator, dict, set, loop, expression, interpreter, compiled, parse error
+
+say: After this chapter you will be able to build a list from another sequence with one expression, and know which comprehension forms Craw lacks.
+slide: code
+  title: The problem: a loop that only builds a list
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, output
+  > squares = []
+  > for n in range(5):
+  >     squares.append(n * n)
+  > print(squares)
+say: Many loops do one thing: they start with an empty list, visit each value, and append a result. Here the loop collects the squares of 0 to 4.
+next:
+say: Three of the four lines are bookkeeping for the list. Only the expression n times n describes the data.
+next:
+say: The loop prints the right list, and a comprehension keeps the expression while it drops the bookkeeping.
+slide: code
+  title: A list comprehension
+  lang: craw
+  run: yes
+  stages: 1, output
+  > print([n * n for n in range(5)])
+say: A list comprehension is written in square brackets. It has an expression, then for, a loop variable, in, and a sequence.
+next:
+say: The expression runs once for each value of the sequence, and the results form the new list. The output is the same list of squares, 0, 1, 4, 9 and 16.
+feature: comp.list
+slide: steps
+  title: How the comprehension unfolds
+  step: range(5) | the sequence the loop variable walks | @
+  step: 3 * 3 | the expression for the value n = 3 | @
+  step: [n * n for n in range(5)] | every result, collected in order | @
+say: The loop variable n walks the sequence on the right. For the range of 5, it takes the values 0 to 4.
+next:
+say: For each value, the expression on the left is evaluated. When n is 3, the expression gives 9.
+next:
+say: The comprehension collects the results into a new list, in the order of the sequence, and the original sequence is not changed.
+slide: code
+  title: A filter keeps some values
+  lang: craw
+  run: yes
+  stages: 1, output
+  > print([n for n in range(10) if n % 2 == 0])
+say: A comprehension can end with an if clause, the filter. Only the values for which the condition is true are kept.
+next:
+say: The condition tests whether the remainder after dividing by 2 is zero. The list holds the even numbers, 0, 2, 4, 6 and 8.
+feature: comp.filter
+slide: code
+  title: Any sequence works: strings too
+  lang: craw
+  run: yes
+  stages: 1, output
+  > print([c for c in "xy"])
+say: The sequence does not have to be a range. A string is a sequence of characters, so a comprehension can walk the characters of a string.
+next:
+say: The result is a list of two one-character strings, x and y. The same works for lists, tuples and dicts, as in a for loop.
+feature: comp.string
+slide: code
+  title: A comprehension with a method call
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > words = ["ab", "c"]
+  > print([w.upper() for w in words])
+say: The expression may call methods, and here each word of a list is converted to capital letters by the upper method.
+next:
+say: The output is a list with both words in capital letters. The comprehension replaces a loop, an empty list and an append.
+slide: code
+  title: Lazy comprehension: the compiled program only
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1-2, 3-4, output
+  > g = (n * n for n in range(3))
+  > print(next(g))
+  > print(next(g))
+say: Parentheses instead of brackets make a lazy comprehension. It is a generator, which computes a value only when asked.
+next:
+say: The next function asks for one value. The first call gives 0 and the second call gives 1, and no list is ever built.
+next:
+say: This works in a compiled program, started with the craw run command. The output shows the first two squares, 0 and 1.
+feature: comp.lazy
+slide: code
+  title: The interpreter rejects the lazy form
+  lang: craw
+  run: yes
+  expect: error "lazy comprehensions"
+  > g = (n * n for n in range(3))
+say: The interpreter does not run a lazy comprehension. It stops with a message that says lazy comprehensions are not supported yet. Use the list form there, or compile the program.
+slide: code
+  title: The limit: no dict or set comprehension
+  lang: craw
+  run: yes
+  expect: error "expected expression"
+  > d = {k: k for k in range(3)}
+say: The second limit is the dict and the set, because only the list comprehension exists. A dict comprehension with braces is a parse error, and a set comprehension fails the same way.
+feature: comp.dict-set-limit
+slide: bullets
+  title: The limits
+  - Only list comprehensions: no dict or set form
+  - The lazy form runs only in the compiled program
+  - One for clause: nested for clauses do not parse
+say: To build a dict or a set, write a loop. The lazy form needs the compiled program, and a comprehension has a single for clause.
+slide: bullets
+  title: What to keep
+  - [expr for x in seq] builds a list
+  - A trailing if keeps only some values
+  - Parentheses make a lazy form, compiled only
+say: In summary, a list comprehension replaces the loop that only builds a list, and the dict, set and interpreter forms are the limits.

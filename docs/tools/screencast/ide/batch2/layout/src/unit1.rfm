@@ -1,0 +1,43 @@
+object Form1: Form
+  Left = 200
+  Top = 120
+  Width = 480
+  Height = 360
+  Caption = 'Layout'
+  OnCreate = Form1Create
+  ClientWidth = 480
+  ClientHeight = 360
+  Position = poScreenCenter
+  object Button1: Button
+    Left = 24
+    Top = 24
+    Width = 88
+    Height = 32
+    TabOrder = 0
+    Caption = 'One'
+  end
+  object Button2: Button
+    Left = 160
+    Top = 72
+    Width = 136
+    Height = 40
+    TabOrder = 1
+    Caption = 'Two'
+  end
+  object Button3: Button
+    Left = 64
+    Top = 152
+    Width = 104
+    Height = 24
+    TabOrder = 2
+    Caption = 'Three'
+  end
+  object Button4: Button
+    Left = 296
+    Top = 168
+    Width = 96
+    Height = 56
+    TabOrder = 3
+    Caption = 'Four'
+  end
+end

@@ -1,0 +1,3 @@
+title = "Persistent Data: Zippers and Red-Black Trees"
+pitch = "Immutable structures that share memory between versions: a text-editor zipper with free undo, a tree zipper, and a balanced red-black tree."
+open = "lib/rbtree.ml"

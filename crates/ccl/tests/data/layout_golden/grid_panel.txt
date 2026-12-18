@@ -1,0 +1,119 @@
+== form 400x300 client 400x300 ==
+Gp 0 0 400 300
+  G1 0 0 40 22
+  G2 60 2 340 18
+  G3 0 22 162 278
+  G4 271 151 20 20
+== form 640x480 client 640x480 ==
+Gp 0 0 640 480
+  G1 0 0 40 22
+  G2 60 2 580 18
+  G3 0 22 234 458
+  G4 427 241 20 20
+== form 320x240 client 320x240 ==
+Gp 0 0 320 240
+  G1 0 0 40 22
+  G2 60 2 260 18
+  G3 0 22 138 218
+  G4 219 121 20 20
+== form 1024x768 client 1024x768 ==
+Gp 0 0 1024 768
+  G1 0 0 40 22
+  G2 60 2 964 18
+  G3 0 22 349 746
+  G4 676 385 20 20
+== form 640x480 client 640x480 ==
+Gp 0 0 640 480
+  G1 0 0 40 22
+  G2 60 2 580 18
+  G3 0 22 234 458
+  G4 427 241 20 20
+== stream ==
+object F: Form
+  Width = 640
+  Height = 480
+  Visible = True
+  ClientWidth = 640
+  ClientHeight = 480
+  object Gp: GridPanel
+    Width = 640
+    Height = 480
+    Align = alClient
+    TabOrder = 0
+    BevelOuter = bvNone
+    ColumnCollection = <
+      item
+        SizeStyle = ssAbsolute
+        Value = 60.0
+      end
+      item
+        SizeStyle = ssPercent
+        Value = 30.0
+      end
+      item
+        SizeStyle = ssPercent
+        Value = 70.0
+      end
+    >
+    RowCollection = <
+      item
+        SizeStyle = ssAuto
+        Value = 50.0
+      end
+      item
+        SizeStyle = ssPercent
+        Value = 100.0
+      end
+    >
+    ControlCollection = <
+      item
+        Control = G1
+        Column = 0
+        Row = 0
+      end
+      item
+        Control = G2
+        Column = 1
+        Row = 0
+        ColumnSpan = 2
+      end
+      item
+        Control = G3
+        Column = 0
+        Row = 1
+        ColumnSpan = 2
+      end
+    >
+    object G1: Panel
+      Width = 40
+      Height = 22
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object G2: Panel
+      Left = 60
+      Top = 2
+      Width = 580
+      Height = 18
+      Anchors = [akLeft, akRight]
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object G3: Panel
+      Top = 22
+      Width = 234
+      Height = 458
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+    object G4: Panel
+      Left = 427
+      Top = 241
+      Width = 20
+      Height = 20
+      TabOrder = 3
+      BevelOuter = bvNone
+    end
+  end
+end

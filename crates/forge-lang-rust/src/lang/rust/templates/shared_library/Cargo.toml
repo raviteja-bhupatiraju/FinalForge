@@ -1,0 +1,16 @@
+[package]
+name = "$NAME"
+version = "0.1.0"
+edition = "2024"
+description = "A shared library with a C ABI"
+
+[lib]
+name = "$ID"
+# cdylib: the .so / .dll for C, Python and others; rlib: the tests link it as a Rust crate.
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+lto = true
+codegen-units = 1
+# catch_unwind (src/lib.rs) needs unwinding panics: do not set panic = "abort".
+panic = "unwind"

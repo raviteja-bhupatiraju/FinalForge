@@ -1,0 +1,75 @@
+# Craw chapter 59: the five warning and hint codes.  Slide-only with real captures of the Final Forge editor (see the report).
+title: Diagnostic codes (part 2 of 2)
+goal: Warnings and hints mark code that is legal but suspicious, unused or outdated, and most of them come with a quick fix.
+mode: slides
+covers: warning, hint, unused local, native import, unused import, unreachable code, deprecated, quick fix, squiggle, Problems pane, severity
+
+say: After this chapter you will be able to tell a warning from a hint, and fix the five common ones with a quick fix.
+say: Not every warning is a failure. Some code is legal and still suspicious, or unused, or outdated. If each of these stopped the build, you could not work, and if none were shown they would pile up.
+slide: compare
+  title: Why severity matters
+  left: Error | Stops the program | Must be fixed first
+  right: Warning or hint | The program still runs | Marks code worth a look
+say: Craw gives them a lower severity. A warning has an amber squiggle. A hint is drawn faded or dotted, and it does not block anything.
+slide: table
+  title: Severity and appearance of the five codes
+  reveal: rows
+  cols: Code | Severity | In the editor
+  row: W0200 | warning, unnecessary | faded name, listed with the hints
+  row: W0201 | warning | amber squiggle
+  row: W0202 | hint, unnecessary | faded name
+  row: W0300 | hint, unnecessary | faded line
+  row: W0301 | hint, deprecated | dotted mark, hover says Deprecated
+say: Each code has one severity. The native import is the one plain warning, with an amber squiggle. The unused local, the unused import and the unreachable code are marked unnecessary, so the editor fades them. A deprecated symbol is a hint, and its hover says Deprecated.
+slide: image
+  title: Five notices in one file
+  file: craw/images/c59-problems.png
+  caption: The editor and its Problems pane, from a real Final Forge session
+say: This file has five of them. The Problems pane lists the one plain warning, and the four hints sit behind a separate checkbox.
+slide: image
+  title: W0200: a local that is never used
+  file: craw/images/c59-w0200.png
+say: On line 10, the local variable unused is assigned and never read. The code is W 0 2 0 0, and the hover says so.
+feature: diag.w0200-unused-local
+say: Press Alt plus Enter, and the quick fix puts an underscore in front of the name.
+slide: image
+  title: W0200 after the quick fix
+  file: craw/images/c59-w0200fix.png
+say: The underscore tells the reader and the server that the local is meant to be unused, so the warning stays quiet.
+slide: image
+  title: W0201: a native import in Craw syntax
+  file: craw/images/c59-w0201.png
+say: Line 2 imports from std with Craw syntax. The code is W 0 2 0 1. Rust paths use the use statement, so the quick fix rewrites the line in that form.
+feature: diag.w0201-native-import
+slide: image
+  title: W0201 after the quick fix
+  file: craw/images/c59-w0201fix.png
+say: The import now reads as a Rust use statement, in the form the native path needs.
+slide: image
+  title: W0300: unreachable code
+  file: craw/images/c59-w0300.png
+say: Line 12 follows a return, so it can never run. The code is W 0 3 0 0, and the editor draws the unreachable line faded. It is a hint, and the program still runs.
+feature: diag.w0300-unreachable
+slide: image
+  title: W0301: a deprecated symbol
+  file: craw/images/c59-w0301.png
+say: The doc comment above share says deprecated, with a reason. Every use gets the code W 0 3 0 1, and the hover shows the replacement to use.
+feature: diag.w0301-deprecated
+slide: image
+  title: W0202: an import nothing uses
+  file: craw/images/c59-w0202.png
+say: Line 3 imports the name double, and nothing in the file uses it. The code is W 0 2 0 2, a faded hint. The quick fix is named remove unused imports.
+feature: diag.w0202-unused-import
+slide: image
+  title: W0202 after the quick fix
+  file: craw/images/c59-w0202fix.png
+say: The fix removes every unused import of the file, so here both import lines are gone, because nothing uses the name HashMap either.
+say: A quick fix changes only the text. It does not know your intent, so read the result before you save, as with any edit.
+slide: bullets
+  title: Warnings and hints
+  - W0200  local never used: prefix with an underscore
+  - W0201  native import in Craw syntax: rewrite as use
+  - W0202  unused import: remove unused imports
+  - W0300  unreachable code: delete it or move it
+  - W0301  deprecated symbol: switch to the replacement
+say: In summary, warnings and hints point at code that is legal but doubtful, and each of these five has a quick fix that corrects it.

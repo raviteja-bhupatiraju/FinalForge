@@ -1,0 +1,36 @@
+== if ==
+negative zero positive
+adult adult
+default 5
+== while ==
+sum of the odd numbers up to 10: 25
+== for ==
+range 0
+range 1
+range 2
+inclusive 1
+inclusive 2
+inclusive 3
+[2, 3, 4] [0, 3, 6, 9]
+char h
+char i
+key only
+0 a
+1 b
+ann 3
+bob 5
+== comprehensions ==
+[0, 1, 4, 9, 16] [0, 2, 4, 6, 8] [x, y]
+[OK] classify
+[OK] squares
+[OK] inclusive range has both ends
+[OK] exclusive range stops early
+
+[OK] exercise: fizzbuzz 15
+[OK] exercise: fizzbuzz 9
+[OK] exercise: fizzbuzz 10
+[OK] exercise: fizzbuzz 7
+[OK] exercise: sum_to
+[OK] exercise: count_vowels
+[OK] exercise: collatz
+lesson04: 11 passed, 0 failed, 0 skipped

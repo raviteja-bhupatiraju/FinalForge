@@ -1,0 +1,110 @@
+# Craw chapter 19: the built-ins, part 1.  Slide-only; every output is produced by the real craw at render time.
+# Features: builtin.print-len-str, builtin.sqrt-abs-sum, builtin.range-next, builtin.map-filter-reduce.
+title: The built-ins (part 1 of 2)
+goal: Use the small set of built-in functions that work in both the interpreter and compiled programs.
+mode: slides
+covers: built-in, print, len, str, sqrt, abs, sum, range, next, map, filter, reduce, method, interpreter, compiled
+
+say: After this chapter you will be able to name the built-in functions of Craw and use the first group of them.
+slide: bullets
+  title: The problem: what is already there?
+  - A new language raises one question first: which functions exist
+  - Every missing name is a NameError at run time
+  - Craw answers with a short, fixed list of built-ins
+say: When you start with a new language, the first question is which built-in functions you can call without importing anything.
+next:
+say: A built-in that does not exist is reported as a NameError, and you only find out when that line runs.
+next:
+say: Craw keeps its list of built-ins short, so you can learn all of it. The same functions behave the same way in the interpreter and in compiled programs.
+slide: table
+  title: The built-ins in this chapter
+  reveal: rows
+  cols: Group | Built-ins | Example | Result
+  row: Text and size | print, len, str | len("abc") | @
+  row: Numbers | sqrt, abs, sum | sum([1, 2, 3]) | @
+  row: Sequences | range, next | range(3) | @
+  row: Functional | map, filter, reduce | map((_ + 1), [1, 2]) | @
+say: The first group handles text and size. These are print, len and str.
+next:
+say: The second group handles numbers. These are sqrt, abs and sum.
+next:
+say: The third group produces sequences. These are range and next.
+next:
+say: The last group works on whole lists with a function. These are map, filter and reduce. Part 2 adds enumerate and the methods.
+slide: code
+  title: print, len and str
+  lang: craw
+  run: yes
+  stages: 1, 2, output
+  > print(len("abc"), len([1, 2]), str(3))
+  > print("count: " + str(len([1, 2])))
+say: The print built-in takes any number of arguments and writes them on one line, separated by spaces. The len built-in counts the characters of a string or the items of a list.
+next:
+say: The str built-in turns a value into text. The second line needs it, because a plus joins text only to other text.
+next:
+say: The first line prints 3, 2 and 3. The second line prints the joined text.
+feature: builtin.print-len-str
+slide: code
+  title: sqrt, abs and sum
+  lang: craw
+  run: yes
+  stages: 1, output
+  > print(sqrt(16), abs(-3), sum([1, 2, 3]))
+say: This line calls three built-ins. The sqrt built-in returns a square root, the abs built-in returns an absolute value, and the sum built-in adds up the items of a list.
+next:
+say: The output is 4.0, 3 and 6. A square root is always a float, while abs keeps an integer an integer.
+feature: builtin.sqrt-abs-sum
+slide: code
+  title: range and next
+  lang: craw
+  run: yes
+  stages: 1, 2-5, 6, output
+  > print(range(3), range(2, 5))
+  > gen count():
+  >     yield 10
+  >     yield 20
+  > g = count()
+  > print(next(g), next(g))
+say: The range built-in gives the integers from a start up to, but not including, an end. With one argument the start is zero.
+next:
+say: The next built-in asks a generator for its next value, as chapter 18 showed. This generator yields two values.
+next:
+say: The last line calls next twice, once for each value.
+next:
+say: The output shows the two ranges, and then the values 10 and 20 in order.
+feature: builtin.range-next
+slide: code
+  title: map, filter and reduce
+  lang: craw
+  run: yes
+  stages: 1-2, 3, 4-5, output
+  caption: reduce takes either order: reduce(f, xs) or xs |> reduce(f)
+  > xs = [1, 2, 3, 4]
+  > print(map((_ + 1), xs))
+  > print(filter((_ > 2), xs))
+  > print(reduce((a, b) => a + b, xs))
+  > print(xs |> reduce((a, b) => a + b))
+say: These three work on a list with a function. The function comes first and the list second. The map built-in applies the function to every item.
+next:
+say: The filter built-in keeps the items for which the function is true. The underscore is an implicit lambda.
+next:
+say: The reduce built-in folds the list into one value with a function of two arguments. It accepts either order: the list second, or the list arriving through a pipe.
+next:
+say: The output shows the map result, the filter result, and the reduce total 10 twice.
+feature: builtin.map-filter-reduce
+slide: code
+  title: The limit: range is a list, not a generator
+  lang: craw
+  run: yes
+  stages: 1, output
+  > print(range(100000)[99999])
+say: The range built-in builds an ordinary list. Reading the last of one hundred thousand items works because every item is stored.
+next:
+say: For a sequence that you consume one value at a time, write a generator instead. Functions such as int, max or sorted are not built-ins. Part 2 shows what happens when you call them.
+slide: bullets
+  title: What to keep
+  - print, len, str: text and size
+  - sqrt, abs, sum: numbers
+  - range, next: sequences
+  - map, filter, reduce: functions over lists
+say: In summary, Craw has a short fixed set of built-in functions, and the same set works in the interpreter and in compiled programs.

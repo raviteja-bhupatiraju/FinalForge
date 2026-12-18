@@ -1,0 +1,27 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Index Scan",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Scan Direction": "Forward",
+      "Index Name": "fx_cust_pkey",
+      "Relation Name": "fx_cust",
+      "Alias": "fx_cust",
+      "Startup Cost": 0.28,
+      "Total Cost": 8.29,
+      "Plan Rows": 1,
+      "Plan Width": 12,
+      "Actual Startup Time": 0.008,
+      "Actual Total Time": 0.009,
+      "Actual Rows": 1,
+      "Actual Loops": 1,
+      "Index Cond": "(id = 5)",
+      "Rows Removed by Index Recheck": 0
+    },
+    "Planning Time": 0.277,
+    "Triggers": [
+    ],
+    "Execution Time": 0.050
+  }
+]

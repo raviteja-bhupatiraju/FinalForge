@@ -1,0 +1,3 @@
+title = "Parser Combinators: a Tiny Lisp"
+pitch = "Build a parser library from five small functions, use it to read a Lisp, and write the interpreter: closures, recursion and all."
+open = "lib/parser.ml"

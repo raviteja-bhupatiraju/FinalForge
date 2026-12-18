@@ -1,0 +1,13 @@
+{
+  "name": "$NAME",
+  "version": "0.1.0",
+  "description": "A native Node.js module written in Zig (Node-API)",
+  "main": "index.js",
+  "scripts": {
+    "build": "zig build",
+    "test": "zig build && node --test test/addon.test.mjs"
+  },
+  "engines": {
+    "node": ">= 12.22"
+  }
+}

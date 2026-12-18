@@ -1,0 +1,123 @@
+# Craw chapter 12: lambdas and closures.  Slide-only.  Features: lam.arrow, lam.multi-param, lam.lambda-keyword, lam.closure-capture.
+title: Lambdas and closures
+goal: Write a small unnamed function in one expression, and know that it remembers the variables around it.
+mode: slides
+covers: lambda, arrow, parameter, closure, capture, expression, function, keyword
+
+say: After this chapter you will be able to write a small function without a name, and explain what it remembers from the code around it.
+slide: code
+  title: The problem: a name for a tiny function
+  lang: craw
+  run: yes
+  stages: 1, 2, output
+  > def add1(x) = x + 1
+  > print(add1(4))
+say: Some functions are too small to deserve a definition of their own. A function that adds one is typically used once, as an argument to another function.
+next:
+say: Writing def, a name and parameters around a single expression is more text than the idea needs.
+next:
+say: The function works and prints 5. The question is whether it needs a separate definition at all, for a lambda this small.
+slide: code
+  title: The idea: an arrow makes a lambda
+  lang: craw
+  run: yes
+  highlight: 1
+  stages: 1-2, output
+  > add1 = x => x + 1
+  > print(add1(4))
+say: A lambda is a function written as an expression. The parameter comes first, then an arrow, then the body.
+next:
+say: The variable add1 now holds the function, and calling it works as before. The call prints 5.
+feature: lam.arrow
+slide: code
+  title: Several parameters go in parentheses
+  lang: craw
+  run: yes
+  highlight: 1
+  stages: 1-2, output
+  > mul = (a, b) => a * b
+  > print(mul(6, 7))
+say: With more than one parameter, the parameter list goes in parentheses before the arrow.
+next:
+say: This lambda multiplies its two parameters. The call with 6 and 7 prints 42.
+feature: lam.multi-param
+slide: code
+  title: The lambda keyword
+  lang: craw
+  run: yes
+  highlight: 1
+  stages: 1-2, output
+  > sq = lambda x: x * x
+  > print(sq(9))
+say: Craw also accepts the lambda keyword, for readers who know it from other languages. A colon separates the parameters from the body.
+next:
+say: The arrow form is the canonical one, and both forms mean the same. The call prints 81.
+feature: lam.lambda-keyword
+slide: code
+  title: Where lambdas earn their keep
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > nums = [1, 2, 3, 4]
+  > print(nums |> map(x => x * x) |> filter(x => x > 4))
+say: A lambda is most useful as an argument. This pipeline squares every number in the list, then keeps the squares above 4.
+next:
+say: Neither lambda needed a def or a name. The whole transformation reads in one expression, from left to right.
+slide: table
+  title: Three spellings of one function
+  reveal: rows
+  cols: Form | Example | Parameters
+  row: def | def add1(x) = x + 1 | named, one or more
+  row: arrow lambda | x => x + 1 | one, or a list in parentheses
+  row: lambda keyword | lambda x: x + 1 | one or more, then a colon
+say: The same function can be written three ways. The def form gives it a name when you will call it from many places.
+next:
+say: The arrow form is a lambda that you can assign to a variable or pass directly.
+next:
+say: The lambda keyword is accepted for readers who know it from other languages, and it creates the same function.
+slide: compare
+  title: The limit: one expression only
+  left: Lambda | x => x + 1 | (a, b) => a * b | lambda x: x * x
+  right: Needs def | Several statements | A loop or an if block | Assignments in the body
+say: The body of a lambda is a single expression. There are no multi-line lambda bodies in Craw.
+next:
+say: When the lambda body needs several statements, a loop, or an assignment, write a def with a block instead.
+slide: code
+  title: A closure remembers its surroundings
+  lang: craw
+  run: yes
+  stages: 1-2, 3-5, output
+  > def adder(n):
+  >     return x => x + n
+  > a = adder(10)
+  > b = adder(100)
+  > print(a(1), b(1))
+say: A lambda can use variables from the code around it. The lambda returned by adder uses the parameter n, which belongs to adder.
+next:
+say: Each call to adder creates its own lambda, and each lambda keeps the n it was created with. This capture is what makes it a closure.
+next:
+say: The call a of 1 prints 11, and the call b of 1 prints 101. The two closures do not interfere, and each lambda keeps its own captured value.
+feature: lam.closure-capture
+slide: steps
+  title: How the two closures differ
+  > def adder(n):
+  >     return x => x + n
+  step: adder(10) | returns a lambda that remembers n as 10 | @
+  step: adder(100) | returns another lambda that remembers n as 100 | @
+  step: adder(10)(1) | the first closure adds 10 to 1 | @
+  step: adder(100)(1) | the second closure adds 100 to 1 | @
+say: The first call to adder produces a closure with the number 10 captured inside it.
+next:
+say: The second call produces a different closure, with the number 100 captured.
+next:
+say: Calling the first closure with 1 adds 10.
+next:
+say: Calling the second closure with 1 adds 100, so each closure keeps its own captured value.
+slide: bullets
+  title: What to keep
+  - x => x + 1 is a function without a name
+  - Several parameters go in parentheses
+  - lambda x: is the same thing
+  - The body is one expression
+  - A lambda captures the variables around it
+say: In summary, an arrow writes a lambda, its body is one expression, and a lambda keeps the variables of the scope that created it.

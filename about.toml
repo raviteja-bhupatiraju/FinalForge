@@ -1,0 +1,29 @@
+# cargo-about configuration (REL-02): the licenses accepted for what Final Forge links and ships.
+# scripts/third-party-notices.sh runs `cargo about generate` with this file and about.hbs.
+# A crate under a license that is not listed here makes the run fail: look at it before adding the license.
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "MPL-2.0",
+    "CDLA-Permissive-2.0",
+    "0BSD",
+    "CC0-1.0",
+    "BSL-1.0",
+    "Unlicense",
+]
+# The platforms the installers ship for.
+targets = [
+    "x86_64-pc-windows-msvc",
+    "x86_64-unknown-linux-gnu",
+]
+# Test and build-script-only crates are not part of what is distributed.
+ignore-dev-dependencies = true
+ignore-build-dependencies = true
+# `ring` carries its license text in a way cargo-about needs help with.
+workarounds = ["ring"]

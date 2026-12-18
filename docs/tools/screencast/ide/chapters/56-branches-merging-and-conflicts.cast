@@ -1,0 +1,244 @@
+# Chapter 56: branches, merging and conflicts.  main and topic reword the same three places; docs is behind main; origin is a bare repository.
+title: Branches, merging and conflicts
+goal: Work on a branch, merge it back, and resolve a conflict in the editor.
+project: samples/todo
+covers: branch, merge, rebase, conflict, Source Control, Switch Branch, New Branch, Delete Branch, Publish Branch, Git menu, editor, project, working copy, terminal, Accept Current Change, Accept Incoming Change, Accept Both Changes, Next Conflict
+shell: $HERE/ide/batch7/mkrepo.sh $PROJ conflict /tmp/Projects/origin.git
+cmd: exec Git: Refresh
+cmd: edit src/main_form.rs 1
+
+say: After this chapter you will be able to work on a branch, merge it back, and resolve a conflict in the editor.
+sync:
+say: Two ideas often change the same project at the same time. In one working copy their edits collide, and neither idea can be finished safely.
+slide: bullets for 9
+  title: The problem
+  - Two ideas change the same project at once
+  - In one working copy the edits collide
+  - Each idea needs a place of its own
+sync:
+say: A branch is a separate line of commits. You work on it alone and merge it back when it is ready. A conflict appears only when both sides changed the same lines.
+sync:
+say: The current branch is shown in the status bar and at the top of the Source Control pane. The arrows beside it count commits ahead of the upstream and behind it.
+click: 461 21
+pause: 0.8
+move: 461 44
+click: 520 44
+wait-idle: 1 10
+zoom: 1380 60 220 60 5
+feature: guide.source-control.branches pane.scm
+sync:
+zoom: out
+say: Choose Git, then Switch Branch, and pick topic. The working copy changes to that branch.
+click: 461 21
+pause: 0.8
+move: 461 323
+click: 520 323
+pause: 1.5
+type: topic
+pause: 1
+key: Return
+pause: 3
+feature: cmd.git.switch-branch
+sync:
+say: Checkout to takes any branch, tag or commit. It asks for a name, so type main to come back.
+key: ctrl+shift+p
+type: checkout to
+key: Return
+pause: 1.5
+type: main
+key: Return
+pause: 3
+feature: cmd.git.checkout-to
+sync:
+say: Choose Git, then Merge and Rebase, then Merge Branch, and pick topic. Git merges it into main.
+click: 461 21
+pause: 0.8
+move: 461 90
+click: 520 90
+pause: 0.8
+move: 850 90
+click: 850 90
+pause: 1.5
+type: topic
+pause: 1
+key: Return
+pause: 4
+feature: cmd.git.merge-and-rebase-merge-branch
+sync:
+say: Both branches reworded the same lines, so Git stops. The pane lists the file under Merge Conflicts. If you do not want the merge, Abort Merge or Rebase returns to where you were.
+zoom: 1380 60 220 260 4
+sync:
+zoom: out
+click: 461 21
+pause: 0.8
+move: 461 90
+click: 520 90
+pause: 0.8
+move: 850 90
+click: 850 136
+pause: 2
+key: Return
+pause: 3
+feature: cmd.git.merge-and-rebase-abort-merge-or-rebase
+say: After the abort the branch is clean again. Merge topic a second time, and open the file in conflict.
+click: 461 21
+pause: 0.8
+move: 461 90
+click: 520 90
+pause: 0.8
+move: 850 90
+click: 850 90
+pause: 1.5
+type: topic
+key: Return
+pause: 4
+cmd: edit src/main_form.rs 78
+pause: 2
+sync:
+say: Each conflict shows both sides in color, with the name of each side, and a row of buttons above it.
+snap: c1
+sync:
+say: Next Conflict jumps to the first conflict. Accept Current Change keeps the version from main.
+click: 461 21
+pause: 0.8
+move: 461 90
+click: 520 90
+pause: 0.8
+move: 850 90
+click: 850 230
+pause: 2
+feature: cmd.git.merge-and-rebase-next-conflict
+click: 461 21
+pause: 0.8
+move: 461 90
+click: 520 90
+pause: 0.8
+move: 850 90
+click: 850 253
+pause: 2
+feature: cmd.git.merge-and-rebase-accept-current-change
+sync:
+say: For the next conflict, Accept Incoming Change keeps the version from topic.
+click: 461 21
+pause: 0.8
+move: 461 90
+click: 520 90
+pause: 0.8
+move: 850 90
+click: 850 230
+pause: 2
+click: 461 21
+pause: 0.8
+move: 461 90
+click: 520 90
+pause: 0.8
+move: 850 90
+click: 850 276
+pause: 2
+feature: cmd.git.merge-and-rebase-accept-incoming-change
+sync:
+say: For the last one, Accept Both Changes keeps both versions, one after the other.
+click: 461 21
+pause: 0.8
+move: 461 90
+click: 520 90
+pause: 0.8
+move: 850 90
+click: 850 230
+pause: 2
+click: 461 21
+pause: 0.8
+move: 461 90
+click: 520 90
+pause: 0.8
+move: 850 90
+click: 850 299
+pause: 2
+feature: cmd.git.merge-and-rebase-accept-both-changes
+key: ctrl+s
+sync:
+say: With no markers left, stage the file and commit. The merge is complete.
+click: 461 21
+pause: 0.8
+move: 461 160
+click: 520 160
+pause: 2
+click: 461 21
+pause: 0.8
+move: 461 137
+click: 520 137
+pause: 3
+snap: c2
+sync:
+say: Choose Git, then New Branch, to start work of your own. It branches from the current commit and switches to it.
+click: 461 21
+pause: 0.8
+move: 461 346
+click: 520 346
+pause: 1.5
+type: release-notes
+key: Return
+pause: 3
+feature: cmd.git.new-branch
+sync:
+say: Publish Branch, in Git, then Remote, pushes the branch to origin and sets its upstream.
+click: 461 21
+pause: 0.8
+move: 461 67
+click: 520 67
+pause: 0.8
+move: 830 67
+click: 830 67
+pause: 4
+feature: cmd.git.remote-publish-branch
+sync:
+say: Rebase onto Branch replays the commits of the current branch on top of another branch. Switch to docs and rebase it onto main.
+click: 461 21
+pause: 0.8
+move: 461 323
+click: 520 323
+pause: 1.5
+type: docs
+key: Return
+pause: 3
+click: 461 21
+pause: 0.8
+move: 461 90
+click: 520 90
+pause: 0.8
+move: 850 90
+click: 850 113
+pause: 1.5
+type: main
+key: Return
+pause: 2
+key: Return
+pause: 4
+feature: cmd.git.merge-and-rebase-rebase-onto-branch
+sync:
+say: Delete Branch removes a branch you no longer need, after you switch away from it. Final Forge asks which one.
+click: 461 21
+pause: 0.8
+move: 461 323
+click: 520 323
+pause: 1.5
+type: main
+key: Return
+pause: 3
+click: 461 21
+pause: 0.8
+move: 461 369
+click: 520 369
+pause: 1.5
+type: release-notes
+key: Return
+pause: 2
+key: Return
+pause: 3
+snap: c3
+feature: cmd.git.delete-branch
+sync:
+say: Merge and rebase cover everyday work. For a long or tangled history, such as an interactive rebase, use the terminal in Final Forge.
+sync:
+say: In summary, you switch branches from the Git menu, merge them back, and resolve each conflict in the editor with one of three choices.
+sync:

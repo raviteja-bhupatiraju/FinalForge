@@ -1,0 +1,23 @@
+== if ==
+7 is odd
+== for ==
+sum 1..5 = 15
+first power of 3 above 100: 243
+0 1 2 
+0=a 1=b 2=c 
+== switch ==
+-3 is negative
+0 is zero
+4 is even
+9 is odd
+weekend
+int 2
+string TWO
+other float64
+nil
+== labels ==
+11 12 21 22 
+== exercises ==
+FizzBuzz(15) = FizzBuzz | FizzBuzz(9) = Fizz | FizzBuzz(7) = 7
+SumEvens(10) = 30
+Collatz(27) = 111

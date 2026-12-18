@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Three layers (a stack of components), inside the 66 dp safe zone of an adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M54,28 L82,42 L54,56 L26,42 Z" />
+    <path android:fillColor="#E8DEF8" android:pathData="M26,52 L54,66 L82,52 L82,58 L54,72 L26,58 Z" />
+    <path android:fillColor="#CFBCFF" android:pathData="M26,68 L54,82 L82,68 L82,74 L54,88 L26,74 Z" />
+</vector>

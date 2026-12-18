@@ -1,0 +1,113 @@
+# Chapter 24: the Problems pane: quick fix, suppressing, project analysis (a Rust crate with deliberate errors, rust-analyzer ready).
+title: Problems and inspections
+goal: Read one tree of problems, fix or suppress each one, and analyze the whole project.
+project: none
+settings: analyzer_start=auto
+theme: light
+covers: Problems, problem, quick fix, suppress, ignore list, forge-ignore, comment, project analysis, cargo check, error, warning, code, Suppressed
+
+shell: $HERE/ide/batch3/mkbroken.sh checks
+cmd: root /tmp/Projects/ledger
+wait-idle: 2 10
+cmd: edit src/checks.rs 1
+wait-idle: 2 10
+fast: 8
+wait-text: "analyzer: ready" 120
+pause: 40
+fast: off
+say: After this chapter you will be able to read the list of problems, fix or hide each one, and check the whole project.
+sync:
+say: A long list of warnings hides the one error that matters. The Problems pane keeps one tree of them. Each one has a fix or a way to hide it, and the checker can cover the whole project.
+slide: bullets for 10
+  title: A wall of warnings
+  - Errors, warnings and hints from the editor, the build and the checker
+  - Some you will fix now, some you have decided to live with
+  - Only the open files are checked unless you ask for more
+sync:
+key: ctrl+shift+m
+wait-idle: 2 15
+zoom: 345 560 1030 300 for 4
+snap: problems
+feature: pane.problems
+say: The Problems pane lists the errors and warnings of the language server and of builds, by file. Each row shows the message, the file and the line. The counters in the status bar follow the list.
+sync:
+zoom: out
+say: Select the problem about the missing match arm and run Quick Fix the Selected Problem. The editor applies the fix that the server offers.
+click: 500 795
+wait-idle: 1 5
+cmd: exec Problems: Quick Fix the Selected Problem
+wait-idle: 3 10
+pause: 1.5
+feature: cmd.problems.quick-fix-the-selected-problem
+sync:
+say: A problem you decided to live with can be hidden. The first way is a comment. Put forge-ignore-next-line on the line above, and the problem leaves the list and the counters.
+cmd: edit src/checks.rs 11:1
+type: // forge-ignore-next-line
+key: Return
+wait-idle: 3 10
+pause: 2
+zoom: 345 100 1030 200 for 4
+feature: guide.problems-inspections.suppressing-a-problem
+sync:
+zoom: out
+say: The second way is the ignore list in the project. Select a problem and choose Ignore This Line to hide that line, or Ignore This Code in This File to hide that code in one file.
+click: 500 757
+cmd: exec Problems: Ignore This Line
+wait-idle: 2 10
+pause: 1.5
+feature: cmd.problems.ignore-this-line
+click: 500 757
+cmd: exec Problems: Ignore This Code in This File
+wait-idle: 2 10
+pause: 1.5
+feature: cmd.problems.ignore-this-code-in-this-file
+sync:
+say: Ignore All of This Code hides a code everywhere in the project. The rules are saved in a file in the project folder, so a team can share them.
+click: 500 757
+cmd: exec Problems: Ignore All of This Code
+wait-idle: 2 10
+pause: 1.5
+feature: cmd.problems.ignore-all-of-this-code
+sync:
+say: A note under the list says how many problems are hidden. Show Suppressed Problems lists them under a collapsed node.
+cmd: exec Problems: Show Suppressed Problems
+wait-idle: 2 10
+zoom: 345 560 1030 300 for 3
+snap: suppressed
+feature: cmd.problems.show-suppressed-problems
+sync:
+zoom: out
+say: Select one of them and choose Restore Selected Suppressed Problem to take its rule off. Clear the Ignore List removes every rule.
+click: 480 757
+key: Right
+key: Down
+cmd: exec Problems: Restore Selected Suppressed Problem
+wait-idle: 2 10
+pause: 1.5
+feature: cmd.problems.restore-selected-suppressed-problem
+cmd: exec Problems: Clear the Ignore List
+wait-idle: 2 10
+pause: 1.5
+feature: cmd.problems.clear-the-ignore-list
+sync:
+say: By default only open files are checked. Analyze Whole Project runs cargo check over every target, on a worker thread, and adds what it finds to the list.
+cmd: exec Problems: Analyze Whole Project
+wait-text: "cargo check" 90
+zoom: 345 560 1030 300 for 4
+feature: cmd.problems.analyze-whole-project guide.problems-inspections.analyzing-the-whole-project
+sync:
+zoom: out
+say: The run is listed in Background Tasks, and Cancel Project Analysis stops it. Clear Project Analysis Results removes what it found.
+cmd: exec Problems: Cancel Project Analysis
+pause: 1.5
+feature: cmd.problems.cancel-project-analysis
+cmd: exec Problems: Clear Project Analysis Results
+wait-idle: 2 10
+pause: 1.5
+feature: cmd.problems.clear-project-analysis-results
+sync:
+say: Analysis of a large project can take a while, and the checker must be installed. The status bar says so when it is not.
+pause: 1.5
+sync:
+say: In summary, one tree holds every problem, and you can fix it, hide it by comment or by rule, or check the whole project.
+sync:

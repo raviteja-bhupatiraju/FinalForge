@@ -1,0 +1,103 @@
+# Craw chapter 44 (batch 6): one executable with four modes, the old tool names, the protocol servers and the shadow crate.
+# Features: cli.legacy-names, cli.lsp, cli.dap, cli.shadow.  Slide-only; shell snippets run the real craw.
+title: One executable: lsp, dap and shadow
+goal: Know what the single craw executable does, and what its protocol modes and the shadow command are for.
+mode: slides
+covers: executable, mode, crawler, lsp, dap, shadow, language server, debug adapter, editor, stdio, rust-analyzer, crate
+
+say: After this chapter you will be able to name the four modes of the craw executable, and say what lsp, dap and shadow are for.
+slide: table
+  title: One executable, four modes
+  reveal: rows
+  cols: Mode | Started with | Used for | Old name
+  row: command line | craw run, build, new | building programs | none
+  row: interpreter | craw repl | trying code | crawler
+  row: language server | craw lsp | editor help | craw-lsp
+  row: debug adapter | craw dap | the debugger | craw-dap
+say: A toolchain often arrives as several programs, and each one has to be installed, found, and kept at the same version. Craw puts them in one executable with four modes.
+next:
+say: The command line mode builds programs. You have used it in the last chapters.
+next:
+say: The interpreter mode runs code without a build. It was a separate program called crawler.
+next:
+say: The language server and the debug adapter serve editors. They used to be two more programs.
+slide: code
+  title: The old names still work
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1, 2-3, output
+  > ln -s $(command -v craw) ./crawler
+  > echo 'print("via crawler")' > a.craw
+  > ./crawler a.craw
+say: Scripts and editor settings may still call the old names. The first line makes a link to the craw executable and names it crawler.
+next:
+say: The executable looks at the name it was started under. Called as crawler, it behaves as the interpreter and takes the same arguments as before.
+next:
+say: The file runs in the interpreter and prints its line. The names for the language server and the debug adapter work in the same way.
+feature: cli.legacy-names
+slide: diagram
+  title: lsp and dap talk to an editor, not to you
+  flow: Editor -[requests on stdin]-> craw lsp -[replies on stdout]-> Editor
+say: The language server and the debug adapter are not meant for typing. An editor starts the program and sends requests as messages on its standard input.
+next:
+say: The language server answers with messages on its standard output. Each message starts with a header that gives its length, followed by a block of JSON.
+next:
+say: The protocol is the same for every editor, so one server gives completion and error checking to all of them. You can still talk to it by hand, to see that it is alive.
+slide: code
+  title: craw lsp answers an initialize request
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1, 2-3, output
+  > body='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"capabilities":{}}}'
+  > printf 'Content-Length: %s\r\n\r\n%s' ${#body} "$body" | timeout 5 craw lsp \
+  >   | tr -d '\r' | fold -w 44 | head -6
+say: This request is the first message every editor sends. It asks the server what it can do.
+next:
+say: The shell sends it to the command lsp, and cuts the reply to a few lines. The timeout ends the language server, which would otherwise wait for more messages.
+next:
+say: The reply gives the length of the message and starts a list of editor capabilities, such as completion, hover, and rename.
+feature: cli.lsp
+slide: code
+  title: craw dap answers the same way
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1, 2-3, output
+  > body='{"seq":1,"type":"request","command":"initialize","arguments":{}}'
+  > printf 'Content-Length: %s\r\n\r\n%s' ${#body} "$body" | timeout 5 craw dap \
+  >   | tr -d '\r' | fold -w 44 | head -6
+say: The debug adapter uses the same framing with a different message format. This request asks which debugger features it supports.
+next:
+say: The command dap receives the request and replies in the same way.
+next:
+say: The reply from the debug adapter lists supported features, such as the exception information request. Every debug client sends this message first.
+feature: cli.dap
+slide: code
+  title: craw shadow writes the crate for rust-analyzer
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-3, 4-5, output
+  > cat > a.craw <<'EOF'
+  > x = ®(40i64 + 2)
+  > EOF
+  > craw shadow a.craw out | fold -s -w 44
+  > ls out
+say: Inline Rust in a Craw file needs help from rust-analyzer, which only understands Rust crates. The command shadow bridges the two. This file has one inline Rust expression.
+next:
+say: The command shadow takes the Craw file and a folder. It writes a crate that rust-analyzer can read.
+next:
+say: The message counts the inline Rust pieces it found. The shadow folder holds the generated program, a project file, and a source map back to your Craw lines.
+feature: cli.shadow
+slide: bullets
+  title: The limit: the servers speak standard input and output
+  - craw lsp and craw dap wait for messages from an editor
+  - They print nothing until a request arrives
+  - The shadow crate is generated: do not edit it
+say: The limit is the way you use them. The lsp and dap modes wait for messages, so typing at them in a terminal does nothing useful. The editor starts them, and Final Forge does this for you.
+next:
+say: The shadow crate is generated output. The language server keeps its own copy up to date, so you only run the command shadow to look at it.
+next:
+say: In summary, one executable has four modes, and the editor modes speak a message protocol on standard input and output.

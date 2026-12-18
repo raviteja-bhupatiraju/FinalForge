@@ -1,0 +1,1185 @@
+# Authoring plan of the craw series: the source of truth for COVERAGE.md (`run.sh craw plan` regenerates it), status, verify and the title cards.
+
+[series]
+total = 67
+
+[[batch]]
+id = 0
+name = "Pilot"
+
+[[batch]]
+id = 1
+name = "Fundamentals: arithmetic, collections, text, numbers, control flow"
+
+[[batch]]
+id = 2
+name = "Functions and data flow"
+
+[[batch]]
+id = 3
+name = "Generators, built-ins, patterns and errors"
+
+[[batch]]
+id = 4
+name = "Records, indexing, classes, properties and events"
+
+[[batch]]
+id = 5
+name = "Operators, modules, templates, macros and scripting"
+
+[[batch]]
+id = 6
+name = "The command line, build modes and Rust interop"
+
+[[batch]]
+id = 7
+name = "The UI library and Android"
+
+[[batch]]
+id = 8
+name = "Tooling, diagnostics, the grammar and the tour (1 of 2)"
+
+[[batch]]
+id = 9
+name = "Tooling, diagnostics, the grammar and the tour (2 of 2)"
+
+[[chapter]]
+id = "01"
+file = "01-why-craw.cast"
+title = "Why Craw"
+batch = 0
+minutes = 4
+goal = "Problem: Rust's rigor costs more than it returns for a small program. Idea: a high-level language that becomes Rust. Demo: one program three ways. Limit: experimental."
+covers = ["interpreter run", "native release", "binary size", "rust door"]
+sample = "craw/samples/scores"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "pilot; pilot slide"
+status = "done"
+features = ["intro.interpreter-run", "intro.native-release", "intro.binary-size", "intro.rust-door"]
+story = "Problem: Rust's rigor costs more than it returns for a small program. Idea: a high-level language that becomes Rust. Demo: one program three ways. Limit: experimental."
+mode = "recorded"
+
+[[chapter]]
+id = "02"
+file = "02-scalars-and-arithmetic-part1.cast"
+title = "Numbers you can count on (part 1 of 2)"
+batch = 1
+minutes = 4
+goal = "Problem: surprising integer and float arithmetic. Idea: / is always float division, // is integer, % follows the dividend, like Rust. Limit: ** associates left, unlike Python."
+covers = ["types", "float division", "integer division", "remainder sign"]
+sample = "craw/samples/arith"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout on 3.5; callout: // and ÷ are the same; callout: sign follows the dividend; slide: the five scalar types; then run"
+status = "todo"
+features = ["scalar.types", "scalar.float-division", "scalar.integer-division", "scalar.remainder-sign"]
+story = "Problem: surprising integer and float arithmetic. Idea: / is always float division, // is integer, % follows the dividend, like Rust. Limit: ** associates left, unlike Python."
+mode = "slides"
+
+[[chapter]]
+id = "03"
+file = "03-scalars-and-arithmetic-part2.cast"
+title = "Numbers you can count on (part 2 of 2)"
+batch = 1
+minutes = 4
+goal = "Problem: surprising integer and float arithmetic. Idea: / is always float division, // is integer, % follows the dividend, like Rust. Limit: ** associates left, unlike Python."
+covers = ["power", "str conversion", "arithmetic", "power precedence"]
+sample = "craw/samples/arith"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: the only conversion builtin; slide: operator table rows; slide: precedence note, then run"
+status = "todo"
+features = ["scalar.power", "scalar.str-conversion", "op.arithmetic", "op.power-precedence"]
+story = "Problem: surprising integer and float arithmetic. Idea: / is always float division, // is integer, % follows the dividend, like Rust. Limit: ** associates left, unlike Python."
+mode = "slides"
+
+[[chapter]]
+id = "04"
+file = "04-collections-and-sets.cast"
+title = "Collections and sets"
+batch = 1
+minutes = 6
+goal = "Problem: choosing a container before you know the data. Idea: literals for list, tuple, dict, set, frozenset, multiset and matrix. Limit: set order is unspecified."
+covers = ["list", "tuple", "dict", "set", "frozenset", "multiset", "matrix literal"]
+sample = "craw/samples/collections"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: hash order; zoom on the printed matrix"
+status = "todo"
+features = ["coll.list", "coll.tuple", "coll.dict", "coll.set", "coll.frozenset", "coll.multiset", "coll.matrix-literal"]
+story = "Problem: choosing a container before you know the data. Idea: literals for list, tuple, dict, set, frozenset, multiset and matrix. Limit: set order is unspecified."
+mode = "slides"
+
+[[chapter]]
+id = "05"
+file = "05-strings-and-text.cast"
+title = "Strings and text"
+batch = 1
+minutes = 6
+goal = "Problem: text handling that needs ownership thought. Idea: one string type with methods and f-strings. Limit: len counts bytes; no format specs."
+covers = ["fstring", "triple quoted", "concat repeat", "format spec limit", "len bytes", "methods", "chars bytes"]
+sample = "craw/samples/text"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: bytes versus characters; callout: kept verbatim; callout: not supported; honest limit"
+status = "todo"
+features = ["str.fstring", "str.triple-quoted", "str.concat-repeat", "str.format-spec-limit", "str.len-bytes", "str.methods", "str.chars-bytes"]
+story = "Problem: text handling that needs ownership thought. Idea: one string type with methods and f-strings. Limit: len counts bytes; no format specs."
+mode = "slides"
+
+[[chapter]]
+id = "06"
+file = "06-numbers-and-coefficients.cast"
+title = "Numeric literals and coefficients"
+batch = 1
+minutes = 6
+goal = "Problem: maths written with multiplication signs. Idea: a number before a name multiplies it. Demo: 2x, 3(a+b), literals. Limit: ranks with *, a space breaks it."
+covers = ["hex octal binary", "separators", "scientific", "coefficient", "coefficient precedence", "approx equal"]
+sample = "craw/samples/numeric_coefficients"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: ranks with *; space breaks it; zoom on 2x; callout: 2 * x"
+status = "todo"
+features = ["num.hex-octal-binary", "num.separators", "num.scientific", "num.coefficient", "num.coefficient-precedence", "op.approx-equal"]
+story = "Problem: maths written with multiplication signs. Idea: a number before a name multiplies it. Demo: 2x, 3(a+b), literals. Limit: ranks with *, a space breaks it."
+mode = "slides"
+
+[[chapter]]
+id = "07"
+file = "07-control-flow-part1.cast"
+title = "Decide and repeat (part 1 of 2)"
+batch = 1
+minutes = 5
+goal = "Problem: control-flow noise. Idea: indentation, expression forms, an inclusive range literal. Limit: no elif, no pass."
+covers = ["if else", "ternary", "while", "for collections", "range literal"]
+sample = "craw/samples/control"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: inclusive; callout: no elif; nest in else"
+status = "todo"
+features = ["ctl.if-else", "ctl.ternary", "ctl.while", "ctl.for-collections", "ctl.range-literal"]
+story = "Problem: control-flow noise. Idea: indentation, expression forms, an inclusive range literal. Limit: no elif, no pass."
+mode = "slides"
+
+[[chapter]]
+id = "08"
+file = "08-control-flow-part2.cast"
+title = "Decide and repeat (part 2 of 2)"
+batch = 1
+minutes = 4
+goal = "Problem: control-flow noise. Idea: indentation, expression forms, an inclusive range literal. Limit: no elif, no pass."
+covers = ["range function", "break continue", "augmented assignment", "inclusive range"]
+sample = "craw/samples/control"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: exclusive; step"
+status = "todo"
+features = ["ctl.range-function", "ctl.break-continue", "ctl.augmented-assignment", "op.inclusive-range"]
+story = "Problem: control-flow noise. Idea: indentation, expression forms, an inclusive range literal. Limit: no elif, no pass."
+mode = "slides"
+
+[[chapter]]
+id = "09"
+file = "09-comprehensions.cast"
+title = "Comprehensions"
+batch = 1
+minutes = 5
+goal = "Problem: loops that only build lists. Idea: list comprehensions. Limit: no dict or set comprehensions; lazy ones only compiled."
+covers = ["list", "filter", "string", "lazy", "dict set limit"]
+sample = "craw/samples/comprehensions"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: craw run only; callout: parse error; honest limit"
+status = "todo"
+features = ["comp.list", "comp.filter", "comp.string", "comp.lazy", "comp.dict-set-limit"]
+story = "Problem: loops that only build lists. Idea: list comprehensions. Limit: no dict or set comprehensions; lazy ones only compiled."
+mode = "slides"
+
+[[chapter]]
+id = "10"
+file = "10-functions.cast"
+title = "Functions"
+batch = 2
+minutes = 6
+goal = "Problem: boilerplate around small functions. Idea: def with = for one-liners, optional annotations. Limit: no implicit return in blocks; fn is Rust."
+covers = ["one liner", "block return", "annotations", "recursion", "nested def", "fn keyword is rust"]
+sample = "craw/samples/functions"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: def not fn; callout: optional"
+status = "todo"
+features = ["fn.one-liner", "fn.block-return", "fn.annotations", "fn.recursion", "fn.nested-def", "fn.fn-keyword-is-rust"]
+story = "Problem: boilerplate around small functions. Idea: def with = for one-liners, optional annotations. Limit: no implicit return in blocks; fn is Rust."
+mode = "slides"
+
+[[chapter]]
+id = "11"
+file = "11-arguments-and-varargs.cast"
+title = "Defaults, varargs and where"
+batch = 2
+minutes = 6
+goal = "Problem: functions with options. Idea: defaults, *args, where clauses, global and nonlocal. Limit: keyword labels are rejected."
+covers = ["default", "varargs splat", "keyword limit", "where clause", "global", "nonlocal"]
+sample = "craw/samples/functions"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: labels are discarded"
+status = "todo"
+features = ["arg.default", "arg.varargs-splat", "arg.keyword-limit", "fn.where-clause", "scope.global", "scope.nonlocal"]
+story = "Problem: functions with options. Idea: defaults, *args, where clauses, global and nonlocal. Limit: keyword labels are rejected."
+mode = "slides"
+
+[[chapter]]
+id = "12"
+file = "12-lambdas-and-closures.cast"
+title = "Lambdas and closures"
+batch = 2
+minutes = 4
+goal = "Problem: naming tiny functions. Idea: => lambdas capture their scope. Limit: single expression only."
+covers = ["arrow", "multi param", "lambda keyword", "closure capture"]
+sample = "craw/samples/functions"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: single expression only"
+status = "todo"
+features = ["lam.arrow", "lam.multi-param", "lam.lambda-keyword", "lam.closure-capture"]
+story = "Problem: naming tiny functions. Idea: => lambdas capture their scope. Limit: single expression only."
+mode = "slides"
+
+[[chapter]]
+id = "13"
+file = "13-implicit-lambdas-and-partials.cast"
+title = "Implicit lambdas and partial application"
+batch = 2
+minutes = 5
+goal = "Problem: naming a lambda to add one. Idea: (_ + 1) and f$(10). Limit: more than one _ aliases the first."
+covers = ["implicit", "partial dollar", "partial hole", "implicit caveat", "partial application"]
+sample = "craw/samples/functions"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: (_ + _) returns 6"
+status = "todo"
+features = ["lam.implicit", "lam.partial-dollar", "lam.partial-hole", "lam.implicit-caveat", "op.partial-application"]
+story = "Problem: naming a lambda to add one. Idea: (_ + 1) and f$(10). Limit: more than one _ aliases the first."
+mode = "slides"
+
+[[chapter]]
+id = "14"
+file = "14-pipes.cast"
+title = "Pipelines"
+batch = 2
+minutes = 6
+goal = "Problem: nested calls read inside out. Idea: operators that read in the order you think. Limit: stages are fused per element."
+covers = ["forward", "none aware", "splat", "backward", "into partial", "fusion", "pipes table"]
+sample = "craw/samples/showcase"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: stages fused per element; slide: the four pipe operators"
+status = "todo"
+features = ["pipe.forward", "pipe.none-aware", "pipe.splat", "pipe.backward", "pipe.into-partial", "pipe.fusion", "op.pipes-table"]
+story = "Problem: nested calls read inside out. Idea: operators that read in the order you think. Limit: stages are fused per element."
+mode = "slides"
+
+[[chapter]]
+id = "15"
+file = "15-composition.cast"
+title = "Composition"
+batch = 2
+minutes = 4
+goal = "Problem: gluing functions together by hand. Idea: ∘, >> and <<. Limit: functions of one argument."
+covers = ["circle", "forward", "backward"]
+sample = "craw/samples/functions"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "code cards and callouts"
+status = "todo"
+features = ["compose.circle", "compose.forward", "compose.backward"]
+story = "Problem: gluing functions together by hand. Idea: ∘, >> and <<. Limit: functions of one argument."
+mode = "slides"
+
+[[chapter]]
+id = "16"
+file = "16-broadcasting-operators-part1.cast"
+title = "Broadcasting operators (part 1 of 2)"
+batch = 2
+minutes = 5
+goal = "Problem: loops for element-wise arithmetic. Idea: .+ .- .* ./ and f.(xs) apply an operation to every element; scalars stretch; gathered record fields broadcast; matrices broadcast. Limit: shapes must agree."
+covers = ["add", "scalar", "subtract", "multiply", "divide"]
+sample = "craw/samples/broadcast"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: element-wise; callout: scalars broadcast"
+status = "done"
+features = ["bc.add", "bc.scalar", "bc.subtract", "bc.multiply", "bc.divide"]
+story = "Problem: loops for element-wise arithmetic. Idea: .+ .- .* ./ and f.(xs) apply an operation to every element; scalars stretch; gathered record fields broadcast; matrices broadcast. Limit: shapes must agree."
+mode = "slides"
+
+[[chapter]]
+id = "17"
+file = "17-broadcasting-operators-part2.cast"
+title = "Broadcasting operators (part 2 of 2)"
+batch = 2
+minutes = 4
+goal = "Problem: loops for element-wise arithmetic. Idea: .+ .- .* ./ and f.(xs) apply an operation to every element; scalars stretch; gathered record fields broadcast; matrices broadcast. Limit: shapes must agree."
+covers = ["call", "records", "matrix", "broadcast table"]
+sample = "craw/samples/broadcast"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: gathered field then broadcast; slide: .+ .- .* ./ and f.(xs); zoom on matrix result"
+status = "todo"
+features = ["bc.call", "bc.records", "bc.matrix", "op.broadcast-table"]
+story = "Problem: loops for element-wise arithmetic. Idea: .+ .- .* ./ and f.(xs) apply an operation to every element; scalars stretch; gathered record fields broadcast; matrices broadcast. Limit: shapes must agree."
+mode = "slides"
+
+[[chapter]]
+id = "18"
+file = "18-generators.cast"
+title = "Generators"
+batch = 3
+minutes = 4
+goal = "Problem: building a whole list just to take a few items. Idea: gen and yield produce values on demand. Limit: no take builtin; drive with next."
+covers = ["yield", "for loop", "safe call", "identity"]
+sample = "craw/samples/generators"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: yielded objects keep identity"
+status = "todo"
+features = ["gen.yield", "gen.for-loop", "gen.safe-call", "gen.identity"]
+story = "Problem: building a whole list just to take a few items. Idea: gen and yield produce values on demand. Limit: no take builtin; drive with next."
+mode = "slides"
+
+[[chapter]]
+id = "19"
+file = "19-builtins-and-methods-part1.cast"
+title = "The built-ins (part 1 of 2)"
+batch = 3
+minutes = 4
+goal = "Problem: knowing what is available. Idea: a small built-in set plus methods. Limit: no int, float, sorted, max, min, zip, reversed, type."
+covers = ["print len str", "sqrt abs sum", "range next", "map filter reduce"]
+sample = "craw/samples/builtins"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: reduce takes either order"
+status = "todo"
+features = ["builtin.print-len-str", "builtin.sqrt-abs-sum", "builtin.range-next", "builtin.map-filter-reduce"]
+story = "Problem: knowing what is available. Idea: a small built-in set plus methods. Limit: no int, float, sorted, max, min, zip, reversed, type."
+mode = "slides"
+
+[[chapter]]
+id = "20"
+file = "20-builtins-and-methods-part2.cast"
+title = "The built-ins (part 2 of 2)"
+batch = 3
+minutes = 4
+goal = "Problem: knowing what is available. Idea: a small built-in set plus methods. Limit: no int, float, sorted, max, min, zip, reversed, type."
+covers = ["enumerate", "methods", "methods", "not builtins"]
+sample = "craw/samples/builtins"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: int, max, sorted ... are not builtins; callout: no sort or reverse"
+status = "todo"
+features = ["builtin.enumerate", "list.methods", "dict.methods", "builtin.not-builtins"]
+story = "Problem: knowing what is available. Idea: a small built-in set plus methods. Limit: no int, float, sorted, max, min, zip, reversed, type."
+mode = "slides"
+
+[[chapter]]
+id = "21"
+file = "21-ufcs.cast"
+title = "Methods on anything: UFCS"
+batch = 3
+minutes = 4
+goal = "Problem: choosing between f(x) and x.f(). Idea: method lookup first, then a free function. Limit: only the first argument."
+covers = ["free function", "builtin", "callable field"]
+sample = "craw/samples/functions"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "code cards and callouts"
+status = "todo"
+features = ["ufcs.free-function", "ufcs.builtin", "ufcs.callable-field"]
+story = "Problem: choosing between f(x) and x.f(). Idea: method lookup first, then a free function. Limit: only the first argument."
+mode = "slides"
+
+[[chapter]]
+id = "22"
+file = "22-pattern-matching-basics.cast"
+title = "Pattern matching"
+batch = 3
+minutes = 5
+goal = "Problem: chains of ifs to take data apart. Idea: match with literal, constructor, tuple, list and guard patterns. Limit: match is a statement."
+covers = ["literal", "constructor", "tuple list", "guard", "statement limit"]
+sample = "craw/samples/patterns"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: match is a statement; r = match x is a parse error"
+status = "todo"
+features = ["match.literal", "match.constructor", "match.tuple-list", "match.guard", "match.statement-limit"]
+story = "Problem: chains of ifs to take data apart. Idea: match with literal, constructor, tuple, list and guard patterns. Limit: match is a statement."
+mode = "slides"
+
+[[chapter]]
+id = "23"
+file = "23-view-and-string-patterns.cast"
+title = "View and string patterns"
+batch = 3
+minutes = 4
+goal = "Problem: testing a computed value or a prefix. Idea: (f) -> pattern and prefix + rest. Limit: prefix only."
+covers = ["view pattern", "string split", "qualified"]
+sample = "craw/samples/patterns"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "code cards and callouts"
+status = "todo"
+features = ["match.view-pattern", "match.string-split", "match.qualified"]
+story = "Problem: testing a computed value or a prefix. Idea: (f) -> pattern and prefix + rest. Limit: prefix only."
+mode = "slides"
+
+[[chapter]]
+id = "24"
+file = "24-destructuring.cast"
+title = "Destructuring"
+batch = 3
+minutes = 6
+goal = "Problem: indexing into tuples by position. Idea: patterns in assignments, for targets and parameters. Limit: no record destructuring."
+covers = ["tuple", "swap", "list star", "for target", "parameters", "dict items", "record limit"]
+sample = "craw/samples/patterns"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: not implemented; honest limit; callout: square brackets for items()"
+status = "todo"
+features = ["destr.tuple", "destr.swap", "destr.list-star", "destr.for-target", "destr.parameters", "destr.dict-items", "destr.record-limit"]
+story = "Problem: indexing into tuples by position. Idea: patterns in assignments, for targets and parameters. Limit: no record destructuring."
+mode = "slides"
+
+[[chapter]]
+id = "25"
+file = "25-optional-values.cast"
+title = "Optional values"
+batch = 3
+minutes = 4
+goal = "Problem: None checks everywhere. Idea: ?. and ??. Limit: no types to prove it."
+covers = ["chaining", "coalesce", "chaining coalesce", "is reference"]
+sample = "craw/samples/optional"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "code cards and callouts"
+status = "todo"
+features = ["opt.chaining", "opt.coalesce", "opt.chaining-coalesce", "op.is-reference"]
+story = "Problem: None checks everywhere. Idea: ?. and ??. Limit: no types to prove it."
+mode = "slides"
+
+[[chapter]]
+id = "26"
+file = "26-results-and-the-question-mark.cast"
+title = "Results and the question mark"
+batch = 3
+minutes = 4
+goal = "Problem: errors that surface far from their cause. Idea: Ok, Err and ?. Limit: ? propagates only when compiled."
+covers = ["ok err", "question propagation", "question interpreter limit"]
+sample = "craw/samples/results"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: craw run only; callout: interpreter aborts"
+status = "todo"
+features = ["res.ok-err", "res.question-propagation", "res.question-interpreter-limit"]
+story = "Problem: errors that surface far from their cause. Idea: Ok, Err and ?. Limit: ? propagates only when compiled."
+mode = "slides"
+
+[[chapter]]
+id = "27"
+file = "27-runtime-errors-and-stacks.cast"
+title = "Errors that point at the line"
+batch = 3
+minutes = 5
+goal = "Problem: errors that name the runtime, not your code. Idea: file, line, caret and call stack. Limit: release builds keep less."
+covers = ["index error", "zero division", "syntax position", "name error", "recursion limit"]
+sample = "craw/samples/errors"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: RecursionError after 6000 calls; zoom on the caret and stack"
+status = "todo"
+features = ["err.index-error", "err.zero-division", "err.syntax-position", "err.name-error", "err.recursion-limit"]
+story = "Problem: errors that name the runtime, not your code. Idea: file, line, caret and call stack. Limit: release builds keep less."
+mode = "slides"
+
+[[chapter]]
+id = "28"
+file = "28-records.cast"
+title = "Records"
+batch = 4
+minutes = 4
+goal = "Problem: mutation surprises. Idea: data records are immutable with defaults. Limit: a list inside a record stays mutable."
+covers = ["data", "replace", "field defaults", "readonly"]
+sample = "craw/samples/records"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: fields are read-only"
+status = "todo"
+features = ["rec.data", "rec.replace", "rec.field-defaults", "rec.readonly"]
+story = "Problem: mutation surprises. Idea: data records are immutable with defaults. Limit: a list inside a record stays mutable."
+mode = "slides"
+
+[[chapter]]
+id = "29"
+file = "29-indexing-gathering-and-masks.cast"
+title = "Indexing, gathering and masks"
+batch = 4
+minutes = 6
+goal = "Problem: loops to pick elements. Idea: slices, masks, gathers, ..field and xs[.f > v]. Limit: field masks need records."
+covers = ["slice", "negative step", "mask gather", "field mask", "gather field", "gather mask table"]
+sample = "craw/samples/indexing"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "slide: ..field and xs[.field > v]"
+status = "todo"
+features = ["idx.slice", "idx.negative-step", "idx.mask-gather", "idx.field-mask", "rec.gather-field", "op.gather-mask-table"]
+story = "Problem: loops to pick elements. Idea: slices, masks, gathers, ..field and xs[.f > v]. Limit: field masks need records."
+mode = "slides"
+
+[[chapter]]
+id = "30"
+file = "30-numeric-arrays-and-matrices.cast"
+title = "Numeric arrays and matrices"
+batch = 4
+minutes = 4
+goal = "Problem: slow numeric work with lists. Idea: Array<Float>, Array<Int>, matrix literals. Limit: opt-in annotations."
+covers = ["annotated float", "annotated int", "matrix index"]
+sample = "craw/samples/arrays"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "code cards and callouts"
+status = "todo"
+features = ["arr.annotated-float", "arr.annotated-int", "arr.matrix-index"]
+story = "Problem: slow numeric work with lists. Idea: Array<Float>, Array<Int>, matrix literals. Limit: opt-in annotations."
+mode = "slides"
+
+[[chapter]]
+id = "31"
+file = "31-classes-and-reflection.cast"
+title = "Classes, inheritance and reflection"
+batch = 4
+minutes = 5
+goal = "Problem: state that changes. Idea: class with fields, init, extends and super, plus reflection builtins. Limit: no ad-hoc attributes."
+covers = ["fields init", "constructor fields", "extends super", "reflection", "component published"]
+sample = "craw/samples/classes"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "code cards and callouts"
+status = "todo"
+features = ["cls.fields-init", "cls.constructor-fields", "cls.extends-super", "cls.reflection", "cls.component-published"]
+story = "Problem: state that changes. Idea: class with fields, init, extends and super, plus reflection builtins. Limit: no ad-hoc attributes."
+mode = "slides"
+
+[[chapter]]
+id = "32"
+file = "32-properties.cast"
+title = "Properties"
+batch = 4
+minutes = 4
+goal = "Problem: fields that must run code. Idea: auto and custom properties with getters and setters. Limit: get-only is read-only."
+covers = ["auto", "custom accessors", "read only", "published"]
+sample = "craw/samples/classes"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: get-only property"
+status = "todo"
+features = ["prop.auto", "prop.custom-accessors", "prop.read-only", "prop.published"]
+story = "Problem: fields that must run code. Idea: auto and custom properties with getters and setters. Limit: get-only is read-only."
+mode = "slides"
+
+[[chapter]]
+id = "33"
+file = "33-events.cast"
+title = "Events and handlers"
+batch = 4
+minutes = 5
+goal = "Problem: objects that must tell others. Idea: multicast events with += and -=. Limit: assignment replaces all handlers."
+covers = ["declare raise", "multicast", "unsubscribe", "assign replaces", "with properties"]
+sample = "craw/samples/classes"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "code cards and callouts"
+status = "todo"
+features = ["evt.declare-raise", "evt.multicast", "evt.unsubscribe", "evt.assign-replaces", "evt.with-properties"]
+story = "Problem: objects that must tell others. Idea: multicast events with += and -=. Limit: assignment replaces all handlers."
+mode = "slides"
+
+[[chapter]]
+id = "34"
+file = "34-operators-tour.cast"
+title = "Operators in practice"
+batch = 5
+minutes = 6
+goal = "Problem: operator surprises. Idea: a consistent operator set. Limit: ± and units do nothing."
+covers = ["logical", "membership", "none coalesce table", "comparison", "unicode builtins", "set algebra", "reserved lexemes"]
+sample = "craw/samples/operators"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: notin is one word; callout: ± and units lex but do nothing"
+status = "todo"
+features = ["op.logical", "op.membership", "op.none-coalesce-table", "op.comparison", "op.unicode-builtins", "op.set-algebra", "op.reserved-lexemes"]
+story = "Problem: operator surprises. Idea: a consistent operator set. Limit: ± and units do nothing."
+mode = "slides"
+
+[[chapter]]
+id = "35"
+file = "35-custom-operators.cast"
+title = "Your own operators"
+batch = 5
+minutes = 4
+goal = "Problem: no operator for the idea. Idea: backtick defs. Limit: transpiler only."
+covers = ["infix", "prefix", "interpreter limit"]
+sample = "craw/samples/operators"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: Unknown operator in the interpreter"
+status = "todo"
+features = ["ops.infix", "ops.prefix", "ops.interpreter-limit"]
+story = "Problem: no operator for the idea. Idea: backtick defs. Limit: transpiler only."
+mode = "slides"
+
+[[chapter]]
+id = "36"
+file = "36-modules-and-imports.cast"
+title = "Modules and imports"
+batch = 5
+minutes = 4
+goal = "Problem: one big file. Idea: a file is a module. Limit: imports at top level."
+covers = ["import", "from import as", "package", "star and underscore"]
+sample = "craw/samples/modules"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "slide: folder tree; slide: package layout"
+status = "todo"
+features = ["mod.import", "mod.from-import-as", "mod.package", "mod.star-and-underscore"]
+story = "Problem: one big file. Idea: a file is a module. Limit: imports at top level."
+mode = "slides"
+
+[[chapter]]
+id = "37"
+file = "37-packages-resolution-and-errors.cast"
+title = "Packages and import errors"
+batch = 5
+minutes = 6
+goal = "Problem: structure and cycles. Idea: packages, relative imports, once-only execution, own namespaces. Limit: no circular imports."
+covers = ["relative", "runs once", "own namespace", "circular error", "missing name error", "not a value"]
+sample = "craw/samples/modules"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: a module is not a value; zoom on the error line"
+status = "todo"
+features = ["mod.relative", "mod.runs-once", "mod.own-namespace", "mod.circular-error", "mod.missing-name-error", "mod.not-a-value"]
+story = "Problem: structure and cycles. Idea: packages, relative imports, once-only execution, own namespaces. Limit: no circular imports."
+mode = "slides"
+
+[[chapter]]
+id = "38"
+file = "38-templates.cast"
+title = "Templates"
+batch = 5
+minutes = 5
+goal = "Problem: repeated block patterns. Idea: textual compile-time templates. Limit: not hygienic."
+covers = ["repeat", "branches", "non hygienic", "expansion", "arity error"]
+sample = "craw/samples/templates"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: parameters are not hygienic; code card: the expanded Rust or Craw; slide: template and call side by side"
+status = "todo"
+features = ["tmpl.repeat", "tmpl.branches", "tmpl.non-hygienic", "tmpl.expansion", "tmpl.arity-error"]
+story = "Problem: repeated block patterns. Idea: textual compile-time templates. Limit: not hygienic."
+mode = "slides"
+
+[[chapter]]
+id = "39"
+file = "39-macros.cast"
+title = "Macros"
+batch = 5
+minutes = 4
+goal = "Problem: repeated call patterns. Idea: macro with @name(args). Limit: @name is never a decorator."
+covers = ["call", "not decorator", "expansion"]
+sample = "craw/samples/templates"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: @name is a macro call, not a decorator; code card: the expanded program; slide: macro and call"
+status = "todo"
+features = ["macro.call", "macro.not-decorator", "macro.expansion"]
+story = "Problem: repeated call patterns. Idea: macro with @name(args). Limit: @name is never a decorator."
+mode = "slides"
+
+[[chapter]]
+id = "40"
+file = "40-shell-and-scripting.cast"
+title = "Shell and scripting"
+batch = 5
+minutes = 3
+goal = "Problem: fragile shell scripts. Idea: backtick expressions. Limit: transpiler only."
+covers = ["backtick", "interpreter limit"]
+sample = "craw/samples/showcase"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: transpiler only"
+status = "todo"
+features = ["shell.backtick", "shell.interpreter-limit"]
+story = "Problem: fragile shell scripts. Idea: backtick expressions. Limit: transpiler only."
+mode = "slides"
+
+[[chapter]]
+id = "41"
+file = "41-cli-project-commands.cast"
+title = "The command line"
+batch = 6
+minutes = 5
+goal = "Problem: remembering modes. Idea: new, run, build, transpile. Limit: first build compiles the runtime."
+covers = ["new", "run", "run release", "build", "transpile"]
+sample = "craw/samples/scores"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "terminal; terminal; code card of the Rust; terminal; ls -lh"
+status = "todo"
+features = ["cli.new", "cli.run", "cli.run-release", "cli.build", "cli.transpile"]
+story = "Problem: remembering modes. Idea: new, run, build, transpile. Limit: first build compiles the runtime."
+mode = "slides"
+
+[[chapter]]
+id = "42"
+file = "42-the-repl.cast"
+title = "The REPL and quick runs"
+batch = 6
+minutes = 4
+goal = "Problem: trying one expression takes a project. Idea: an interpreter. Limit: no multi-line lambdas."
+covers = ["repl file", "repl interactive", "version"]
+sample = "craw/samples/scores"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "terminal"
+status = "todo"
+features = ["cli.repl-file", "cli.repl-interactive", "cli.version"]
+story = "Problem: trying one expression takes a project. Idea: an interpreter. Limit: no multi-line lambdas."
+mode = "slides"
+
+[[chapter]]
+id = "43"
+file = "43-build-profiles-and-the-craw-folder.cast"
+title = "Debug and release builds"
+batch = 6
+minutes = 3
+goal = "Problem: fast iteration or fast code. Idea: two profiles and a .craw folder. Limit: release keeps less error detail."
+covers = ["debug flag", "craw folder"]
+sample = "craw/samples/scores"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "terminal; ls .craw; zoom on the stack depth"
+status = "todo"
+features = ["cli.debug-flag", "build.craw-folder"]
+story = "Problem: fast iteration or fast code. Idea: two profiles and a .craw folder. Limit: release keeps less error detail."
+mode = "slides"
+
+[[chapter]]
+id = "44"
+file = "44-one-executable-lsp-dap-shadow.cast"
+title = "One executable: lsp, dap and shadow"
+batch = 6
+minutes = 4
+goal = "Problem: many tools to install. Idea: one executable, four modes. Limit: protocol modes speak stdio."
+covers = ["legacy names", "lsp", "dap", "shadow"]
+sample = "craw/samples/scores"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "slide: one executable, four modes; terminal; terminal; slide: stdio protocol; terminal; tree of the shadow crate"
+status = "todo"
+features = ["cli.legacy-names", "cli.lsp", "cli.dap", "cli.shadow"]
+story = "Problem: many tools to install. Idea: one executable, four modes. Limit: protocol modes speak stdio."
+mode = "slides"
+
+[[chapter]]
+id = "45"
+file = "45-rust-inline-blocks.cast"
+title = "Rust inside Craw: blocks"
+batch = 6
+minutes = 4
+goal = "Problem: a wall when Craw lacks something. Idea: rust: blocks. Limit: values must convert."
+covers = ["block expression", "block statement", "convertible types", "untyped literal error"]
+sample = "craw/samples/rust_interop"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "callout: i32 does not convert"
+status = "todo"
+features = ["rust.block-expression", "rust.block-statement", "rust.convertible-types", "rust.untyped-literal-error"]
+story = "Problem: a wall when Craw lacks something. Idea: rust: blocks. Limit: values must convert."
+mode = "slides"
+
+[[chapter]]
+id = "46"
+file = "46-rust-inline-expressions-and-items.cast"
+title = "Rust inside Craw: expressions and items"
+batch = 6
+minutes = 5
+goal = "Problem: one Rust call. Idea: escapes and top-level items. Limit: naming collisions."
+covers = ["expr registered", "expr gear crab", "line form", "top level items", "top level fn"]
+sample = "craw/samples/rust_interop"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "code cards and callouts"
+status = "todo"
+features = ["rust.expr-registered", "rust.expr-gear-crab", "rust.line-form", "rust.top-level-items", "rust.top-level-fn"]
+story = "Problem: one Rust call. Idea: escapes and top-level items. Limit: naming collisions."
+mode = "slides"
+
+[[chapter]]
+id = "47"
+file = "47-rust-files-and-opaque-types.cast"
+title = "Rust files and opaque types"
+batch = 6
+minutes = 5
+goal = "Problem: reusing Rust code. Idea: files are modules of the generated crate. Limit: generic and async items cannot be called."
+covers = ["files import", "files opaque", "files hashmap", "inline names module", "craw.rust inside craw"]
+sample = "craw/samples/rust_interop"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README", "guides/craw.markdown"]
+visuals = "the IDE (Craw project)"
+status = "todo"
+features = ["rust.files-import", "rust.files-opaque", "rust.files-hashmap", "rust.inline-names-module", "guide.craw.rust-inside-craw"]
+story = "Problem: reusing Rust code. Idea: files are modules of the generated crate. Limit: generic and async items cannot be called."
+mode = "slides"
+
+[[chapter]]
+id = "48"
+file = "48-craw-libraries.cast"
+title = "Craw as a library"
+batch = 6
+minutes = 3
+goal = "Problem: sharing Craw code with other languages. Idea: C ABI and PyO3 targets. Limit: experimental."
+covers = ["craw.a shared library c abi", "craw.a python extension pyo3"]
+sample = "craw/samples/showcase"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["guides/craw.markdown"]
+visuals = "the IDE (Craw project)"
+status = "todo"
+features = ["guide.craw.a-shared-library-c-abi", "guide.craw.a-python-extension-pyo3"]
+story = "Problem: sharing Craw code with other languages. Idea: C ABI and PyO3 targets. Limit: experimental."
+mode = "slides"
+
+[[chapter]]
+id = "49"
+file = "49-ui-forms-in-code.cast"
+title = "Windows in code"
+batch = 7
+minutes = 4
+goal = "Problem: GUI toolkits that differ per language. Idea: import ui is CCL. Limit: needs libccl."
+covers = ["form in code", "component properties", "geometry convention"]
+sample = "craw/templates/login-form"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README", "ui-library"]
+visuals = "screen capture of the window; slide: geometry rules; table of Control properties"
+status = "todo"
+features = ["ui.form-in-code", "ui.component-properties", "ui.geometry-convention"]
+story = "Problem: GUI toolkits that differ per language. Idea: import ui is CCL. Limit: needs libccl."
+mode = "slides"
+
+[[chapter]]
+id = "50"
+file = "50-ui-forms-from-the-designer.cast"
+title = "Windows from the designer"
+batch = 7
+minutes = 4
+goal = "Problem: laying out windows in code. Idea: a .crawform and handlers. Limit: handlers by name."
+covers = ["load crawform", "handler lookup", "designer roundtrip", "craw.designing forms in craw"]
+sample = "craw/templates/login-form"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["guides/craw.markdown", "ui-library"]
+visuals = "IDE designer: place, set property, run; callout: on Click = name; designer and the run; the IDE (Craw project)"
+status = "todo"
+features = ["ui.load-crawform", "ui.handler-lookup", "ui.designer-roundtrip", "guide.craw.designing-forms-in-craw"]
+story = "Problem: laying out windows in code. Idea: a .crawform and handlers. Limit: handlers by name."
+mode = "recorded"
+
+[[chapter]]
+id = "51"
+file = "51-ui-events.cast"
+title = "UI events"
+batch = 7
+minutes = 4
+goal = "Problem: reacting to input. Idea: events with handlers. Limit: platform differences."
+covers = ["event click", "event change", "event keys mouse", "event timer"]
+sample = "craw/templates/login-form"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["ui-library"]
+visuals = "slide: the event list"
+status = "todo"
+features = ["ui.event-click", "ui.event-change", "ui.event-keys-mouse", "ui.event-timer"]
+story = "Problem: reacting to input. Idea: events with handlers. Limit: platform differences."
+mode = "slides"
+
+[[chapter]]
+id = "52"
+file = "52-ui-controls.cast"
+title = "The controls"
+batch = 7
+minutes = 6
+goal = "Problem: finding the right control. Idea: palette pages. Limit: some classes are Craw-side."
+covers = ["controls standard", "controls choice", "controls grid", "controls status tool", "palette extended edits", "palette layout", "palette dashboard modern"]
+sample = "craw/templates/login-form"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["ui-library"]
+visuals = "form with ComboBox ListBox RadioGroup; form with Label Edit Memo CheckBox RadioButton; slide: palette pages"
+status = "todo"
+features = ["ui.controls-standard", "ui.controls-choice", "ui.controls-grid", "ui.controls-status-tool", "ui.palette-extended-edits", "ui.palette-layout", "ui.palette-dashboard-modern"]
+story = "Problem: finding the right control. Idea: palette pages. Limit: some classes are Craw-side."
+pending = ["ui.controls-choice"]
+mode = "slides"
+
+[[chapter]]
+id = "53"
+file = "53-ui-menus-dialogs-and-timers.cast"
+title = "Menus, dialogs and timers"
+batch = 7
+minutes = 4
+goal = "Problem: app chrome. Idea: components for menus, dialogs, timers. Limit: dialogs block."
+covers = ["menus", "message boxes", "file dialogs", "palette dialogs system"]
+sample = "craw/templates/login-form"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["ui-library"]
+visuals = "screen capture of the message box"
+status = "todo"
+features = ["ui.menus", "ui.message-boxes", "ui.file-dialogs", "ui.palette-dialogs-system"]
+story = "Problem: app chrome. Idea: components for menus, dialogs, timers. Limit: dialogs block."
+mode = "slides"
+
+[[chapter]]
+id = "54"
+file = "54-ui-testing-and-linking.cast"
+title = "Testing UI and linking CCL"
+batch = 7
+minutes = 4
+goal = "Problem: GUI tests need a screen. Idea: a no-GUI widgetset; CCL loaded at run time. Limit: no pixels."
+covers = ["nogui", "ccl loading", "compiled program", "shake"]
+sample = "craw/templates/login-form"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["ui-library"]
+visuals = "slide: search order for libccl; CRAW_CCL_LIB; slide: tree shaking of lib/ui.craw; terminal: CRAW_UI_WIDGETSET=nogui; terminal: craw run on a form program"
+status = "todo"
+features = ["ui.nogui", "ui.ccl-loading", "ui.compiled-program", "ui.shake"]
+story = "Problem: GUI tests need a screen. Idea: a no-GUI widgetset; CCL loaded at run time. Limit: no pixels."
+mode = "slides"
+
+[[chapter]]
+id = "55"
+file = "55-android-and-skia.cast"
+title = "Android and Skia"
+batch = 7
+minutes = 5
+goal = "Problem: rewriting UI per platform. Idea: the Skia backend and Material controls. Limit: needs SDK and device."
+covers = ["build android", "widgetset skia", "material android", "theme snackbars", "craw.android and skia"]
+sample = "craw/samples/showcase"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README", "guides/craw.markdown", "ui-library"]
+visuals = "screen capture of the Skia window; slide and Skia capture; slide: flags --target android --abi --serial --run; the IDE (Craw project)"
+status = "todo"
+features = ["cli.build-android", "cli.widgetset-skia", "ui.material-android", "ui.theme-snackbars", "guide.craw.android-and-skia"]
+story = "Problem: rewriting UI per platform. Idea: the Skia backend and Material controls. Limit: needs SDK and device."
+mode = "slides"
+
+[[chapter]]
+id = "56"
+file = "56-the-ide-for-craw-part1.cast"
+title = "The IDE for Craw (part 1 of 2)"
+batch = 8
+minutes = 6
+goal = "Problem: tooling for a young language. Idea: a language server and debug adapter. Limit: parity with rust-analyzer is partial."
+covers = ["object model", "lsp completion hover", "lsp definition references", "standard components", "refactoring", "runtime errors", "debugging dap"]
+sample = "craw/samples/scores"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["ide-integration"]
+visuals = "before and after split; slide: component, class, property; zoom on the popup"
+status = "todo"
+features = ["ide.object-model", "ide.lsp-completion-hover", "ide.lsp-definition-references", "ide.standard-components", "ide.refactoring", "ide.runtime-errors", "ide.debugging-dap"]
+story = "Problem: tooling for a young language. Idea: a language server and debug adapter. Limit: parity with rust-analyzer is partial."
+mode = "recorded"
+
+[[chapter]]
+id = "57"
+file = "57-the-ide-for-craw-part2.cast"
+title = "The IDE for Craw (part 2 of 2)"
+batch = 8
+minutes = 6
+goal = "Problem: tooling for a young language. Idea: a language server and debug adapter. Limit: parity with rust-analyzer is partial."
+covers = ["editor conventions", "parity", "craw.what you need", "craw.projects and files", "craw.editing", "craw.running and debugging"]
+sample = "craw/samples/scores"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["guides/craw.markdown", "ide-integration"]
+visuals = "slide: what is and is not at parity; the IDE (Craw project)"
+status = "todo"
+features = ["ide.editor-conventions", "ide.parity", "guide.craw.what-you-need", "guide.craw.projects-and-files", "guide.craw.editing", "guide.craw.running-and-debugging"]
+story = "Problem: tooling for a young language. Idea: a language server and debug adapter. Limit: parity with rust-analyzer is partial."
+mode = "recorded"
+
+[[chapter]]
+id = "58"
+file = "58-diagnostic-codes-part1.cast"
+title = "Diagnostic codes (part 1 of 2)"
+batch = 8
+minutes = 6
+goal = "Problem: unclear warnings. Idea: coded diagnostics with quick fixes. Limit: some are hints."
+covers = ["e0001 syntax", "e0100 name", "e0101 duplicate", "e0102 arity", "e0103 misplaced", "e0106 imports"]
+sample = "craw/samples/diagnostics"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["diagnostics"]
+visuals = "IDE squiggle and hover; quick fixes; related information"
+status = "todo"
+features = ["diag.e0001-syntax", "diag.e0100-name", "diag.e0101-duplicate", "diag.e0102-arity", "diag.e0103-misplaced", "diag.e0106-imports"]
+story = "Problem: unclear warnings. Idea: coded diagnostics with quick fixes. Limit: some are hints."
+mode = "recorded"
+
+[[chapter]]
+id = "59"
+file = "59-diagnostic-codes-part2.cast"
+title = "Diagnostic codes (part 2 of 2)"
+batch = 8
+minutes = 5
+goal = "Problem: unclear warnings. Idea: coded diagnostics with quick fixes. Limit: some are hints."
+covers = ["w0200 unused local", "w0201 native import", "w0202 unused import", "w0300 unreachable", "w0301 deprecated"]
+sample = "craw/samples/diagnostics"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["diagnostics"]
+visuals = "quick fix: prefix with underscore"
+status = "todo"
+features = ["diag.w0200-unused-local", "diag.w0201-native-import", "diag.w0202-unused-import", "diag.w0300-unreachable", "diag.w0301-deprecated"]
+story = "Problem: unclear warnings. Idea: coded diagnostics with quick fixes. Limit: some are hints."
+mode = "recorded"
+
+[[chapter]]
+id = "60"
+file = "60-scripts-and-vscode.cast"
+title = "Scripts and VS Code"
+batch = 8
+minutes = 4
+goal = "Problem: tooling outside Final Forge. Idea: an extension and scripts. Limit: VS Code cannot run on dn1: slides."
+covers = ["extension", "build extension", "run samples", "test"]
+sample = "craw/samples/scores"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README"]
+visuals = "slide; slide: extension features (VS Code cannot run on dn1); terminal; terminal: scripts/"
+status = "todo"
+features = ["vscode.extension", "scripts.build-extension", "scripts.run-samples", "scripts.test"]
+story = "Problem: tooling outside Final Forge. Idea: an extension and scripts. Limit: VS Code cannot run on dn1: slides."
+mode = "slides"
+
+[[chapter]]
+id = "61"
+file = "61-the-grammar.cast"
+title = "The grammar on one page"
+batch = 8
+minutes = 4
+goal = "Problem: guessing what is valid. Idea: a published EBNF. Limit: what the grammar leaves to checks."
+covers = ["lexical", "statements", "expressions patterns"]
+sample = "craw/docs"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["ebnf"]
+visuals = "slide: expression and pattern productions; slide: identifiers literals keywords; slide: statement productions"
+status = "todo"
+features = ["ebnf.lexical", "ebnf.statements", "ebnf.expressions-patterns"]
+story = "Problem: guessing what is valid. Idea: a published EBNF. Limit: what the grammar leaves to checks."
+mode = "slides"
+
+[[chapter]]
+id = "62"
+file = "62-the-tour-lessons-part1.cast"
+title = "The 21-lesson tour (part 1 of 4)"
+batch = 9
+minutes = 6
+goal = "Problem: learning by reading. Idea: runnable lessons with checks. Limit: lesson 5 fails on this build."
+covers = ["01", "02", "03", "04", "05", "06"]
+sample = "craw/tutorial-project"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["tutorial-project"]
+visuals = "run the lesson in the IDE and press Check"
+status = "todo"
+features = ["lesson.01", "lesson.02", "lesson.03", "lesson.04", "lesson.05", "lesson.06"]
+story = "Problem: learning by reading. Idea: runnable lessons with checks. Limit: lesson 5 fails on this build."
+pending = ["lesson.05"]
+mode = "slides"
+
+[[chapter]]
+id = "63"
+file = "63-the-tour-lessons-part2.cast"
+title = "The 21-lesson tour (part 2 of 4)"
+batch = 9
+minutes = 6
+goal = "Problem: learning by reading. Idea: runnable lessons with checks. Limit: lesson 5 fails on this build."
+covers = ["07", "08", "09", "10", "11", "12"]
+sample = "craw/tutorial-project"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["tutorial-project"]
+visuals = "run the lesson in the IDE and press Check"
+status = "todo"
+features = ["lesson.07", "lesson.08", "lesson.09", "lesson.10", "lesson.11", "lesson.12"]
+story = "Problem: learning by reading. Idea: runnable lessons with checks. Limit: lesson 5 fails on this build."
+mode = "slides"
+
+[[chapter]]
+id = "64"
+file = "64-the-tour-lessons-part3.cast"
+title = "The 21-lesson tour (part 3 of 4)"
+batch = 9
+minutes = 6
+goal = "Problem: learning by reading. Idea: runnable lessons with checks. Limit: lesson 5 fails on this build."
+covers = ["13", "14", "15", "16", "17", "18"]
+sample = "craw/tutorial-project"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["tutorial-project"]
+visuals = "run the lesson in the IDE and press Check"
+status = "todo"
+features = ["lesson.13", "lesson.14", "lesson.15", "lesson.16", "lesson.17", "lesson.18"]
+story = "Problem: learning by reading. Idea: runnable lessons with checks. Limit: lesson 5 fails on this build."
+mode = "slides"
+
+[[chapter]]
+id = "65"
+file = "65-the-tour-lessons-part4.cast"
+title = "The 21-lesson tour (part 4 of 4)"
+batch = 9
+minutes = 4
+goal = "Problem: learning by reading. Idea: runnable lessons with checks. Limit: lesson 5 fails on this build."
+covers = ["19", "20", "21", "craw.learn craw"]
+sample = "craw/tutorial-project"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["guides/craw.markdown", "tutorial-project"]
+visuals = "run the lesson in the IDE and press Check; the IDE (Craw project)"
+status = "todo"
+features = ["lesson.19", "lesson.20", "lesson.21", "guide.craw.learn-craw"]
+story = "Problem: learning by reading. Idea: runnable lessons with checks. Limit: lesson 5 fails on this build."
+mode = "slides"
+
+[[chapter]]
+id = "66"
+file = "66-typed-and-untyped.cast"
+title = "Typed and untyped code"
+batch = 9
+minutes = 3
+goal = "Problem: dynamic code is slower. Idea: dual-mode types. Limit: slower than hand-written Rust."
+covers = ["typed untyped", "typed annotations"]
+sample = "craw/benchmarks"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README", "docs/reports"]
+visuals = "slide: numbers from the report; run both versions"
+status = "todo"
+features = ["perf.typed-untyped", "perf.typed-annotations"]
+story = "Problem: dynamic code is slower. Idea: dual-mode types. Limit: slower than hand-written Rust."
+mode = "slides"
+
+[[chapter]]
+id = "67"
+file = "67-where-craw-is-not-right.cast"
+title = "Where Craw is not the right tool"
+batch = 9
+minutes = 4
+goal = "Problem: choosing the right tool. Idea: honesty. Limit: this chapter is the limit."
+covers = ["known limits", "experimental status", "rustc crash note"]
+sample = "craw/benchmarks"
+state = "snippets run in the interpreter unless the feature says compiled (craw run), cli, ui or ide"
+sources = ["README", "ide-integration"]
+visuals = "slide; slide: the limits; slide: the rustc SIGSEGV note"
+status = "todo"
+features = ["ide.known-limits", "intro.experimental-status", "install.rustc-crash-note"]
+story = "Problem: choosing the right tool. Idea: honesty. Limit: this chapter is the limit."
+mode = "slides"

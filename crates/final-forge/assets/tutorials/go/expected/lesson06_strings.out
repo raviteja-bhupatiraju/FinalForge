@@ -1,0 +1,28 @@
+== bytes and runes ==
+14 9 9
+0:a(U+0061, 1 bytes) 1:é(U+00E9, 2 bytes) 3:世(U+4E16, 3 bytes) 
+104 h h HÉLLO, 世界
+Héllo, 世界
+== strings package ==
+[red] [green] [blue] 
+[many spaces here] a-b-c
+true true 4
+oinky oinky oink
+room ###
+[0][1][2]
+a raw string keeps \n and "quotes" as they are
+== strconv ==
+43 <nil>
+strconv.Atoi: parsing "4x2": invalid syntax
+7! "hi\n" 11111111
+== fmt verbs ==
+{1 2 p} | {X:1 Y:2 Name:p} | main.point{X:1, Y:2, Name:"p"} | main.point
+   42|42   |00042|ff|FF|10|101
+   3.142|1.234568e+03|1e-06
+'x' 120 str 世 U+4E16
+[a] map[k:1] &{1 2 p}
+100%
+== exercises ==
+ReverseString: 界世 ,olléh
+IsPalindrome: true false
+Initials: GBH

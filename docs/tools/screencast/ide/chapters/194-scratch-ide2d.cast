@@ -1,0 +1,25 @@
+title: Scratch ide two d
+goal: Exploring.
+project: ide/batch2/pkg-demo
+covers: package
+env: RUSTC_WRAPPER=
+say: After this chapter you will be able to see the package.
+wait-idle: 3 20
+cmd: edit src/main.rs 1
+key: ctrl+F9
+wait-idle: 30 400
+click: 479 690
+wait-idle: 2 10
+snap: v0
+click: 500 758
+key: alt+Return
+wait-idle: 4 20
+snap: v1
+snap: v1b
+key: Return
+wait-idle: 6 60
+snap: v2
+cmd: edit Cargo.toml 1
+wait-idle: 3 20
+snap: v3
+sync:

@@ -1,0 +1,3 @@
+key = "free_shop"
+title = "Free Monad Shop"
+pitch = "Programs as data: a tiny shopping language described with a free monad, then run three ways (pure for tests, in IO, and as a dry run). Harbor Foods prices."

@@ -1,0 +1,113 @@
+# Chapter 49: schema compare, data compare, transfer, import and test data, on Harbor Foods and a small second connection.
+title: Comparing, moving and generating data
+goal: Schema compare, data compare, transfer, import and test data move schemas and rows between connections.
+project: samples/todo
+covers: Compare Schemas, schema compare, data compare, Transfer Data, Import Data, Generate Test Data, test data, connection, Harbor Foods, Archive, migration script, CSV, foreign key, seed
+setup: exec Add Sample Database
+theme: light
+
+say: After this chapter you will be able to compare two schemas, compare two tables, move rows to another connection, import a file and generate test data.
+shell: python3 -c "import sqlite3; c=sqlite3.connect('/tmp/Projects/todo/archive.db'); c.executescript(\"create table customers(customer_id text primary key, company_name text not null, contact_name text, city text, country text not null, phone text, segment_id text); insert into customers values('AMBER','Amberline Grocers','Lucia Ferrante','Milan','Italy','02-555-0141','RETL'),('BRINE','Brinehouse Kitchen','Oskar Lindahl','Gothenburg','Sweden','031-555-0172','REST'),('ZZTOP','Zenith Traders','Ana Silva','Lisbon','Portugal','21-555-0100','WHSL'); create table notes(id integer primary key, body text);\"); c.commit()"
+shell: printf '["Archive"]\nengine = "sqlite"\nDatabaseName = "/tmp/Projects/todo/archive.db"\n' > /tmp/Projects/todo/connections.toml
+shell: printf 'customer_id,company_name,contact_name,city,country,phone,segment_id\nNORTH,Northgate Foods,Ida Berg,Oslo,Norway,22-555-0111,RETL\nSOUTH,Southport Market,Leo Marsh,Cork,Ireland,21-555-0122,REST\n' > /tmp/Projects/todo/new_customers.csv
+cmd: exec Database Explorer
+wait-idle: 1.2 20
+cmd: exec Database: Import Connections (connections.toml)
+wait-window: "Import Connections" 8
+key: ctrl+l
+type: /tmp/Projects/todo/connections.toml
+key: Return
+wait-idle: 2 10
+sync:
+say: Moving schemas and rows between systems by hand means dumps, diffs and scripts. Final Forge puts each step in the Database menu, and each shows a preview or a script before it changes anything.
+slide: bullets for 11
+  title: Compare, move, generate
+  - Compare Schemas and Compare Data: the script that makes one match the other
+  - Transfer Data and Import Data: rows to another connection, or in from a file
+  - Generate Test Data: believable rows that respect the foreign keys
+sync:
+say: This chapter uses Harbor Foods and a second SQLite connection called Archive, which holds three customers and an empty table.
+click: 82 114
+key: Right
+wait-idle: 1.2 8
+highlight: 0 58 340 225 3
+sync:
+say: Select Archive and choose Compare Schemas. The target is the database that would change, and the source is the model it should match. Choose Harbor Foods as the source and press Compare.
+click: text "Archive" in 0 90 340 200
+lower: "Database: Compare Schemas..." for 4
+cmd: exec Database: Compare Schemas
+wait-window: "Compare Schemas" 10
+click: 770 150
+type: Harbor Foods
+key: Return
+wait-idle: 0.8 5
+click: 849 154
+wait-idle: 3 20
+feature: cmd.database.compare-schemas guide.sql-database.designing-tables-comparing-schemas-diagrams
+sync:
+say: The migration script on the left creates what Archive lacks, and the reverse script on the right undoes it. A mark warns where data would be lost.
+pause: 3
+zoom: 300 190 1000 400 for 4
+zoom: out
+click: 1243 745
+sync:
+say: Compare Data compares one table with another by a key. Rows that are missing, different or extra are listed, and Make the Right Like the Left produces the script.
+wait-idle: 1 5
+click: 110 152
+cmd: exec Database: Compare the Data of the Selected Table
+wait-window: "Compare Data" 10
+pause: 1
+click: 650 145
+type: Harbor Foods
+key: Return
+wait-idle: 0.8 5
+click: 740 752
+wait-idle: 3 20
+pause: 2
+feature: cmd.database.compare-the-data-of-the-selected-table-with-another-table
+key: Escape
+sync:
+say: Transfer Data copies the rows of a table to another connection, and Copy Table also creates the table there.
+wait-idle: 1 5
+click: 110 152
+cmd: exec Database: Transfer Data to Another Connection
+wait-idle: 2 10
+pause: 3
+feature: cmd.database.transfer-data-to-another-connection
+key: Escape
+sync:
+say: Import Data from a File reads a CSV file into a table. A preview shows how the columns of the file match the columns of the table.
+wait-idle: 1 5
+click: 110 152
+cmd: exec Database: Import Data from a File
+wait-window: "Import" 8
+key: ctrl+l
+type: /tmp/Projects/todo/new_customers.csv
+key: Return
+wait-idle: 2.5 10
+pause: 3
+feature: cmd.database.import-data-from-a-file
+key: Escape
+sync:
+say: Generate Test Data fills tables with plausible values. Pick the tables and the rows for each. Parents are filled first, so every foreign key points at a row that exists.
+wait-idle: 1 5
+click: 82 114
+cmd: exec Database: Generate Test Data for Several Tables
+wait-idle: 2.5 15
+pause: 3
+feature: cmd.database.generate-test-data-for-several-tables guide.newer-features.database-modeling-and-data-generation
+sync:
+say: Each column has a rule, such as a value from a list or a paragraph of text, and a share of nulls. The seed makes a run repeatable, and a trial run rolls everything back at the end.
+zoom: 330 90 1050 320 for 5
+zoom: out
+sync:
+say: Generate Test Data for the Selected Table does the same for one table.
+cmd: exec Database: Generate Test Data for the Selected Table
+wait-idle: 2 10
+pause: 2
+feature: cmd.database.generate-test-data-for-the-selected-table
+sync:
+say: A large transfer or import takes as long as its rows need. The test data is random, so it cannot replace real data for rules that depend on it.
+sync:
+say: In summary, compare, transfer, import and test data are Database menu operations that show a script or a preview first.
+sync:

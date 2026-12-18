@@ -1,0 +1,90 @@
+== form 400x300 client 400x300 ==
+Lbl 8 8 60 20
+Ed 80 7 300 23
+Ed2 8 34 380 23
+Ok 315 265 75 25
+Cancel 232 265 75 25
+== form 640x480 client 640x480 ==
+Lbl 8 8 60 20
+Ed 80 7 350 23
+Ed2 8 34 620 23
+Ok 555 445 75 25
+Cancel 472 445 75 25
+== form 320x240 client 320x240 ==
+Lbl 8 8 60 20
+Ed 80 7 220 23
+Ed2 8 34 300 23
+Ok 235 205 75 25
+Cancel 152 205 75 25
+== form 1024x768 client 1024x768 ==
+Lbl 8 8 60 20
+Ed 80 7 350 23
+Ed2 8 34 1004 23
+Ok 939 733 75 25
+Cancel 856 733 75 25
+== form 640x480 client 640x480 ==
+Lbl 8 8 60 20
+Ed 80 7 350 23
+Ed2 8 34 620 23
+Ok 555 445 75 25
+Cancel 472 445 75 25
+== stream ==
+object F: Form
+  Width = 640
+  Height = 480
+  Visible = True
+  ClientWidth = 640
+  ClientHeight = 480
+  ActiveControl = Ed
+  object Lbl: Label
+    Left = 8
+    Top = 8
+    Width = 60
+    Height = 20
+    AutoSize = False
+    TabOrder = 0
+  end
+  object Ed: Edit
+    Left = 80
+    Top = 7
+    Width = 350
+    Anchors = [akTop, akLeft, akRight]
+    AnchorSideTop.Control = Lbl
+    AnchorSideTop.Side = asrCenter
+    Constraints.MinWidth = 150
+    Constraints.MaxWidth = 350
+    TabOrder = 1
+  end
+  object Ed2: Edit
+    Left = 8
+    Top = 34
+    Width = 620
+    Anchors = [akTop, akLeft, akRight]
+    AnchorSideTop.Control = Lbl
+    AnchorSideTop.Side = asrBottom
+    BorderSpacing.Top = 6
+    TabOrder = 2
+  end
+  object Ok: Button
+    Left = 555
+    Top = 445
+    Anchors = [akRight, akBottom]
+    AnchorSideRight.Control = F
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = F
+    AnchorSideBottom.Side = asrBottom
+    BorderSpacing.Right = 10
+    BorderSpacing.Bottom = 10
+    TabOrder = 3
+  end
+  object Cancel: Button
+    Left = 472
+    Top = 445
+    Anchors = [akRight, akBottom]
+    AnchorSideRight.Control = Ok
+    AnchorSideBottom.Control = Ok
+    AnchorSideBottom.Side = asrBottom
+    BorderSpacing.Right = 8
+    TabOrder = 4
+  end
+end

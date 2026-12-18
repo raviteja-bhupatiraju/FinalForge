@@ -1,0 +1,24 @@
+== construction ==
+Point(3, 4) 3 4
+True False
+Point(10, 4)
+User(1, Ann) Ann
+== collections of records ==
+ann 3
+[ann, bob, cy] [31, 12, 40]
+[ann, cy]
+[ann, cy] 83
+== returning records ==
+MinMax(1, 9) 1 9
+12 10
+[OK] equality
+[OK] gather
+[OK] mask
+[OK] min_max
+
+[OK] exercise: total_cost
+[OK] exercise: cheap_names
+[OK] exercise: older
+[OK] exercise: birthday
+[OK] exercise: birthday leaves the original alone
+lesson08: 9 passed, 0 failed, 0 skipped

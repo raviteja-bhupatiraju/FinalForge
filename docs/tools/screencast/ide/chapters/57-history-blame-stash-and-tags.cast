@@ -1,0 +1,173 @@
+# Chapter 57: history, blame, stash and tags.  Five commits by three people on main.
+title: History, blame, stash and tags
+goal: Find out who changed a line and why, put unfinished work aside, and mark a release.
+project: samples/todo
+covers: log, history, blame, stash, tag, gitignore, Git menu, commit, revision, author, working copy
+shell: $HERE/ide/batch7/mkrepo.sh $PROJ history
+cmd: exec Git: Refresh
+cmd: edit src/main_form.rs 153
+
+say: After this chapter you will be able to find out who changed a line and why, put unfinished work aside, and mark a release.
+sync:
+say: A line in the working copy looks wrong, and you need to know who wrote it and why. Or an urgent fix arrives in the middle of a change.
+slide: bullets for 9
+  title: The problem
+  - Who changed this line, and why?
+  - What did this file look like last month?
+  - An urgent fix arrives in the middle of a change
+sync:
+say: Git remembers every change with an author, a date and a message. Final Forge shows that history where you work, and you can put unfinished changes aside in a stash.
+sync:
+say: Git, then Show Log, lists the latest commits on the current branch with their branches and tags. Click a commit to see its message and the files it changed.
+click: 461 21
+pause: 0.8
+move: 461 509
+click: 520 509
+pause: 3
+click: 700 790
+pause: 2
+feature: cmd.git.show-log guide.source-control.history-and-log pane.git
+sync:
+say: File History lists only the commits that changed the current file. Double-click a commit to see the file's diff in that commit.
+click: 461 21
+pause: 0.8
+move: 461 486
+click: 520 486
+pause: 3
+snap: h1
+dblclick: 700 790
+pause: 3
+feature: cmd.git.file-history
+sync:
+say: Open File at Revision opens the file as it was in any commit. Type a revision, here the commit three steps back, and a read-only tab shows that old text.
+key: ctrl+shift+p
+type: open file at revision
+key: Return
+pause: 1.5
+type: HEAD~3
+key: Return
+pause: 3
+feature: cmd.git.open-file-at-revision
+sync:
+say: Git, then Toggle Blame, shows who last changed each block of lines. It also shows how long ago, and the subject of the commit.
+cmd: edit src/main_form.rs 150
+pause: 1.5
+click: 461 21
+pause: 0.8
+move: 461 463
+click: 520 463
+pause: 3
+zoom: 345 380 1000 200 5
+feature: cmd.git.toggle-blame guide.source-control.blame
+sync:
+zoom: out
+click: 461 21
+pause: 0.8
+move: 461 463
+click: 520 463
+say: Stash puts work aside. Edit the file, and choose Git, then Stash and Tags, then Stash Changes. Give the stash a name.
+cmd: edit src/main_form.rs 154
+key: End
+key: space
+type: // work in progress
+key: ctrl+s
+click: 461 21
+pause: 0.8
+move: 461 113
+click: 520 113
+pause: 0.8
+move: 830 113
+click: 830 113
+pause: 1.5
+type: urgent fix first
+key: Return
+pause: 3
+feature: cmd.git.stash-and-tags-stash-changes
+sync:
+say: The working copy is clean again, so you can fix the urgent problem. Apply Stash brings the changes back and keeps the stash.
+click: 461 21
+pause: 0.8
+move: 461 113
+click: 520 113
+pause: 0.8
+move: 830 113
+click: 830 159
+pause: 1.5
+key: Return
+pause: 3
+feature: cmd.git.stash-and-tags-apply-stash
+sync:
+say: Drop Stash deletes a stash for good, after asking. Pop Stash brings the changes back and deletes the stash in one step.
+click: 461 21
+pause: 0.8
+move: 461 113
+click: 520 113
+pause: 0.8
+move: 830 113
+click: 830 182
+pause: 1.5
+key: Return
+pause: 2
+snap: s1
+key: Return
+pause: 2
+feature: cmd.git.stash-and-tags-drop-stash
+click: 461 21
+pause: 0.8
+move: 461 113
+click: 520 113
+pause: 0.8
+move: 830 113
+click: 830 113
+pause: 1.5
+type: second try
+key: Return
+pause: 3
+click: 461 21
+pause: 0.8
+move: 461 113
+click: 520 113
+pause: 0.8
+move: 830 113
+click: 830 136
+pause: 1.5
+key: Return
+pause: 3
+feature: cmd.git.stash-and-tags-pop-stash
+sync:
+say: Create Tag gives a commit a name that stays. Tag the current commit with the name first release.
+click: 461 21
+pause: 0.8
+move: 461 113
+click: 520 113
+pause: 0.8
+move: 830 113
+click: 830 206
+pause: 1.5
+type: first-release
+key: Return
+pause: 2
+snap: t1
+key: Return
+pause: 3
+feature: cmd.git.stash-and-tags-create-tag
+sync:
+say: Files you never want to commit, such as notes or build output, go into .gitignore. Select the file in the Source Control pane and run Add Selected Files to .gitignore.
+click: 461 21
+pause: 0.8
+move: 461 44
+click: 520 44
+pause: 2
+click: text "build.log" in 1380 100 220 250
+pause: 1
+key: ctrl+shift+p
+type: add selected files to gitignore
+key: Return
+pause: 3
+snap: g1
+feature: cmd.git.add-selected-files-to-gitignore
+sync:
+say: The log reads a page of commits at a time, so a long history loads as you go. Blame covers committed lines only; a line you have not committed says so.
+sync:
+say: In summary, the log, file history and blame tell you who changed what and why, and stash and tags let you set work aside and mark a release.
+sync:

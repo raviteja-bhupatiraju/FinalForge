@@ -1,0 +1,159 @@
+# Lesson 10: Components, properties and events
+# ============================================
+#
+# `component` is a `class` that the IDE designer can use (lesson 19): the
+# palette lists it and the object inspector shows its `published`
+# properties. Components usually have EVENTS, Delphi/C# style:
+#
+# * `event Click(sender)` declares a multicast event;
+# * `obj.Click += handler` subscribes, `obj.Click -= handler` unsubscribes,
+#   `obj.Click = handler` replaces all handlers (`None` clears them);
+# * inside the class, `self.Click(self)` raises the event.
+#
+# Reflection builtins: class_of, is_a, properties, events, get_property,
+# set_property, class_info, classes.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+component Button:
+    published property caption = ""
+    published property enabled = True
+    event Click(sender)
+    def press(self):
+        if self.enabled:
+            self.Click(self)
+
+log = []
+
+def on_click(sender):
+    log.append("clicked " + sender.caption)
+
+def on_click_too(sender):
+    log.append("second handler")
+
+ok = Button()
+ok.caption = "OK"
+ok.Click += on_click                     # subscribe a function...
+ok.Click += (s) => log.append("lambda")  # ...or a lambda
+ok.Click += on_click_too
+print("== events ==")
+ok.press()
+print(log)
+
+ok.Click -= on_click_too                 # unsubscribe the same function
+log.clear()
+ok.press()
+print(log)
+
+ok.enabled = False                       # the component decides to raise
+log.clear()
+ok.press()
+print(log)
+
+ok.Click = on_click                      # = replaces every handler
+ok.enabled = True
+ok.press()
+print(log)
+
+# ---------------------------------------------------------------------------
+# Events with parameters, and properties that raise events
+# ---------------------------------------------------------------------------
+component Slider:
+    event Changed(sender, old, new)
+    property value = 0
+    property position:
+        get:
+            return self.value
+        set(v):
+            if v != self.value:
+                old = self.value
+                self.value = v
+                self.Changed(self, old, v)
+
+s = Slider()
+changes = []
+s.Changed += (who, old, new) => changes.append(str(old) + "->" + str(new))
+s.position = 5
+s.position = 5                           # no change: no event
+s.position = 8
+print("== a property that raises an event ==")
+print(changes, s.position)
+
+# ---------------------------------------------------------------------------
+# Reflection
+# ---------------------------------------------------------------------------
+print("== reflection ==")
+print(properties(ok), events(ok))
+print(get_property(ok, "caption"))
+set_property(ok, "caption", "Cancel")
+print(ok.caption, class_of(ok), is_a(ok, "Button"))
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("handlers run in subscription order", changes, ["0->5", "5->8"])
+check("get_property", get_property(ok, "caption"), "Cancel")
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+
+component Switch:
+    event Toggled(sender, state)
+    property on = False
+    def flip(self):
+        # TODO 1: invert self.on (True becomes False and back) and then
+        # raise the Toggled event with self and the new state:
+        # self.Toggled(self, self.on).
+        return None
+
+component Thermostat:
+    event TooHot(sender, temperature)
+    property limit = 25
+    property temperature = 20
+    def measure(self, t):
+        # TODO 2: store t in self.temperature; if it is above self.limit,
+        # raise self.TooHot(self, t).
+        return None
+
+def test_exercises():
+    sw = Switch()
+    seen = []
+    sw.Toggled += (who, state) => seen.append(state)
+    sw.flip()
+    sw.flip()
+    sw.flip()
+    check("exercise: Switch raises Toggled", None if len(seen) == 0 else seen, [True, False, True])
+    t = Thermostat()
+    alarms = []
+    t.TooHot += (who, temp) => alarms.append(temp)
+    t.measure(20)
+    t.measure(30)
+    t.measure(26)
+    check("exercise: Thermostat raises TooHot", None if t.temperature == 20 else alarms, [30, 26])
+
+print()
+test_exercises()
+finish("lesson10")

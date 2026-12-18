@@ -1,0 +1,1201 @@
+command AI: AI Assistant Settings | key - | menu AI > AI Assistant Settings...
+command AI: Auto-accept Edits | key - | menu AI > Auto-accept Edits
+command AI: Explain Selection or Function | key - | menu AI > Explain Selection or Function
+command AI: Fix Failing Tests | key - | menu AI > Fix Failing Tests
+command AI: Fix Problems in This File | key - | menu AI > Fix Problems in This File
+command AI: Fix Selection or Function | key - | menu AI > Fix Selection or Function
+command AI: Generate Commit Message | key - | menu AI > Generate Commit Message
+command AI: Generate Tests for This Function | key - | menu AI > Generate Tests for This Function
+command AI: Inline Completions | key - | menu AI > Inline Completions
+command AI: New Chat | key - | menu AI > New Chat
+command AI: Next Suggestion | key Alt+] | menu AI > Next Suggestion
+command AI: Open Chat | key - | menu AI > Open Chat
+command AI: Open or Close All Tool Cards | key - | menu AI > Open or Close All Tool Cards
+command AI: Suggest Completion Now | key Alt+\ | menu AI > Suggest Completion Now
+command AI: YOLO Mode (Run Everything Without Asking) | key - | menu AI > YOLO Mode (Run Everything Without Asking)
+command Accessibility: Check the IDE's Controls Have Names | key - | menu -
+command Accessibility: Decrease UI Size | key - | menu -
+command Accessibility: Increase UI Size | key - | menu -
+command Accessibility: Reset UI Size (follow the system text size) | key - | menu -
+command Appearance: Comfortable density | key - | menu -
+command Appearance: Compact density | key - | menu -
+command Appearance: Toggle animations | key - | menu -
+command Background Tasks: Cancel All | key - | menu -
+command Background Tasks: Cancel Selected | key - | menu -
+command Background Tasks: Show | key - | menu -
+command Command Bar: Commands | key - | menu -
+command Command Bar: Go to File | key Ctrl+P | menu -
+command Component: Install Package | key - | menu Component > Install Package...
+command Component: Rebuild Packages | key - | menu Component > Rebuild Packages
+command Component: Reset Packages to Defaults | key - | menu Component > Reset Packages to Defaults...
+command Component: Uninstall Package | key - | menu Component > Uninstall Package...
+command Coverage: Stop the Coverage Run | key - | menu -
+command Data Viewer: Add a Row | key - | menu -
+command Data Viewer: Apply the Changes | key - | menu -
+command Data Viewer: Apply the Filter | key - | menu -
+command Data Viewer: Choose the Columns | key - | menu -
+command Data Viewer: Clear the Filter | key - | menu -
+command Data Viewer: Column Statistics | key - | menu -
+command Data Viewer: Commit | key - | menu -
+command Data Viewer: Copy As | key - | menu -
+command Data Viewer: Copy with Headers | key - | menu -
+command Data Viewer: Count the Rows | key - | menu -
+command Data Viewer: Delete the Row | key - | menu -
+command Data Viewer: Distinct Values of the Column | key - | menu -
+command Data Viewer: Duplicate the Row | key - | menu -
+command Data Viewer: Export | key - | menu -
+command Data Viewer: Filter by This Value, < this value | key - | menu -
+command Data Viewer: Filter by This Value, <> this value | key - | menu -
+command Data Viewer: Filter by This Value, = this value | key - | menu -
+command Data Viewer: Filter by This Value, > this value | key - | menu -
+command Data Viewer: Filter by This Value, contains this text | key - | menu -
+command Data Viewer: Filter by This Value, is NULL | key - | menu -
+command Data Viewer: Filter by This Value, is not NULL | key - | menu -
+command Data Viewer: Filter by This Value, starts with this text | key - | menu -
+command Data Viewer: Find in the Grid | key - | menu -
+command Data Viewer: First Page | key - | menu -
+command Data Viewer: Follow the Foreign Key | key - | menu -
+command Data Viewer: Last Page | key - | menu -
+command Data Viewer: Manual Commit | key - | menu -
+command Data Viewer: Next Page | key - | menu -
+command Data Viewer: Paste Rows | key - | menu -
+command Data Viewer: Previous Page | key - | menu -
+command Data Viewer: Record View | key - | menu -
+command Data Viewer: Refresh | key - | menu -
+command Data Viewer: Revert the Changes | key - | menu -
+command Data Viewer: Roll Back | key - | menu -
+command Data Viewer: Set the Cell to NULL | key - | menu -
+command Data Viewer: Show Referencing Rows | key - | menu -
+command Data Viewer: Show the SQL of the Changes | key - | menu -
+command Data Viewer: Value Viewer | key - | menu -
+command Database: Add All Tables to the Data Module | key - | menu -
+command Database: Add Sample Database (Harbor Foods)... | key - | menu -
+command Database: Add or Remove the Selected Object as a Favorite | key - | menu -
+command Database: Collapse the Database Explorer | key - | menu -
+command Database: Column Statistics of the Selected Table... | key - | menu -
+command Database: Compare Schemas... | key - | menu -
+command Database: Compare the Data of the Selected Table with Another Table... | key - | menu -
+command Database: Compare the Selected Connection with an ER Model File (Migration)... | key - | menu -
+command Database: Compare the Selected Tables' DDL | key - | menu -
+command Database: Connection Settings (Folder, Type, Flags, SSH)... | key - | menu -
+command Database: Copy the Selected Object's Name | key - | menu -
+command Database: Copy the Selected Object's Qualified Name | key - | menu -
+command Database: Copy the Selected Table to Another Connection... | key - | menu -
+command Database: Copy the Selected Table's DDL | key - | menu -
+command Database: Create Script of the Selected Connection's Database (for Any Dialect)... | key - | menu -
+command Database: Create a Data Module from the Selected Connection | key - | menu -
+command Database: Credential Store (Where Passwords Are Kept, Unlock)... | key - | menu -
+command Database: Delete All Rows of the Selected Table... | key - | menu -
+command Database: Delete the Selected Connection | key - | menu -
+command Database: Design the Selected Table... | key - | menu -
+command Database: Document the Schema of the Selected Connection (Markdown)... | key - | menu -
+command Database: Drop the Selected Object... | key - | menu -
+command Database: Duplicate the Selected Connection | key - | menu -
+command Database: Duplicate the Selected Table... | key - | menu -
+command Database: Edit the Schema Diagram of the Selected Connection... | key - | menu -
+command Database: Edit the Selected Connection... | key - | menu -
+command Database: Export Connections... | key - | menu -
+command Database: Export Data of the Selected Table or Connection... | key - | menu -
+command Database: Find in Database (Names, Columns, Types)... | key - | menu -
+command Database: Generate SQL for the Selected Table... | key - | menu -
+command Database: Generate Test Data for Several Tables... | key - | menu -
+command Database: Generate Test Data for the Selected Table... | key - | menu -
+command Database: Import Connections (connections.toml)... | key - | menu -
+command Database: Import Connections from DBeaver (data-sources.json)... | key - | menu -
+command Database: Import Data from a File... | key - | menu -
+command Database: Maintenance of the Selected Object... | key - | menu -
+command Database: Move Plain-Text Passwords of Connection Files into the Encrypted Store... | key - | menu -
+command Database: New Connection... | key - | menu -
+command Database: New Schema Diagram (Design a Schema, Get Its Script)... | key - | menu -
+command Database: New Table in the Selected Connection... | key - | menu -
+command Database: Open SQL Editor on the Selected Item | key - | menu -
+command Database: Open a Saved Visual Query... | key - | menu -
+command Database: Open an ER Model File... | key - | menu -
+command Database: Preview the Selected Table's Rows | key - | menu -
+command Database: Properties of the Selected Object | key - | menu -
+command Database: Query the Selected Table Visually | key - | menu -
+command Database: Refresh the Database Explorer | key - | menu -
+command Database: Rename the Selected Object | key - | menu -
+command Database: Reset Sample Database | key - | menu -
+command Database: Reverse Engineer a Connection into an ER Model... | key - | menu -
+command Database: SELECT the First Rows of the Selected Table | key - | menu -
+command Database: Sample Database Tour | key - | menu -
+command Database: Save a Snapshot of the Selected Connection's Schema... | key - | menu -
+command Database: Search the Data of All Tables... | key - | menu -
+command Database: Server Information (Sessions, Locks, Variables, Users)... | key - | menu -
+command Database: Show Sample Database Script... | key - | menu -
+command Database: Show the Data Diagram of the Selected Connection | key - | menu -
+command Database: Show the Selected Table in the Schema Diagram | key - | menu -
+command Database: Test the Selected Connection | key - | menu -
+command Database: Transfer Data to Another Connection... | key - | menu -
+command Database: View and Edit the Data of the Selected Table | key - | menu -
+command Debug: Add Watch | key Ctrl+F5 | menu Debug > Add Watch...
+command Debug: Attach to Process | key - | menu Debug > Attach to Process...
+command Debug: Breakpoints: Break on Panic | key - | menu Debug > Breakpoints > Break on Panic
+command Debug: Breakpoints: Breakpoint Properties | key - | menu Debug > Breakpoints > Breakpoint Properties...
+command Debug: Breakpoints: Delete All Breakpoints | key - | menu Debug > Breakpoints > Delete All Breakpoints
+command Debug: Breakpoints: Enable/Disable Breakpoint | key - | menu Debug > Breakpoints > Enable/Disable Breakpoint
+command Debug: Breakpoints: Exception Settings | key Ctrl+Alt+E | menu Debug > Breakpoints > Exception Settings...
+command Debug: Breakpoints: New Data Breakpoint (Break When Value Changes) | key - | menu Debug > Breakpoints > New Data Breakpoint (Break When Value Changes)
+command Debug: Breakpoints: New Function Breakpoint | key - | menu Debug > Breakpoints > New Function Breakpoint...
+command Debug: Code and Data Views: Evaluate | key Ctrl+F7 | menu Debug > Code and Data Views > Evaluate...
+command Debug: Code and Data Views: Go To Disassembly | key Ctrl+Alt+D | menu Debug > Code and Data Views > Go To Disassembly
+command Debug: Code and Data Views: Set Next Statement Shift+Ctrl+F10 | key - | menu Debug > Code and Data Views > Set Next Statement
+command Debug: Code and Data Views: Show Inline Values | key - | menu Debug > Code and Data Views > Show Inline Values
+command Debug: Code and Data Views: Step Into Instruction | key - | menu Debug > Code and Data Views > Step Into Instruction
+command Debug: Code and Data Views: Step Over Instruction | key - | menu Debug > Code and Data Views > Step Over Instruction
+command Debug: Code and Data Views: Visualize Data | key - | menu Debug > Code and Data Views > Visualize Data...
+command Debug: Continue | key - | menu Debug > Continue
+command Debug: Craw: Debug Current File (craw dap) | key - | menu Debug > Craw: Debug Current File (craw dap)
+command Debug: Debug Adapters: Debugger Setup | key - | menu Debug > Debug Adapters > Debugger Setup...
+command Debug: Debug Adapters: Download Debug Adapter (CodeLLDB) | key - | menu Debug > Debug Adapters > Download Debug Adapter (CodeLLDB)...
+command Debug: Debug the Test Explorer's Test | key - | menu -
+command Debug: Edit Skip Files (.forge/debug.json)... | key - | menu -
+command Debug: Edit the Selected Variable's Value | key - | menu -
+command Debug: Pause | key - | menu Debug > Pause
+command Debug: Restart Frame | key - | menu Debug > Restart Frame
+command Debug: Restart | key Ctrl+Shift+F5 | menu Debug > Restart
+command Debug: Reverse Continue | key - | menu Debug > Reverse Continue
+command Debug: Run Without Debugging | key - | menu Debug > Run Without Debugging
+command Debug: Run to Cursor | key F4 | menu Debug > Run to Cursor
+command Debug: Start Debugging | key Shift+F9 | menu Debug > Start Debugging
+command Debug: Step Back | key - | menu Debug > Step Back
+command Debug: Step Into | key F7 | menu Debug > Step Into
+command Debug: Step Out | key Shift+F8 | menu Debug > Step Out
+command Debug: Step Over | key F8 | menu Debug > Step Over
+command Debug: Stop Debugging | key Shift+F5 | menu Debug > Stop Debugging
+command Debug: Toggle Breakpoint | key F5 | menu Debug > Toggle Breakpoint
+command Debug: Toggle Skipping Library Frames | key - | menu -
+command Debug: View Memory of the Selected Variable | key - | menu -
+command Debug: Windows: Breakpoints | key - | menu Debug > Windows > Breakpoints
+command Debug: Windows: Call Stack | key - | menu Debug > Windows > Call Stack
+command Debug: Windows: Data Visualizer | key - | menu Debug > Windows > Data Visualizer
+command Debug: Windows: Debug Console | key - | menu Debug > Windows > Debug Console
+command Debug: Windows: Disassembly | key - | menu Debug > Windows > Disassembly
+command Debug: Windows: Locals | key - | menu Debug > Windows > Locals
+command Debug: Windows: Memory | key Ctrl+Alt+M | menu Debug > Windows > Memory
+command Debug: Windows: Modules | key - | menu Debug > Windows > Modules
+command Debug: Windows: Threads | key - | menu Debug > Windows > Threads
+command Debug: Windows: Watches | key - | menu Debug > Windows > Watches
+command Edit Host... | key - | menu -
+command Edit: Align: Align Bottoms | key - | menu Edit > Align > Align Bottoms
+command Edit: Align: Align Horizontal Centers | key - | menu Edit > Align > Align Horizontal Centers
+command Edit: Align: Align Lefts | key - | menu Edit > Align > Align Lefts
+command Edit: Align: Align Rights | key - | menu Edit > Align > Align Rights
+command Edit: Align: Align Tops | key - | menu Edit > Align > Align Tops
+command Edit: Align: Align Vertical Centers | key - | menu Edit > Align > Align Vertical Centers
+command Edit: Align: Center Horizontally in Window | key - | menu Edit > Align > Center Horizontally in Window
+command Edit: Align: Center Vertically in Window | key - | menu Edit > Align > Center Vertically in Window
+command Edit: Align: Space Equally Horizontally | key - | menu Edit > Align > Space Equally Horizontally
+command Edit: Align: Space Equally Vertically | key - | menu Edit > Align > Space Equally Vertically
+command Edit: Bring to Front | key - | menu Edit > Bring to Front
+command Edit: Clipboard: Clear Clipboard History | key - | menu Edit > Clipboard > Clear Clipboard History
+command Edit: Clipboard: Clipboard History | key Ctrl+Shift+Alt+Y | menu Edit > Clipboard > Clipboard History...
+command Edit: Copy | key Ctrl+C | menu Edit > Copy
+command Edit: Cut | key Ctrl+X | menu Edit > Cut
+command Edit: Delete | key - | menu Edit > Delete
+command Edit: Folding: Fold All | key - | menu Edit > Folding > Fold All
+command Edit: Folding: Fold | key Ctrl+Shift+[ | menu Edit > Folding > Fold
+command Edit: Folding: Go to Bracket | key Ctrl+Shift+\ | menu Edit > Folding > Go to Bracket
+command Edit: Folding: Select to Bracket | key - | menu Edit > Folding > Select to Bracket
+command Edit: Folding: Unfold All | key - | menu Edit > Folding > Unfold All
+command Edit: Folding: Unfold | key Ctrl+Shift+] | menu Edit > Folding > Unfold
+command Edit: Format Document | key Shift+Alt+F | menu Edit > Format Document
+command Edit: Format on Save | key - | menu Edit > Format on Save
+command Edit: Hotkey Macros: Clear Macro | key - | menu Edit > Hotkey Macros > Clear Macro
+command Edit: Hotkey Macros: Delete Saved Macro | key - | menu Edit > Hotkey Macros > Delete Saved Macro...
+command Edit: Hotkey Macros: Replay Last Macro | key - | menu Edit > Hotkey Macros > Replay Last Macro
+command Edit: Hotkey Macros: Replay Macro Multiple Times | key - | menu Edit > Hotkey Macros > Replay Macro Multiple Times...
+command Edit: Hotkey Macros: Replay Saved Macro | key - | menu Edit > Hotkey Macros > Replay Saved Macro...
+command Edit: Hotkey Macros: Save Macro As | key - | menu Edit > Hotkey Macros > Save Macro As...
+command Edit: Hotkey Macros: Start Recording Macro | key - | menu Edit > Hotkey Macros > Start Recording Macro
+command Edit: Hotkey Macros: Stop Recording Macro | key - | menu Edit > Hotkey Macros > Stop Recording Macro
+command Edit: Insert Snippet | key Ctrl+J | menu Edit > Insert Snippet...
+command Edit: Lock Controls | key - | menu Edit > Lock Controls
+command Edit: Multiple Cursors: Add Cursor Above | key Ctrl+Alt+Up | menu Edit > Multiple Cursors > Add Cursor Above
+command Edit: Multiple Cursors: Add Cursor Below | key Ctrl+Alt+Down | menu Edit > Multiple Cursors > Add Cursor Below
+command Edit: Multiple Cursors: Add Cursors to Line Ends | key Shift+Alt+I | menu Edit > Multiple Cursors > Add Cursors to Line Ends
+command Edit: Multiple Cursors: Add Next Occurrence | key Ctrl+D | menu Edit > Multiple Cursors > Add Next Occurrence
+command Edit: Multiple Cursors: Column Selection: Shift+Alt+Drag | key - | menu Edit > Multiple Cursors > Column Selection: Shift+Alt+Drag
+command Edit: Multiple Cursors: Cursor Redo | key - | menu Edit > Multiple Cursors > Cursor Redo
+command Edit: Multiple Cursors: Cursor Undo | key - | menu Edit > Multiple Cursors > Cursor Undo
+command Edit: Multiple Cursors: Move Last Selection to Next Match | key - | menu Edit > Multiple Cursors > Move Last Selection to Next Match
+command Edit: Multiple Cursors: Select All Occurrences | key Ctrl+Shift+L | menu Edit > Multiple Cursors > Select All Occurrences
+command Edit: Paste | key Ctrl+V | menu Edit > Paste
+command Edit: Quick Fix | key Ctrl+. | menu Edit > Quick Fix...
+command Edit: Redo | key Ctrl+Y | menu Edit > Redo
+command Edit: Rename Symbol | key F2 | menu Edit > Rename Symbol...
+command Edit: Select All | key Ctrl+A | menu Edit > Select All
+command Edit: Send to Back | key - | menu Edit > Send to Back
+command Edit: Size: Grow Height to Largest | key - | menu Edit > Size > Grow Height to Largest
+command Edit: Size: Grow Width to Largest | key - | menu Edit > Size > Grow Width to Largest
+command Edit: Size: Same Height | key - | menu Edit > Size > Same Height
+command Edit: Size: Same Width | key - | menu Edit > Size > Same Width
+command Edit: Size: Scale | key - | menu Edit > Size > Scale...
+command Edit: Size: Shrink Height to Smallest | key - | menu Edit > Size > Shrink Height to Smallest
+command Edit: Size: Shrink Width to Smallest | key - | menu Edit > Size > Shrink Width to Smallest
+command Edit: Size: Size | key - | menu Edit > Size > Size...
+command Edit: Sort and Join: Delete All Left | key - | menu Edit > Sort and Join > Delete All Left
+command Edit: Sort and Join: Delete All Right | key - | menu Edit > Sort and Join > Delete All Right
+command Edit: Sort and Join: Delete Duplicate Lines | key - | menu Edit > Sort and Join > Delete Duplicate Lines
+command Edit: Sort and Join: Join Lines | key - | menu Edit > Sort and Join > Join Lines
+command Edit: Sort and Join: Reverse Lines | key - | menu Edit > Sort and Join > Reverse Lines
+command Edit: Sort and Join: Sort Lines Ascending | key - | menu Edit > Sort and Join > Sort Lines Ascending
+command Edit: Sort and Join: Sort Lines Descending | key - | menu Edit > Sort and Join > Sort Lines Descending
+command Edit: Sort and Join: Transpose Characters | key - | menu Edit > Sort and Join > Transpose Characters
+command Edit: Sort and Join: Trim Trailing Whitespace | key - | menu Edit > Sort and Join > Trim Trailing Whitespace
+command Edit: Tab Order | key - | menu Edit > Tab Order...
+command Edit: Text Selection: Auto-Indent Lines | key - | menu Edit > Text Selection > Auto-Indent Lines
+command Edit: Text Selection: Cycle Expand Word Back | key Shift+Alt+/ | menu Edit > Text Selection > Cycle Expand Word Back
+command Edit: Text Selection: Cycle Expand Word | key Alt+/ | menu Edit > Text Selection > Cycle Expand Word
+command Edit: Text Selection: Duplicate Selection or Line | key - | menu Edit > Text Selection > Duplicate Selection or Line
+command Edit: Text Selection: Expand Selection | key Shift+Alt+Right | menu Edit > Text Selection > Expand Selection
+command Edit: Text Selection: Format Selection | key Ctrl+K Ctrl+F | menu Edit > Text Selection > Format Selection
+command Edit: Text Selection: Shrink Selection | key Shift+Alt+Left | menu Edit > Text Selection > Shrink Selection
+command Edit: Text Selection: Surround With | key - | menu Edit > Text Selection > Surround With...
+command Edit: Text Selection: Surround with Statement | key - | menu Edit > Text Selection > Surround with Statement...
+command Edit: Transform Case: Camel Case | key - | menu Edit > Transform Case > Camel Case
+command Edit: Transform Case: Kebab Case | key - | menu Edit > Transform Case > Kebab Case
+command Edit: Transform Case: Pascal Case | key - | menu Edit > Transform Case > Pascal Case
+command Edit: Transform Case: Snake Case | key - | menu Edit > Transform Case > Snake Case
+command Edit: Transform Case: Title Case | key - | menu Edit > Transform Case > Title Case
+command Edit: Transform Case: Toggle Case | key - | menu Edit > Transform Case > Toggle Case
+command Edit: Undo | key Ctrl+Z | menu Edit > Undo
+command Editor: Change Indentation... | key - | menu -
+command Editor: Change Tab Display Size... | key - | menu -
+command Editor: Complete Current Statement | key - | menu -
+command Editor: Convert Indentation to Spaces | key - | menu -
+command Editor: Convert Indentation to Tabs | key - | menu -
+command Editor: Delete Line | key Ctrl+Shift+K | menu -
+command Editor: Detect Indentation from Content | key - | menu -
+command Editor: Duplicate Line Down | key Shift+Alt+Down | menu -
+command Editor: Duplicate Line Up | key Shift+Alt+Up | menu -
+command Editor: Fold All Comments | key - | menu -
+command Editor: Fold All Other Regions | key - | menu -
+command Editor: Fold All Regions | key - | menu -
+command Editor: Fold Level 1 | key - | menu -
+command Editor: Fold Level 2 | key - | menu -
+command Editor: Fold Level 3 | key - | menu -
+command Editor: Fold Level 4 | key - | menu -
+command Editor: Fold Level 5 | key - | menu -
+command Editor: Fold Level 6 | key - | menu -
+command Editor: Fold Level 7 | key - | menu -
+command Editor: Fold Recursively | key - | menu -
+command Editor: Indent Lines | key Ctrl+] | menu -
+command Editor: Indent Using Spaces... | key - | menu -
+command Editor: Indent Using Tabs... | key - | menu -
+command Editor: Insert Line Above | key Ctrl+Shift+Enter | menu -
+command Editor: Insert Line Below | key Ctrl+Enter | menu -
+command Editor: Move Line Down | key Alt+Down | menu -
+command Editor: Move Line Up | key Alt+Up | menu -
+command Editor: Outdent Lines | key Ctrl+[ | menu -
+command Editor: Parameter Hints | key Ctrl+Shift+Space | menu -
+command Editor: Select Line | key Ctrl+L | menu -
+command Editor: To Lower Case | key - | menu -
+command Editor: To Upper Case | key - | menu -
+command Editor: Toggle Block Comment | key Shift+Alt+A | menu -
+command Editor: Toggle Fold | key - | menu -
+command Editor: Toggle Line Comment | key Ctrl+/ | menu -
+command Editor: Trigger Completion | key Ctrl+Space | menu -
+command Editor: Unfold Recursively | key - | menu -
+command File: Change End of Line Sequence... | key - | menu -
+command File: Change File Encoding... | key - | menu -
+command File: Change Language Mode... | key - | menu -
+command File: Close All | key - | menu File > Close All
+command File: Close Project | key - | menu File > Close Project
+command File: Close Tab | key Ctrl+F4 | menu File > Close Tab
+command File: Compare Active File with Clipboard | key - | menu -
+command File: Compare Active File with Saved | key - | menu -
+command File: Compare Active File with... | key - | menu -
+command File: Compare Projects Tree File with the One Selected for Compare | key - | menu -
+command File: Copy Path of Active File | key - | menu -
+command File: Copy Relative Path of Active File | key - | menu -
+command File: Database: Connect to Database | key - | menu File > Database > Connect to Database...
+command File: Database: Database Explorer | key - | menu File > Database > Database Explorer
+command File: Database: Live Data in the Designer | key - | menu File > Database > Live Data in the Designer
+command File: Database: New Connection | key - | menu File > Database > New Connection...
+command File: Database: Refresh from Database | key - | menu File > Database > Refresh from Database
+command File: Database: Use Demo Database (Harbor Foods) | key - | menu File > Database > Use Demo Database (Harbor Foods)
+command File: Delete Scratch File... | key - | menu -
+command File: Exit | key - | menu File > Exit
+command File: Local History: Compare with a Version... | key - | menu -
+command File: Local History: Restore a Version... | key - | menu -
+command File: New Data Module | key - | menu File > New Data Module
+command File: New Database Data Module | key - | menu File > New Database Data Module...
+command File: New Form | key Ctrl+N | menu File > New Form
+command File: New Frame (User Component) | key - | menu File > New Frame (User Component)
+command File: New Items | key Ctrl+Shift+N | menu File > New Items...
+command File: New Project... | key - | menu -
+command File: New SQL Script | key - | menu File > New SQL Script
+command File: New Scratch File... | key Ctrl+Shift+Alt+Ins | menu -
+command File: Open File | key Ctrl+O | menu File > Open File...
+command File: Open Folder | key - | menu File > Open Folder...
+command File: Open Project | key Ctrl+F11 | menu File > Open Project...
+command File: Open Scratch File... | key - | menu -
+command File: Open the .editorconfig of the Active File | key - | menu -
+command File: Rename Scratch File... | key - | menu -
+command File: Reopen Closed Editor | key - | menu -
+command File: Reopen with Encoding... | key - | menu -
+command File: Reopen | key - | menu File > Reopen
+command File: Restore Unsaved Changes... | key - | menu -
+command File: Reveal Active File in File Manager | key - | menu -
+command File: Revert Changes | key - | menu File > Revert Changes
+command File: Save All | key Ctrl+Shift+S | menu File > Save All
+command File: Save As | key - | menu File > Save As...
+command File: Save Behavior: Auto Save: After Delay | key - | menu File > Save Behavior > Auto Save > After Delay
+command File: Save Behavior: Auto Save: Off | key - | menu File > Save Behavior > Auto Save > Off
+command File: Save Behavior: Auto Save: On Focus Change | key - | menu File > Save Behavior > Auto Save > On Focus Change
+command File: Save Behavior: Tidy on Save: Insert Final Newline | key - | menu File > Save Behavior > Tidy on Save > Insert Final Newline
+command File: Save Behavior: Tidy on Save: Restore the Last Project on Start | key - | menu File > Save Behavior > Tidy on Save > Restore the Last Project on Start
+command File: Save Behavior: Tidy on Save: Trim Final Newlines | key - | menu File > Save Behavior > Tidy on Save > Trim Final Newlines
+command File: Save Behavior: Tidy on Save: Trim Trailing Whitespace | key - | menu File > Save Behavior > Tidy on Save > Trim Trailing Whitespace
+command File: Save with Encoding... | key - | menu -
+command File: Save | key Ctrl+S | menu File > Save
+command File: Select Projects Tree File for Compare | key - | menu -
+command File: Tidy on Save: Back Up Unsaved Changes | key - | menu File > Tidy on Save > Back Up Unsaved Changes
+command File: Use Data Module | key Alt+F11 | menu File > Use Data Module...
+command File: VS Code: Open File in VS Code | key Shift+Alt+V | menu File > VS Code > Open File in VS Code
+command File: VS Code: Open Form Text in VS Code | key - | menu File > VS Code > Open Form Text in VS Code
+command File: VS Code: Open Project in VS Code | key Ctrl+Shift+Alt+V | menu File > VS Code > Open Project in VS Code
+command File: Workspace Trust | key - | menu File > Workspace Trust...
+command File: Workspace: Add Folder to Workspace | key - | menu File > Workspace > Add Folder to Workspace...
+command File: Workspace: Close Workspace | key - | menu File > Workspace > Close Workspace
+command File: Workspace: New Project in Workspace | key - | menu File > Workspace > New Project in Workspace...
+command File: Workspace: Open Workspace | key - | menu File > Workspace > Open Workspace...
+command File: Workspace: Remove Folder from Workspace | key - | menu File > Workspace > Remove Folder from Workspace...
+command File: Workspace: Save Workspace As | key - | menu File > Workspace > Save Workspace As...
+command Git: Add Selected Files to .gitignore | key - | menu -
+command Git: Checkout to... | key - | menu -
+command Git: Commit and Push | key - | menu -
+command Git: Commit | key - | menu Git > Commit
+command Git: Compare File with Branch... | key - | menu -
+command Git: Compare with Last Commit | key - | menu Git > Compare with Last Commit
+command Git: Delete Branch | key - | menu Git > Delete Branch...
+command Git: Discard All Changes... | key - | menu -
+command Git: Fetch | key - | menu Git > Fetch
+command Git: File History | key - | menu Git > File History
+command Git: Initialize Repository | key - | menu Git > Initialize Repository
+command Git: Merge and Rebase: Abort Merge or Rebase | key - | menu Git > Merge and Rebase > Abort Merge or Rebase
+command Git: Merge and Rebase: Accept Both Changes | key - | menu Git > Merge and Rebase > Accept Both Changes
+command Git: Merge and Rebase: Accept Current Change | key - | menu Git > Merge and Rebase > Accept Current Change
+command Git: Merge and Rebase: Accept Incoming Change | key - | menu Git > Merge and Rebase > Accept Incoming Change
+command Git: Merge and Rebase: Cherry-pick Commit | key - | menu Git > Merge and Rebase > Cherry-pick Commit...
+command Git: Merge and Rebase: Merge Branch | key - | menu Git > Merge and Rebase > Merge Branch...
+command Git: Merge and Rebase: Next Conflict | key - | menu Git > Merge and Rebase > Next Conflict
+command Git: Merge and Rebase: Rebase onto Branch | key - | menu Git > Merge and Rebase > Rebase onto Branch...
+command Git: Merge and Rebase: Revert Commit | key - | menu Git > Merge and Rebase > Revert Commit...
+command Git: Merge and Rebase: Undo Last Commit | key - | menu Git > Merge and Rebase > Undo Last Commit
+command Git: New Branch | key - | menu Git > New Branch...
+command Git: Next Change | key Alt+F5 | menu Git > Next Change
+command Git: Open File at Revision... | key - | menu -
+command Git: Previous Change | key Shift+Alt+F5 | menu Git > Previous Change
+command Git: Pull | key - | menu Git > Pull
+command Git: Push | key - | menu Git > Push
+command Git: Refresh | key - | menu Git > Refresh
+command Git: Remote: Cancel Git Operation | key - | menu Git > Remote > Cancel Git Operation
+command Git: Remote: Clone Repository | key - | menu Git > Remote > Clone Repository...
+command Git: Remote: Publish Branch | key - | menu Git > Remote > Publish Branch
+command Git: Remote: Pull (Merge) | key - | menu Git > Remote > Pull (Merge)
+command Git: Remote: Pull (Rebase) | key - | menu Git > Remote > Pull (Rebase)
+command Git: Revert Selected Lines | key - | menu -
+command Git: Show Commit of Current Line | key - | menu -
+command Git: Show Log | key - | menu Git > Show Log
+command Git: Source Control | key Ctrl+Shift+G | menu Git > Source Control
+command Git: Stage All Changes | key - | menu Git > Stage All Changes
+command Git: Stage Selected Lines | key - | menu -
+command Git: Stash and Tags: Apply Stash | key - | menu Git > Stash and Tags > Apply Stash...
+command Git: Stash and Tags: Create Tag | key - | menu Git > Stash and Tags > Create Tag...
+command Git: Stash and Tags: Drop Stash | key - | menu Git > Stash and Tags > Drop Stash...
+command Git: Stash and Tags: Pop Stash | key - | menu Git > Stash and Tags > Pop Stash...
+command Git: Stash and Tags: Stash Changes | key - | menu Git > Stash and Tags > Stash Changes...
+command Git: Switch Branch | key - | menu Git > Switch Branch...
+command Git: Switch Repository... | key - | menu -
+command Git: Sync Changes | key - | menu Git > Sync Changes
+command Git: Toggle Amend | key - | menu -
+command Git: Toggle Blame | key - | menu Git > Toggle Blame
+command Git: Toggle Changes as Tree | key - | menu -
+command Git: Toggle Inline Diff | key - | menu -
+command Git: Toggle Sign Off | key - | menu -
+command Git: Unstage All | key - | menu Git > Unstage All
+command Git: Unstage Selected Lines | key - | menu -
+command Help: About Final Forge | key - | menu Help > About Final Forge...
+command Help: Build Manuals (PDF, EPUB) | key - | menu Help > Build Manuals (PDF, EPUB)...
+command Help: Check Environment | key - | menu Help > Check Environment...
+command Help: Check System | key - | menu Help > Check System...
+command Help: Component Reference | key - | menu Help > Component Reference
+command Help: Contents | key - | menu Help > Contents
+command Help: Context Help | key F1 | menu Help > Context Help
+command Help: Documentation for Symbol | key Shift+F1 | menu Help > Documentation for Symbol
+command Help: Getting Started Checklist | key - | menu Help > Getting Started Checklist
+command Help: Getting Started | key - | menu Help > Getting Started
+command Help: Key Assist | key - | menu Help > Key Assist...
+command Help: Keyboard Shortcuts | key - | menu Help > Keyboard Shortcuts
+command Help: Language Tours: Check Lesson's Exercises | key Ctrl+Alt+K | menu Help > Language Tours > Check Lesson's Exercises
+command Help: Language Tours: Lessons | key Ctrl+Shift+Alt+L | menu Help > Language Tours > Lessons...
+command Help: Language Tours: Next Lesson | key Ctrl+Alt+PgDn | menu Help > Language Tours > Next Lesson
+command Help: Language Tours: Open a Language Tour | key - | menu Help > Language Tours > Open a Language Tour...
+command Help: Language Tours: Previous Lesson | key Ctrl+Alt+PgUp | menu Help > Language Tours > Previous Lesson
+command Help: Language Tours: Run Lesson | key - | menu Help > Language Tours > Run Lesson
+command Help: Print Keyboard Shortcuts | key - | menu Help > Print Keyboard Shortcuts
+command Help: Product Tour | key - | menu Help > Product Tour
+command Help: Project Documentation (cargo doc) | key Ctrl+Shift+F1 | menu Help > Project Documentation (cargo doc)
+command Help: Rebuild the Help | key - | menu -
+command Help: Sample Database Walkthrough | key - | menu Help > Sample Database Walkthrough
+command Help: Search Help | key - | menu Help > Search Help...
+command Help: Standard Library Documentation | key - | menu Help > Standard Library Documentation
+command Help: What's New | key - | menu Help > What's New
+command Large File Mode: Enable Features for This File | key - | menu -
+command Localization: List Untranslated Strings | key - | menu -
+command Localization: Switch Pseudo-locale On or Off | key - | menu -
+command MCP: Pause Agent Access | key - | menu -
+command MCP: Read-Only Mode for Agents | key - | menu -
+command MCP: Show Agent Audit Log | key - | menu -
+command Model: Call Hierarchy | key Shift+Alt+H | menu Model > Call Hierarchy
+command Model: Class Diagram | key Ctrl+Shift+D | menu Model > Class Diagram
+command Model: Export Diagram | key - | menu Model > Export Diagram...
+command Model: Module Dependencies | key - | menu Model > Module Dependencies
+command Model: Open Diagram | key - | menu Model > Open Diagram...
+command Model: Project Class Diagram | key - | menu Model > Project Class Diagram
+command Model: Refresh Code Model | key - | menu Model > Refresh Code Model
+command Model: Show in Class Diagram | key - | menu Model > Show in Class Diagram
+command Model: Trait Implementations | key - | menu Model > Trait Implementations
+command Navigate: Go to Related Test or Source | key - | menu -
+command Notifications: Clear All | key - | menu -
+command Notifications: Copy Selected | key - | menu -
+command Notifications: Dismiss Selected | key - | menu -
+command Notifications: Mark All Read | key - | menu -
+command Notifications: Run Action of Selected | key - | menu -
+command Packages: Add Missing Crate to Manifest | key - | menu -
+command Packages: Check for Updates Now | key - | menu -
+command Packages: Hide Update Notice | key - | menu -
+command Packages: Update Dependency at Caret | key - | menu -
+command Preferences: Open Keyboard Shortcuts | key - | menu -
+command Preferences: Open Settings File | key - | menu -
+command Problems: Analyze Whole Project | key - | menu -
+command Problems: Cancel Project Analysis | key - | menu -
+command Problems: Clear Project Analysis Results | key - | menu -
+command Problems: Clear the Ignore List | key - | menu -
+command Problems: Ignore All of This Code | key - | menu -
+command Problems: Ignore This Code in This File | key - | menu -
+command Problems: Ignore This Line | key - | menu -
+command Problems: Quick Fix the Selected Problem | key - | menu -
+command Problems: Restore Selected Suppressed Problem | key - | menu -
+command Problems: Show Suppressed Problems | key - | menu -
+command Profiler: Clear the Hot-Line Marks | key - | menu -
+command Project: Add Package | key - | menu Project > Add Package...
+command Project: Add Python Language Server to Project | key - | menu Project > Add Python Language Server to Project
+command Project: Application Style | key - | menu Project > Application Style...
+command Project: Apply Clippy Fixes in File | key - | menu Project > Apply Clippy Fixes in File
+command Project: C/C++ Project Settings | key - | menu Project > C/C++ Project Settings...
+command Project: Check for Dependency Updates | key - | menu Project > Check for Dependency Updates
+command Project: Deployment (Build Installer) | key - | menu Project > Deployment (Build Installer)...
+command Project: Fetch GTK Runtime | key - | menu Project > Fetch GTK Runtime
+command Project: Fix All with cargo clippy --fix | key - | menu Project > Fix All with cargo clippy --fix...
+command Project: Manage Dependencies | key Shift+Alt+D | menu Project > Manage Dependencies...
+command Project: Remove from Project | key - | menu Project > Remove from Project...
+command Project: Run Clippy | key Shift+Alt+C | menu Project > Run Clippy
+command Project: Sync Python Environment (uv sync, pixi install) | key - | menu Project > Sync Python Environment (uv sync, pixi install)
+command Project: Update Dependencies (cargo update) | key - | menu Project > Update Dependencies (cargo update)
+command Project: Upgrade All Dependencies in This File | key - | menu Project > Upgrade All Dependencies in This File
+command Project: Use GTK Widgetset | key - | menu Project > Use GTK Widgetset
+command Project: View Forms | key - | menu Project > View Forms...
+command Query Builder: Add a Derived Table (a Query as a Table)... | key - | menu -
+command Query Builder: Add a Set Operation (UNION, INTERSECT, EXCEPT)... | key - | menu -
+command Query Builder: Add a Table... | key - | menu -
+command Query Builder: Add a WITH Query... | key - | menu -
+command Query Builder: Arrange the Tables Automatically | key - | menu -
+command Query Builder: Back to the Enclosing Query | key - | menu -
+command Query Builder: Cancel the Running Query | key - | menu -
+command Query Builder: Clear the Query | key - | menu -
+command Query Builder: Copy the SQL | key - | menu -
+command Query Builder: Copy the Selected Tables | key - | menu -
+command Query Builder: Create or Update the Dataset's Fields from the Query | key - | menu -
+command Query Builder: Delete the Selected Tables or Join | key - | menu -
+command Query Builder: Edit or Remove a Part (UNION, WITH, Subquery...)... | key - | menu -
+command Query Builder: Explain the Query (Show the Plan) | key - | menu -
+command Query Builder: Export the Result as CSV... | key - | menu -
+command Query Builder: Export the Result as JSON... | key - | menu -
+command Query Builder: Fit the Diagram to the Window | key - | menu -
+command Query Builder: Format the SQL | key - | menu -
+command Query Builder: Join the Two Selected Tables | key - | menu -
+command Query Builder: More (Set Operations, Subqueries, Layout...) | key - | menu -
+command Query Builder: Open the SQL in the SQL Editor | key - | menu -
+command Query Builder: Paste Tables | key - | menu -
+command Query Builder: Redo | key - | menu -
+command Query Builder: Remove the Selected Field | key - | menu -
+command Query Builder: Reset the Column Order of the Tables | key - | menu -
+command Query Builder: Run the Query | key - | menu -
+command Query Builder: Run the Selected SQL | key - | menu -
+command Query Builder: Save the Diagram as an Image... | key - | menu -
+command Query Builder: Save the Query... | key - | menu -
+command Query Builder: Show Only the Joined and Shown Columns | key - | menu -
+command Query Builder: Show or Hide the Schema Browser | key - | menu -
+command Query Builder: Split View with the SQL Below | key - | menu -
+command Query Builder: Split View with the SQL Beside the Grid | key - | menu -
+command Query Builder: Subquery Condition on the Selected Field (IN, EXISTS...)... | key - | menu -
+command Query Builder: Toggle DISTINCT | key - | menu -
+command Query Builder: Undo | key - | menu -
+command Query Builder: Use the Selected Result Cell as a Criterion | key - | menu -
+command Query Builder: View the SQL Only | key - | menu -
+command Query Builder: View the Visual Query Only | key - | menu -
+command Query Builder: Zoom In | key - | menu -
+command Query Builder: Zoom Out | key - | menu -
+command Query Builder: Zoom to 100% | key - | menu -
+command Refactor Preview: Accept All | key - | menu -
+command Refactor Preview: Apply | key - | menu -
+command Refactor Preview: Discard | key - | menu -
+command Refactor Preview: Reject All | key - | menu -
+command Refactor: Change Signature | key - | menu Refactor > Change Signature
+command Refactor: Convert Between Forms | key - | menu Refactor > Convert Between Forms
+command Refactor: Craw: Organize Imports | key - | menu Refactor > Craw: Organize Imports
+command Refactor: Extract Constant | key - | menu Refactor > Extract Constant
+command Refactor: Extract Function or Method | key - | menu Refactor > Extract Function or Method
+command Refactor: Extract Variable | key - | menu Refactor > Extract Variable
+command Refactor: Fix All Problems | key - | menu Refactor > Fix All Problems
+command Refactor: Generate | key - | menu Refactor > Generate...
+command Refactor: Inline Function | key - | menu Refactor > Inline Function
+command Refactor: Inline Variable | key - | menu Refactor > Inline Variable
+command Refactor: Introduce Parameter | key - | menu Refactor > Introduce Parameter
+command Refactor: Move to Module or File | key - | menu Refactor > Move to Module or File
+command Refactor: Organize Imports | key Ctrl+Shift+Alt+O | menu Refactor > Organize Imports
+command Refactor: Refactor This | key Ctrl+Shift+Alt+Z | menu Refactor > Refactor This...
+command Refactor: Refactoring Support | key - | menu Refactor > Refactoring Support...
+command Refactor: Rename Symbol with Preview | key Ctrl+Shift+Alt+R | menu Refactor > Rename Symbol with Preview...
+command Refactor: Rename or Move File | key - | menu Refactor > Rename or Move File...
+command Refactor: Safe Delete | key - | menu Refactor > Safe Delete...
+command Refactor: Surround With | key - | menu Refactor > Surround With...
+command Refactor: Undo Last Refactoring | key - | menu Refactor > Undo Last Refactoring
+command Remote: Build and Debug on the Remote | key - | menu -
+command Remote: Build and Run on the Remote | key - | menu -
+command Remote: Build on the Remote | key - | menu -
+command Remote: Detect Listening Ports | key - | menu -
+command Remote: Forward a Port... | key - | menu -
+command Remote: Open the Selected Port in the Browser | key - | menu -
+command Remote: Show Sync Conflicts... | key - | menu -
+command Remote: Stop Forwarding the Selected Port | key - | menu -
+command Remove Host | key - | menu -
+command Run: Build Configurations | key - | menu Run > Build Configurations...
+command Run: Compile | key Ctrl+F9 | menu Run > Compile
+command Run: Configure Tasks | key - | menu Run > Configure Tasks...
+command Run: Edit Configurations | key - | menu Run > Edit Configurations...
+command Run: Parameters | key - | menu Run > Parameters...
+command Run: Pause or Resume rust-analyzer | key - | menu Run > Pause or Resume rust-analyzer
+command Run: Preview Form | key Ctrl+Shift+F9 | menu Run > Preview Form
+command Run: Profile with samply | key - | menu Run > Profile with samply
+command Run: Profile | key Alt+F9 | menu Run > Profile
+command Run: Program Reset | key Ctrl+F2 | menu Run > Program Reset
+command Run: Rerun Last Task | key - | menu Run > Rerun Last Task
+command Run: Restart rust-analyzer | key - | menu Run > Restart rust-analyzer
+command Run: Run Active Configuration | key - | menu Run > Run Active Configuration
+command Run: Run Target Matrix: Create Android Emulator | key - | menu Run > Run Target Matrix > Create Android Emulator...
+command Run: Run Target Matrix: Manage Devices | key - | menu Run > Run Target Matrix > Manage Devices...
+command Run: Run Target Matrix: Refresh Devices | key - | menu Run > Run Target Matrix > Refresh Devices
+command Run: Run Target Matrix: Run on Android Emulator | key - | menu Run > Run Target Matrix > Run on Android Emulator
+command Run: Run Target Matrix: Select Run Target | key - | menu Run > Run Target Matrix > Select Run Target...
+command Run: Run Target Matrix: Set Up Android Support | key - | menu Run > Run Target Matrix > Set Up Android Support...
+command Run: Run Target Matrix: Start Android Emulator | key - | menu Run > Run Target Matrix > Start Android Emulator...
+command Run: Run Target Matrix: This Computer (GTK window) | key - | menu Run > Run Target Matrix > This Computer (GTK window)
+command Run: Run Target Matrix: This Computer (Qt window) | key - | menu Run > Run Target Matrix > This Computer (Qt window)
+command Run: Run Target Matrix: This Computer (Skia window) | key - | menu Run > Run Target Matrix > This Computer (Skia window)
+command Run: Run Target Matrix: This Computer (Terminal, TUI) | key - | menu Run > Run Target Matrix > This Computer (Terminal, TUI)
+command Run: Run Target Matrix: This Computer (Win32 window) | key - | menu Run > Run Target Matrix > This Computer (Win32 window)
+command Run: Run Target Matrix: This Computer (native window) | key - | menu Run > Run Target Matrix > This Computer (native window)
+command Run: Run Task | key Ctrl+Shift+B | menu Run > Run Task...
+command Run: Run Without Compiling (Craw interpreter) | key - | menu Run > Run Without Compiling (Craw interpreter)
+command Run: Run in Terminal | key - | menu Run > Run in Terminal
+command Run: Run | key F9 | menu Run > Run
+command Run: SQL: Run Script | key Ctrl+Shift+Alt+Enter | menu Run > SQL: Run Script
+command Run: SQL: Run Statement or Selection | key Ctrl+Alt+Enter | menu Run > SQL: Run Statement or Selection
+command Run: Select Run Configuration | key Shift+Alt+F10 | menu Run > Select Run Configuration...
+command Run: Select Target (Local or WSL) | key Shift+Alt+F9 | menu Run > Select Target (Local or WSL)...
+command Run: Show Launch Steps of the Active Configuration | key - | menu -
+command Run: Stop All Launched Configurations | key - | menu -
+command Run: Stop Profiling | key - | menu Run > Stop Profiling
+command Run: Stop Web Servers | key - | menu Run > Stop Web Servers
+command Run: rust-analyzer Start Mode | key - | menu Run > rust-analyzer Start Mode...
+command SQL: Add a Row to the Result | key - | menu -
+command SQL: Apply the Changes to the Result's Table | key - | menu -
+command SQL: Ask the Assistant about this Statement | key - | menu -
+command SQL: Cancel the Running Script | key - | menu -
+command SQL: Choose the Connection of the Script... | key - | menu -
+command SQL: Commit | key - | menu -
+command SQL: Compare Two Query Plans... | key - | menu -
+command SQL: Compare the Result with the Marked One | key - | menu -
+command SQL: Copy the Result As... | key - | menu -
+command SQL: Delete the Selected Row of the Result | key - | menu -
+command SQL: Disconnect the Script | key - | menu -
+command SQL: Explain the Statement | key - | menu -
+command SQL: Explain with Analyze (runs the statement) | key - | menu -
+command SQL: Export the Result... | key - | menu -
+command SQL: Fetch More Rows | key - | menu -
+command SQL: Format the Script | key - | menu -
+command SQL: Insert a Snippet... | key - | menu -
+command SQL: Make Keywords Upper Case | key - | menu -
+command SQL: Mark the Result for Comparing | key - | menu -
+command SQL: Open a Saved Query Plan... | key - | menu -
+command SQL: Query History | key - | menu -
+command SQL: Revert the Changes to the Result | key - | menu -
+command SQL: Rollback | key - | menu -
+command SQL: Save the Statement as a Snippet... | key - | menu -
+command Search Editor: Open the Result at the Caret | key - | menu -
+command Search: Back | key Alt+Left | menu Search > Back
+command Search: Clear Results | key - | menu -
+command Search: Collapse All Results | key - | menu -
+command Search: Commands Only | key - | menu -
+command Search: Expand All Results | key - | menu -
+command Search: Find All References | key Shift+F12 | menu Search > Find All References
+command Search: Find Next | key F3 | menu Search > Find Next
+command Search: Find Previous | key Shift+F3 | menu Search > Find Previous
+command Search: Find in Files | key Ctrl+Shift+F | menu Search > Find in Files...
+command Search: Find | key Ctrl+F | menu Search > Find...
+command Search: Forward | key Alt+Right | menu Search > Forward
+command Search: Go to Declaration | key - | menu Search > Go to Declaration
+command Search: Go to Definition | key - | menu Search > Go to Definition
+command Search: Go to File | key Ctrl+P | menu Search > Go to File...
+command Search: Go to Implementation | key Ctrl+F12 | menu Search > Go to Implementation
+command Search: Go to Line | key Ctrl+G | menu Search > Go to Line...
+command Search: Go to Symbol in File | key Ctrl+Shift+O | menu Search > Go to Symbol in File...
+command Search: Go to Symbol in Workspace | key Ctrl+T | menu Search > Go to Symbol in Workspace...
+command Search: Go to Type Definition | key - | menu Search > Go to Type Definition
+command Search: More Search Tools: Bookmarks: Bookmarks | key Ctrl+Shift+F2 | menu Search > More Search Tools > Bookmarks > Bookmarks...
+command Search: More Search Tools: Bookmarks: Clear All Bookmarks | key - | menu Search > More Search Tools > Bookmarks > Clear All Bookmarks
+command Search: More Search Tools: Bookmarks: Next Bookmark | key Alt+F2 | menu Search > More Search Tools > Bookmarks > Next Bookmark
+command Search: More Search Tools: Bookmarks: Previous Bookmark | key Shift+Alt+F2 | menu Search > More Search Tools > Bookmarks > Previous Bookmark
+command Search: More Search Tools: Bookmarks: Remove Bookmark | key - | menu Search > More Search Tools > Bookmarks > Remove Bookmark...
+command Search: More Search Tools: Bookmarks: Toggle Bookmark | key Ctrl+Alt+F2 | menu Search > More Search Tools > Bookmarks > Toggle Bookmark
+command Search: More Search Tools: Next Search Result | key Ctrl+Alt+F3 | menu Search > More Search Tools > Next Search Result
+command Search: More Search Tools: Open Search Results in Editor | key - | menu Search > More Search Tools > Open Search Results in Editor
+command Search: More Search Tools: Previous Search Result | key Ctrl+Shift+Alt+F3 | menu Search > More Search Tools > Previous Search Result
+command Search: More Search Tools: Recent Locations | key Ctrl+Shift+E | menu Search > More Search Tools > Recent Locations...
+command Search: More Search Tools: Structural Search and Replace | key - | menu Search > More Search Tools > Structural Search and Replace...
+command Search: Navigate: Last Edit Location | key Ctrl+Shift+BkSp | menu Search > Navigate > Last Edit Location
+command Search: Navigate: Link with Editor | key - | menu Search > Navigate > Link with Editor
+command Search: Navigate: Next Member | key - | menu Search > Navigate > Next Member
+command Search: Navigate: Next Usage in File | key - | menu Search > Navigate > Next Usage in File
+command Search: Navigate: Previous Member | key - | menu Search > Navigate > Previous Member
+command Search: Navigate: Previous Usage in File | key - | menu Search > Navigate > Previous Usage in File
+command Search: Navigate: Quick Documentation | key - | menu Search > Navigate > Quick Documentation
+command Search: Navigate: Recent Files | key Ctrl+E | menu Search > Navigate > Recent Files...
+command Search: Navigate: Select in Projects | key - | menu Search > Navigate > Select in Projects
+command Search: Navigate: Type Hierarchy | key - | menu Search > Navigate > Type Hierarchy...
+command Search: Next Problem | key Alt+F8 | menu Search > Next Problem
+command Search: Peek Definition | key Shift+Alt+F12 | menu Search > Peek Definition
+command Search: Previous Problem | key Shift+Alt+F8 | menu Search > Previous Problem
+command Search: Replace | key Ctrl+H | menu Search > Replace...
+command Search: Search Everywhere | key Ctrl+Q | menu Search > Search Everywhere...
+command Search: Undo the Last Replace All | key - | menu -
+command Settings: Delete Profile... | key - | menu -
+command Settings: Export... | key - | menu -
+command Settings: Import... | key - | menu -
+command Settings: Save Profile As... | key - | menu -
+command Settings: Switch Profile... | key - | menu -
+command Source: Fix All on Save | key - | menu -
+command Source: Organize Imports on Save | key - | menu -
+command Structural Search: Cancel | key - | menu -
+command Structural Search: Find Matches | key - | menu -
+command Structural Search: Preview Replacement | key - | menu -
+command TODO: Export to Markdown | key - | menu -
+command TODO: Insert TODO Comment | key - | menu -
+command TODO: Next TODO | key Alt+F6 | menu -
+command TODO: Previous TODO | key Shift+Alt+F6 | menu -
+command TODO: Rescan the Project | key - | menu -
+command TODO: Scan Settings... | key - | menu -
+command TODO: Show TODO Window | key Shift+Alt+K | menu -
+command Tasks: Activate Task... | key Ctrl+Shift+Alt+J | menu -
+command Tasks: Create Task from TODO Comment | key - | menu -
+command Tasks: Deactivate Task | key - | menu -
+command Tasks: Mark Active Task Done | key - | menu -
+command Tasks: New Task... | key - | menu -
+command Tasks: Show Task List | key Shift+Alt+J | menu -
+command Terminal: Clear Terminal | key - | menu Terminal > Clear Terminal
+command Terminal: Focus Next Terminal | key - | menu -
+command Terminal: Kill Terminal | key - | menu Terminal > Kill Terminal
+command Terminal: New Terminal With Shell | key - | menu Terminal > New Terminal With Shell...
+command Terminal: New Terminal in Root... | key - | menu -
+command Terminal: New Terminal | key Ctrl+Shift+` | menu Terminal > New Terminal
+command Terminal: Restart Terminal | key - | menu Terminal > Restart Terminal
+command Terminal: Run Selected Text | key - | menu Terminal > Run Selected Text
+command Terminal: Select Default Shell | key - | menu Terminal > Select Default Shell...
+command Terminal: Split Terminal | key Ctrl+Shift+5 | menu Terminal > Split Terminal
+command Test: Clear Coverage | key - | menu Test > Clear Coverage
+command Test: Debug Selected Test | key - | menu Test > Debug Selected Test
+command Test: Debug Test at Cursor | key - | menu Test > Debug Test at Cursor
+command Test: Go to Failure | key - | menu -
+command Test: Re-run Tests on Save | key - | menu Test > Re-run Tests on Save
+command Test: Refresh Tests | key - | menu Test > Refresh Tests
+command Test: Run All Tests | key Shift+Alt+T | menu Test > Run All Tests
+command Test: Run Failed Tests | key - | menu Test > Run Failed Tests
+command Test: Run Selected Tests | key - | menu Test > Run Selected Tests
+command Test: Run Test at Cursor | key Ctrl+Shift+F8 | menu Test > Run Test at Cursor
+command Test: Run Tests in File | key - | menu Test > Run Tests in File
+command Test: Run Tests with Coverage | key Shift+Alt+U | menu Test > Run Tests with Coverage
+command Test: Show Coverage in Editor | key - | menu Test > Show Coverage in Editor
+command Test: Show Test Code Lens | key - | menu Test > Show Test Code Lens
+command Test: Stop Test Run | key - | menu Test > Stop Test Run
+command Test: Test Explorer | key - | menu Test > Test Explorer
+command Timeline: Compare the Selected Version with the Editor | key - | menu -
+command Timeline: Restore the Selected Version | key - | menu -
+command Tools: C++: CMake: Clean | key - | menu Tools > C++ > CMake: Clean
+command Tools: C++: CMake: Configure (compile_commands.json) | key - | menu Tools > C++ > CMake: Configure (compile_commands.json)
+command Tools: C++: CTest: Run Tests | key - | menu Tools > C++ > CTest: Run Tests
+command Tools: C++: Create .clang-format | key - | menu Tools > C++ > Create .clang-format...
+command Tools: C++: Install or Update clangd | key - | menu Tools > C++ > Install or Update clangd
+command Tools: C++: Make: Generate compile_commands.json (bear) | key - | menu Tools > C++ > Make: Generate compile_commands.json (bear)
+command Tools: C++: Set up C++ toolchain | key - | menu Tools > C++ > Set up C++ toolchain...
+command Tools: C++: Switch Header/Source | key Alt+O | menu Tools > C++ > Switch Header/Source
+command Tools: Cancel Installation | key - | menu Tools > Cancel Installation
+command Tools: Check Dependencies | key - | menu Tools > Check Dependencies...
+command Tools: Check Form Accessibility | key Ctrl+Shift+F11 | menu Tools > Check Form Accessibility
+command Tools: Craw: Craw: Add Event Handler Stub to the Paired File | key - | menu Tools > Craw > Craw: Add Event Handler Stub to the Paired File
+command Tools: Craw: Craw: Cycle the Run Mode (Interpreted, Compiled) | key - | menu Tools > Craw > Craw: Cycle the Run Mode (Interpreted, Compiled)
+command Tools: Craw: Craw: Open REPL (craw repl) | key - | menu Tools > Craw > Craw: Open REPL (craw repl)
+command Tools: Craw: Craw: Show Form Components | key - | menu Tools > Craw > Craw: Show Form Components
+command Tools: Database: Query Editor | key - | menu Tools > Database > Query Editor...
+command Tools: Database: SQL: Open in Query Editor | key Ctrl+Alt+Q | menu Tools > Database > SQL: Open in Query Editor
+command Tools: Extract Strings | key - | menu Tools > Extract Strings...
+command Tools: Go: Go: Environment (go env) | key - | menu Tools > Go > Go: Environment (go env)
+command Tools: Go: Go: Generate (go generate ./...) | key - | menu Tools > Go > Go: Generate (go generate ./...)
+command Tools: Go: Go: Install or Update Tools (gopls, dlv, goimports, staticcheck) | key - | menu Tools > Go > Go: Install or Update Tools (gopls, dlv, goimports, staticcheck)
+command Tools: Go: Go: Mod Download (go mod download) | key - | menu Tools > Go > Go: Mod Download (go mod download)
+command Tools: Go: Go: Mod Tidy (go mod tidy) | key - | menu Tools > Go > Go: Mod Tidy (go mod tidy)
+command Tools: Go: Go: Mod Vendor (go mod vendor) | key - | menu Tools > Go > Go: Mod Vendor (go mod vendor)
+command Tools: Go: Go: Mod Verify (go mod verify) | key - | menu Tools > Go > Go: Mod Verify (go mod verify)
+command Tools: Go: Go: Organize Imports (gopls) | key - | menu Tools > Go > Go: Organize Imports (gopls)
+command Tools: Go: Go: Profile (open a pprof file) | key - | menu Tools > Go > Go: Profile (open a pprof file)
+command Tools: Go: Go: Vet Packages (go vet ./...) | key - | menu Tools > Go > Go: Vet Packages (go vet ./...)
+command Tools: Haskell: Haskell: Build All (cabal build all) | key - | menu Tools > Haskell > Haskell: Build All (cabal build all)
+command Tools: Haskell: Haskell: Cycle the Run Mode (Native, Bytecode, Interpreted) | key - | menu Tools > Haskell > Haskell: Cycle the Run Mode (Native, Bytecode, Interpreted)
+command Tools: Haskell: Haskell: Hoogle Search | key - | menu Tools > Haskell > Haskell: Hoogle Search...
+command Tools: Haskell: Haskell: Install Editor Tools (hlint, ormolu, hoogle) | key - | menu Tools > Haskell > Haskell: Install Editor Tools (hlint, ormolu, hoogle)
+command Tools: Haskell: Haskell: Install the Haskell Toolchain (ghcup) | key - | menu Tools > Haskell > Haskell: Install the Haskell Toolchain (ghcup)
+command Tools: Haskell: Haskell: Restart Language Server | key - | menu Tools > Haskell > Haskell: Restart Language Server
+command Tools: Haskell: Haskell: Run Benchmarks (cabal bench) | key - | menu Tools > Haskell > Haskell: Run Benchmarks (cabal bench)
+command Tools: Haskell: Haskell: Run Tests (cabal test) | key - | menu Tools > Haskell > Haskell: Run Tests (cabal test)
+command Tools: Haskell: Haskell: Show HLS Log | key - | menu Tools > Haskell > Haskell: Show HLS Log
+command Tools: Haskell: Haskell: Start GHCi (cabal repl) | key - | menu Tools > Haskell > Haskell: Start GHCi (cabal repl)
+command Tools: Haskell: Haskell: Update the Package List (cabal update) | key - | menu Tools > Haskell > Haskell: Update the Package List (cabal update)
+command Tools: Install C Compiler for Nim | key - | menu Tools > Install C Compiler for Nim...
+command Tools: Install Missing Tools | key - | menu Tools > Install Missing Tools...
+command Tools: Install Web Language Servers | key - | menu Tools > Install Web Language Servers
+command Tools: Install rust-analyzer | key - | menu Tools > Install rust-analyzer
+command Tools: Localize Form | key - | menu Tools > Localize Form...
+command Tools: OCaml: Create .ocamlformat | key - | menu Tools > OCaml > Create .ocamlformat...
+command Tools: OCaml: Install OCaml Toolchain (opam, OCaml, dune) | key - | menu Tools > OCaml > Install OCaml Toolchain (opam, OCaml, dune)...
+command Tools: OCaml: Install OCaml Tools (ocamllsp, ocamlformat, merlin) | key - | menu Tools > OCaml > Install OCaml Tools (ocamllsp, ocamlformat, merlin)...
+command Tools: OCaml: OCaml: Cycle the Run Mode (Native, Bytecode, Interpreted) | key - | menu Tools > OCaml > OCaml: Cycle the Run Mode (Native, Bytecode, Interpreted)
+command Tools: OCaml: OCaml: Generate .mli from .ml | key - | menu Tools > OCaml > OCaml: Generate .mli from .ml
+command Tools: OCaml: OCaml: Next Typed Hole | key - | menu Tools > OCaml > OCaml: Next Typed Hole
+command Tools: OCaml: OCaml: Previous Typed Hole | key - | menu Tools > OCaml > OCaml: Previous Typed Hole
+command Tools: OCaml: OCaml: Restart Language Server | key - | menu Tools > OCaml > OCaml: Restart Language Server
+command Tools: OCaml: OCaml: Show Type of Selection | key - | menu Tools > OCaml > OCaml: Show Type of Selection
+command Tools: OCaml: OCaml: Show Type, Less Detail | key - | menu Tools > OCaml > OCaml: Show Type, Less Detail
+command Tools: OCaml: OCaml: Show Type, More Detail (expand aliases) | key - | menu Tools > OCaml > OCaml: Show Type, More Detail (expand aliases)
+command Tools: OCaml: OCaml: Switch Between .ml and .mli | key - | menu Tools > OCaml > OCaml: Switch Between .ml and .mli
+command Tools: OCaml: Show OCaml LSP Log | key - | menu Tools > OCaml > Show OCaml LSP Log
+command Tools: OCaml: dune Build @all | key - | menu Tools > OCaml > dune Build @all
+command Tools: OCaml: dune Build | key - | menu Tools > OCaml > dune Build
+command Tools: OCaml: dune Clean | key - | menu Tools > OCaml > dune Clean
+command Tools: OCaml: dune Exec | key - | menu Tools > OCaml > dune Exec...
+command Tools: OCaml: dune Format (ocamlformat) | key - | menu Tools > OCaml > dune Format (ocamlformat)
+command Tools: OCaml: dune Promote (accept the new output of failing expect and cram tests) | key - | menu Tools > OCaml > dune Promote (accept the new output of failing expect and cram tests)
+command Tools: OCaml: dune Test (watch: rebuild on every change) | key - | menu Tools > OCaml > dune Test (watch: rebuild on every change)
+command Tools: OCaml: dune Test | key - | menu Tools > OCaml > dune Test
+command Tools: OCaml: opam: Install Project Dependencies | key - | menu Tools > OCaml > opam: Install Project Dependencies
+command Tools: OCaml: opam: Show Environment | key - | menu Tools > OCaml > opam: Show Environment
+command Tools: Options | key - | menu Tools > Options...
+command Tools: Performance Report | key - | menu Tools > Performance Report
+command Tools: Preview Form in Culture | key - | menu Tools > Preview Form in Culture...
+command Tools: Remote: Add Host | key - | menu Tools > Remote > Add Host...
+command Tools: Remote: Connect to Host | key - | menu Tools > Remote > Connect to Host...
+command Tools: Remote: Disconnect | key - | menu Tools > Remote > Disconnect
+command Tools: Remote: Import Hosts from ~/.ssh/config | key - | menu Tools > Remote > Import Hosts from ~/.ssh/config
+command Tools: Remote: Open a Terminal on the Remote | key - | menu Tools > Remote > Open a Terminal on the Remote
+command Tools: Remote: Rebuild and Reopen in Container | key - | menu Tools > Remote > Rebuild and Reopen in Container
+command Tools: Remote: Reconnect Now | key - | menu Tools > Remote > Reconnect Now
+command Tools: Remote: Remote Toolchains | key - | menu Tools > Remote > Remote Toolchains...
+command Tools: Remote: Reopen Folder Locally | key - | menu Tools > Remote > Reopen Folder Locally
+command Tools: Remote: Reopen in Container | key - | menu Tools > Remote > Reopen in Container
+command Tools: Remote: SSH Keys and Agent | key - | menu Tools > Remote > SSH Keys and Agent...
+command Tools: Remote: Show Forwarded Ports | key - | menu Tools > Remote > Show Forwarded Ports
+command Tools: Remote: Show Remote Hosts | key - | menu Tools > Remote > Show Remote Hosts
+command Tools: Set Up Languages | key - | menu Tools > Set Up Languages...
+command Tools: Style Designer | key - | menu Tools > Style Designer...
+command Tools: UI Stall Detector (log blocks over 100 ms) | key - | menu Tools > UI Stall Detector (log blocks over 100 ms)
+command Tools: Update Rust Toolchain | key - | menu Tools > Update Rust Toolchain...
+command Tools: User Snippets | key - | menu Tools > User Snippets...
+command Tools: WSL Toolchains | key - | menu Tools > WSL Toolchains...
+command Tour: Next Step | key - | menu -
+command Tour: Previous Step | key - | menu -
+command Tour: Stop | key - | menu -
+command View: AI Assistant | key Ctrl+Shift+I | menu View > AI Assistant
+command View: Appearance: Density: Comfortable | key - | menu View > Appearance > Density > Comfortable
+command View: Appearance: Density: Compact | key - | menu View > Appearance > Density > Compact
+command View: Appearance: Ribbon | key - | menu View > Appearance > Ribbon
+command View: Borrow Checker: Error Explainer | key - | menu View > Borrow Checker > Error Explainer
+command View: Borrow Checker: Explain Error at Caret | key - | menu View > Borrow Checker > Explain Error at Caret
+command View: Borrow Checker: Ownership View (Approximate) | key - | menu View > Borrow Checker > Ownership View (Approximate)
+command View: Bottom Pane | key - | menu View > Bottom Pane
+command View: Breadcrumbs | key - | menu View > Breadcrumbs
+command View: Close Editors to the Right | key - | menu -
+command View: Close Other Editors | key - | menu -
+command View: Close Saved Editors | key - | menu -
+command View: Command Palette | key Ctrl+Shift+P | menu View > Command Palette...
+command View: Editor Groups: Close Group | key - | menu View > Editor Groups > Close Group
+command View: Editor Groups: Equal Group Sizes | key - | menu View > Editor Groups > Equal Group Sizes
+command View: Editor Groups: Focus Next Group | key - | menu View > Editor Groups > Focus Next Group
+command View: Editor Groups: Focus Previous Group | key - | menu View > Editor Groups > Focus Previous Group
+command View: Editor Groups: Join Groups | key - | menu View > Editor Groups > Join Groups
+command View: Editor Groups: Move Editor to Next Group | key - | menu View > Editor Groups > Move Editor to Next Group
+command View: Editor Groups: Move Editor to Previous Group | key - | menu View > Editor Groups > Move Editor to Previous Group
+command View: Editor Groups: Split Editor Down | key - | menu View > Editor Groups > Split Editor Down
+command View: Editor Groups: Split Editor Right | key - | menu View > Editor Groups > Split Editor Right
+command View: Editor: Bracket Pair Colors | key - | menu View > Editor > Bracket Pair Colors
+command View: Editor: CamelHump Word Stops | key - | menu View > Editor > CamelHump Word Stops
+command View: Editor: Code Lens | key - | menu View > Editor > Code Lens
+command View: Editor: Format on Paste | key - | menu View > Editor > Format on Paste
+command View: Editor: Format on Type | key - | menu View > Editor > Format on Type
+command View: Editor: Inlay Hints: Parameters | key - | menu View > Editor > Inlay Hints: Parameters
+command View: Editor: Inlay Hints: Types | key - | menu View > Editor > Inlay Hints: Types
+command View: Editor: Minimap | key - | menu View > Editor > Minimap
+command View: Editor: Overwrite Mode | key Ins | menu View > Editor > Overwrite Mode
+command View: Editor: Quick Fix Light Bulb | key - | menu View > Editor > Quick Fix Light Bulb
+command View: Editor: Render Whitespace | key - | menu View > Editor > Render Whitespace
+command View: Editor: Reset Zoom | key Ctrl+0 | menu View > Editor > Reset Zoom
+command View: Editor: Rulers | key - | menu View > Editor > Rulers...
+command View: Editor: Semantic Colors | key - | menu View > Editor > Semantic Colors
+command View: Editor: Smart Paste (Indent Block) | key - | menu View > Editor > Smart Paste (Indent Block)
+command View: Editor: Sticky Scroll | key - | menu View > Editor > Sticky Scroll
+command View: Editor: Word Wrap | key Alt+Z | menu View > Editor > Word Wrap
+command View: Editor: Zoom In | key Ctrl++ | menu View > Editor > Zoom In
+command View: Editor: Zoom Out | key Ctrl+- | menu View > Editor > Zoom Out
+command View: Focus First Editor Group | key - | menu -
+command View: Focus Fourth Editor Group | key - | menu -
+command View: Focus Second Editor Group | key - | menu -
+command View: Focus Third Editor Group | key - | menu -
+command View: Focus: Editor | key Ctrl+1 | menu View > Focus > Editor
+command View: Focus: Messages | key Shift+Alt+M | menu View > Focus > Messages
+command View: Focus: Next Pane | key F6 | menu View > Focus > Next Pane
+command View: Focus: Output | key Ctrl+Shift+U | menu View > Focus > Output
+command View: Focus: Previous Pane | key Shift+F6 | menu View > Focus > Previous Pane
+command View: Focus: Projects | key Ctrl+Shift+E | menu View > Focus > Projects
+command View: Focus: Structure | key Shift+Alt+F11 | menu View > Focus > Structure
+command View: Focus: Tool Palette | key Ctrl+Alt+P | menu View > Focus > Tool Palette
+command View: Form Designer: Alignment Guides | key - | menu View > Form Designer > Alignment Guides
+command View: Form Designer: Bindings Designer | key Shift+Alt+B | menu View > Form Designer > Bindings Designer
+command View: Form Designer: Bindings Manager | key - | menu View > Form Designer > Bindings Manager...
+command View: Form Designer: Data Diagram | key Shift+Alt+E | menu View > Form Designer > Data Diagram
+command View: Form Designer: Show Anchors | key - | menu View > Form Designer > Show Anchors
+command View: Form Designer: Show Code Beside Designer | key - | menu View > Form Designer > Show Code Beside Designer
+command View: Form Designer: Show Grid | key - | menu View > Form Designer > Show Grid
+command View: Form Designer: Snap to Grid | key - | menu View > Form Designer > Snap to Grid
+command View: Form Preview | key Shift+Alt+P | menu -
+command View: Inlay Type Hints | key Ctrl+Alt+I | menu View > Inlay Type Hints
+command View: Keep Editor Open (not a preview) | key - | menu -
+command View: Markdown Preview | key Ctrl+Shift+V | menu View > Markdown Preview
+command View: Maximize Editor | key Ctrl+Shift+F12 | menu View > Maximize Editor
+command View: Maximize Tool Window | key Shift+Alt+Enter | menu -
+command View: Next Tab | key Ctrl+Tab | menu View > Next Tab
+command View: Object Inspector | key F11 | menu View > Object Inspector
+command View: Pin Editor | key - | menu -
+command View: Previous Tab | key Ctrl+Shift+Tab | menu View > Previous Tab
+command View: Reset Window Layout | key - | menu View > Reset Window Layout
+command View: Show View | key - | menu View > Show View...
+command View: Start Page | key - | menu View > Start Page
+command View: Theme: Choose Theme | key - | menu View > Theme > Choose Theme...
+command View: Theme: Dark | key - | menu View > Theme > Dark
+command View: Theme: Follow System | key - | menu View > Theme > Follow System
+command View: Theme: High Contrast Dark | key - | menu View > Theme > High Contrast Dark
+command View: Theme: High Contrast Light | key - | menu View > Theme > High Contrast Light
+command View: Theme: Import VS Code Theme | key - | menu View > Theme > Import VS Code Theme...
+command View: Theme: Light | key - | menu View > Theme > Light
+command View: Theme: Open Themes Folder | key - | menu View > Theme > Open Themes Folder
+command View: Theme: Reload Themes | key - | menu View > Theme > Reload Themes
+command View: Toggle Form/Unit | key F12 | menu View > Toggle Form/Unit
+command View: Tool Windows: Analysis Windows: Coverage | key - | menu View > Tool Windows > Analysis Windows > Coverage
+command View: Tool Windows: Analysis Windows: Profiler | key - | menu View > Tool Windows > Analysis Windows > Profiler
+command View: Tool Windows: Analysis Windows: Refactor Preview | key - | menu View > Tool Windows > Analysis Windows > Refactor Preview
+command View: Tool Windows: Analysis Windows: Timeline | key - | menu View > Tool Windows > Analysis Windows > Timeline
+command View: Tool Windows: Database Explorer | key - | menu View > Tool Windows > Database
+command View: Tool Windows: Notifications: Show | key Ctrl+Shift+Alt+N | menu View > Tool Windows > Notifications: Show
+command View: Tool Windows: Outline | key Shift+Alt+O | menu View > Tool Windows > Outline
+command View: Tool Windows: Problems | key Ctrl+Shift+M | menu View > Tool Windows > Problems
+command View: Tool Windows: References | key - | menu View > Tool Windows > References
+command View: Tool Windows: SQL | key - | menu View > Tool Windows > SQL
+command View: Tool Windows: Terminal | key Ctrl+` | menu View > Tool Windows > Terminal
+command View: Tool Windows: Test Explorer | key - | menu View > Tool Windows > Test Explorer
+command View: Toolbar | key - | menu View > Toolbar
+command View: Unpin Editor | key - | menu -
+command View: View Form as Text | key Alt+F12 | menu View > View Form as Text
+command View: Zen Mode | key Shift+Alt+Z | menu View > Zen Mode
+command WSL: Build and Debug in WSL | key - | menu -
+command WSL: Build and Run in WSL | key - | menu -
+command WSL: Build the Project in WSL | key - | menu -
+command WSL: Refresh the Toolchains | key - | menu -
+command Window: Close Tool Window Group | key - | menu Window > Close Tool Window Group
+command Window: Equalize Tool Window Groups | key - | menu Window > Equalize Tool Window Groups
+command Window: Focus Next Tool Window Group | key Ctrl+Shift+Alt+PgDn | menu Window > Focus Next Tool Window Group
+command Window: Focus Previous Tool Window Group | key Ctrl+Shift+Alt+PgUp | menu Window > Focus Previous Tool Window Group
+command Window: Maximize Tool Window Group | key Ctrl+Shift+Alt+M | menu Window > Maximize Tool Window Group
+command Window: Move Tool Window to New Group Down | key - | menu Window > Move Tool Window to New Group Down
+command Window: Move Tool Window to New Group Right | key - | menu Window > Move Tool Window to New Group Right
+command Window: Move Tool Window to Next Group | key Ctrl+Shift+Alt+Right | menu Window > Move Tool Window to Next Group
+command Window: Move Tool Window to Previous Group | key Ctrl+Shift+Alt+Left | menu Window > Move Tool Window to Previous Group
+command Window: Reset Layout | key - | menu Window > Reset Layout
+command Workspace Trust: Learn More | key - | menu -
+command Workspace Trust: Stay in Restricted Mode | key - | menu -
+command Workspace Trust: Trust This Folder | key - | menu -
+command Workspace Trust: Trust the Parent Folder | key - | menu -
+command Workspace: Add Folder to Workspace... | key - | menu -
+command Workspace: Close Workspace | key - | menu -
+command Workspace: New Project in Workspace... | key - | menu -
+command Workspace: Open Workspace... | key - | menu -
+command Workspace: Remove Folder from Workspace... | key - | menu -
+command Workspace: Save Workspace As... | key - | menu -
+command Workspace: Set Active Root... | key - | menu -
+editorkey Alt+/ | CycleExpandWord
+editorkey Alt+Down | MoveLinesDown
+editorkey Alt+Left | Command("NavigateBack")
+editorkey Alt+Right | Command("NavigateForward")
+editorkey Alt+Up | MoveLinesUp
+editorkey Ctrl++ | Command("Editor.ZoomIn")
+editorkey Ctrl+, | Command("Problems.Previous")
+editorkey Ctrl+- | Command("Editor.ZoomOut")
+editorkey Ctrl+. | Command("Problems.Next")
+editorkey Ctrl+/ | ToggleComment
+editorkey Ctrl+0 | Command("Editor.ZoomReset")
+editorkey Ctrl+1 | Command("QuickFix")
+editorkey Ctrl+A | SelectAll
+editorkey Ctrl+Alt+Down | CopyLinesDown
+editorkey Ctrl+Alt+F3 | Command("Search.NextResult")
+editorkey Ctrl+Alt+H | Command("CallHierarchy")
+editorkey Ctrl+Alt+J | JoinLines
+editorkey Ctrl+Alt+Up | CopyLinesUp
+editorkey Ctrl+C | Copy
+editorkey Ctrl+D | DeleteLines
+editorkey Ctrl+E | Command("Nav.RecentFiles")
+editorkey Ctrl+F | Command("Find")
+editorkey Ctrl+F12 | Command("GotoImplementation")
+editorkey Ctrl+H | Command("FindInFiles")
+editorkey Ctrl+I | AutoIndentLines
+editorkey Ctrl+Ins | Copy
+editorkey Ctrl+J | Command("Editor.InsertSnippet")
+editorkey Ctrl+K | Command("FindNext")
+editorkey Ctrl+L | Command("GotoLine")
+editorkey Ctrl+Num* | UnfoldAll
+editorkey Ctrl+Num+ | Unfold
+editorkey Ctrl+Num- | Fold
+editorkey Ctrl+O | Command("GotoSymbol")
+editorkey Ctrl+Shift+/ | ToggleBlockComment
+editorkey Ctrl+Shift+Alt+F3 | Command("Search.PreviousResult")
+editorkey Ctrl+Shift+BkSp | Command("Nav.LastEditLocation")
+editorkey Ctrl+Shift+Del | DeleteAllRight
+editorkey Ctrl+Shift+Down | Command("Nav.NextMember")
+editorkey Ctrl+Shift+Enter | InsertLineAbove
+editorkey Ctrl+Shift+F | Command("FormatDocument")
+editorkey Ctrl+Shift+G | Command("FindReferences")
+editorkey Ctrl+Shift+K | Command("FindPrevious")
+editorkey Ctrl+Shift+L | Command("Help.KeyAssist")
+editorkey Ctrl+Shift+Num/ | FoldAll
+editorkey Ctrl+Shift+O | Command("Refactor.OrganizeImports")
+editorkey Ctrl+Shift+R | Command("QuickOpen")
+editorkey Ctrl+Shift+Space | TriggerParameterHints
+editorkey Ctrl+Shift+T | Command("WorkspaceSymbol")
+editorkey Ctrl+Shift+Up | Command("Nav.PreviousMember")
+editorkey Ctrl+Shift+X | UpperCase
+editorkey Ctrl+Shift+Y | LowerCase
+editorkey Ctrl+Shift+Z | Redo
+editorkey Ctrl+Shift+\ | GoToBracket
+editorkey Ctrl+Space | TriggerCompletion
+editorkey Ctrl+T | Command("Nav.TypeHierarchy")
+editorkey Ctrl+V | Paste
+editorkey Ctrl+X | Cut
+editorkey Ctrl+Y | Redo
+editorkey Ctrl+Z | Undo
+editorkey Ctrl+[ | Outdent
+editorkey Ctrl+] | Indent
+editorkey F2 | Command("Nav.QuickDocumentation")
+editorkey F3 | Command("Nav.GotoDefinition")
+editorkey Ins | ToggleOverwrite
+editorkey Shift+Alt+/ | CycleExpandWordBack
+editorkey Shift+Alt+Down | Command("Editor.ShrinkSelection")
+editorkey Shift+Alt+F12 | Command("Nav.PeekDefinition")
+editorkey Shift+Alt+I | AddCursorsToLineEnds
+editorkey Shift+Alt+L | Command("Refactor.ExtractVariable")
+editorkey Shift+Alt+M | Command("Refactor.ExtractFunction")
+editorkey Shift+Alt+R | Command("RenameSymbol")
+editorkey Shift+Alt+Up | Command("Editor.ExpandSelection")
+editorkey Shift+Alt+W | Command("Nav.SelectInProjects")
+editorkey Shift+Alt+Y | Command("Editor.WordWrap")
+editorkey Shift+Del | Cut
+editorkey Shift+Enter | InsertLineBelow
+editorkey Shift+F2 | Command("Docs.Symbol")
+editorkey Shift+Ins | Paste
+menuitem View > Tool Windows > AI Assistant | key -
+menuitem View > Tool Windows > Analysis Windows > Background Tasks | key -
+menuitem View > Tool Windows > Debug Windows > Breakpoints | key -
+menuitem View > Tool Windows > Debug Windows > Call Stack | key -
+menuitem View > Tool Windows > Debug Windows > Data Visualizer | key -
+menuitem View > Tool Windows > Debug Windows > Debug Console | key -
+menuitem View > Tool Windows > Debug Windows > Locals | key -
+menuitem View > Tool Windows > Debug Windows > Memory | key -
+menuitem View > Tool Windows > Debug Windows > Modules | key -
+menuitem View > Tool Windows > Debug Windows > Threads | key -
+menuitem View > Tool Windows > Debug Windows > Watches | key -
+menuitem View > Tool Windows > Designer Windows > Object Inspector | key -
+menuitem View > Tool Windows > Designer Windows > Structure | key -
+menuitem View > Tool Windows > Designer Windows > Tool Palette | key -
+menuitem View > Tool Windows > Form Preview | key -
+menuitem View > Tool Windows > Git | key -
+menuitem View > Tool Windows > Messages | key -
+menuitem View > Tool Windows > Notifications | key -
+menuitem View > Tool Windows > Output | key -
+menuitem View > Tool Windows > Ports | key -
+menuitem View > Tool Windows > Projects | key -
+menuitem View > Tool Windows > Remote | key -
+menuitem View > Tool Windows > Search Results | key -
+menuitem View > Tool Windows > Source Control | key -
+menuitem View > Tool Windows > Structural Search | key -
+menuitem View > Tool Windows > TODO Tracker | key -
+menuitem View > Tool Windows > Tasks | key -
+pane assistant | AI Assistant | Bottom | OnDemand
+pane bgtasks | Background Tasks | Bottom | OnDemand
+pane coverage | Coverage | Bottom | OnDemand
+pane dbexplorer | Database | Left | Always
+pane debug.breakpoints | Breakpoints | Bottom | Debug
+pane debug.console | Debug Console | Bottom | Debug
+pane debug.locals | Locals | Bottom | Debug
+pane debug.memory | Memory | Bottom | OnDemand
+pane debug.modules | Modules | Bottom | OnDemand
+pane debug.stack | Call Stack | Bottom | Debug
+pane debug.threads | Threads | Bottom | OnDemand
+pane debug.visual | Data Visualizer | Bottom | OnDemand
+pane debug.watches | Watches | Bottom | Debug
+pane git | Git | Bottom | OnDemand
+pane inspector | Object Inspector | LeftLow | Always
+pane messages | Messages | Bottom | Always
+pane notifications | Notifications | Bottom | OnDemand
+pane outline | Outline | Left | Always
+pane output | Output | Bottom | Always
+pane palette | Tool Palette | RightLow | Always
+pane preview | Form Preview | Right | OnDemand
+pane problems | Problems | Bottom | Always
+pane profiler | Profiler | Bottom | OnDemand
+pane projects | Projects | Right | Always
+pane refactor | Refactor Preview | Bottom | OnDemand
+pane references | References | Bottom | OnDemand
+pane remote | Remote | Bottom | OnDemand
+pane remote.ports | Ports | Bottom | OnDemand
+pane scm | Source Control | Right | Always
+pane search | Search Results | Bottom | OnDemand
+pane sql | SQL | Bottom | OnDemand
+pane structural | Structural Search | Bottom | OnDemand
+pane structure | Structure | Left | Always
+pane tasks | Tasks | Bottom | OnDemand
+pane terminal | Terminal | Bottom | OnDemand
+pane tests | Test Explorer | Bottom | OnDemand
+pane timeline | Timeline | Bottom | OnDemand
+pane todo | TODO Tracker | Bottom | OnDemand
+submenu AI
+submenu Component
+submenu Debug
+submenu Debug > Breakpoints
+submenu Debug > Code and Data Views
+submenu Debug > Debug Adapters
+submenu Debug > Windows
+submenu Edit
+submenu Edit > Align
+submenu Edit > Clipboard
+submenu Edit > Folding
+submenu Edit > Hotkey Macros
+submenu Edit > Multiple Cursors
+submenu Edit > Size
+submenu Edit > Sort and Join
+submenu Edit > Text Selection
+submenu Edit > Transform Case
+submenu File
+submenu File > Database
+submenu File > Reopen
+submenu File > Save Behavior
+submenu File > Save Behavior > Auto Save
+submenu File > Save Behavior > Tidy on Save
+submenu File > Tidy on Save
+submenu File > VS Code
+submenu File > Workspace
+submenu Git
+submenu Git > Merge and Rebase
+submenu Git > Remote
+submenu Git > Stash and Tags
+submenu Help
+submenu Help > Language Tours
+submenu Model
+submenu Project
+submenu Refactor
+submenu Run
+submenu Run > Run Target Matrix
+submenu Search
+submenu Search > More Search Tools
+submenu Search > More Search Tools > Bookmarks
+submenu Search > Navigate
+submenu Terminal
+submenu Test
+submenu Tools
+submenu Tools > C++
+submenu Tools > Craw
+submenu Tools > Database
+submenu Tools > Go
+submenu Tools > Haskell
+submenu Tools > OCaml
+submenu Tools > Remote
+submenu View
+submenu View > Appearance
+submenu View > Appearance > Density
+submenu View > Borrow Checker
+submenu View > Editor
+submenu View > Editor Groups
+submenu View > Focus
+submenu View > Form Designer
+submenu View > Theme
+submenu View > Tool Windows
+submenu View > Tool Windows > Analysis Windows
+submenu View > Tool Windows > Debug Windows
+submenu View > Tool Windows > Designer Windows
+submenu Window
+toolbar AlignLefts | Align lefts
+toolbar AlignTops | Align tops
+toolbar BringToFront | Bring to front
+toolbar Copy | Copy
+toolbar Cut | Cut
+toolbar DbExplorer.Show | Database Explorer: show it and its connections (File > Database)
+toolbar Debug.Pause | Pause the program
+toolbar Debug.Restart | Restart: stop, build and debug again
+toolbar Debug.Start | Start debugging: build with debug information and run under the debugger
+toolbar Debug.StepInto | Step into the call on this line
+toolbar Debug.StepOut | Step out: run until this function returns
+toolbar Debug.StepOver | Step over: run the current line
+toolbar Debug.Stop | Stop debugging (Run > Program Reset, Ctrl+F2, too)
+toolbar Debug.ToggleBreakpoint | Toggle a breakpoint on the caret's line
+toolbar Delete | Delete
+toolbar New | New form
+toolbar Open | Open...
+toolbar OpenProjectInVsCode | Open the project in VS Code (changes saved there show here at once)
+toolbar Paste | Paste
+toolbar ProgramReset | Stop the running build or program (kills the whole process tree)
+toolbar Redo | Redo
+toolbar Run.Profile | Profile: build optimized and see where the time goes
+toolbar RunApp | Run the project
+toolbar SameHeight | Same height
+toolbar SameWidth | Same width
+toolbar Save | Save
+toolbar SaveAll | Save all: the form and its code file
+toolbar SendToBack | Send to back
+toolbar SqlEditor.Run | Run the statement at the caret or the selection (Ctrl+Enter or Ctrl+Alt+Enter)
+toolbar Terminal.New | New terminal (Shift+Ctrl+`)
+toolbar ToggleAnchors | Show anchors (click a pin to anchor, drag it onto a control to glue)
+toolbar ToggleBorrowExplainer | Borrow error explainer: a marker on each borrow-checker error; click it to see why
+toolbar ToggleGrid | Show grid
+toolbar ToggleInlayHints | Inlay type hints: show the types rust-analyzer infers in the code
+toolbar ToggleLiveData | Live data: datasets with Active = True show their rows in the designer (never written back or saved)
+toolbar ToggleOwnershipView | Ownership view (approximate): where the variable under the caret is live, moved and borrowed
+toolbar ToggleSnap | Snap to grid
+toolbar Undo | Undo
+toolbar View.FormPreview | Form Preview: the form at 100/150/200 %, light and dark, and at several window sizes

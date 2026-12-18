@@ -1,0 +1,24 @@
+== None ==
+Paris
+unknown
+unknown
+dark mono
+True False False
+== Ok and Err ==
+ok 7
+error: not a digit: x
+error: not a single character: 42
+ok 12 | error: not a digit: z
+ok 42
+[OK] ?? picks the default for None
+[OK] ?. short-circuits
+[OK] Ok
+[OK] Err
+
+[OK] exercise: safe_divide ok
+[OK] exercise: safe_divide err
+[OK] exercise: first_word ok
+[OK] exercise: first_word err
+[OK] exercise: lookup found
+[OK] exercise: lookup missing
+lesson15: 10 passed, 0 failed, 0 skipped

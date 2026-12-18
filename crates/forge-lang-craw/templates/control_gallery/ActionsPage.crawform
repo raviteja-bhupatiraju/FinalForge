@@ -1,0 +1,324 @@
+object actions_page: Form
+    caption = "Actions"
+    width = 1150
+    height = 690
+    object actions_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 105
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object actions_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "Actions"
+            anchors = "left,top,right"
+        object actions_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 16
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "Standard actions do their work on their own: cut and copy on the focused edit, select all on a list, the next tab, a file dialog, a web page."
+            anchors = "left,top,right"
+        object actions_page_classes: Label
+            left = 16
+            top = 53
+            width = 1118
+            height = 28
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            anchors = "left,top,right"
+            caption = "ActionList, ToolBar, EditCut, EditCopy, EditPaste, EditSelectAll, EditUndo, EditRedo, EditDelete, Memo, ListBox, TabControl, ListControlSelectAll, ListControlCopySelection, ListControlDeleteSelection, PreviousTab,\nNextTab, ..."
+    object actions_top_row: Panel
+        left = 0
+        top = 105
+        width = 1150
+        height = 377
+        tab_order = 1
+        bevel_outer = "none"
+        anchors = "left,top,right,bottom"
+        object edit_actions_group: GroupBox
+            left = 16
+            top = 0
+            width = 416
+            height = 361
+            tab_order = 0
+            caption = "Edit actions on a tool bar"
+            anchors = "left,top,bottom"
+            object edit_action_bar: ToolBar
+                left = 8
+                top = 6
+                width = 396
+                height = 30
+                show_hint = True
+                tab_order = 0
+                align = "none"
+                object edit_action_tool1: ToolButton
+                    top = 2
+                    height = 26
+                    tab_order = 0
+                    caption = "Cut"
+                    on Click = edit_cut1_click
+                    left = 2
+                    width = 37
+                object edit_action_tool2: ToolButton
+                    top = 2
+                    height = 26
+                    tab_order = 1
+                    caption = "Copy"
+                    on Click = edit_copy1_click
+                    left = 39
+                    width = 44
+                object edit_action_tool3: ToolButton
+                    top = 2
+                    height = 26
+                    tab_order = 2
+                    caption = "Paste"
+                    on Click = edit_paste1_click
+                    left = 83
+                    width = 51
+                object edit_action_tool4: ToolButton
+                    top = 2
+                    height = 26
+                    tab_order = 3
+                    caption = "Select all"
+                    on Click = edit_select_all1_click
+                    left = 134
+                    width = 86
+                object edit_action_tool5: ToolButton
+                    top = 2
+                    height = 26
+                    tab_order = 4
+                    caption = "Undo"
+                    on Click = edit_undo1_click
+                    left = 220
+                    width = 44
+                object edit_action_tool6: ToolButton
+                    top = 2
+                    height = 26
+                    tab_order = 5
+                    caption = "Redo"
+                    on Click = edit_redo1_click
+                    left = 264
+                    width = 44
+                object edit_action_tool7: ToolButton
+                    top = 2
+                    height = 26
+                    tab_order = 6
+                    caption = "Delete"
+                    on Click = edit_delete1_click
+                    left = 308
+                    width = 58
+            object action_memo: Memo
+                left = 8
+                top = 42
+                width = 396
+                height = 291
+                tab_order = 1
+                lines = ["Select some of this text, then press a tool button: cut, copy, paste, select all, undo, redo and delete are standard actions.", "", "A tool button never takes the focus, so the action works on this memo, the focused control."]
+                anchors = "left,top,right,bottom"
+        object list_actions_group: GroupBox
+            left = 448
+            top = 0
+            width = 686
+            height = 361
+            tab_order = 1
+            caption = "List and tab actions"
+            anchors = "left,top,right,bottom"
+            object list_action_bar: ToolBar
+                left = 8
+                top = 6
+                width = 294
+                height = 56
+                tab_order = 0
+                show_captions = True
+                align = "none"
+                object list_action_tool1: ToolButton
+                    top = 2
+                    height = 26
+                    tab_order = 0
+                    caption = "Select all"
+                    on Click = list_control_select_all1_click
+                    left = 2
+                    width = 86
+                object list_action_tool2: ToolButton
+                    top = 2
+                    height = 26
+                    tab_order = 1
+                    caption = "Copy"
+                    on Click = list_control_copy_selection1_click
+                    left = 88
+                    width = 44
+                object list_action_tool3: ToolButton
+                    top = 2
+                    height = 26
+                    tab_order = 2
+                    caption = "Delete"
+                    on Click = list_control_delete_selection1_click
+                    left = 132
+                    width = 58
+                object list_action_tool4: ToolButton
+                    top = 2
+                    height = 26
+                    tab_order = 3
+                    caption = "Previous tab"
+                    on Click = previous_tab1_click
+                    left = 190
+                    width = 100
+                object list_action_tool5: ToolButton
+                    top = 2
+                    height = 26
+                    tab_order = 4
+                    caption = "Next tab"
+                    on Click = next_tab1_click
+                    left = 290
+                    width = 72
+            object action_list_box: ListBox
+                left = 8
+                top = 70
+                width = 150
+                height = 263
+                tab_order = 1
+                items = ["Ada", "Alan", "Anders", "Barbara", "Dennis", "Grace", "Ken"]
+                multi_select = True
+                anchors = "left,top,bottom"
+            object action_tabs: TabControl
+                left = 166
+                top = 70
+                width = 508
+                height = 263
+                tab_order = 2
+                tabs = ["First", "Second", "Third"]
+                tab_index = 0
+                anchors = "left,top,right,bottom"
+    object file_actions_group: GroupBox
+        left = 16
+        top = 568
+        width = 1118
+        height = 106
+        tab_order = 2
+        caption = "File, search, color, web and command actions"
+        anchors = "left,right,bottom"
+        object file_action_bar: ToolBar
+            left = 8
+            top = 6
+            width = 1098
+            height = 30
+            tab_order = 0
+            show_captions = True
+            align = "none"
+            anchors = "left,top,right"
+            object file_action_tool1: ToolButton
+                top = 2
+                height = 26
+                tab_order = 0
+                caption = "Open..."
+                on Click = file_open1_click
+                left = 2
+                width = 65
+            object file_action_tool2: ToolButton
+                top = 2
+                height = 26
+                tab_order = 1
+                caption = "Save as..."
+                on Click = file_save_as1_click
+                left = 67
+                width = 86
+            object file_action_tool3: ToolButton
+                top = 2
+                height = 26
+                tab_order = 2
+                caption = "Find"
+                on Click = search_find1_click
+                left = 153
+                width = 44
+            object file_action_tool4: ToolButton
+                top = 2
+                height = 26
+                tab_order = 3
+                caption = "Find next"
+                on Click = search_find_next1_click
+                left = 197
+                width = 79
+            object file_action_tool5: ToolButton
+                top = 2
+                height = 26
+                tab_order = 4
+                caption = "Replace"
+                on Click = search_replace1_click
+                left = 276
+                width = 65
+            object file_action_tool6: ToolButton
+                top = 2
+                height = 26
+                tab_order = 5
+                caption = "Color..."
+                on Click = color_select1_click
+                left = 341
+                width = 72
+            object file_action_tool7: ToolButton
+                top = 2
+                height = 26
+                tab_order = 6
+                caption = "Browse"
+                on Click = browse_url1_click
+                left = 413
+                width = 58
+            object file_action_tool8: ToolButton
+                top = 28
+                height = 26
+                tab_order = 7
+                caption = "Exit"
+                on Click = file_exit1_click
+                left = 471
+                width = 44
+        object say_panel: Panel
+            left = 0
+            top = 36
+            width = 1114
+            height = 50
+            tab_order = 1
+            bevel_outer = "none"
+            anchors = "left,top,right,bottom"
+            object say_button: Button
+                left = 10
+                top = 6
+                width = 140
+                height = 25
+                tab_order = 1
+                caption = "&Say hello"
+                on Click = say_command_execute
+            object say_label: Label
+                left = 162
+                top = 11
+                width = 498
+                height = 16
+                tab_order = 2
+                caption = "A CommandAction has a Parameter; any button, menu item or tool button runs it."
+    object window_actions_group: GroupBox
+        left = 16
+        top = 482
+        width = 1118
+        height = 70
+        tab_order = 3
+        caption = "Window actions"
+        anchors = "left,right,bottom"
+        object window_actions_note: Label
+            left = 8
+            top = 6
+            width = 1098
+            height = 44
+            tab_order = 0
+            anchors = "left,top,right,bottom"
+            caption = "WindowClose, WindowCascade, WindowTileHorizontal, WindowTileVertical, WindowArrange and WindowMinimizeAll act on the child windows of an MDI form: File > New > MDI Application\nshows them."

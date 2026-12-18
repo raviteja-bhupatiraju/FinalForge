@@ -1,0 +1,4 @@
+# A Final Forge package (Delphi's .dpk).  Component > Install Package
+# builds it into the IDE; programs use the crate beside it.
+description = "Charts: scientific, finance and business charts with axes, panes, tools and export."
+palette = "Charts"

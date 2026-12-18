@@ -1,0 +1,103 @@
+# Craw chapter 57: setting up Craw in Final Forge, the project, the editor conventions, running and debugging, and what is not at parity (recorded).
+title: The IDE for Craw (part 2 of 2)
+goal: Final Forge finds the craw program, opens a Craw project, and the language server adds import, documentation and deprecation support to the editor.
+project: craw/samples/editing
+covers: craw program, project, craw.toml, template, editing, docstring, deprecated, import, completion, Organize Imports, run, debug, parity, rust-analyzer, editor, Output pane, REPL, debugger, breakpoint
+setup: edit main.craw 1
+
+say: After this chapter you will be able to set up Craw in Final Forge, open a project, and use the editor features that the language server adds.
+sync:
+say: A new language is useful in an IDE only if the IDE can find its tools and open its projects. Craw needs one program, called craw, and the IDE uses it in four roles.
+slide: diagram for 12
+  title: One program, four roles
+  flow: craw -> compiler: craw build
+  flow: craw -> interpreter: craw repl
+  flow: craw -> language server: craw lsp
+  flow: craw -> debug adapter: craw dap
+sync:
+say: The IDE looks for the craw program in five places, in this order. Only the compiler role also needs rustc, and the other three roles do not.
+slide: bullets for 15
+  title: Where the IDE looks for craw
+  - The path set in Tools > Options > Languages
+  - The CRAW_BIN_DIR environment variable
+  - The craw folder beside the IDE
+  - The PATH
+  - The cargo bin folder
+sync:
+say: The status bar shows that the language server is ready. If the program is missing, Help, then Check Environment says so, and the first Craw file you open explains how to install it.
+highlight: 1248 870 95 18 4
+feature: guide.craw.what-you-need
+sync:
+say: A Craw project is a folder with a craw dot toml file. The file gives the name and the entry file, and the Projects pane lists the files around it.
+highlight: 1385 100 215 65 4
+feature: guide.craw.projects-and-files
+sync:
+say: File, then New Items offers the Craw templates, and a loose file with the craw extension also runs on its own.
+click: 19 20
+pause: 0.7
+click: 72 44
+pause: 3
+type: Craw
+pause: 2
+highlight: 585 245 340 290 4
+sync:
+key: Escape
+say: The editor reads your whole project, not only the open file. Start typing a name from another file, and the language server answers from every file of the project.
+feature: guide.craw.editing
+sync:
+say: Completion offers the name with its module, and the detail pane shows the documentation. A string on the first line of a body is its docstring.
+click: 800 400
+key: ctrl+End
+key: Return
+type: dou
+pause: 3
+zoom: 345 100 700 140 for 4
+sync:
+say: Accepting the completion adds the import line at the top of the file.
+key: Return
+pause: 2
+sync:
+say: A doc comment line that says at deprecated, with a reason, marks a function as outdated. The completion list strikes it through, and every use gets a hint.
+key: ctrl+a
+key: Delete
+type: tw
+pause: 3
+zoom: 345 100 700 140 for 4
+feature: ide.editor-conventions
+sync:
+key: Escape
+zoom: out
+say: Run, then Run Without Compiling, starts the interpreter and shows the output at once. F 9 builds with craw and runs the native program instead.
+sync:
+say: Debug, then Start Debugging runs the file under the debug adapter. Set a breakpoint with F 5 first, and the program stops there with its variables in the Locals pane.
+click: 540 155
+key: F5
+pause: 1
+click: 315 20
+pause: 0.7
+click: 370 44
+pause: 9
+pause: 1
+feature: guide.craw.running-and-debugging
+sync:
+key: shift+F5
+say: The command Craw, then Open REPL, opens the interpreter in a terminal tab, for quick experiments.
+sync:
+say: Craw is measured against rust analyzer in Rust Studio. Completion, hover, rename, references and diagnostics are at parity, and most of what is missing is listed here.
+slide: table for 22
+  title: Parity with rust-analyzer: what is and is not there
+  reveal: rows
+  cols: Area | Craw
+  row: Completion, hover, go to definition | at parity, with auto-import and documentation
+  row: Rename, references, symbols | at parity, with conflict checks
+  row: Diagnostics and quick fixes | codes, related information, import and create function
+  row: Types | from annotations and literals, not a static type system
+  row: Refactors | no extract function, change signature or move
+  row: Standard library completion | none for std and native crates
+  row: Broken brackets | an unclosed bracket hides the rest of the file
+feature: ide.parity
+sync:
+say: Without a static type system, hovers and completions on unannotated parameters are often generic, and cross-file inference does not follow the return types of imported functions.
+sync:
+say: In summary, Final Forge finds craw and opens a Craw project, and the language server adds imports, docstrings and deprecation, within the limits of the table.
+sync:

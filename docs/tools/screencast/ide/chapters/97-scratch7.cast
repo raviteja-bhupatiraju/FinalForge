@@ -1,0 +1,24 @@
+title: Explore
+goal: Scratch exploration, not part of the series.
+project: samples/todo
+covers: scratch
+shell: printf '[user]\n\tname = Dana Reyes\n\temail = dana@example.com\n[init]\n\tdefaultBranch = main\n' > /tmp/ffcast/home-ide-97/.gitconfig
+click: 461 21
+pause: 0.8
+move: 461 44
+click: 520 44
+pause: 3
+click: 1488 241
+pause: 3
+click: 461 21
+pause: 0.8
+move: 461 160
+click: 520 160
+pause: 3
+click: 1490 135
+type: Start the To Do sample
+pause: 1
+snap: q1
+click: 1416 158
+pause: 4
+snap: q2

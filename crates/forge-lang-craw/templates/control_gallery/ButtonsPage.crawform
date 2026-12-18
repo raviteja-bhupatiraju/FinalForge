@@ -1,0 +1,353 @@
+object buttons_page: Form
+    caption = "Buttons and Labels"
+    width = 1150
+    height = 690
+    object buttons_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 90
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object buttons_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "Buttons and Labels"
+            anchors = "left,top,right"
+        object buttons_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 16
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "Buttons with glyphs and colors, a switch, labels with links and markup, and edits that know their content."
+            anchors = "left,top,right"
+        object buttons_page_classes: Label
+            left = 16
+            top = 53
+            width = 1118
+            height = 14
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            caption = "BitBtn, SpeedButton, ColorButton, LabeledEdit, MaskEdit, NumberBox, SearchBox, StaticText, LinkLabel, MarkupLabel, ToggleSwitch, ActivityIndicator, Button, CheckBox"
+            anchors = "left,top,right"
+    object buttons_left: Panel
+        left = 0
+        top = 90
+        width = 432
+        height = 600
+        tab_order = 1
+        bevel_outer = "none"
+        anchors = "left,top,bottom"
+        object button_group_box: GroupBox
+            left = 16
+            top = 0
+            width = 416
+            height = 104
+            tab_order = 0
+            caption = "Buttons"
+            anchors = "left,top,right"
+            object bit_btn1: BitBtn
+                left = 10
+                top = 6
+                width = 96
+                height = 32
+                tab_order = 0
+                on Click = bit_btn1_click
+                caption = "&OK"
+                kind = "ok"
+                default = True
+                modal_result = "ok"
+            object bit_btn2: BitBtn
+                left = 114
+                top = 6
+                width = 96
+                height = 32
+                tab_order = 1
+                on Click = bit_btn2_click
+                caption = "Cancel"
+                kind = "cancel"
+                cancel = True
+                modal_result = "cancel"
+            object speed_button1: SpeedButton
+                left = 218
+                top = 6
+                width = 184
+                height = 32
+                tab_order = 2
+                on Click = speed_button1_click
+                caption = "A flat speed button"
+                flat = True
+            object color_button_label: Label
+                left = 10
+                top = 53
+                width = 83
+                height = 16
+                tab_order = 3
+                caption = "Color button:"
+            object color_button1: ColorButton
+                left = 130
+                top = 46
+                width = 150
+                height = 28
+                tab_order = 4
+                caption = "Color"
+                button_color = "#0078D7"
+                drop_down_palette = True
+                on ColorChanged = color_button1_color_changed
+        object special_edit_group: GroupBox
+            left = 16
+            top = 120
+            width = 416
+            height = 134
+            tab_order = 1
+            caption = "Edits that know their content"
+            anchors = "left,top,right"
+            object labeled_edit1: LabeledEdit
+                left = 10
+                top = 26
+                width = 192
+                height = 23
+                tab_order = 0
+                text = "Ada Lovelace"
+                label_caption = "Labeled edit (its own label):"
+            object phone_label: Label
+                left = 210
+                top = 6
+                width = 181
+                height = 16
+                tab_order = 1
+                caption = "Mask edit (a phone number):"
+            object phone_edit: MaskEdit
+                left = 210
+                top = 26
+                width = 192
+                height = 23
+                tab_order = 2
+                edit_mask = "(000) 000-0000;0;_"
+                on Change = phone_edit_change
+            object number_label: Label
+                left = 10
+                top = 61
+                width = 146
+                height = 16
+                tab_order = 3
+                caption = "Number box (0 to 100):"
+            object number_box1: NumberBox
+                left = 10
+                top = 81
+                width = 192
+                height = 23
+                tab_order = 4
+                mode = "float"
+                value = 12.5
+                max_value = 100.0
+                on ChangeValue = number_box1_change_value
+            object search_label: Label
+                left = 210
+                top = 61
+                width = 162
+                height = 16
+                tab_order = 5
+                caption = "Search box (press Enter):"
+            object search_box1: SearchBox
+                left = 210
+                top = 81
+                width = 192
+                height = 23
+                tab_order = 6
+                on InvokeSearch = search_box1_invoke_search
+        object kind_group: GroupBox
+            left = 16
+            top = 270
+            width = 416
+            height = 314
+            tab_order = 2
+            caption = "Button kinds (BitBtn.Kind)"
+            anchors = "left,top,right,bottom"
+            object kind_btn1: BitBtn
+                left = 10
+                top = 6
+                width = 125
+                height = 30
+                tab_order = 0
+                on Click = kind_btn_click
+                caption = "&Yes"
+                kind = "yes"
+                default = True
+                modal_result = "yes"
+            object kind_btn2: BitBtn
+                left = 143
+                top = 6
+                width = 125
+                height = 30
+                tab_order = 1
+                on Click = kind_btn_click
+                caption = "&No"
+                kind = "no"
+                cancel = True
+                modal_result = "no"
+            object kind_btn3: BitBtn
+                left = 276
+                top = 6
+                width = 125
+                height = 30
+                tab_order = 2
+                on Click = kind_btn_click
+                caption = "&Help"
+                kind = "help"
+            object kind_btn4: BitBtn
+                left = 10
+                top = 44
+                width = 125
+                height = 30
+                tab_order = 3
+                on Click = kind_btn_click
+                caption = "&Close"
+                kind = "close"
+                modal_result = "close"
+            object kind_btn5: BitBtn
+                left = 143
+                top = 44
+                width = 125
+                height = 30
+                tab_order = 4
+                on Click = kind_btn_click
+                caption = "&Retry"
+                kind = "retry"
+                modal_result = "retry"
+            object kind_btn6: BitBtn
+                left = 276
+                top = 44
+                width = 125
+                height = 30
+                tab_order = 5
+                on Click = kind_btn_click
+                caption = "&Ignore"
+                kind = "ignore"
+                modal_result = "ignore"
+    object buttons_right: Panel
+        left = 432
+        top = 90
+        width = 718
+        height = 600
+        tab_order = 2
+        bevel_outer = "none"
+        anchors = "left,top,right,bottom"
+        object label_group: GroupBox
+            left = 16
+            top = 0
+            width = 686
+            height = 184
+            tab_order = 0
+            caption = "Labels"
+            anchors = "left,top,right"
+            object static_text1: StaticText
+                left = 8
+                top = 6
+                width = 666
+                height = 23
+                tab_order = 0
+                caption = "Static text: a label with a border"
+                anchors = "left,top,right"
+            object link_label1: LinkLabel
+                left = 8
+                top = 37
+                width = 666
+                height = 14
+                tab_order = 1
+                caption = "A link label: <a href=\"https://www.lazarus-ide.org\">Lazarus</a> and <a href=\"delphi\">Delphi</a>"
+                on LinkClick = link_label1_link_click
+                anchors = "left,top,right"
+            object markup_label1: MarkupLabel
+                left = 8
+                top = 59
+                width = 666
+                height = 14
+                tab_order = 2
+                caption = "A <b>markup</b> label: <i>italic</i>, <font color=\"clRed\">red</font> and <u>underlined</u> runs, wrapped at the edge."
+                word_wrap = True
+                anchors = "left,top,right"
+            object big_label: Label
+                left = 8
+                top = 81
+                width = 666
+                height = 28
+                font_size = 16
+                font_color = "#0078D7"
+                font_italic = True
+                tab_order = 3
+                caption = "Labels take any font"
+                anchors = "left,top,right"
+        object switch_group: GroupBox
+            left = 16
+            top = 200
+            width = 686
+            height = 68
+            tab_order = 1
+            caption = "Switch and activity indicator"
+            anchors = "left,top,right"
+            object toggle_switch1: ToggleSwitch
+                left = 10
+                top = 11
+                width = 110
+                height = 22
+                tab_order = 0
+                on Change = toggle_switch1_change
+            object activity_indicator1: ActivityIndicator
+                left = 128
+                top = 6
+                width = 32
+                height = 32
+                tab_order = 1
+            object switch_label: Label
+                left = 168
+                top = 15
+                width = 245
+                height = 16
+                tab_order = 2
+                caption = "Turn the switch on to start the indicator."
+        object state_group: GroupBox
+            left = 16
+            top = 284
+            width = 686
+            height = 300
+            tab_order = 2
+            caption = "Default, disabled and three-state"
+            anchors = "left,top,right,bottom"
+            object default_button: Button
+                left = 10
+                top = 6
+                width = 130
+                height = 25
+                hint = "The default button answers Enter"
+                show_hint = True
+                tab_order = 0
+                on Click = state_control_click
+                caption = "A &default button"
+                default = True
+            object disabled_button: Button
+                left = 148
+                top = 6
+                width = 130
+                height = 25
+                enabled = False
+                tab_order = 1
+                caption = "A disabled button"
+            object tri_state_check: CheckBox
+                left = 10
+                top = 42
+                width = 189
+                height = 16
+                tab_order = 2
+                on Click = state_control_click
+                caption = "A three-state check box: click it"

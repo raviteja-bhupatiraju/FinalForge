@@ -1,0 +1,15 @@
+== a goroutine and a channel ==
+hello from a goroutine
+== a pipeline ==
+1 4 9 16 25 
+== buffered ==
+a b | closed: "" false
+== select ==
+got fast
+timeout
+nothing ready
+== exercises ==
+Squares: [1 4 9 16 25]
+Merge: 9
+FirstOf: x
+Collect: [1 2]

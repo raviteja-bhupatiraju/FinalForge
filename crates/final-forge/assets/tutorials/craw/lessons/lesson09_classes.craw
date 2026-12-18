@@ -1,0 +1,166 @@
+# Lesson 09: Classes: fields, methods, inheritance and properties
+# ===============================================================
+#
+# `class` gives mutable objects (data classes are for plain records):
+#
+# * fields with defaults are declared in the body: `name = ""`;
+# * methods are `def`s whose first parameter is `self`;
+# * `def init(self, ...)` is the constructor;
+# * `class B extends A:` inherits; `super.method()` calls the base version;
+# * `property` gives computed or validated attributes, with `get:` / `set(v):`.
+#
+# EVERY attribute must be declared in the class: assigning an undeclared
+# attribute is an error. (`class Name(a, b)` is a shortcut that declares the
+# fields a and b and fills them from the constructor arguments.)
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+class Animal:
+    name = ""
+    sound = "..."
+    def init(self, name):
+        self.name = name
+    def speak(self):
+        return self.name + " says " + self.sound
+
+class Dog extends Animal:
+    sound = "woof"
+    tricks = None
+    def init(self, name):
+        super.init(name)               # run the base constructor
+        self.tricks = []
+    def learn(self, trick):
+        self.tricks.append(trick)
+    def speak(self):                   # overriding
+        return super.speak() + "!"
+
+pet = Animal("generic")
+rex = Dog("Rex")
+rex.learn("sit")
+rex.learn("roll")
+print("== classes ==")
+print(pet.speak())
+print(rex.speak(), rex.tricks)
+print(is_a(rex, "Animal"), is_a(pet, "Dog"), class_of(rex))
+
+# The shortcut form: fields from the constructor arguments, no init needed.
+class Pair(first, second):
+    def swapped(self):
+        return Pair(self.second, self.first)
+
+pr = Pair(1, 2).swapped()
+print(pr.first, pr.second)
+
+# ---------------------------------------------------------------------------
+# Properties
+# ---------------------------------------------------------------------------
+# An auto-property `property caption = ""` stores its value in a hidden
+# field. With `get:` and `set(v):` blocks a property is computed. A property
+# with only `get:` is read-only.
+class Rectangle:
+    w = 1
+    h = 1
+    def init(self, w, h):
+        self.w = w
+        self.h = h
+    property area:
+        get:
+            return self.w * self.h
+    property width:
+        get:
+            return self.w
+        set(v):
+            if v > 0:
+                self.w = v
+
+r = Rectangle(3, 4)
+r.width = 10
+r.width = -5                  # the setter ignores invalid values
+print("== properties ==")
+print(r.area, r.width)
+
+# Objects are shared, not copied:
+same = r
+same.width = 2
+print(r.width)
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("method", pet.speak(), "generic says ...")
+check("override and super", rex.speak(), "Rex says woof!")
+check("is_a", is_a(rex, "Animal"), True)
+check("read-only property", Rectangle(2, 5).area, 10)
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+
+class Counter:
+    count = 0
+    def increment(self):
+        # TODO 1: add one to self.count.
+        return None
+    def reset(self):
+        # TODO 2: set self.count back to zero.
+        return None
+
+class Account:
+    balance = 0
+    def init(self, balance):
+        self.balance = balance
+    def deposit(self, amount):
+        self.balance = self.balance + amount
+    def withdraw(self, amount):
+        # TODO 3: subtract the amount and return True, but only if the
+        # balance covers it; otherwise change nothing and return False.
+        return None
+
+class Square extends Rectangle:
+    def init(self, side):
+        # TODO 4: make a square: call the base constructor with the side
+        # twice (super.init(side, side)).
+        return None
+
+def test_exercises():
+    c = Counter()
+    c.increment()
+    c.increment()
+    check("exercise: increment", c.count if c.count > 0 else None, 2)
+    c.count = 5
+    c.reset()
+    check("exercise: reset", None if c.count == 5 else c.count, 0)
+    a = Account(10)
+    first = a.withdraw(4)
+    second = a.withdraw(100)
+    check("exercise: withdraw succeeds", first, True)
+    check("exercise: withdraw fails", second, False)
+    check("exercise: balance", None if first is None else a.balance, 6)
+    sq = Square(3)
+    check("exercise: Square area", sq.area if sq.w == 3 else None, 9)
+
+print()
+test_exercises()
+finish("lesson09")

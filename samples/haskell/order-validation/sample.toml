@@ -1,0 +1,3 @@
+key = "order_validation"
+title = "Order Validation"
+pitch = "Errors as values: Maybe lookups, Either pipelines in do-notation, and an Applicative that collects every error at once. Harbor Foods orders, no libraries."

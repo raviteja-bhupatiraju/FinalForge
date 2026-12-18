@@ -1,0 +1,71 @@
+# Craw Notes: an Android app (and a desktop Skia window) made with Final Forge.
+#
+# Main.crawform is the screen, designed in the form designer; the functions below are its handlers
+# (the compiler hands them to ui.load_form, so `on Click = say_hello` finds say_hello).
+#
+#   F9 with the Run target "This Computer (Skia window)"  -> a Skia window on this computer
+#   F9 with an Android device or emulator as the target    -> an APK built with `craw build --target android`
+#
+# The interpreter (craw repl) cannot run on a phone: Android needs the compiled program.
+from rust.helpers import checksum, fib, mean
+import ui
+
+MIN_WIDTH = 320    # narrower, the controls no longer fit between their 16 dp margins
+MIN_HEIGHT = 400   # shorter, the bars leave the content nothing to show
+
+clicks = [0]
+
+def say_hello(sender):
+    frm = sender.form()
+    clicks[0] = clicks[0] + 1
+    frm.find("StatusText").caption = "Hello from Craw! Tapped " + str(clicks[0]) + " time(s)"
+
+def notify_change(sender):
+    frm = sender.form()
+    if sender.on:
+        frm.find("NotifyTile").subtitle = "A daily summary"
+    else:
+        frm.find("NotifyTile").subtitle = "Off"
+
+def volume_change(sender):
+    frm = sender.form()
+    frm.find("Level").value = sender.value / 100.0
+
+def mode_select(sender, index):
+    frm = sender.form()
+    names = ["Day", "Night", "Auto"]
+    frm.find("StatusText").caption = "Mode: " + names[index]
+
+def nav_select(sender, index):
+    frm = sender.form()
+    names = ["Craw Notes", "Tasks", "Profile"]
+    frm.find("AppBar").caption = names[index]
+
+def fab_click(sender):
+    frm = sender.form()
+    frm.find("StatusText").caption = "New note (the + button)"
+
+# Rust interop: an inline rust: block and functions of rust/helpers.rs (a Rust file of the project).
+def fill_rust(frm):
+    cores = rust:
+        let n = std::thread::available_parallelism().map(|n| n.get() as i64).unwrap_or(1);
+        n
+    frm.find("RustInline").caption = "rust: block -> " + str(cores) + " CPU core(s)"
+    frm.find("RustFile").caption = "helpers::fib(30) = " + str(fib(30)) + ", checksum = " + str(checksum("Craw"))
+
+def rust_click(sender):
+    frm = sender.form()
+    clicks[0] = clicks[0] + 1
+    n = 20 + clicks[0]
+    frm.find("RustFile").caption = "helpers::fib(" + str(n) + ") = " + str(fib(n))
+
+def keep_min_size(sender):
+    # A form has no size constraints in Craw: the window is put back to the smallest size the layout works at.
+    if sender.width < MIN_WIDTH:
+        sender.width = MIN_WIDTH
+    if sender.height < MIN_HEIGHT:
+        sender.height = MIN_HEIGHT
+
+form = ui.load_form("Main.crawform")
+fill_rust(form)
+ui.run(form)

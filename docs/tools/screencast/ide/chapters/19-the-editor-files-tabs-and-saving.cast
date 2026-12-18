@@ -1,0 +1,251 @@
+# Chapter 19: the editor: tabs, gutter, encodings, EditorConfig, saving, hot exit, scratch files, local history, Timeline.
+title: The editor: files, tabs and saving
+goal: Keep your work safe and control how the editor reads and writes a file.
+project: samples/todo
+theme: light
+covers: tab, gutter, minimap, encoding, line end, EditorConfig, Save, hot exit, scratch file, Local History, Timeline, form, form file, status bar, Projects pane, preview tab, breakpoint, bookmark
+
+say: After this chapter you will be able to keep your work safe and control how the editor reads and writes a file.
+sync:
+say: Editors lose work in three ways. A crash drops unsaved edits, a wrong encoding or line end damages a file, and a save overwrites a version you wanted back. The editor has an answer for each.
+slide: bullets for 11
+  title: Three ways to lose an afternoon
+  - A crash takes the edits you had not saved
+  - A wrong encoding or line end damages a file
+  - A save replaces a version you still wanted
+sync:
+cmd: edit src/main_form.rs 1
+wait-idle: 1.5 20
+say: Each file opens in a tab beside the Design tab. A single click on a file in the Projects pane opens an italic preview tab, and the next file you click replaces it.
+click: 1475 129
+wait-idle: 1 10
+zoom: 345 55 700 30 for 4
+feature: guide.code-editor.tabs-and-files
+sync:
+zoom: out
+say: A double click keeps the tab. Control plus Tab cycles through the open tabs, and a dot on a tab marks changes you have not saved.
+dblclick: 1475 129
+wait-idle: 1 10
+key: ctrl+Tab
+pause: 1
+key: ctrl+Tab
+sync:
+say: Right-click a tab for Close Others, Close to the Right and Copy Path. Escape closes the menu.
+rightclick: 740 70
+pause: 2.5
+key: Escape
+sync:
+say: The View menu switches what the editor shows. Render Whitespace draws spaces as faint dots, and the minimap at the right shows the whole file in miniature.
+cmd: edit src/main_form.rs 40
+wait-idle: 1 10
+lower: "View > Editor > Render Whitespace" for 4
+cmd: exec View: Editor: Render Whitespace
+wait-idle: 1 5
+zoom: 345 150 1000 250 for 4
+highlight: 1600 100 230 560 3
+feature: guide.code-editor.what-the-editor-shows
+sync:
+zoom: out
+cmd: exec View: Editor: Render Whitespace
+wait-idle: 1 5
+say: The margin left of the line numbers carries marks. Click it to set a breakpoint, a red dot. Toggle Bookmark sets a blue diamond.
+cmd: edit src/main_form.rs 40
+click: 357 555
+pause: 1
+cmd: edit src/main_form.rs 49
+cmd: exec Search: More Search Tools: Bookmarks: Toggle Bookmark
+pause: 1
+zoom: 345 150 500 450 for 4
+feature: guide.code-editor.marks-in-the-gutter
+sync:
+zoom: out
+click: 357 555
+cmd: exec Search: More Search Tools: Bookmarks: Toggle Bookmark
+say: The status bar shows the encoding, the line end and the indentation of the file, and each item opens a menu. The same commands are in the command palette. Change File Encoding can reopen the file in another encoding or save it with one.
+cmd: exec File: Change File Encoding...
+wait-idle: 1.5 10
+pause: 2
+snap: encoding
+feature: guide.code-editor.tabs-encodings-and-line-ends
+sync:
+key: Escape
+say: The line end can be LF, CRLF or CR, and Change End of Line Sequence picks it. The editor keeps the file as it is, so opening and saving never change what you did not touch.
+cmd: exec File: Change End of Line Sequence...
+wait-idle: 1.5 10
+pause: 2.5
+key: Escape
+sync:
+say: A team can fix these settings in a file named `.editorconfig`. This one sets the indent size to 2 and the final newline for every Rust file.
+shell: printf 'root = true\n\n[*.rs]\nindent_style = space\nindent_size = 2\nend_of_line = lf\ninsert_final_newline = true\ntrim_trailing_whitespace = true\n' > $PROJ/.editorconfig
+cmd: edit .editorconfig 1
+wait-idle: 1.5 10
+key: ctrl+s
+sync:
+say: Back in the code, the status bar shows Spaces: 2, and an EditorConfig item opens the file that governs this one. The same command is in the palette.
+cmd: edit src/main_form.rs 40
+wait-idle: 2 10
+zoom: 0 856 1100 34 for 3
+cmd: exec File: Open the .editorconfig of the Active File
+wait-idle: 1.5 10
+feature: guide.code-editor.editorconfig
+sync:
+zoom: out
+say: You can also drag files or folders from the file manager onto the window to open each one in a tab. This video does not show it, because the recording has no file manager.
+slide: bullets for 9
+  title: Dropping files and folders
+  - A file opens in the editor group under the pointer
+  - A folder asks: open as the project, or add to the workspace
+  - A .code-workspace file opens as the workspace
+feature: guide.code-editor.dropping-files-and-folders
+sync:
+say: Saving is set in the File menu. Auto Save can be off, after a delay, or on a change of focus, and Tidy on Save trims trailing whitespace and adds a final newline.
+click: 19 21
+move: 100 505
+move: 150 505
+pause: 1.5
+move: 330 505
+move: 400 430
+snap: savemenu
+pause: 2.5
+key: Escape
+key: Escape
+feature: guide.code-editor.saving
+sync:
+say: While you type, every modified tab is copied to a recovery file in the background. After a crash, the next start offers Restore Unsaved Changes, with one row per file.
+cmd: edit src/main_form.rs 7
+type: // a note that is not saved yet
+pause: 3
+click: 19 21
+move: 100 532
+move: 150 532
+move: 330 532
+move: 400 520
+pause: 2.5
+snap: hotexit
+feature: guide.code-editor.unsaved-changes-survive-a-crash-hot-exit
+sync:
+key: Escape
+key: Escape
+say: Back Up Unsaved Changes is the switch for hot exit. The offer appears only after a crash, so this window, which has not crashed, has nothing to restore.
+cmd: exec File: Restore Unsaved Changes...
+wait-idle: 1.5 10
+zoom: 0 856 1100 34 for 3
+sync:
+zoom: out
+say: A scratch file is a throwaway file outside every project. The command New Scratch File asks for a language, opens the file with its highlighting, and no language server runs for it.
+key: ctrl+shift+alt+Insert
+wait-idle: 1.5 10
+pause: 1.5
+snap: scratch
+key: Return
+wait-idle: 1.5 10
+type: notes for later
+feature: guide.code-editor.scratch-files
+sync:
+say: Every save keeps a copy of the file, up to fifty versions or thirty days. Save the file, change it, save again, and Compare with a Version shows an earlier copy beside the editor.
+cmd: edit src/main_form.rs 3
+key: ctrl+s
+pause: 1
+type: // second version
+key: ctrl+s
+pause: 1
+cmd: exec File: Local History: Compare with a Version...
+wait-idle: 1.5 10
+pause: 2
+snap: history
+feature: guide.code-editor.local-history-and-comparing
+sync:
+key: Down
+key: Return
+wait-idle: 1.5 10
+pause: 2
+say: The Timeline tool window lists these versions for the active file, newest first, with the Git commits that changed it. Select a row to compare it with the editor.
+cmd: edit src/main_form.rs 3
+wait-idle: 1 5
+menu: View > Tool Windows > Analysis Windows > Timeline
+wait-idle: 1.5 10
+feature: guide.code-editor.the-timeline
+sync:
+say: In the Timeline, Compare the Selected Version with the Editor shows the difference. Restore the Selected Version puts that version into the editor, and Undo takes it back.
+snap: timeline
+click: 450 762
+wait-idle: 1 5
+snap: timeline2
+cmd: exec Timeline: Compare the Selected Version with the Editor
+wait-idle: 1.5 10
+pause: 2
+feature: cmd.timeline.compare-the-selected-version-with-the-editor
+cmd: exec Timeline: Restore the Selected Version
+wait-idle: 1.5 10
+pause: 2
+feature: cmd.timeline.restore-the-selected-version
+sync:
+say: Forms are protected the same way. The designer's unsaved changes are backed up for hot exit, and each save keeps a copy of the form file in the Local History.
+cmd: edit src/main_form.rfm 1
+wait-idle: 1.5 10
+cmd: select AddButton
+wait-idle: 1 8
+click: 40 411
+pause: 0.5
+click: 300 411
+key: ctrl+a
+type: Add item
+key: Return
+wait-idle: 0.8 6
+snap: formedit
+sync:
+say: A form also watches its file on disk. Here another program changes the form file, and Final Forge asks before it reloads the form and loses your change.
+shell: sed -i "s/Caption = 'To Do'/Caption = 'My tasks'/" $PROJ/src/main_form.rfm
+wait-window: "=Final Forge" 10
+wait-idle: 1 8
+zoom: 470 340 660 240 for 4
+snap: formask
+feature: guide.form-designer.saving-and-recovering-a-form
+sync:
+say: Answer No to keep your change in the designer. Control plus S then saves the form, and the Local History keeps a copy of the form file.
+click: 934 510
+wait-idle: 1 8
+snap: formkept
+key: ctrl+s
+wait-idle: 1.5 10
+zoom: 0 856 1100 34 for 3
+snap: formsave2
+sync:
+say: The Local History works on the form itself. Change the caption again, and with the Design tab active, Compare with a Version shows a saved version beside the form as a save would write it.
+cmd: select AddButton
+wait-idle: 1 8
+click: 40 411
+pause: 0.5
+click: 300 411
+key: ctrl+a
+type: Add a task
+key: Return
+wait-idle: 0.8 6
+cmd: exec File: Local History: Compare with a Version...
+wait-idle: 1.5 10
+pause: 1
+snap: formhist
+key: Return
+wait-idle: 1.5 10
+pause: 2
+snap: formdiff
+feature: guide.form-designer.saving-and-recovering-a-form cmd.file.local-history-compare-with-a-version
+sync:
+say: Restore a Version loads that version into the designer. The form is unsaved, and one Undo takes the restore back.
+cmd: edit src/main_form.rfm 1
+wait-idle: 1 8
+cmd: exec File: Local History: Restore a Version...
+wait-idle: 1.5 10
+pause: 1
+snap: formrest1
+key: Return
+wait-idle: 1.5 10
+pause: 1.5
+snap: formrest2
+feature: cmd.file.local-history-restore-a-version
+sync:
+say: The copies live in the settings folder, not in your project or in Git. A Local History restore point exists only on this computer.
+pause: 2
+sync:
+say: In summary, hot exit, scratch files, EditorConfig and local history keep your files safe and exactly as you meant them.
+sync:

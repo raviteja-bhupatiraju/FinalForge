@@ -1,0 +1,122 @@
+# Chapter 13: the Object Inspector: parts, typed editors, bold changed values, reset, shared properties, events to handlers, code accessors, component editors.
+title: The Object Inspector
+goal: Read and change any property, create event handlers, and open the editors of components.
+project: samples/todo
+covers: Object Inspector, Structure tree, verbs, list box, Events tab, accessors, setter, reference, drop-down, Align, Structure tree, component selector, search box, Properties, Events, description pane, Anchors, Font, Reset to Default, handler, OnChange, Structure, Menu Designer, published properties, accessors, check box
+theme: light
+
+say: After this chapter you will be able to read and change any property of a component, and to create an event handler from the Object Inspector.
+sync:
+say: In the form file, a property is a name and a value, and you would have to know every name and the syntax of every value. The Object Inspector gives each property an editor that fits its type.
+slide: compare for 10
+  title: The same property, two ways
+  left: In the form text | Anchors = [akTop, akLeft, akRight] | You must know the names and the syntax
+  right: In the Object Inspector | Tick the members of Anchors | You choose a value instead of writing one
+sync:
+say: Select the Add button. At the top, the component selector lists every component of the form. Below it are the search box, the Properties and Events tabs, and at the bottom the description pane.
+cmd: select AddButton
+wait-idle: 1 8
+callout: 1 "Component selector" @ 170 322 for 3
+callout: 2 "Search box" @ 170 343 for 3
+callout: 3 "Properties and Events" @ 80 366 for 3
+callout: 4 "Description pane" @ 170 835 for 3
+feature: guide.object-inspector.parts-of-the-inspector
+sync:
+say: The selector is a second way to choose a component, which helps when it is hidden under another one. The search box filters the rows. Type anch, and only the anchor properties remain.
+click: 323 322
+wait-idle: 0.8 6
+key: Escape
+click: 170 343
+type: anch
+wait-idle: 1 6
+snap: s1
+zoom: 0 285 340 280 3.5
+sync:
+say: The description pane explains the selected row and how to edit it.
+zoom: out
+key: ctrl+a BackSpace
+wait-idle: 0.8 6
+sync:
+say: Text and numbers are typed, and Enter applies them. A True or False property is a check box.
+click: 40 411
+pause: 0.5
+click: 300 411
+key: ctrl+a
+type: Add task
+key: Return
+wait-idle: 0.8 6
+snap: s2
+click: 144 432
+wait-idle: 0.8 6
+feature: guide.object-inspector.editing-properties
+sync:
+say: A value that differs from the default is shown in bold. Right-click a row and choose Reset to Default to go back.
+zoom: 0 395 340 50 3
+rightclick: 40 432
+click: text "Reset to Default" in 0 400 340 120
+wait-idle: 0.8 6
+snap: s4
+zoom: out
+sync:
+say: A set such as Anchors expands with the plus sign, and you tick its members. A font expands into its name, size and style.
+click: 11 662
+wait-idle: 0.8 6
+snap: s5
+zoom: 0 640 340 140 3
+sync:
+say: Colors are picked by name. An enumeration such as Align is a drop-down list. A reference lists only the components that fit.
+zoom: out
+click: 11 662
+click: 11 726
+wait-idle: 0.8 6
+snap: o1
+click: 11 726
+sync:
+say: With several components selected, the inspector lists the properties they share, and a change applies to all of them.
+click: 422 574
+move: 538 574
+shell: xdotool keydown shift click 1 keyup shift
+wait-idle: 1 6
+snap: s6
+zoom: 0 285 340 280 3.5
+sync:
+say: The Events tab lists what a component can react to. Double-click an event, and Final Forge creates the handler.
+zoom: out
+cmd: select TaskEdit
+wait-idle: 1 6
+click: 110 366
+wait-idle: 0.8 6
+dblclick: 250 411
+wait-idle: 2 20
+snap: e1
+feature: guide.object-inspector.events-from-the-inspector-to-your-code
+sync:
+say: It names the handler after the component and the event, adds a method to the form's unit, and opens the unit with the cursor inside it. Your code goes there.
+sync:
+say: Everything in the Object Inspector can also be set in code. The form's accessors take the component names, and each property has a setter.
+type: self.AddButton().set_enabled(!self.TaskEdit().text().is_empty());
+wait-idle: 0.8 6
+snap: e2
+feature: guide.object-inspector.in-code
+sync:
+say: In the Events tab, an event can share a handler that takes the same arguments, and clearing an event unhooks it. Code you wrote is never deleted.
+click: text "Design" in 345 60 400 60
+wait-idle: 1 6
+sync:
+say: Some components have editors of their own. On the form, right-click the list box, and its verbs appear, with the editor first.
+rightclick: 590 300
+wait-idle: 1 8
+snap: ce1
+sync:
+say: For a list box the first verb is Edit Items, which opens the String List Editor. A double-click runs the main verb. It opens the Menu Designer for a main menu, and writes a handler for most other components.
+click: text "Edit Items" in 560 300 300 40
+wait-idle: 2 12
+snap: ce2
+feature: guide.form-designer.component-editors
+sync:
+key: Escape
+wait-idle: 1 8
+say: The inspector shows published properties only. A field you add to your own struct does not appear there.
+sync:
+say: In summary, the Object Inspector gives every property and event a typed editor, and an event becomes a handler with one double-click.
+sync:

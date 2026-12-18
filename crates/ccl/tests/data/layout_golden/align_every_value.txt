@@ -1,0 +1,92 @@
+== form 400x300 client 400x300 ==
+T1 0 0 400 30
+T2 0 30 400 20
+Bo 0 275 400 25
+L1 0 50 60 225
+R1 350 50 50 225
+C 60 50 290 225
+== form 640x480 client 640x480 ==
+T1 0 0 640 30
+T2 0 30 640 20
+Bo 0 455 640 25
+L1 0 50 60 405
+R1 590 50 50 405
+C 60 50 530 405
+== form 320x240 client 320x240 ==
+T1 0 0 320 30
+T2 0 30 320 20
+Bo 0 215 320 25
+L1 0 50 60 165
+R1 270 50 50 165
+C 60 50 210 165
+== form 1024x768 client 1024x768 ==
+T1 0 0 1024 30
+T2 0 30 1024 20
+Bo 0 743 1024 25
+L1 0 50 60 693
+R1 974 50 50 693
+C 60 50 914 693
+== form 640x480 client 640x480 ==
+T1 0 0 640 30
+T2 0 30 640 20
+Bo 0 455 640 25
+L1 0 50 60 405
+R1 590 50 50 405
+C 60 50 530 405
+== stream ==
+object F: Form
+  Width = 640
+  Height = 480
+  Visible = True
+  ClientWidth = 640
+  ClientHeight = 480
+  object T1: Panel
+    Width = 640
+    Height = 30
+    Align = alTop
+    TabOrder = 0
+    BevelOuter = bvNone
+  end
+  object T2: Panel
+    Top = 30
+    Width = 640
+    Height = 20
+    Align = alTop
+    TabOrder = 1
+    BevelOuter = bvNone
+  end
+  object Bo: Panel
+    Top = 455
+    Width = 640
+    Height = 25
+    Align = alBottom
+    TabOrder = 2
+    BevelOuter = bvNone
+  end
+  object L1: Panel
+    Top = 50
+    Width = 60
+    Height = 405
+    Align = alLeft
+    TabOrder = 3
+    BevelOuter = bvNone
+  end
+  object R1: Panel
+    Left = 590
+    Top = 50
+    Width = 50
+    Height = 405
+    Align = alRight
+    TabOrder = 4
+    BevelOuter = bvNone
+  end
+  object C: Panel
+    Left = 60
+    Top = 50
+    Width = 530
+    Height = 405
+    Align = alClient
+    TabOrder = 5
+    BevelOuter = bvNone
+  end
+end

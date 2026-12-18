@@ -1,0 +1,10 @@
+object InhBase: Form
+  Caption = 'Base'
+  Width = 320
+  object Button1: Button
+    Left = 8
+    Top = 8
+    Caption = 'OK'
+    OnClick = Button1Click
+  end
+end

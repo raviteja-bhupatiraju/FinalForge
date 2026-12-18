@@ -1,0 +1,3 @@
+title = "First-Class Modules: Pluggable Rules"
+pitch = "Modules as ordinary values: pricing rules and report formats are picked, built and registered at run time."
+open = "lib/pricing.ml"

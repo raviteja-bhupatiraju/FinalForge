@@ -1,0 +1,13 @@
+# Six mistakes, one for each error code.
+from missing import thing
+
+def area(w, h):
+    return w * h
+
+def area(w):
+    return w
+
+total = area(2, 3, 4)
+print(totl)
+break
+y = = 3

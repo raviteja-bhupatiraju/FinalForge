@@ -1,0 +1,76 @@
+# Chapter 53: working in a diagram: moving, layout, filters, changing code from it, where diagrams live, export and open.
+title: Working with diagrams: editing, layout and export
+goal: You can drag and lay out a diagram, change code from it, and export it.
+project: none
+settings: analyzer_start=auto
+covers: diagram, Layout, Fit, Add Field, Add Method, Implement Trait, New Struct, Export Diagram, Open Diagram, SVG, undo, forge diagrams, filter box, Public only
+theme: light
+
+shell: mkdir -p /tmp/Projects/shapes/src && cd /tmp/Projects/shapes && printf '[package]\nname = "shapes"\nversion = "0.1.0"\nedition = "2021"\n' > Cargo.toml && printf 'mod shapes;\n\nfn main() {\n    println!("{}", shapes::Circle { r: 1.0 }.r);\n}\n' > src/main.rs && printf 'pub trait Shape {\n    fn area(&self) -> f64;\n}\n\npub struct Circle {\n    pub r: f64,\n}\npub struct Square {\n    pub side: f64,\n}\n\nimpl Shape for Circle {\n    fn area(&self) -> f64 {\n        3.14 * self.r * self.r\n    }\n}\nimpl Shape for Square {\n    fn area(&self) -> f64 {\n        self.side * self.side\n    }\n}\n' > src/shapes.rs
+cmd: root /tmp/Projects/shapes
+wait-idle: 2 10
+cmd: edit src/shapes.rs 5
+wait-idle: 2 10
+say: After this chapter you will be able to rearrange a diagram, change the code from it, and export it as a picture.
+cmd: exec Model: Class Diagram
+wait-idle: 3 20
+sync:
+say: A diagram that cannot change the code is only a picture. In a Rust project you can edit the code from the diagram, and every change is one undo step in the editor.
+slide: bullets for 9
+  title: A diagram you can work in
+  - Drag boxes: the positions are remembered
+  - Filters: fields, methods, public only, a find box
+  - Rust only: change the code from the diagram
+sync:
+say: Drag a box to arrange the diagram. The positions are saved, so a refresh after a code edit never moves it. The Layout button lays everything out again.
+drag: 695 485 -> 640 600
+pause: 1.2
+feature: guide.model-views.working-with-a-diagram
+sync:
+say: The check boxes choose what a box lists. Turn off Fields to show only methods, or turn on Public only to hide private members.
+click: text "Fields" in 345 58 500 110
+pause: 1.2
+click: text "Fields" in 345 58 500 110
+click: text "Public only" in 345 58 700 110
+pause: 1.5
+click: text "Public only" in 345 58 700 110
+sync:
+say: Zoom with Control and the mouse wheel, and press F to fit the diagram. A double-click on a box goes to the code of the type.
+key: f
+pause: 1.5
+sync:
+say: Right-click empty space and the menu offers New Struct, New Enum and New Trait, which write a new type into the module. It also offers Layout, Fit and the exports.
+rightclick: 640 600
+wait-idle: 1.2 8
+pause: 2
+feature: guide.model-views.changing-code-from-the-diagram
+key: Escape
+sync:
+say: Right-click a type instead and the menu offers Add Field, Add Method, Implement Trait and Rename, which edit the source of that type.
+sync:
+say: Export Diagram writes the diagram as an S V G picture. Open Diagram lists the saved diagrams of the project.
+lower: "Model > Export Diagram..." for 4
+cmd: exec Model: Export Diagram
+wait-idle: 2 10
+pause: 2
+feature: cmd.model.export-diagram
+key: Escape
+wait-idle: 1 5
+cmd: exec Model: Open Diagram
+wait-idle: 2 10
+pause: 2.5
+feature: cmd.model.open-diagram
+key: Escape
+sync:
+say: A diagram file stores only which elements are shown and where, never the model. It lives in the dot forge folder of the project, so you can commit it with the code.
+slide: code for 8
+  title: Where diagrams live
+  lang: ini
+  > .forge/diagrams/shapes-classes.json
+  > {"elements": [...], "positions": {...}, "zoom": 1.0}
+feature: guide.model-views.where-diagrams-live
+sync:
+say: The layout is automatic, so a picture exported for a document may need a few boxes dragged first. PNG export works only on Windows, while SVG works everywhere.
+sync:
+say: In summary, a diagram is a view on the code that you can arrange, change code from in Rust, and export.
+sync:

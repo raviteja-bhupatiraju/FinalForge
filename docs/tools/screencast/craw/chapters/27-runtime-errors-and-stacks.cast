@@ -1,0 +1,152 @@
+# Craw chapter 27: errors that point at the line.  Slide-only; every output is produced by the real craw at render time.
+# Features: err.index-error, err.zero-division, err.syntax-position, err.name-error, err.recursion-limit.
+title: Errors that point at the line
+goal: Read a Craw error message: the file, the line, the caret and the call stack.
+mode: slides
+covers: error, message, stack, reason, function, program, operator, name, number, division, float, top level, parser, memory, file, line, column, caret, call stack, frame, IndexError, ZeroDivisionError, NameError, syntax, recursion, release build, source
+
+say: After this chapter you will be able to read a Craw error message, and use its file, line, caret and call stack to find the cause.
+slide: bullets
+  title: The problem: an error that does not point at your code
+  - A message such as "index out of range" names the runtime, not your program
+  - Without a position, you search the whole file for the cause
+  - Without a call stack, you do not know who called the failing code
+say: A program that fails with a bare message leaves you searching. The words say what went wrong in the runtime, but not where in your program.
+next:
+say: With no position, the cause could be on any line of the file.
+next:
+say: A failing function may be called from several places, so you need the call stack to know which call led to the failure.
+slide: table
+  title: The idea: every error carries the same five parts
+  reveal: rows
+  cols: Part | What it tells you
+  row: Position | The file, the line and the column of the failure
+  row: Kind and reason | The class of the error and a short explanation
+  row: Source line | The line of your program, copied below the message
+  row: Caret | A mark under the failing operator or name
+  row: Call stack | The calls that led here, innermost first
+say: Craw reports every runtime error in the same form, and the form has five parts. The first is the position, with the file, the line and the column.
+next:
+say: The second is the name of the error class, with a short reason.
+next:
+say: Next comes the source line itself, copied under the message so you need not look it up.
+next:
+say: A caret is drawn under the operator or the name that failed.
+next:
+say: The last part is the call stack, with the innermost call first.
+slide: code
+  title: An index error with a call stack
+  lang: craw
+  run: yes
+  expect: error "IndexError"
+  stages: 1-2, 3-4, 5, output
+  > def third(xs):
+  >     return xs[5]
+  > def outer(xs):
+  >     return third(xs)
+  > print(outer([1, 2, 3]))
+say: This program asks for the item at index 5, and the list has only three items.
+next:
+say: The function outer calls the function third, which does the indexing and fails.
+next:
+say: The last line, at the top level, calls the outer function with a list of three numbers.
+next:
+say: The first line gives the position and the kind, IndexError, and the reason with the index and the length. The source line follows, and the caret points at the index operation.
+feature: err.index-error
+slide: code
+  title: Read the stack from the inside out
+  lang: craw
+  run: yes
+  expect: error "IndexError"
+  stages: all, output
+  > def third(xs):
+  >     return xs[5]
+  > def outer(xs):
+  >     return third(xs)
+  > print(outer([1, 2, 3]))
+say: Take the same program again, and read its stack lines.
+next:
+say: The stack lines name each function and the position of the call inside it. The first is the function third, where the failure happened.
+say: The next is the function outer, which called third. The last is the module, the top level of the file, where the program called outer.
+say: Read the call stack from the top to find the cause, and from the bottom to follow how the program got there.
+slide: code
+  title: Division by zero
+  lang: craw
+  run: yes
+  expect: error "ZeroDivisionError"
+  > print(1 // 0)
+say: Dividing an integer by zero is an error. The message names the kind, ZeroDivisionError, and the caret is under the division operator.
+say: The remainder operator reports the same error for a zero divisor. The program stops with an exit status of 1.
+feature: err.zero-division
+slide: code
+  title: Floats keep the IEEE rule
+  lang: craw
+  run: yes
+  stages: 1, output
+  > print(1.0 / 0.0, 1 / 0.0)
+say: Division of floating point numbers follows the IEEE standard instead.
+next:
+say: The result is inf, not an error. An integer divisor is an error, and a float divisor gives infinity.
+slide: code
+  title: A syntax error
+  lang: craw
+  run: yes
+  expect: error "error"
+  > x = (1 +
+say: A syntax error is found before the program runs. This line opens a bracket and ends after a plus.
+say: The message has the same form, with the file, the line and the column. The parser stopped at the end of the file, where it still expected an expression.
+feature: err.syntax-position
+slide: code
+  title: An undefined name
+  lang: craw
+  run: yes
+  expect: error "NameError"
+  > print(undefined_name)
+say: Using a name that was never defined is a NameError. The message repeats the name, and the caret is under it.
+say: A misspelled variable is the usual cause, so compare the name in the message with the spelling in your code.
+feature: err.name-error
+slide: code
+  title: Runaway recursion
+  lang: sh
+  run: yes
+  via: shell
+  expect: error "RecursionError"
+  stages: 1-4, 5, output
+  caption: The slide keeps three lines with sed so that the output fits; Craw itself prints 12 inner and 4 outer frames
+  > cat > loop.craw <<'EOF'
+  > def f(n) = f(n + 1)
+  > f(0)
+  > EOF
+  > craw repl loop.craw 2>&1 | sed -n '1p;16p;$p'
+say: A function that calls itself with no end would run until memory is gone. The function f here calls itself with a larger number each time, and it never returns.
+next:
+say: The slide runs the file in the interpreter and keeps only three lines of the message: the first, the frame count and the last.
+next:
+say: The interpreter stops the recursion with a RecursionError after 6000 nested calls, and the message states that number.
+feature: err.recursion-limit
+say: A stack of more than 17 frames is cut. Craw keeps the 12 innermost frames and the 4 outermost, with a line between them that counts the frames it left out.
+say: That is why a recursion error with thousands of frames still fits on a screen.
+slide: code
+  title: The limit: a release build keeps less
+  lang: sh
+  run: yes
+  via: shell
+  expect: error "IndexError"
+  caption: A release build reports the failing statement only; a debug build or craw repl reports the full call stack
+  > cat > fail.craw <<'EOF'
+  > def third(xs):
+  >     return xs[5]
+  > def outer(xs):
+  >     return third(xs)
+  > print(outer([1, 2, 3]))
+  > EOF
+  > craw run fail.craw --release
+say: The call stack costs a little time on every call, so a release build leaves it out. The first lines of the message stay.
+say: The position of the failing statement, the kind and the source line are still there, but the lines that start with at are gone. Debug builds and the interpreter report the whole stack.
+slide: bullets
+  title: What to keep
+  - Position, kind, source line, caret and call stack
+  - IndexError, ZeroDivisionError, NameError, RecursionError
+  - Syntax errors are found before the program runs
+  - A release build keeps only the failing statement
+say: In summary, a Craw error names the file and the line, marks the failure with a caret, and shows the call stack, although a release build keeps less.

@@ -1,0 +1,173 @@
+# Craw chapter 47 (batch 6): Rust files of the project (rust/NAME.rs) imported with from rust.NAME import, opaque types, HashMap, the module name inside Rust.
+# Features: rust.files-import, rust.files-opaque, rust.files-hashmap, rust.inline-names-module, guide.craw.rust-inside-craw.
+# The framework runs one snippet in an empty folder, so each shell slide writes the Rust file and main.craw first (heredocs), then runs craw run.
+title: Rust files and opaque types
+goal: Keep Rust code in files of the project, import its functions into Craw, and know which items cannot be called.
+mode: slides
+covers: Rust, file, module, crate, import, rust folder, helpers, function, constant, opaque, struct, handle, HashMap, dict, generic, analyzer
+
+say: After this chapter you will be able to keep Rust code in files of your project, import its functions into Craw, and know which items cannot be called.
+slide: diagram
+  title: Rust files are modules of the generated crate
+  flow: main.craw -[transpile]-> generated Rust crate
+  flow: rust/helpers.rs -[pub mod helpers]-> generated Rust crate
+say: Inline Rust suits a few lines. Code that you want to test, reuse, or take from another project belongs in a Rust file of its own.
+next:
+say: Craw translates your program to the Rust of a generated crate.
+next:
+say: The Rust files in a folder named rust, next to the entry file, join that crate as modules. A file named helpers dot rs becomes the module helpers.
+next:
+say: The compiler and rust-analyzer see one crate, so the Rust file is checked as normal Rust, with no special format.
+slide: code
+  title: Import a function and a constant
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-5, 6-9, 10, output
+  > mkdir rust
+  > cat > rust/helpers.rs <<'EOF'
+  > pub const LIMIT: i64 = 5;
+  > pub fn checksum(text: &str) -> i64 { text.bytes().map(|b| b as i64).sum() }
+  > EOF
+  > cat > main.craw <<'EOF'
+  > from rust.helpers import checksum, LIMIT
+  > print(checksum("hello"), LIMIT)
+  > EOF
+  > craw run main.craw
+say: This project has a Rust file with a constant and a function. The function adds the bytes of a text. Both items are public.
+next:
+say: The Craw file imports them with from rust dot helpers import. After that, they are ordinary names.
+next:
+say: The command run compiles the crate and starts the program.
+next:
+say: The Craw code calls the function with a string and prints a number, then the constant. The signature of the Rust function decides how each value converts.
+feature: rust.files-import
+slide: table
+  title: Types that cross the boundary
+  reveal: rows
+  cols: Rust type | Craw value
+  row: i64, f64, bool | number or boolean
+  row: String, &str | string
+  row: Vec<T>, &[T] | list
+  row: Option<T> | value or None
+  row: Result<T, E> | Expected (Ok or Err)
+  row: HashMap<String, V> | dict
+  row: any other type | opaque handle
+say: The signature of a public function decides the conversion. Rust numbers and booleans cross as themselves.
+next:
+say: A Rust String or a string slice becomes a Craw string.
+next:
+say: A Rust vector or slice becomes a Craw list.
+next:
+say: A Rust option becomes a value, or none when it is empty.
+next:
+say: A Rust result becomes an Expected value, the type that Craw uses for its own results.
+next:
+say: A Rust HashMap with string keys becomes a Craw dict.
+next:
+say: Any other Rust type, such as a struct you wrote, becomes an opaque handle.
+slide: code
+  title: An opaque type: a Rust struct that Craw only passes on
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-7, 8-15, output
+  > mkdir rust
+  > cat > rust/helpers.rs <<'EOF'
+  > pub struct Gauge { sum: f64, n: i64 }
+  > pub fn new_gauge() -> Gauge { Gauge { sum: 0.0, n: 0 } }
+  > pub fn gauge_push(g: &mut Gauge, v: f64) { g.sum += v; g.n += 1; }
+  > pub fn gauge_mean(g: &Gauge) -> f64 { g.sum / g.n as f64 }
+  > EOF
+  > cat > main.craw <<'EOF'
+  > from rust.helpers import new_gauge, gauge_push, gauge_mean
+  > g = new_gauge()
+  > gauge_push(g, 2.0)
+  > gauge_push(g, 4.0)
+  > print(g, gauge_mean(g))
+  > EOF
+  > craw run main.craw
+say: A struct has no Craw counterpart, and you do not need one. This Rust file defines a gauge that collects numbers, with a function to make it, add a number, and read the mean.
+next:
+say: Craw creates the gauge with the first function, and passes it to the next two. A parameter marked with a mutable reference borrows the handle.
+next:
+say: Printing the handle shows only the word native. Craw cannot look inside it. It carries the struct from one Rust function to the next, and the mean comes back as a float.
+feature: rust.files-opaque
+slide: code
+  title: A HashMap becomes a dict
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-9, 10-14, output
+  > mkdir rust
+  > cat > rust/helpers.rs <<'EOF'
+  > use std::collections::HashMap;
+  > pub fn word_counts(text: &str) -> HashMap<String, i64> {
+  >     let mut m = HashMap::new();
+  >     for w in text.split_whitespace() { *m.entry(w.to_string()).or_insert(0) += 1; }
+  >     m
+  > }
+  > EOF
+  > cat > main.craw <<'EOF'
+  > from rust.helpers import word_counts
+  > print(word_counts("a b a")["a"])
+  > EOF
+  > craw run main.craw
+say: Rust is good at text processing with maps. This function counts the words of a string in a hash map.
+next:
+say: In Craw, the result is a dict.
+next:
+say: The key in square brackets looks up a count. The word a appears twice in the text, so the dict has a count of two.
+feature: rust.files-hashmap
+slide: code
+  title: Inline Rust names the module
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-3, 4, output
+  > mkdir rust
+  > echo 'pub fn checksum(t: &str) -> i64 { t.len() as i64 }' > rust/helpers.rs
+  > echo 'print(®(helpers::checksum("hi") + 1))' > main.craw
+  > craw run main.craw
+say: The module is also visible to inline Rust, by its name. A function that is already public in the Rust file needs no import there.
+next:
+say: An escape calls helpers colon colon checksum directly, and adds one to the result.
+next:
+say: The program prints three. The function returns the length of the text, which is two, and the escape adds one.
+feature: rust.inline-names-module
+slide: code
+  title: The limit: generic items cannot be called
+  lang: sh
+  run: yes
+  via: shell
+  expect: error "generic"
+  stages: 1-3, 4, output
+  > mkdir rust
+  > echo 'pub fn first<T: Clone>(xs: Vec<T>) -> T { xs[0].clone() }' > rust/helpers.rs
+  > echo 'from rust.helpers import first' > main.craw
+  > craw run main.craw 2>&1 | fold -s -w 60
+say: The limit is the signature. Craw calls Rust without knowing the types in advance, so a function that is generic cannot be called. The same holds for async functions and methods.
+next:
+say: Craw reports the generic function at the import line.
+next:
+say: The message, folded to fit the slide, names the function and says why. The fix is a small public wrapper in the Rust file with concrete types, and Craw imports the wrapper.
+slide: table
+  title: What Final Forge adds to Rust inside Craw
+  reveal: rows
+  cols: Where | What you get
+  row: rust: blocks and ®( ) | completion, hover, signature help, errors at the Craw line
+  row: from rust.helpers import | names and signatures of the Rust functions
+  row: src/rust/*.rs | a normal Rust editor with rust-analyzer
+say: Final Forge treats inline Rust and Rust files as Rust. Inside a rust block or an escape, you get completion, hover, signature help, and rustc errors at the Craw line. The language server keeps a shadow crate for rust-analyzer.
+next:
+say: On an import line, completion offers the module and function names with their Rust signatures, and a click on a name opens the Rust file.
+next:
+say: The Rust files open in a normal Rust editor, with the same analysis. A change there is seen by the inline Rust of the Craw program.
+feature: guide.craw.rust-inside-craw
+slide: bullets
+  title: What to keep
+  - Files in rust/ are modules of the generated crate
+  - from rust.helpers import name gives a Craw name
+  - Other types are opaque handles: pass them on
+  - Generic, async and method items cannot be called
+say: In summary, the Rust files of a project are modules that Craw imports by name, and the types that cannot convert pass as handles.

@@ -1,0 +1,745 @@
+# The IDE's menus, from its menu bar (final-forge test docs_menus; FF_UPDATE_MENUS=1 writes it).
+# menu	caption	default key	command id (a row with caption - is a separator)
+File	New Items...	Ctrl+Shift+N	NewItems
+File	New Form	Ctrl+N	New
+File	New Data Module		NewDataModule
+File	New Database Data Module...		NewDatabaseDataModule
+File	Use Data Module...	Alt+F11	UseDataModule
+File	New Frame (User Component)		NewFrame
+File	-		
+File	Open Project...	Ctrl+F11	OpenProject
+File > Reopen	(no recent projects)		
+File	Open File...	Ctrl+O	Open
+File	Open Folder...		OpenFolder
+File	Close Project		CloseProject
+File > Workspace	Add Folder to Workspace...		Workspace.AddFolder
+File > Workspace	Remove Folder from Workspace...		Workspace.RemoveFolder
+File > Workspace	New Project in Workspace...		Workspace.NewProject
+File > Workspace	Open Workspace...		Workspace.Open
+File > Workspace	Save Workspace As...		Workspace.SaveAs
+File > Workspace	Close Workspace		Workspace.Close
+File > Database	Database Explorer		DbExplorer.Show
+File > Database	New Connection...		DbExplorer.NewConnection
+File > Database	Use Demo Database (Harbor Foods)		DemoDb.AddHarborFoods
+File > Database	Connect to Database...		ConnectToDatabase
+File > Database	Refresh from Database		RefreshFromDatabase
+File > Database	Live Data in the Designer		ToggleLiveData
+File > VS Code	Open Project in VS Code	Ctrl+Shift+Alt+V	OpenProjectInVsCode
+File > VS Code	Open File in VS Code	Shift+Alt+V	OpenInVsCode
+File > VS Code	Open Form Text in VS Code		OpenFormText
+File	Save	Ctrl+S	Save
+File	Save As...		SaveAs
+File	Save All	Ctrl+Shift+S	SaveAll
+File	Close Tab	Ctrl+F4	CloseTab
+File	Close All		CloseAll
+File	Revert Changes		Revert
+File > Save Behavior > Auto Save	Off		Files.AutoSaveOff
+File > Save Behavior > Auto Save	After Delay		Files.AutoSaveAfterDelay
+File > Save Behavior > Auto Save	On Focus Change		Files.AutoSaveOnFocus
+File > Save Behavior > Tidy on Save	Trim Trailing Whitespace		Files.TrimOnSave
+File > Save Behavior > Tidy on Save	Insert Final Newline		Files.FinalNewlineOnSave
+File > Save Behavior > Tidy on Save	Trim Final Newlines		Files.TrimFinalNewlinesOnSave
+File > Save Behavior > Tidy on Save	-		
+File > Save Behavior > Tidy on Save	Restore the Last Project on Start		Files.RestoreSession
+File > Tidy on Save	Back Up Unsaved Changes		HotExit.Toggle
+File	New SQL Script		SqlEditor.New
+File	-		
+File	Workspace Trust...		Trust.Manage
+File	-		
+File	Exit		Exit
+Edit	Undo	Ctrl+Z	Undo
+Edit	Redo	Ctrl+Y	Redo
+Edit	Cut	Ctrl+X	Cut
+Edit	Copy	Ctrl+C	Copy
+Edit	Paste	Ctrl+V	Paste
+Edit	Delete		Delete
+Edit	Select All	Ctrl+A	SelectAll
+Edit	Rename Symbol...	F2	RenameSymbol
+Edit	Format Document	Shift+Alt+F	FormatDocument
+Edit	Quick Fix...	Ctrl+.	QuickFix
+Edit	Bring to Front		BringToFront
+Edit	Send to Back		SendToBack
+Edit > Align	Align Lefts		AlignLefts
+Edit > Align	Align Tops		AlignTops
+Edit > Align	Align Rights		AlignRights
+Edit > Align	Align Bottoms		AlignBottoms
+Edit > Align	Align Horizontal Centers		AlignHCenters
+Edit > Align	Align Vertical Centers		AlignVCenters
+Edit > Align	Center Horizontally in Window		CenterHorizontally
+Edit > Align	Center Vertically in Window		CenterVertically
+Edit > Align	Space Equally Horizontally		SpaceEquallyHorizontally
+Edit > Align	Space Equally Vertically		SpaceEquallyVertically
+Edit > Size	Same Width		SameWidth
+Edit > Size	Same Height		SameHeight
+Edit > Size	Shrink Width to Smallest		ShrinkWidth
+Edit > Size	Grow Width to Largest		GrowWidth
+Edit > Size	Shrink Height to Smallest		ShrinkHeight
+Edit > Size	Grow Height to Largest		GrowHeight
+Edit > Size	Size...		Size
+Edit > Size	Scale...		Scale
+Edit	Tab Order...		TabOrder
+Edit	Lock Controls		LockControls
+Edit > Multiple Cursors	Add Next Occurrence	Ctrl+D	Editor.NextOccurrence
+Edit > Multiple Cursors	Select All Occurrences	Ctrl+Shift+L	Editor.AllOccurrences
+Edit > Multiple Cursors	-		
+Edit > Multiple Cursors	Add Cursor Above	Ctrl+Alt+Up	Editor.CursorAbove
+Edit > Multiple Cursors	Add Cursor Below	Ctrl+Alt+Down	Editor.CursorBelow
+Edit > Multiple Cursors	Add Cursors to Line Ends	Shift+Alt+I	Editor.CursorsLineEnds
+Edit > Multiple Cursors	-		
+Edit > Multiple Cursors	Column Selection: Shift+Alt+Drag		Editor.ColumnHelp
+Edit > Multiple Cursors	-		
+Edit > Multiple Cursors	Cursor Undo		Editor.CursorUndo
+Edit > Multiple Cursors	Cursor Redo		Editor.CursorRedo
+Edit > Multiple Cursors	Move Last Selection to Next Match		Editor.MoveLastSelection
+Edit > Folding	Fold	Ctrl+Shift+[	Editor.Fold
+Edit > Folding	Unfold	Ctrl+Shift+]	Editor.Unfold
+Edit > Folding	-		
+Edit > Folding	Fold All		Editor.FoldAll
+Edit > Folding	Unfold All		Editor.UnfoldAll
+Edit > Folding	-		
+Edit > Folding	Go to Bracket	Ctrl+Shift+\	Editor.GoToBracket
+Edit > Folding	Select to Bracket		Editor.SelectToBracket
+Edit > Sort and Join	Sort Lines Ascending		Editor.SortLinesAscending
+Edit > Sort and Join	Sort Lines Descending		Editor.SortLinesDescending
+Edit > Sort and Join	Delete Duplicate Lines		Editor.DeleteDuplicateLines
+Edit > Sort and Join	Reverse Lines		Editor.ReverseLines
+Edit > Sort and Join	-		
+Edit > Sort and Join	Join Lines		Editor.JoinLines
+Edit > Sort and Join	Transpose Characters		Editor.TransposeCharacters
+Edit > Sort and Join	-		
+Edit > Sort and Join	Trim Trailing Whitespace		Editor.TrimTrailingWhitespace
+Edit > Sort and Join	-		
+Edit > Sort and Join	Delete All Left		Editor.DeleteAllLeft
+Edit > Sort and Join	Delete All Right		Editor.DeleteAllRight
+Edit > Transform Case	Title Case		Editor.TitleCase
+Edit > Transform Case	Snake Case		Editor.SnakeCase
+Edit > Transform Case	Kebab Case		Editor.KebabCase
+Edit > Transform Case	Camel Case		Editor.CamelCase
+Edit > Transform Case	Pascal Case		Editor.PascalCase
+Edit > Transform Case	Toggle Case		Editor.ToggleCase
+Edit > Clipboard	Clipboard History...	Ctrl+Shift+Alt+Y	Clipboard.Show
+Edit > Clipboard	Clear Clipboard History		Clipboard.Clear
+Edit > Hotkey Macros	Start Recording Macro		Macro.StartRecording
+Edit > Hotkey Macros	Stop Recording Macro		Macro.StopRecording
+Edit > Hotkey Macros	-		
+Edit > Hotkey Macros	Replay Last Macro		Macro.Replay
+Edit > Hotkey Macros	Replay Macro Multiple Times...		Macro.ReplayTimes
+Edit > Hotkey Macros	-		
+Edit > Hotkey Macros	Save Macro As...		Macro.Save
+Edit > Hotkey Macros	Replay Saved Macro...		Macro.ReplaySaved
+Edit > Hotkey Macros	Delete Saved Macro...		Macro.DeleteSaved
+Edit > Hotkey Macros	-		
+Edit > Hotkey Macros	Clear Macro		Macro.Clear
+Edit	Format on Save		Editor.FormatOnSave
+Edit > Text Selection	Format Selection	Ctrl+K Ctrl+F	Editor.FormatSelection
+Edit > Text Selection	-		
+Edit > Text Selection	Expand Selection	Shift+Alt+Right	Editor.ExpandSelection
+Edit > Text Selection	Shrink Selection	Shift+Alt+Left	Editor.ShrinkSelection
+Edit > Text Selection	Duplicate Selection or Line		Editor.DuplicateSelection
+Edit > Text Selection	-		
+Edit > Text Selection	Surround With...		Editor.SurroundWith
+Edit > Text Selection	Auto-Indent Lines		Editor.AutoIndent
+Edit > Text Selection	-		
+Edit > Text Selection	Cycle Expand Word	Alt+/	Editor.CycleExpandWord
+Edit > Text Selection	Cycle Expand Word Back	Shift+Alt+/	Editor.CycleExpandWordBack
+Edit > Text Selection	Surround with Statement...		Editor.SurroundStatement
+Edit	Insert Snippet...	Ctrl+J	Editor.InsertSnippet
+View	Object Inspector	F11	ToggleInspector
+View	Toggle Form/Unit	F12	OpenCode
+View	View Form as Text	Alt+F12	ToggleView
+View	Command Palette...	Ctrl+Shift+P	CommandPalette
+View	Next Tab	Ctrl+Tab	NextTab
+View	Previous Tab	Ctrl+Shift+Tab	PreviousTab
+View > Form Designer	Show Grid		ToggleGrid
+View > Form Designer	Snap to Grid		ToggleSnap
+View > Form Designer	Alignment Guides		ToggleGuides
+View > Form Designer	Show Anchors		ToggleAnchors
+View > Form Designer	Bindings Manager...		ViewBindings
+View > Form Designer	Bindings Designer	Shift+Alt+B	ViewBindingsDesigner
+View > Form Designer	Data Diagram	Shift+Alt+E	ViewDataDiagram
+View > Form Designer	-		
+View > Form Designer	Show Code Beside Designer		Files.CodeBeside
+View	Bottom Pane		ToggleMessages
+View > Appearance	Ribbon		ToggleRibbon
+View > Appearance > Density	Compact		View.Density.Compact
+View > Appearance > Density	Comfortable		View.Density.Comfortable
+View	Reset Window Layout		ResetLayout
+View	Inlay Type Hints	Ctrl+Alt+I	ToggleInlayHints
+View > Borrow Checker	Error Explainer		ToggleBorrowExplainer
+View > Borrow Checker	Ownership View (Approximate)		ToggleOwnershipView
+View > Borrow Checker	Explain Error at Caret		ExplainBorrowError
+View > Focus	Editor	Ctrl+1	FocusEditor
+View > Focus	Projects	Ctrl+Shift+E	FocusProjects
+View > Focus	Structure	Shift+Alt+F11	FocusStructure
+View > Focus	Tool Palette	Ctrl+Alt+P	FocusPalette
+View > Focus	Messages	Shift+Alt+M	FocusMessages
+View > Focus	Output	Ctrl+Shift+U	FocusOutput
+View > Focus	Next Pane	F6	NextPane
+View > Focus	Previous Pane	Shift+F6	PreviousPane
+View	AI Assistant	Ctrl+Shift+I	ShowAssistant
+View	-		
+View	Show View...		Palette.ShowView
+View > Theme	Choose Theme...		View.Theme.Choose
+View > Theme	-		
+View > Theme	Light		View.Theme.Light
+View > Theme	Dark		View.Theme.Dark
+View > Theme	-		
+View > Theme	Follow System		View.Theme.System
+View > Theme	-		
+View > Theme	High Contrast Light		View.Theme.HighContrastLight
+View > Theme	High Contrast Dark		View.Theme.HighContrastDark
+View > Theme	-		
+View > Theme	Import VS Code Theme...		View.Theme.Import
+View > Theme	Open Themes Folder		View.Theme.OpenFolder
+View > Theme	Reload Themes		View.Theme.Reload
+View > Tool Windows	Messages		
+View > Tool Windows	Problems	Ctrl+Shift+M	Problems.Show
+View > Tool Windows	Output		
+View > Tool Windows	Search Results		
+View > Tool Windows	AI Assistant		
+View > Tool Windows > Debug Windows	Debug Console		
+View > Tool Windows > Debug Windows	Locals		
+View > Tool Windows > Debug Windows	Watches		
+View > Tool Windows > Debug Windows	Call Stack		
+View > Tool Windows > Debug Windows	Breakpoints		
+View > Tool Windows > Debug Windows	Threads		
+View > Tool Windows > Debug Windows	Modules		
+View > Tool Windows > Debug Windows	Memory		
+View > Tool Windows > Debug Windows	Data Visualizer		
+View > Tool Windows	References		Nav.ShowReferences
+View > Tool Windows	TODO Tracker		
+View > Tool Windows	Tasks		
+View > Tool Windows	Test Explorer		Test.ShowExplorerView
+View > Tool Windows	Git		
+View > Tool Windows	Terminal	Ctrl+`	Terminal.Toggle
+View > Tool Windows > Analysis Windows	Profiler		Profiler.Show
+View > Tool Windows > Analysis Windows	Coverage		Coverage.Show
+View > Tool Windows > Analysis Windows	Refactor Preview		Refactor.Show
+View > Tool Windows > Analysis Windows	Timeline		Timeline.Show
+View > Tool Windows > Analysis Windows	Background Tasks		
+View > Tool Windows	Notifications		
+View > Tool Windows	SQL		SqlEditor.Show
+View > Tool Windows	Remote		
+View > Tool Windows	Ports		
+View > Tool Windows	Structural Search		
+View > Tool Windows > Designer Windows	Structure		
+View > Tool Windows > Designer Windows	Object Inspector		
+View > Tool Windows > Designer Windows	Tool Palette		
+View > Tool Windows	Outline	Shift+Alt+O	Nav.ShowOutline
+View > Tool Windows	Database		DbExplorer.Show
+View > Tool Windows	-		
+View > Tool Windows	Projects		
+View > Tool Windows	Source Control		
+View > Tool Windows	Form Preview		
+View > Tool Windows	-		
+View > Tool Windows	Notifications: Show	Ctrl+Shift+Alt+N	Notifications.Show
+View > Editor Groups	Split Editor Right		Files.SplitRight
+View > Editor Groups	Split Editor Down		Files.SplitDown
+View > Editor Groups	-		
+View > Editor Groups	Move Editor to Next Group		Files.MoveToNextGroup
+View > Editor Groups	Move Editor to Previous Group		Files.MoveToPreviousGroup
+View > Editor Groups	-		
+View > Editor Groups	Focus Next Group		Files.FocusOtherGroup
+View > Editor Groups	Focus Previous Group		Files.FocusPreviousGroup
+View > Editor Groups	-		
+View > Editor Groups	Equal Group Sizes		Files.EqualGroups
+View > Editor Groups	Join Groups		Files.JoinGroups
+View > Editor Groups	Close Group		Files.CloseGroup
+View	Toolbar		View.Toolbar
+View	-		
+View	Start Page		View.StartPage
+View	-		
+View	Breadcrumbs		Nav.ToggleBreadcrumbs
+View	Maximize Editor	Ctrl+Shift+F12	View.MaximizeEditor
+View	Markdown Preview	Ctrl+Shift+V	Markdown.TogglePreview
+View	Zen Mode	Shift+Alt+Z	View.ZenMode
+View > Editor	Word Wrap	Alt+Z	Editor.WordWrap
+View > Editor	Render Whitespace		Editor.Whitespace
+View > Editor	Minimap		Editor.Minimap
+View > Editor	Sticky Scroll		Editor.StickyScroll
+View > Editor	Bracket Pair Colors		Editor.BracketColors
+View > Editor	Code Lens		Editor.CodeLens
+View > Editor	Overwrite Mode	Ins	Editor.ToggleOverwrite
+View > Editor	-		
+View > Editor	Zoom In	Ctrl++	Editor.ZoomIn
+View > Editor	Zoom Out	Ctrl+-	Editor.ZoomOut
+View > Editor	Reset Zoom	Ctrl+0	Editor.ZoomReset
+View > Editor	-		
+View > Editor	Rulers...		Editor.Rulers
+View > Editor	-		
+View > Editor	Format on Paste		Editor.FormatOnPaste
+View > Editor	Format on Type		Editor.FormatOnType
+View > Editor	Quick Fix Light Bulb		Editor.LightBulb
+View > Editor	-		
+View > Editor	Inlay Hints: Types		Editor.InlayTypes
+View > Editor	Inlay Hints: Parameters		Editor.InlayParams
+View > Editor	Semantic Colors		Editor.SemanticColors
+View > Editor	-		
+View > Editor	CamelHump Word Stops		Editor.CamelHumps
+View > Editor	Smart Paste (Indent Block)		Editor.SmartPaste
+Search	Find...	Ctrl+F	Find
+Search	Replace...	Ctrl+H	Replace
+Search	Find Next	F3	FindNext
+Search	Find Previous	Shift+F3	FindPrevious
+Search	Go to File...	Ctrl+P	QuickOpen
+Search	Find in Files...	Ctrl+Shift+F	FindInFiles
+Search	Go to Line...	Ctrl+G	GotoLine
+Search	Go to Symbol in File...	Ctrl+Shift+O	GotoSymbol
+Search	Go to Symbol in Workspace...	Ctrl+T	WorkspaceSymbol
+Search	Find All References	Shift+F12	FindReferences
+Search	Go to Implementation	Ctrl+F12	GotoImplementation
+Search	Back	Alt+Left	NavigateBack
+Search	Forward	Alt+Right	NavigateForward
+Search	-		
+Search	Search Everywhere...	Ctrl+Q	Palette.SearchEverywhere
+Search > More Search Tools	Recent Locations...	Ctrl+Shift+E	Nav.RecentLocations
+Search > More Search Tools	-		
+Search > More Search Tools	Next Search Result	Ctrl+Alt+F3	Search.NextResult
+Search > More Search Tools	Previous Search Result	Ctrl+Shift+Alt+F3	Search.PreviousResult
+Search > More Search Tools	Open Search Results in Editor		Search.OpenInEditor
+Search > More Search Tools > Bookmarks	Toggle Bookmark	Ctrl+Alt+F2	Bookmarks.Toggle
+Search > More Search Tools > Bookmarks	Next Bookmark	Alt+F2	Bookmarks.Next
+Search > More Search Tools > Bookmarks	Previous Bookmark	Shift+Alt+F2	Bookmarks.Previous
+Search > More Search Tools > Bookmarks	Bookmarks...	Ctrl+Shift+F2	Bookmarks.List
+Search > More Search Tools > Bookmarks	Remove Bookmark...		Bookmarks.Remove
+Search > More Search Tools > Bookmarks	Clear All Bookmarks		Bookmarks.Clear
+Search > More Search Tools	Structural Search and Replace...		Structural.Show
+Search	Go to Definition		Nav.GotoDefinition
+Search	Peek Definition	Shift+Alt+F12	Nav.PeekDefinition
+Search	Go to Type Definition		Nav.GotoTypeDefinition
+Search	Go to Declaration		Nav.GotoDeclaration
+Search > Navigate	Recent Files...	Ctrl+E	Nav.RecentFiles
+Search > Navigate	Last Edit Location	Ctrl+Shift+BkSp	Nav.LastEditLocation
+Search > Navigate	Next Member		Nav.NextMember
+Search > Navigate	Previous Member		Nav.PreviousMember
+Search > Navigate	Next Usage in File		Nav.NextUsage
+Search > Navigate	Previous Usage in File		Nav.PreviousUsage
+Search > Navigate	Quick Documentation		Nav.QuickDocumentation
+Search > Navigate	Type Hierarchy...		Nav.TypeHierarchy
+Search > Navigate	Select in Projects		Nav.SelectInProjects
+Search > Navigate	Link with Editor		Nav.LinkWithEditor
+Search	Next Problem	Alt+F8	Problems.Next
+Search	Previous Problem	Shift+Alt+F8	Problems.Previous
+Refactor	Refactor This...	Ctrl+Shift+Alt+Z	Refactor.Menu
+Refactor	-		
+Refactor	Rename Symbol with Preview...	Ctrl+Shift+Alt+R	Refactor.Rename
+Refactor	Rename or Move File...		Refactor.RenameFile
+Refactor	-		
+Refactor	Extract Constant		Refactor.ExtractConstant
+Refactor	Extract Function or Method		Refactor.ExtractFunction
+Refactor	Extract Variable		Refactor.ExtractVariable
+Refactor	Introduce Parameter		Refactor.IntroduceParameter
+Refactor	-		
+Refactor	Inline Variable		Refactor.InlineVariable
+Refactor	Inline Function		Refactor.InlineFunction
+Refactor	-		
+Refactor	Change Signature		Refactor.ChangeSignature
+Refactor	Move to Module or File		Refactor.Move
+Refactor	Convert Between Forms		Refactor.Convert
+Refactor	-		
+Refactor	Fix All Problems		Source.FixAll
+Refactor	Organize Imports	Ctrl+Shift+Alt+O	Refactor.OrganizeImports
+Refactor	-		
+Refactor	Generate...		Refactor.Generate
+Refactor	Surround With...		Refactor.SurroundWith
+Refactor	-		
+Refactor	Safe Delete...		Refactor.SafeDelete
+Refactor	-		
+Refactor	Undo Last Refactoring		Refactor.UndoLast
+Refactor	-		
+Refactor	Refactoring Support...		Refactor.Support
+Refactor	-		
+Refactor	Craw: Organize Imports		Craw.OrganizeImports
+Run	Run	F9	RunApp
+Run	Compile	Ctrl+F9	Compile
+Run	Program Reset	Ctrl+F2	ProgramReset
+Run	Parameters...		RunParameters
+Run	Build Configurations...		BuildConfigurations
+Run	Preview Form	Ctrl+Shift+F9	Run
+Run	Restart rust-analyzer		RestartLanguageServer
+Run	Pause or Resume rust-analyzer		ToggleAnalyzer
+Run	rust-analyzer Start Mode...		AnalyzerStartMode
+Run	-		
+Run	Run Without Compiling (Craw interpreter)		Craw.RunInterpreted
+Run > Run Target Matrix	This Computer (native window)		RunTarget.Native
+Run > Run Target Matrix	This Computer (Skia window)		RunTarget.Skia
+Run > Run Target Matrix	This Computer (Win32 window)		RunTarget.Win32
+Run > Run Target Matrix	This Computer (GTK window)		RunTarget.Gtk
+Run > Run Target Matrix	This Computer (Qt window)		RunTarget.Qt
+Run > Run Target Matrix	This Computer (Terminal, TUI)		RunTarget.Tui
+Run > Run Target Matrix	-		
+Run > Run Target Matrix	Start Android Emulator...		RunTarget.StartEmulator
+Run > Run Target Matrix	Create Android Emulator...		RunTarget.CreateEmulator
+Run > Run Target Matrix	-		
+Run > Run Target Matrix	Refresh Devices		RunTarget.Refresh
+Run > Run Target Matrix	Set Up Android Support...		RunTarget.SetupAndroid
+Run > Run Target Matrix	Manage Devices...		RunTarget.Manage
+Run > Run Target Matrix	-		
+Run > Run Target Matrix	Select Run Target...		RunTarget.Select
+Run > Run Target Matrix	-		
+Run > Run Target Matrix	Run on Android Emulator		RunTarget.RunOnEmulator
+Run	Run Active Configuration		Run.RunConfiguration
+Run	Select Run Configuration...	Shift+Alt+F10	Run.SelectConfiguration
+Run	Edit Configurations...		Run.EditConfigurations
+Run	-		
+Run	Profile	Alt+F9	Run.Profile
+Run	Profile with samply		Run.ProfileSamply
+Run	Stop Profiling		Run.StopProfiling
+Run	-		
+Run	Run Task...	Ctrl+Shift+B	Run.RunTask
+Run	Rerun Last Task		Run.RerunTask
+Run	Configure Tasks...		Run.ConfigureTasks
+Run	-		
+Run	Stop Web Servers		Web.StopServers
+Run	-		
+Run	Run in Terminal		Terminal.RunProject
+Run	SQL: Run Statement or Selection	Ctrl+Alt+Enter	SqlEditor.Run
+Run	SQL: Run Script	Ctrl+Shift+Alt+Enter	SqlEditor.RunScript
+Debug	Start Debugging	Shift+F9	Debug.Start
+Debug	Continue		Debug.Continue
+Debug	Run Without Debugging		Debug.RunWithoutDebugging
+Debug	Attach to Process...		Debug.Attach
+Debug	-		
+Debug	Pause		Debug.Pause
+Debug	Stop Debugging	Shift+F5	Debug.Stop
+Debug	Restart	Ctrl+Shift+F5	Debug.Restart
+Debug	-		
+Debug	Step Over	F8	Debug.StepOver
+Debug	Step Into	F7	Debug.StepInto
+Debug	Step Out	Shift+F8	Debug.StepOut
+Debug	Step Back		Debug.StepBack
+Debug	Reverse Continue		Debug.ReverseContinue
+Debug	Restart Frame		Debug.RestartFrame
+Debug	Run to Cursor	F4	Debug.RunToCursor
+Debug > Code and Data Views	Set Next Statement		Debug.SetNextStatement
+Debug > Code and Data Views	Step Over Instruction		Debug.StepOverInstruction
+Debug > Code and Data Views	Step Into Instruction		Debug.StepIntoInstruction
+Debug > Code and Data Views	-		
+Debug > Code and Data Views	Visualize Data...		Debug.VisualizeData
+Debug > Code and Data Views	-		
+Debug > Code and Data Views	Evaluate...	Ctrl+F7	Debug.Evaluate
+Debug > Code and Data Views	Go To Disassembly	Ctrl+Alt+D	Debug.ShowDisassembly
+Debug > Code and Data Views	Show Inline Values		Debug.InlineValues
+Debug	Toggle Breakpoint	F5	Debug.ToggleBreakpoint
+Debug > Breakpoints	New Function Breakpoint...		Debug.NewFunctionBreakpoint
+Debug > Breakpoints	New Data Breakpoint (Break When Value Changes)		Debug.BreakWhenValueChanges
+Debug > Breakpoints	Breakpoint Properties...		Debug.BreakpointProperties
+Debug > Breakpoints	Enable/Disable Breakpoint		Debug.EnableBreakpoint
+Debug > Breakpoints	Delete All Breakpoints		Debug.DeleteAllBreakpoints
+Debug > Breakpoints	Break on Panic		Debug.BreakOnPanic
+Debug > Breakpoints	Exception Settings...	Ctrl+Alt+E	Debug.ExceptionSettings
+Debug	Craw: Debug Current File (craw dap)		Craw.DebugFile
+Debug	-		
+Debug	Add Watch...	Ctrl+F5	Debug.AddWatch
+Debug > Windows	Debug Console		Debug.ShowConsole
+Debug > Windows	Call Stack		Debug.ShowCallStack
+Debug > Windows	Locals		Debug.ShowLocals
+Debug > Windows	Watches		Debug.ShowWatches
+Debug > Windows	Breakpoints		Debug.ShowBreakpoints
+Debug > Windows	-		
+Debug > Windows	Threads		Debug.ShowThreads
+Debug > Windows	Modules		Debug.ShowModules
+Debug > Windows	Memory	Ctrl+Alt+M	Debug.ShowMemory
+Debug > Windows	Disassembly		Debug.ShowDisassembly
+Debug > Windows	-		
+Debug > Windows	Data Visualizer		Debug.ShowDataVisualizer
+Debug > Debug Adapters	Debugger Setup...		Debug.Setup
+Debug > Debug Adapters	Download Debug Adapter (CodeLLDB)...		Debug.DownloadAdapter
+Test	Run All Tests	Shift+Alt+T	Test.RunAll
+Test	Run Failed Tests		Test.RunFailed
+Test	Run Selected Tests		Test.RunSelected
+Test	Run Tests in File		Test.RunFile
+Test	-		
+Test	Run Tests with Coverage	Shift+Alt+U	Test.RunWithCoverage
+Test	Show Coverage in Editor		Test.ShowCoverage
+Test	Clear Coverage		Test.ClearCoverage
+Test	-		
+Test	Run Test at Cursor	Ctrl+Shift+F8	Test.RunAtCursor
+Test	Debug Test at Cursor		Test.DebugAtCursor
+Test	Debug Selected Test		Test.DebugSelected
+Test	-		
+Test	Stop Test Run		Test.Stop
+Test	Refresh Tests		Test.Refresh
+Test	-		
+Test	Re-run Tests on Save		Test.RerunOnSave
+Test	Show Test Code Lens		Test.CodeLens
+Test	-		
+Test	Test Explorer		Test.ShowExplorer
+Project	View Forms...		ViewForms
+Project	Remove from Project...		RemoveFromProject
+Project	-		
+Project	Use GTK Widgetset		UseGtk
+Project	Fetch GTK Runtime		FetchGtkRuntime
+Project	-		
+Project	Deployment (Build Installer)...		BuildInstaller
+Project	-		
+Project	Manage Dependencies...	Shift+Alt+D	Deps.Manage
+Project	Check for Dependency Updates		Deps.CheckUpdates
+Project	Update Dependencies (cargo update)		Deps.UpdateLock
+Project	-		
+Project	Sync Python Environment (uv sync, pixi install)		Python.Sync
+Project	Add Python Language Server to Project		Python.AddServer
+Project	-		
+Project	Add Package...		Pkg.Add
+Project	Upgrade All Dependencies in This File		Pkg.UpdateAll
+Project	-		
+Project	Run Clippy	Shift+Alt+C	Lint.RunClippy
+Project	Apply Clippy Fixes in File		Lint.FixFile
+Project	Fix All with cargo clippy --fix...		Lint.FixAll
+Project	-		
+Project	Application Style...		Project.ApplicationStyle
+Project	-		
+Project	C/C++ Project Settings...		Cpp.ProjectSettings
+Git	Source Control	Ctrl+Shift+G	Git.ShowChanges
+Git > Remote	Publish Branch		Git.PublishBranch
+Git > Remote	Pull (Rebase)		Git.PullRebase
+Git > Remote	Pull (Merge)		Git.PullMerge
+Git > Remote	-		
+Git > Remote	Cancel Git Operation		Git.CancelOperation
+Git > Remote	-		
+Git > Remote	Clone Repository...		Git.Clone
+Git > Merge and Rebase	Merge Branch...		Git.MergeBranch
+Git > Merge and Rebase	Rebase onto Branch...		Git.RebaseBranch
+Git > Merge and Rebase	Abort Merge or Rebase		Git.AbortMergeOrRebase
+Git > Merge and Rebase	-		
+Git > Merge and Rebase	Cherry-pick Commit...		Git.CherryPick
+Git > Merge and Rebase	Revert Commit...		Git.Revert
+Git > Merge and Rebase	Undo Last Commit		Git.UndoLastCommit
+Git > Merge and Rebase	-		
+Git > Merge and Rebase	Next Conflict		Git.NextConflict
+Git > Merge and Rebase	Accept Current Change		Git.AcceptCurrentChange
+Git > Merge and Rebase	Accept Incoming Change		Git.AcceptIncomingChange
+Git > Merge and Rebase	Accept Both Changes		Git.AcceptBothChanges
+Git > Stash and Tags	Stash Changes...		Git.Stash
+Git > Stash and Tags	Pop Stash...		Git.StashPop
+Git > Stash and Tags	Apply Stash...		Git.StashApply
+Git > Stash and Tags	Drop Stash...		Git.StashDrop
+Git > Stash and Tags	-		
+Git > Stash and Tags	Create Tag...		Git.CreateTag
+Git	Commit		Git.Commit
+Git	Stage All Changes		Git.StageAll
+Git	Unstage All		Git.UnstageAll
+Git	Refresh		Git.Refresh
+Git	-		
+Git	Sync Changes		Git.Sync
+Git	Pull		Git.Pull
+Git	Push		Git.Push
+Git	Fetch		Git.Fetch
+Git	-		
+Git	Switch Branch...		Git.SwitchBranch
+Git	New Branch...		Git.NewBranch
+Git	Delete Branch...		Git.DeleteBranch
+Git	-		
+Git	Compare with Last Commit		Git.DiffFile
+Git	Next Change	Alt+F5	Git.NextChange
+Git	Previous Change	Shift+Alt+F5	Git.PreviousChange
+Git	-		
+Git	Toggle Blame		Git.ToggleBlame
+Git	File History		Git.FileHistory
+Git	Show Log		Git.Log
+Git	-		
+Git	Initialize Repository		Git.Init
+Model	Class Diagram	Ctrl+Shift+D	ClassDiagram
+Model	Project Class Diagram		ProjectClassDiagram
+Model	Show in Class Diagram		ShowInDiagram
+Model	Module Dependencies		ModuleDiagram
+Model	Trait Implementations		TraitImplementations
+Model	Call Hierarchy	Shift+Alt+H	CallHierarchy
+Model	-		
+Model	Open Diagram...		OpenDiagram
+Model	Export Diagram...		ExportDiagram
+Model	Refresh Code Model		RefreshModel
+Component	Install Package...		InstallPackage
+Component	Uninstall Package...		UninstallPackage
+Component	-		
+Component	Rebuild Packages		RebuildPackages
+Component	Reset Packages to Defaults...		ResetPackages
+AI	Open Chat		AI.OpenChat
+AI	New Chat		AI.NewChat
+AI	Open or Close All Tool Cards		AI.ToggleToolCards
+AI	-		
+AI	Explain Selection or Function		AI.Explain
+AI	Fix Selection or Function		AI.Fix
+AI	Generate Tests for This Function		AI.GenerateTests
+AI	-		
+AI	Fix Problems in This File		AI.FixProblems
+AI	Fix Failing Tests		AI.FixFailingTests
+AI	Generate Commit Message		AI.GenerateCommitMessage
+AI	-		
+AI	Inline Completions		AI.ToggleInline
+AI	Suggest Completion Now	Alt+\	AI.TriggerInline
+AI	Next Suggestion	Alt+]	AI.NextSuggestion
+AI	-		
+AI	Auto-accept Edits		AI.AutoAcceptEdits
+AI	YOLO Mode (Run Everything Without Asking)		AI.Yolo
+AI	-		
+AI	AI Assistant Settings...		AI.Settings
+Tools	Options...		Options
+Tools > C++	Switch Header/Source	Alt+O	Cpp.SwitchHeaderSource
+Tools > C++	-		
+Tools > C++	CMake: Configure (compile_commands.json)		Cpp.CMakeConfigure
+Tools > C++	CMake: Clean		Cpp.CMakeClean
+Tools > C++	CTest: Run Tests		Cpp.CTest
+Tools > C++	-		
+Tools > C++	Make: Generate compile_commands.json (bear)		Cpp.Bear
+Tools > C++	-		
+Tools > C++	Create .clang-format...		Cpp.CreateClangFormat
+Tools > C++	-		
+Tools > C++	Install or Update clangd		Cpp.InstallClangd
+Tools > C++	Set up C++ toolchain...		Cpp.SetUpToolchain
+Tools > Go	Go: Mod Tidy (go mod tidy)		Go.ModTidy
+Tools > Go	Go: Mod Download (go mod download)		Go.ModDownload
+Tools > Go	Go: Mod Vendor (go mod vendor)		Go.ModVendor
+Tools > Go	Go: Mod Verify (go mod verify)		Go.ModVerify
+Tools > Go	-		
+Tools > Go	Go: Vet Packages (go vet ./...)		Go.Vet
+Tools > Go	Go: Generate (go generate ./...)		Go.Generate
+Tools > Go	-		
+Tools > Go	Go: Organize Imports (gopls)		Go.OrganizeImports
+Tools > Go	-		
+Tools > Go	Go: Environment (go env)		Go.Env
+Tools > Go	Go: Install or Update Tools (gopls, dlv, goimports, staticcheck)		Go.InstallTools
+Tools > Go	-		
+Tools > Go	Go: Profile (open a pprof file)		Go.Profile
+Tools > Haskell	Haskell: Build All (cabal build all)		Haskell.BuildAll
+Tools > Haskell	Haskell: Run Tests (cabal test)		Haskell.TestAll
+Tools > Haskell	Haskell: Run Benchmarks (cabal bench)		Haskell.Bench
+Tools > Haskell	-		
+Tools > Haskell	Haskell: Update the Package List (cabal update)		Haskell.Update
+Tools > Haskell	Haskell: Start GHCi (cabal repl)		Haskell.Repl
+Tools > Haskell	Haskell: Cycle the Run Mode (Native, Bytecode, Interpreted)		Haskell.CycleRunMode
+Tools > Haskell	-		
+Tools > Haskell	Haskell: Hoogle Search...		Haskell.Hoogle
+Tools > Haskell	Haskell: Show HLS Log		Haskell.ShowLog
+Tools > Haskell	Haskell: Restart Language Server		Haskell.RestartServer
+Tools > Haskell	-		
+Tools > Haskell	Haskell: Install the Haskell Toolchain (ghcup)		Haskell.InstallToolchain
+Tools > Haskell	Haskell: Install Editor Tools (hlint, ormolu, hoogle)		Haskell.InstallTools
+Tools > OCaml	OCaml: Switch Between .ml and .mli		OCaml.SwitchImplIntf
+Tools > OCaml	OCaml: Generate .mli from .ml		OCaml.InferIntf
+Tools > OCaml	-		
+Tools > OCaml	OCaml: Show Type of Selection		OCaml.ShowType
+Tools > OCaml	OCaml: Show Type, More Detail (expand aliases)		OCaml.ShowTypeMore
+Tools > OCaml	OCaml: Show Type, Less Detail		OCaml.ShowTypeLess
+Tools > OCaml	OCaml: Next Typed Hole		OCaml.NextTypedHole
+Tools > OCaml	OCaml: Previous Typed Hole		OCaml.PreviousTypedHole
+Tools > OCaml	-		
+Tools > OCaml	dune Build		OCaml.DuneBuild
+Tools > OCaml	dune Build @all		OCaml.DuneBuildAll
+Tools > OCaml	dune Test		OCaml.DuneTest
+Tools > OCaml	dune Test (watch: rebuild on every change)		OCaml.DuneTestWatch
+Tools > OCaml	dune Exec...		OCaml.DuneExec
+Tools > OCaml	OCaml: Cycle the Run Mode (Native, Bytecode, Interpreted)		OCaml.CycleRunMode
+Tools > OCaml	dune Clean		OCaml.DuneClean
+Tools > OCaml	dune Promote (accept the new output of failing expect and cram tests)		OCaml.DunePromote
+Tools > OCaml	dune Format (ocamlformat)		OCaml.DuneFmt
+Tools > OCaml	-		
+Tools > OCaml	Create .ocamlformat...		OCaml.CreateOcamlformat
+Tools > OCaml	opam: Install Project Dependencies		OCaml.OpamDeps
+Tools > OCaml	opam: Show Environment		OCaml.Environment
+Tools > OCaml	-		
+Tools > OCaml	OCaml: Restart Language Server		OCaml.RestartServer
+Tools > OCaml	Show OCaml LSP Log		OCaml.ServerLog
+Tools > OCaml	-		
+Tools > OCaml	Install OCaml Toolchain (opam, OCaml, dune)...		OCaml.InstallToolchain
+Tools > OCaml	Install OCaml Tools (ocamllsp, ocamlformat, merlin)...		OCaml.InstallTools
+Tools > Remote	Show Remote Hosts		Remote.Show
+Tools > Remote	Show Forwarded Ports		Remote.ShowPorts
+Tools > Remote	-		
+Tools > Remote	Connect to Host...		Remote.Connect
+Tools > Remote	Disconnect		Remote.Disconnect
+Tools > Remote	Reconnect Now		Remote.Reconnect
+Tools > Remote	-		
+Tools > Remote	Reopen in Container		Remote.ReopenInContainer
+Tools > Remote	Rebuild and Reopen in Container		Remote.RebuildContainer
+Tools > Remote	Reopen Folder Locally		Remote.ReopenLocally
+Tools > Remote	-		
+Tools > Remote	Open a Terminal on the Remote		Remote.Terminal
+Tools > Remote	Remote Toolchains...		Remote.Toolchains
+Tools > Remote	SSH Keys and Agent...		Remote.SshKeys
+Tools > Remote	-		
+Tools > Remote	Add Host...		Remote.AddHost
+Tools > Remote	Import Hosts from ~/.ssh/config		Remote.ImportSshConfig
+Tools > Database	Query Editor...		Qbe.New
+Tools > Database	SQL: Open in Query Editor	Ctrl+Alt+Q	SqlEditor.OpenInVisualQuery
+Tools > Craw	Craw: Open REPL (craw repl)		Craw.Repl
+Tools > Craw	Craw: Cycle the Run Mode (Interpreted, Compiled)		Craw.CycleRunMode
+Tools > Craw	-		
+Tools > Craw	Craw: Show Form Components		Craw.FormComponents
+Tools > Craw	Craw: Add Event Handler Stub to the Paired File		Craw.HandlerStub
+Tools	Check Form Accessibility	Ctrl+Shift+F11	A11y.CheckForm
+Tools	Style Designer...		Tools.StyleDesigner
+Tools	-		
+Tools	Performance Report		Perf.Report
+Tools	UI Stall Detector (log blocks over 100 ms)		Perf.StallDetector
+Tools	Set Up Languages...		Setup.Languages
+Tools	Cancel Installation		Setup.CancelInstall
+Tools	Localize Form...		I18n.LocalizeForm
+Tools	Preview Form in Culture...		I18n.PreviewCulture
+Tools	Extract Strings...		I18n.ExtractStrings
+Tools	Install Web Language Servers		Web.InstallServers
+Tools	-		
+Tools	Install rust-analyzer		Toolchain.InstallAnalyzer
+Tools	-		
+Tools	Update Rust Toolchain...		Toolchain.Update
+Tools	-		
+Tools	Install C Compiler for Nim...		Toolchain.InstallNimCompiler
+Tools	-		
+Tools	Check Dependencies...		Sysdeps.Check
+Tools	Install Missing Tools...		Sysdeps.Install
+Tools	-		
+Tools	User Snippets...		Editor.EditSnippets
+Terminal	New Terminal	Ctrl+Shift+`	Terminal.New
+Terminal	New Terminal With Shell...		Terminal.NewWith
+Terminal	Split Terminal	Ctrl+Shift+5	Terminal.Split
+Terminal	-		
+Terminal	Run Selected Text		Terminal.RunSelection
+Terminal	-		
+Terminal	Clear Terminal		Terminal.Clear
+Terminal	Kill Terminal		Terminal.Kill
+Terminal	Restart Terminal		Terminal.Restart
+Terminal	-		
+Terminal	Select Default Shell...		Terminal.DefaultShell
+Window	Reset Layout		Window.ResetLayout
+Window	-		
+Window	Move Tool Window to Next Group	Ctrl+Shift+Alt+Right	Window.MoveToolWindowNextGroup
+Window	Move Tool Window to Previous Group	Ctrl+Shift+Alt+Left	Window.MoveToolWindowPreviousGroup
+Window	Move Tool Window to New Group Right		Window.MoveToolWindowNewGroupRight
+Window	Move Tool Window to New Group Down		Window.MoveToolWindowNewGroupDown
+Window	-		
+Window	Focus Next Tool Window Group	Ctrl+Shift+Alt+PgDn	Window.FocusNextToolGroup
+Window	Focus Previous Tool Window Group	Ctrl+Shift+Alt+PgUp	Window.FocusPreviousToolGroup
+Window	Maximize Tool Window Group	Ctrl+Shift+Alt+M	Window.MaximizeToolGroup
+Window	Equalize Tool Window Groups		Window.EqualizeToolGroups
+Window	Close Tool Window Group		Window.CloseToolGroup
+Help	Context Help	F1	Help.Context
+Help	Contents		Help.Contents
+Help	Search Help...		Help.Search
+Help	-		
+Help	Check Environment...		Onboarding.CheckEnvironment
+Help	Product Tour		Onboarding.ProductTour
+Help	Sample Database Walkthrough		Onboarding.SampleDatabaseTour
+Help	Getting Started Checklist		Onboarding.Checklist
+Help	-		
+Help	Keyboard Shortcuts		Help.KeyboardShortcuts
+Help	Component Reference		Help.ComponentReference
+Help	Getting Started		Help.GettingStarted
+Help	What's New		Help.WhatsNew
+Help	Print Keyboard Shortcuts		Onboarding.PrintShortcuts
+Help	Key Assist...		Help.KeyAssist
+Help	Documentation for Symbol	Shift+F1	Docs.Symbol
+Help	Project Documentation (cargo doc)	Ctrl+Shift+F1	Docs.Project
+Help	Standard Library Documentation		Docs.Std
+Help	-		
+Help	Build Manuals (PDF, EPUB)...		Help.BuildManuals
+Help > Language Tours	Open a Language Tour...		Tour.Open
+Help > Language Tours	-		
+Help > Language Tours	Lessons...	Ctrl+Shift+Alt+L	Tour.Lessons
+Help > Language Tours	Next Lesson	Ctrl+Alt+PgDn	Tour.NextLesson
+Help > Language Tours	Previous Lesson	Ctrl+Alt+PgUp	Tour.PreviousLesson
+Help > Language Tours	-		
+Help > Language Tours	Run Lesson		Tour.RunLesson
+Help > Language Tours	Check Lesson's Exercises	Ctrl+Alt+K	Tour.CheckLesson
+Help	Check System...		Sysdeps.CheckHelp
+Help	-		
+Help	About Final Forge...		About

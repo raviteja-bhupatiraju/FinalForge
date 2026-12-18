@@ -1,0 +1,100 @@
+# Craw chapter 66: typed and untyped code.  Slide-only; timings come from real runs on the render machine.
+title: Typed and untyped code
+goal: Know when Craw code runs as dynamic values and when it becomes native Rust.
+mode: slides
+covers: type, annotation, untyped, typed, interpreter, compiler, native, Rust, dynamic, specialization, integer, function, fib, release, timing
+
+say: After this chapter you will be able to say how Craw runs a function with and without type annotations, and what that costs.
+slide: code
+  title: The problem: dynamic code is slow
+  lang: craw
+  run: yes
+  via: shell
+  stages: 1-7, 8-9, output
+  > cat > fib.craw <<'X'
+  > def fib(n):
+  >     if n < 2:
+  >         return n
+  >     return fib(n - 1) + fib(n - 2)
+  > print(fib(24))
+  > X
+  > TIMEFORMAT='%R seconds'
+  > time craw repl fib.craw
+say: A Craw function has no types. A value can be an integer, a string or a list, so the interpreter checks the type of every value as it runs. The recursive fib function makes the cost easy to see, because it makes many small calls.
+next:
+say: That flexibility has a price. Here the interpreter computes the 24th Fibonacci number, with a timer around it.
+feature: perf.typed-untyped
+next:
+say: The interpreter starts at once, and every operation costs more than in compiled code. The exact time depends on the build and the machine. Interpreting is meant for quick runs, not for heavy loops.
+slide: code
+  title: The idea: compile the same file
+  lang: craw
+  run: yes
+  via: shell
+  stages: 1-9, output
+  > cat > fib.craw <<'X'
+  > def fib(n):
+  >     if n < 2:
+  >         return n
+  >     return fib(n - 1) + fib(n - 2)
+  > print(fib(24))
+  > X
+  > TIMEFORMAT='%R seconds'
+  > time craw run fib.craw --release
+say: The same file also compiles. The command craw run with release translates it to Rust, builds a native program and runs it.
+next:
+say: The result is the same fib number. The compiled run includes the time to build the program, and a program that runs long enough repays that.
+slide: code
+  title: Annotations give native types
+  lang: craw
+  run: yes
+  stages: 1-4, 5, output
+  > def fib(n: Int) -> Int:
+  >     if n < 2:
+  >         return n
+  >     return fib(n - 1) + fib(n - 2)
+  > print(fib(24))
+say: Types are optional in Craw. A parameter annotation such as n colon Int, and a return annotation, tell the compiler that this function works on integers only.
+feature: perf.typed-annotations
+next:
+say: The compiler can then write the function as a native Rust function over plain integers, with no checks on the type of each value.
+next:
+say: In the interpreter the annotated function prints the same result, because annotations do not change what a program means.
+slide: diagram
+  title: Two modes, one language
+  flow: Untyped function -> Dynamic values
+  flow: Untyped function -[proven safe]-> Specialized native function
+  flow: Annotated function -> Native Rust function
+say: The language has two modes. The compiler picks one for each function. Untyped code uses dynamic values, annotated code becomes native, and the compiler specializes untyped scalar functions it can prove are safe.
+say: A call with other argument types, such as a string, falls back to the dynamic function, so the result stays correct in every case.
+slide: code
+  title: The limit: where the gap is not
+  lang: craw
+  run: yes
+  via: shell
+  stages: 1-10, 11-13, output
+  > cat > fib.craw <<'X'
+  > def fib(n):
+  >     if n < 2:
+  >         return n
+  >     return fib(n - 1) + fib(n - 2)
+  > print(fib(36))
+  > X
+  > sed 's/def fib(n):/def fib(n: Int) -> Int:/' fib.craw > fibt.craw
+  > craw build fib.craw
+  > craw build fibt.craw
+  > TIMEFORMAT='%R seconds'
+  > time .craw/fib
+  > time .craw/fibt
+say: Annotations are not always faster. This test compiles the untyped function and an annotated copy, then times both native programs.
+next:
+say: The two times are close, because the compiler already specialized the untyped function. The annotation adds a guarantee, not speed, in this case.
+next:
+say: Code that mixes lists, strings and classes stays dynamic, and the report on performance measures gains from the compiler but makes no claim to match hand-written Rust.
+slide: bullets
+  title: What to keep
+  - The interpreter checks every value, which costs time
+  - The compiler turns a file into Rust, and annotations make a function native
+  - Unannotated scalar functions may be specialized anyway
+  - Dynamic code does not match hand-written Rust
+say: In summary, Craw is typed only where you choose, the compiler specializes what it can prove, and dynamic code remains slower than Rust you write by hand.

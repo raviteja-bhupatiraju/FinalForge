@@ -1,0 +1,235 @@
+# Chapter 29: breakpoints and stepping, on the ledger sample (adapter on dn1: lldb-dap 19).
+title: Debugging: breakpoints and stepping
+goal: Stop a program at a line, step through it and read its variables.
+project: ide/batch4/ledger
+covers: Release, breakpoint, Debug menu, Start Debugging, Locals, Call Stack, Step Over, Step Into, Step Out, Run to Cursor, Continue, Pause, Restart, Stop Debugging, function breakpoint, data breakpoint, Breakpoint Properties, Delete All, Break on Panic, Exception Settings, instruction, Breakpoints
+cmd: edit src/lib.rs 1
+
+say: After this chapter you will be able to stop a program at a line, step through it, and read its variables.
+slide: bullets for 9
+  title: Print debugging
+  - Add a line of output, rebuild, run again
+  - One question answered per rebuild
+  - Remove the output afterward
+sync:
+say: A breakpoint asks the debugger to stop the program at a line instead. Everything the program knows at that moment is then on screen.
+sync:
+say: This project is a small ledger. Click in the margin left of the line numbers, and a red dot marks a breakpoint on that line.
+click: 357 495
+feature: guide.debugging.breakpoints
+sync:
+say: Put the caret on a line and press F5 to toggle a breakpoint from the keyboard. Press it again, and the dot goes away.
+cmd: edit src/lib.rs 11
+key: F5
+pause: 1.2
+key: F5
+feature: cmd.debug.toggle-breakpoint
+sync:
+say: Choose Debug, then Start Debugging, or press Shift plus F9. Final Forge builds the program with debug information and starts it under the debugger.
+zoom: 400 0 720 400
+click: 315 21
+pause: 1.5
+feature: guide.debugging.the-debug-menu
+key: Escape
+key: shift+F9
+feature: cmd.debug.start-debugging guide.debugging.a-first-session
+wait-text: "Paused" 60
+sync:
+say: The program stops at the breakpoint. A yellow arrow marks the line, and gray values at the ends of the lines show the variables.
+highlight: 345 485 1030 22 3
+zoom: 345 100 1030 360 for 4
+pause: 4
+feature: guide.debugging.while-the-program-is-paused
+sync:
+zoom: out
+say: Locals lists the variables of the current function. Call Stack shows how the program got here, with average called from main.
+click: 668 630
+pause: 0.5
+feature: cmd.debug.windows-locals
+pause: 1.8
+click: 836 630
+pause: 0.5
+highlight: 345 650 800 60 3
+sync:
+say: Step Into, on F7, goes into the function the current line calls. Here the arrow moves into total.
+key: F7
+pause: 1
+lower: "Step Into" "F7" for 4
+feature: cmd.debug.step-into
+sync:
+say: Step Over, on F8, runs the current line and stops at the next one. Press it twice, and the loop starts.
+key: F8
+pause: 1.2
+key: F8
+feature: cmd.debug.step-over
+sync:
+say: Run to Cursor, on F4, runs until the line with the caret. Put the caret after the loop, and the whole loop runs without stopping.
+cmd: edit src/lib.rs 13
+key: F4
+pause: 1.5
+feature: cmd.debug.run-to-cursor
+sync:
+say: Step Out, on Shift plus F8, runs until the function returns to its caller. The arrow is back in average.
+key: shift+F8
+pause: 1.5
+feature: cmd.debug.step-out
+sync:
+say: Right-click a breakpoint, or choose Debug, Breakpoints, Breakpoint Properties, for more control. A condition stops only when it is true, and a hit count stops on a chosen hit.
+cmd: edit src/lib.rs 20
+click: 315 21
+pause: 0.6
+click: 400 415
+pause: 0.5
+move: 780 415
+click: 780 460
+wait-window: "Breakpoint Properties" 10
+click: 863 345
+type: items.len() > 2
+pause: 1
+feature: cmd.debug.breakpoints-breakpoint-properties
+sync:
+say: A log message in the same dialog turns the breakpoint into a logpoint, which prints to the Debug Console and keeps going. Click OK, and the dot becomes a diamond.
+highlight: 530 405 640 30 3
+click: 819 520
+pause: 1.5
+zoom: 345 440 400 100 for 3
+sync:
+zoom: out
+say: Enable or Disable keeps a breakpoint but skips it. A disabled breakpoint is a hollow circle.
+click: 315 21
+pause: 0.6
+click: 400 415
+pause: 0.5
+move: 780 415
+click: 780 483
+pause: 1.5
+zoom: 345 440 400 100 for 2.5
+feature: cmd.debug.breakpoints-enable-disable-breakpoint
+sync:
+zoom: out
+click: 315 21
+pause: 0.6
+click: 400 415
+pause: 0.5
+move: 780 415
+click: 780 483
+say: A function breakpoint stops when a function is called, by its name. Choose New Function Breakpoint and type the function name.
+click: 315 21
+pause: 0.6
+click: 400 415
+pause: 0.5
+move: 780 415
+click: 780 414
+pause: 1.5
+type: ledger::total
+snap: fb
+key: Return
+pause: 1
+feature: cmd.debug.breakpoints-new-function-breakpoint
+sync:
+say: Choose Debug, then Restart. The program is built and started again, and it stops as soon as total is called.
+zoom: 400 0 720 400
+click: 315 21
+pause: 0.6
+click: 400 183
+pause: 6
+zoom: out
+feature: cmd.debug.restart
+sync:
+say: Step Over twice, select sum in Locals, and choose New Data Breakpoint. The program should then stop whenever that value changes, whatever code changes it.
+key: F8
+pause: 1
+key: F8
+pause: 1
+click: 668 630
+click: 404 699
+click: 315 21
+pause: 0.6
+click: 400 415
+pause: 0.5
+move: 780 415
+click: 780 437
+pause: 1
+snap: db
+feature: cmd.debug.breakpoints-new-data-breakpoint-break-when-value-changes
+sync:
+say: The processor watchpoint did not fire on the recording server, so this video shows only how to set one. The Breakpoints pane lists it as a data breakpoint.
+pause: 1
+sync:
+say: Debug, then Windows, then Breakpoints opens the Breakpoints pane. It lists the line, function and data breakpoints together, and Delete All removes every kind.
+click: 315 21
+pause: 0.6
+click: 400 485
+pause: 0.5
+move: 780 485
+click: 780 578
+pause: 2
+snap: bpl
+zoom: 345 610 1030 250 for 3
+feature: cmd.debug.windows-breakpoints
+sync:
+zoom: out
+click: 315 21
+pause: 0.6
+click: 400 415
+pause: 0.5
+move: 780 415
+click: 780 506
+pause: 1.5
+feature: cmd.debug.breakpoints-delete-all-breakpoints
+sync:
+say: Break on Panic is on by default, and Exception Settings lists what else the debug adapter can stop on. This recording does not show a panic stop.
+click: 315 21
+pause: 0.6
+click: 400 415
+pause: 0.5
+move: 780 415
+click: 780 552
+pause: 2
+snap: ex
+feature: cmd.debug.breakpoints-exception-settings cmd.debug.breakpoints-break-on-panic
+sync:
+key: Escape
+say: Under Code and Data Views, Step Over Instruction and Step Into Instruction move one machine instruction at a time.
+click: 315 21
+pause: 0.6
+click: 400 368
+pause: 0.5
+move: 780 368
+click: 780 414
+pause: 1.5
+click: 315 21
+pause: 0.6
+click: 400 368
+pause: 0.5
+move: 780 368
+click: 780 390
+pause: 1.5
+feature: cmd.debug.code-and-data-views-step-into-instruction cmd.debug.code-and-data-views-step-over-instruction
+sync:
+say: Step Back, Reverse Continue and Restart Frame are in the menu too, but this adapter cannot do them, so they stay gray.
+click: 315 21
+pause: 2.5
+feature: cmd.debug.step-back cmd.debug.reverse-continue cmd.debug.restart-frame
+sync:
+key: Escape
+say: With no breakpoints left, Continue runs the program on, and it waits for thirty seconds. Pause would stop it there, but stays gray under this adapter. Stop Debugging, on Shift plus F5, ends the session.
+key: F9
+feature: cmd.debug.continue
+pause: 2.5
+click: 315 21
+pause: 0.6
+move: 400 137
+pause: 3
+feature: cmd.debug.pause
+key: Escape
+pause: 3
+key: shift+F5
+pause: 1.5
+feature: cmd.debug.stop-debugging
+sync:
+say: A Release build is optimized and loses many variables, so debug the Debug configuration. The adapter also decides which commands are available.
+freeze: 3
+sync:
+say: In summary, a breakpoint stops the program where you choose, and the step commands with Locals show how it got there.
+sync:

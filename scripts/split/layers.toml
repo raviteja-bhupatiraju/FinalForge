@@ -1,0 +1,114 @@
+# Crate layers for scripts/split/rules.sh.  A crate may depend only on crates of the same or a lower layer, and on
+# none matching its `forbid` patterns (shell `case` globs).  Crates not listed here are ignored (so the current tree
+# passes before the new crates exist).  Layer numbers leave room: renumber, never reorder, when a crate is added.
+
+[ccl-macros]
+layer = 0
+
+[ccl-core]
+layer = 1
+
+# ccl leaf crates (codeedit, db, terminal, markdown, dashboard, icons, media, i18n, print, widgetsets): above core,
+# below the facade, never the facade itself.
+[ccl-codeedit]
+layer = 2
+forbid = ["ccl"]
+[ccl-db]
+layer = 2
+forbid = ["ccl"]
+[ccl-terminal]
+layer = 2
+forbid = ["ccl"]
+[ccl-markdown]
+layer = 2
+forbid = ["ccl"]
+[ccl-dashboard]
+layer = 2
+forbid = ["ccl"]
+[ccl-icons]
+layer = 2
+forbid = ["ccl"]
+[ccl-media]
+layer = 2
+forbid = ["ccl"]
+[ccl-widgetset-*]
+layer = 2
+forbid = ["ccl"]
+
+[ccl]
+layer = 3
+
+[studio-api]
+layer = 4
+forbid = ["studio-*"]
+
+[forge-kit]
+layer = 5
+forbid = ["forge-lang-*", "studio-designer-*", "forge-shell"]
+
+# Languages: crates above the shell (they depend on it and on the core), registered by the program.  Neither the core nor the shell
+# may name one; a language never names another language or the top crate.
+[forge-lang-*]
+layer = 10
+forbid = ["forge-lang-*", "final-forge"]
+
+[forge-langs]
+layer = 10
+forbid = ["final-forge"]
+
+# Feature crates (sql, lsp, debug, pkg, ai, remote, deploy, vcs, refactor, model, testing, perf, l10n...): never the shell
+# or a designer crate.
+[forge-sql]
+layer = 6
+forbid = ["studio-designer-*", "forge-shell", "forge-lang-*"]
+[studio-lsp]
+layer = 6
+forbid = ["studio-designer-*", "forge-shell"]
+[studio-debug]
+layer = 6
+forbid = ["studio-designer-*", "forge-shell"]
+[forge-pkg]
+layer = 6
+forbid = ["studio-designer-*", "forge-shell"]
+[studio-ai]
+layer = 6
+forbid = ["studio-designer-*", "forge-shell"]
+[studio-remote]
+layer = 6
+forbid = ["studio-designer-*", "forge-shell"]
+[studio-deploy]
+layer = 6
+forbid = ["studio-designer-*", "forge-shell"]
+
+[studio-designer-*]
+layer = 8
+forbid = ["forge-shell"]
+
+[studio-templates]
+layer = 8
+forbid = ["forge-shell"]
+
+[forge-l10n]
+layer = 5
+forbid = ["forge-shell", "forge-core", "forge-lang-*", "final-forge"]
+
+[forge-vsctheme]
+layer = 5
+forbid = ["forge-shell", "forge-core", "forge-lang-*", "final-forge"]
+
+[forge-feat-*]
+layer = 10
+forbid = ["forge-lang-*", "final-forge"]
+
+# The IDE's library today: languages, designer, tools (to be split further; see docs/split-baseline.md).  Never the shell.
+[forge-core]
+layer = 6
+forbid = ["forge-shell", "final-forge", "forge-lang-*"]
+
+# The IDE window, its panes and features, on top of the core.  Never a language crate or the top crate.
+[forge-shell]
+layer = 9
+forbid = ["final-forge", "forge-lang-*"]
+
+[final-forge]
+layer = 11

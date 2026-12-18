@@ -1,0 +1,158 @@
+# Craw chapter 11: defaults, varargs, where, global, nonlocal.  Slide-only.
+# Features: arg.default, arg.varargs-splat, arg.keyword-limit, fn.where-clause, scope.global, scope.nonlocal.
+title: Defaults, varargs and where
+goal: Give a function optional arguments, accept any number of them, name helper values, and change outer variables on purpose.
+mode: slides
+covers: default, argument, varargs, splat, keyword, label, where, global, nonlocal, scope, function
+
+say: After this chapter you will be able to give a function default arguments, accept any number of arguments, and change a variable outside it on purpose.
+slide: code
+  title: The problem: a function with an option
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, output
+  > def solve(a, b, tol):
+  >     return a + b + tol
+  > print(solve(1.0, 2.0, 1e-9))
+  > print(solve(1.0, 2.0, 1e-9))
+say: Many functions have a setting that is almost always the same, such as a tolerance. Every caller has to repeat that value.
+next:
+say: Repeating the same argument in every call is noise, and it hides the calls that really differ.
+next:
+say: Both calls print the same result, because the default argument they repeat never changes.
+slide: code
+  title: The idea: a default argument
+  lang: craw
+  run: yes
+  highlight: 1
+  stages: 1-2, 3-4, output
+  > def solve(a, b, tol=1e-9):
+  >     return a + b + tol
+  > print(solve(1.0, 2.0))
+  > print(solve(1.0, 2.0, 1e-6))
+say: An equals sign after a parameter gives it a default value. A caller can leave that argument out.
+next:
+say: The first call leaves out the tolerance and uses the default. The second call passes a value and overrides the default.
+next:
+say: The first call prints 3.000000001 and the second prints 3.000001. Positional order decides which argument goes to which parameter of the function.
+feature: arg.default
+slide: code
+  title: Any number of arguments: varargs and splat
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, output
+  > def sum3(*xs):
+  >     return xs |> reduce((a, b) => a + b)
+  > nums = [1, 2, 3]
+  > print(sum3(*nums))
+say: A star before a parameter name collects every extra argument into one collection. Here the parameter xs holds all the arguments, and a pipeline reduces them to a sum.
+next:
+say: A star before an argument at the call does the opposite. It splats the list into separate arguments, so the list nums becomes three arguments.
+next:
+say: The call prints 6. The star in the definition packs arguments, and the star in the call unpacks them.
+feature: arg.varargs-splat
+slide: code
+  title: The limit: keyword labels are rejected
+  lang: craw
+  run: yes
+  expect: error "keyword arguments are not supported"
+  highlight: 3
+  stages: 1-2, 3, output
+  > def f(a, b):
+  >     return a * 10 + b
+  > print(f(b=2, a=1))
+say: This function combines a and b so that the order shows in the result. A language that matches names would give 12 for a call with b equals 2 and a equals 1.
+next:
+say: Craw does not match arguments by name. A call that writes a keyword label is rejected before the program runs.
+next:
+say: The error says that keyword arguments are not supported and asks you to pass the value by position. Write the arguments in declaration order.
+feature: arg.keyword-limit
+slide: code
+  title: Positional arguments are the way
+  lang: craw
+  run: yes
+  stages: 1-3, output
+  > def f(a, b):
+  >     return a * 10 + b
+  > print(f(1, 2))
+say: The same call with positional arguments is accepted. The first value goes to a and the second to b.
+next:
+say: The call prints 12. Defaults and the star forms from this chapter are the supported ways to vary a call.
+slide: code
+  title: A where clause names helper values
+  lang: craw
+  run: yes
+  highlight: 2-4
+  stages: 1, 2-5, output
+  > def f(x, y) = x + y
+  > result = f(a, b) where:
+  >     a = 10
+  >     b = a * 2
+  > print(result)
+say: Sometimes an expression needs a few named values that you do not want in the surrounding code. A where clause puts them after the expression.
+next:
+say: The where block defines a as 10 and b as twice a. The definitions run in order, so b can use a.
+next:
+say: The expression is evaluated with those values and prints 30. A where clause reads as the result first and the details after.
+feature: fn.where-clause
+slide: code
+  title: global changes a module variable
+  lang: craw
+  run: yes
+  highlight: 3
+  stages: 1-4, 5-7, output
+  > counter = 0
+  > def incr():
+  >     global counter
+  >     counter = counter + 1
+  > incr()
+  > incr()
+  > print(counter)
+say: A function that assigns to a name makes a new local variable by default. The word global says that the name belongs to the module instead.
+next:
+say: Two calls to incr each add 1 to the global variable counter. The scope is the module.
+next:
+say: The program prints 2. Without the global word, each call would change a new local variable and the module counter would stay at 0.
+feature: scope.global
+slide: code
+  title: nonlocal changes an enclosing function's variable
+  lang: craw
+  run: yes
+  highlight: 4
+  stages: 1-6, 7-10, output
+  > def make_counter():
+  >     n = 0
+  >     def bump():
+  >         nonlocal n
+  >         n = n + 1
+  >         return n
+  >     return bump
+  > c = make_counter()
+  > print(c())
+  > print(c())
+say: The word nonlocal reaches one level out. It names a variable of the enclosing function, not of the module, so each counter keeps its own state.
+next:
+say: The function make counter returns bump, and bump remembers its own n. Each call to c adds 1 to that n and returns it.
+next:
+say: The first call prints 1 and the second prints 2. The nonlocal scope keeps the count, and a second counter would start again at zero.
+feature: scope.nonlocal
+slide: table
+  title: Choosing the right scope word
+  reveal: rows
+  cols: Word | Binds to | Used in | Example
+  row: global | a module variable | any function | global counter
+  row: nonlocal | an enclosing function's variable | a nested function | nonlocal n
+  row: none | a new local variable | the default | n = 0
+say: The scope words differ in where they point. The word global points at the module.
+next:
+say: The word nonlocal points at the nearest enclosing function.
+next:
+say: With neither word, an assignment creates a local variable that disappears when the function returns.
+slide: bullets
+  title: What to keep
+  - A default makes an argument optional
+  - A star collects arguments, and a star at the call spreads them
+  - Keyword labels are rejected: pass arguments in order
+  - where names helper values after the expression
+  - global and nonlocal choose which variable to change
+say: In summary, defaults, varargs and where make a function flexible, global and nonlocal choose the scope to change, and keyword labels are rejected, so arguments go by position.

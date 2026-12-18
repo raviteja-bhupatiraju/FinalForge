@@ -1,0 +1,23 @@
+# The Nim grammar for tree-sitter (https://github.com/alaviss/tree-sitter-nim,
+# version 0.6.2, commit ac72ba30), vendored for the code editor's Nim
+# highlighting: its generated parser, external scanner and highlights
+# query, unchanged, with Rust bindings of CCL's.  (The crate of this name
+# on crates.io is another, much smaller grammar.)
+[package]
+name = "tree-sitter-nim-ccl"
+version = "0.6.2"
+edition = "2021"
+license = "MPL-2.0"
+description = "The Nim grammar for tree-sitter (alaviss/tree-sitter-nim), for CCL's code editor"
+publish = false
+build = "build.rs"
+
+[lib]
+name = "tree_sitter_nim"
+path = "src/lib.rs"
+
+[dependencies]
+tree-sitter-language = "0.1"
+
+[build-dependencies]
+cc = "1.0"

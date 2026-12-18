@@ -1,0 +1,165 @@
+# Chapter 28: building and running on the To Do sample (the first build also compiles the component library, so it is sped up).
+title: Building and running
+goal: Build and run a project in the way you choose, and know where the output goes.
+project: samples/todo
+covers: Run, Compile, Program Reset, Parameters, Messages, Problems, Output, Debug and Release, Build Configurations, run target, run configuration, Edit Configurations, task, Run Task, Configure Tasks, Clippy, Preview Form, rust-analyzer, project file, CCL_PATH, library, GTK, Run menu, status bar
+env: CARGO_TARGET_DIR=/tmp/ffcast/tgt28
+env: RUSTC_WRAPPER=
+cmd: edit src/main.rs 1
+
+say: After this chapter you will be able to build and run a project the way you choose, and know where the output goes.
+slide: bullets for 9
+  title: One project, many ways to run
+  - Debug or Release
+  - Different arguments and environment
+  - Other tools: check, test, format, clippy
+sync:
+say: Press F9, or choose Run, then Run. Final Forge saves everything, builds the project with cargo, and starts the program. The first build compiles the component library, so this part is sped up.
+key: F9
+fast: 10
+wait-window: "=To Do" 300
+fast: off
+pause: 1
+feature: guide.building-running.run-compile-stop cmd.run.compile
+sync:
+say: Closing the window ends the program. Program Reset, in the Run menu, on Control plus F2, stops a running program or a build from the IDE, and it is gray when nothing runs.
+shell: pkill -f 'tgt28/debug/ccl-tod[o]' || true
+pause: 2
+click: 266 21
+pause: 0.7
+move: 330 90
+pause: 3
+feature: cmd.run.program-reset
+key: Escape
+sync:
+say: Compile, on Control plus F9, builds without running. The build runs in the background, so the IDE stays usable.
+key: ctrl+F9
+pause: 5
+sync:
+say: Messages follows the build line by line, with errors you can double-click. Problems lists what rust-analyzer finds, and Output shows what your program prints.
+click: 385 690
+pause: 2
+click: 440 690
+pause: 2
+click: 490 690
+pause: 2
+feature: guide.building-running.following-the-build-messages-problems-output
+sync:
+say: The Debug and Release box at the right of the status bar picks what Compile and Run build. Debug builds fast, and Release is optimized for what you ship.
+click: 1517 881
+pause: 2
+snap: dr
+feature: guide.building-running.debug-and-release
+key: Escape
+sync:
+say: Run, then Build Configurations, edits the profiles: optimization level, link-time optimization, symbols and more. Only values that differ from the defaults are written.
+click: 266 21
+pause: 0.7
+move: 330 135
+click: 330 135
+pause: 3
+feature: cmd.run.build-configurations
+key: Escape
+sync:
+say: The drop-down left of the Run button says where F9 runs the project: this computer with a widgetset, or an Android device.
+click: 671 47
+pause: 3
+snap: targets
+feature: guide.building-running.run-targets-this-computer-or-an-android-device
+key: Escape
+sync:
+say: Run, then Parameters, sets the command-line arguments of the program.
+click: 266 21
+pause: 0.7
+move: 330 112
+click: 330 112
+pause: 2.5
+feature: cmd.run.parameters
+key: Escape
+sync:
+say: A run configuration says how F9 runs the project: the program, its arguments, its environment, and the build configuration. Run, then Edit Configurations, opens the list.
+click: 266 21
+pause: 0.7
+move: 330 345
+click: 330 345
+pause: 3
+snap: cfg
+feature: cmd.run.edit-configurations guide.run-configurations.editing-configurations
+key: Escape
+sync:
+say: The box in the status bar picks which configuration F9 runs. They are saved in the project, so they travel with it.
+click: 1422 881
+pause: 2.5
+feature: guide.run-configurations.picking-what-f9-runs
+key: Escape
+sync:
+say: Tasks run everything else a project does. Run, then Run Task, lists the cargo commands, the aliases and your own tasks, and its output goes to Messages.
+key: shift+ctrl+b
+pause: 3
+snap: tasks
+feature: cmd.run.configure-tasks guide.run-configurations.tasks
+key: Escape
+sync:
+say: Configure Tasks opens a file in the project where you add your own tasks, with a name, a command and an optional folder.
+click: 266 21
+pause: 0.7
+move: 330 485
+click: 330 485
+pause: 3
+sync:
+say: Project, then Run Clippy, runs cargo clippy, and its warnings appear in Problems. Custom build steps are tasks, not hooks.
+key: shift+alt+c
+pause: 10
+feature: guide.run-configurations.clippy
+sync:
+say: Preview Form shows the form as a window without building, and Pause or Resume rust-analyzer stops its background work when you want a quiet machine.
+key: shift+ctrl+F9
+pause: 4
+feature: cmd.run.preview-form
+key: alt+F4
+pause: 1
+click: 266 21
+pause: 0.7
+move: 330 205
+click: 330 205
+pause: 2
+feature: cmd.run.pause-or-resume-rust-analyzer
+sync:
+say: The file src main dot R S is the project file. Final Forge keeps the modules, the registration and the forms between its own comment lines, and the rest is yours.
+cmd: edit src/main.rs 1
+pause: 4
+feature: guide.building-running.the-project-file
+sync:
+say: The manifest names the component library by a path. Final Forge keeps that path at the folder of the environment variable for the library, so a project copied to another machine still builds there.
+cmd: edit Cargo.toml 1
+pause: 4
+feature: guide.building-running.where-ccl-comes-from
+sync:
+say: After the first build, the Run menu builds again in under a second, and the next slide lists other facts about builds.
+slide: bullets for 14
+  title: Faster builds, small programs
+  - Debug rebuild after an edit: under a second
+  - Dependencies carry no debug information
+  - release-fast: a quick release profile
+  - A form with a button: about 1 MB in release
+  - Programs are windowed: no console opens
+feature: guide.building-running.faster-builds guide.building-running.small-programs
+sync:
+say: Outside the IDE, cargo build in the project folder builds the same program. On Linux, GTK is the widgetset, and a server can build the Windows installer.
+slide: bullets for 12
+  title: Outside the IDE
+  - cargo build --release in the project folder
+  - Project, Use GTK Widgetset on Windows
+  - scripts/build-windows-on-dn1.sh builds the installer on a server
+feature: guide.building-running.building-outside-the-ide guide.building-running.gtk guide.building-running.building-the-windows-installer-on-a-linux-server
+sync:
+say: If cargo is missing, Compile and Run offer to install Rust, and Set Up Languages installs the build tool and language server of each language, always after asking.
+slide: bullets for 11
+  title: When a tool is missing
+  - Compile and Run offer to install Rust
+  - Tools, Set Up Languages: one list for every language
+  - The question shows every command first
+feature: guide.building-running.when-rust-is-missing guide.building-running.setting-up-the-languages
+sync:
+say: In summary, F9 builds and runs, run configurations and tasks choose how, and Messages, Problems and Output show the result.
+sync:

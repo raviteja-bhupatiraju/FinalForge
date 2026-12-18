@@ -1,0 +1,18 @@
+== declaring ==
+0 gopher 0.75 true 42
+int string float64 bool
+== zero values ==
+false "" 0 <nil>
+== conversions ==
+3.5 3 44
+-128
+A 3 1 -3 3.5
+== constants ==
+6.283185307179586 3.1415927
+1024 1048576 1073741824
+Mon Fri Sat
+3 Wed Wed
+== exercises ==
+Fahrenheit(100) = 212.0
+IsWeekend(Saturday) = true, IsWeekend(Monday) = false
+HumanSize(3*MB) = 3 MB

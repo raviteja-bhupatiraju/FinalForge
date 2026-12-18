@@ -1,0 +1,81 @@
+# A Final Forge language tour. Help > Language Tours lists these lessons;
+# F9 runs the lesson in the active editor, Ctrl+Alt+K checks its exercises.
+#
+# A lesson is a package of the module (go.mod at the root) in its own folder:
+#   F9    : go build -o bin/<lesson> ./lessons/<lesson>, then the program
+#   Check : go test -count=1 ./lessons/<lesson>/... -args -tryexercises
+title = "Go Tour"
+language = "go"
+written_for = "Go 1.23"
+
+[[lesson]]
+file = "lessons/lesson01_hello/lesson01_hello.go"
+title = "Hello, Go: packages, main, imports and printing"
+
+[[lesson]]
+file = "lessons/lesson02_values/lesson02_values.go"
+title = "Variables, types and constants"
+
+[[lesson]]
+file = "lessons/lesson03_control_flow/lesson03_control_flow.go"
+title = "Control flow: if, for, switch and range"
+
+[[lesson]]
+file = "lessons/lesson04_functions/lesson04_functions.go"
+title = "Functions: multiple results, closures and defer"
+
+[[lesson]]
+file = "lessons/lesson05_collections/lesson05_collections.go"
+title = "Arrays, slices and maps"
+
+[[lesson]]
+file = "lessons/lesson06_strings/lesson06_strings.go"
+title = "Strings, runes and fmt"
+
+[[lesson]]
+file = "lessons/lesson07_structs/lesson07_structs.go"
+title = "Structs and methods"
+
+[[lesson]]
+file = "lessons/lesson08_interfaces/lesson08_interfaces.go"
+title = "Interfaces and embedding"
+
+[[lesson]]
+file = "lessons/lesson09_errors/lesson09_errors.go"
+title = "Errors: wrapping, errors.Is and errors.As"
+
+[[lesson]]
+file = "lessons/lesson10_pointers/lesson10_pointers.go"
+title = "Pointers"
+
+[[lesson]]
+file = "lessons/lesson11_goroutines/lesson11_goroutines.go"
+title = "Goroutines, channels and select"
+
+[[lesson]]
+file = "lessons/lesson12_sync_context/lesson12_sync_context.go"
+title = "sync, atomic and context"
+
+[[lesson]]
+file = "lessons/lesson13_generics/lesson13_generics.go"
+title = "Generics: type parameters and constraints"
+
+[[lesson]]
+file = "lessons/lesson14_testing/lesson14_testing.go"
+title = "Testing: go test, tables, examples and benchmarks"
+
+[[lesson]]
+file = "lessons/lesson15_packages/lesson15_packages.go"
+title = "Modules and packages"
+
+[[lesson]]
+file = "lessons/lesson16_files_json/lesson16_files_json.go"
+title = "Files and JSON: io, bufio and encoding/json"
+
+[[lesson]]
+file = "lessons/lesson17_http/lesson17_http.go"
+title = "An HTTP mini-server with net/http and httptest"
+
+[[lesson]]
+file = "lessons/lesson18_capstone/lesson18_capstone.go"
+title = "Capstone: a concurrent word-frequency service"

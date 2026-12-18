@@ -1,0 +1,242 @@
+# Chapter 6: tool windows. Icons, Design/text/code, menus, show/hide, Notifications, panes, dock, groups, reset, debug layout, ribbon.
+title: The window and its tool windows
+goal: Show, hide, move and reset the tool windows, and know what each main one is for.
+project: samples/todo
+covers: tool window, tool bar, Design, form, Options, File, View, bottom pane, tab, status bar, Notifications, Output, Search Results, References, Outline, dock, group, Window menu, layout, ribbon, Code, All commands, key tips, Ctrl+F1, Classic Menu Bar, menu bar, terminal IDE
+theme: light
+
+say: After this chapter you will be able to show, hide, move and reset the tool windows, and say what each main one is for.
+sync:
+say: Panes pile up. A debugger, a terminal, search results and notifications all want room, and one window cannot show them at once.
+slide: bullets for 8
+  title: The problem
+  - Debugger, terminal, search results, notifications
+  - Each wants room
+  - One window cannot show them all
+sync:
+say: Final Forge treats every pane as a tool window: a tab that you can show, hide, dock somewhere else and reset. The layout is remembered between sessions.
+sync:
+say: The tool bar has icon buttons without captions. Hover over one for its name and key. Lists also draw an icon before each row, so a form, a unit and a folder look different.
+move: ui "Save all"
+pause: 2.5
+zoom: 1380 85 220 140 for 3.5
+feature: guide.ide-tour.icons
+sync:
+zoom: out
+say: The Design tab shows the form. The tab beside it shows the same form as text. Press F12 to switch between the form and its code.
+click: 396 70
+pause: 1
+click: 516 70
+pause: 1.5
+click: 396 70
+click: 700 400
+key: F12
+pause: 2
+key: F12
+pause: 1.5
+feature: guide.ide-tour.design-text-and-code
+sync:
+say: Choose View, then Command Palette, to list every command with its key. Tools, then Options, holds the settings pages, and the File menu opens projects and files.
+menu: View > Command Palette...
+wait-idle: 1 8
+feature: guide.ide-tour.finding-commands
+pause: 1.5
+key: Escape
+key: ctrl+p
+type: ~recent
+wait-idle: 1.5 8
+key: Return
+wait-idle: 1.5 10
+feature: guide.ide-tour.options
+pause: 2
+key: Escape
+wait-idle: 1 8
+click: 19 21
+wait-idle: 1 8
+highlight: 0 30 260 200 3
+feature: guide.ide-tour.opening-and-saving
+pause: 1.5
+key: Escape
+sync:
+say: View, then Bottom Pane, opens the pane at the bottom. Close a tab with its close box, and the tool window is hidden, not lost.
+menu: View > Bottom Pane
+wait-idle: 1 8
+click: 599 690
+wait-idle: 1 8
+sync:
+say: View, then Tool Windows, lists every tool window with its key, and a check mark shows the ones on screen. Pick Notifications and it returns.
+menu: View > Tool Windows > Notifications: Show
+wait-idle: 1.5 8
+feature: guide.window-layout.showing-and-hiding pane.notifications
+sync:
+say: The arrow at the end of the tab strip lists its tabs and the hidden tool windows, so nothing is ever out of reach.
+click: 1349 690
+wait-idle: 1 8
+feature: guide.window-layout.tabs-that-do-not-fit
+pause: 2
+key: Escape
+sync:
+say: Every message the status bar shows is also kept in Notifications. The bell in the status bar counts the unread ones, and opening the list marks them read.
+zoom: 0 866 700 34 for 4
+highlight: 350 706 1030 150 3
+feature: guide.window-layout.notifications
+sync:
+zoom: out
+say: Output shows what your program prints. Search Results appears after Find in Files, and References after Find All References. The Outline sits beside Structure.
+click: 562 690
+wait-idle: 1 8
+feature: pane.output
+menu: Search > Find in Files...
+wait-idle: 1.5 8
+type: task
+key: Return
+wait-idle: 2 10
+feature: pane.search
+cmd: exec View: Tool Windows: References
+wait-idle: 1.5 8
+feature: pane.references
+click: 122 69
+wait-idle: 1 8
+feature: pane.outline
+click: 38 69
+sync:
+say: Right-click a tab and choose Dock To to send it to the left, bottom or right dock. It stays there the next time Final Forge starts.
+rightclick: 562 690
+wait-idle: 1 8
+click: text "Dock To" in 500 440 300 260
+wait-idle: 1 8
+click: text "Right" in 790 440 300 260
+wait-idle: 1.5 8
+feature: guide.window-layout.moving-a-tool-window
+sync:
+say: The Window menu works on groups of tool windows in the bottom pane. Move Tool Window to New Group Right gives the selected window a column of its own.
+cmd: exec View: Tool Windows: Notifications: Show
+wait-idle: 1 8
+lower: "Window > Move Tool Window to New Group Right" for 3
+menu: Window > Move Tool Window to New Group Right
+wait-idle: 1.5 8
+feature: cmd.window.move-tool-window-to-new-group-right
+sync:
+say: Previous Group and Next Group move the window between groups, and Focus Previous Group and Focus Next Group move the keyboard focus.
+lower: "Move to Previous Group" "Ctrl+Shift+Alt+Left" for 2.5
+key: ctrl+shift+alt+Left
+wait-idle: 1.5 8
+feature: cmd.window.move-tool-window-to-previous-group
+lower: "Move to Next Group" "Ctrl+Shift+Alt+Right" for 2.5
+key: ctrl+shift+alt+Right
+wait-idle: 1.5 8
+feature: cmd.window.move-tool-window-to-next-group
+lower: "Focus Previous Group" "Ctrl+Shift+Alt+PgUp" for 2.5
+key: ctrl+shift+alt+Prior
+wait-idle: 1.5 8
+feature: cmd.window.focus-previous-tool-window-group
+lower: "Focus Next Group" "Ctrl+Shift+Alt+PgDn" for 2.5
+key: ctrl+shift+alt+Next
+wait-idle: 1.5 8
+feature: cmd.window.focus-next-tool-window-group
+sync:
+say: Maximize gives one group the whole pane, and Equalize shares the width again.
+lower: "Maximize Tool Window Group" "Ctrl+Shift+Alt+M" for 2.5
+key: ctrl+shift+alt+m
+wait-idle: 1.5 8
+feature: cmd.window.maximize-tool-window-group
+lower: "Window > Equalize Tool Window Groups" for 2.5
+cmd: exec Window: Equalize Tool Window Groups
+wait-idle: 1.5 8
+feature: cmd.window.equalize-tool-window-groups
+sync:
+say: New Group Down stacks a group below instead, and Close Tool Window Group closes the group you are in.
+key: ctrl+shift+alt+Left
+wait-idle: 1 8
+lower: "Window > Move Tool Window to New Group Down" for 2.5
+cmd: exec Window: Move Tool Window to New Group Down
+wait-idle: 1.5 8
+feature: cmd.window.move-tool-window-to-new-group-down
+lower: "Window > Close Tool Window Group" for 2.5
+cmd: exec Window: Close Tool Window Group
+wait-idle: 1.5 8
+feature: cmd.window.close-tool-window-group
+sync:
+say: Reset Layout puts every tool window back where it started, in the Window menu and in the View menu.
+menu: Window > Reset Layout
+wait-idle: 1.5 8
+feature: cmd.window.reset-layout
+sync:
+say: When a debug session starts, the bottom pane switches to the debugging layout. When the session ends, the editing layout comes back, and each layout remembers its own changes.
+slide: compare for 9
+  title: The debug layout
+  left: Editing | Messages | Problems | Output
+  right: Debugging | Debug Console | Locals, Watches, Call Stack | Breakpoints
+sync:
+feature: guide.window-layout.the-debug-layout
+say: Feature authors choose in code when a page shows: always, on first use, or with the debug layout.
+slide: code for 8
+  title: For feature authors
+  lang: rust
+  stages: 1-2, 3-4
+  > IdeFeature::page_mode   // always, on first use, or with the debug layout
+  > Ide::show_page          // shows a page, reopening it if it was closed
+  > Ide::hide_page          // hides a page
+  > Ide::set_layout_mode    // switches the editing and debugging layouts
+sync:
+feature: guide.window-layout.for-feature-authors
+say: The layout is saved in your settings file, not in the project, so a different project opens with the same arrangement. A group cannot be split when it holds only one window.
+sync:
+say: The ribbon is optional, and the classic menu bar is the default. View, then Appearance, then Ribbon replaces the menu bar with the ribbon.
+menu: View > Appearance > Ribbon
+wait-idle: 1.5 10
+feature: cmd.view.appearance-ribbon
+sync:
+say: Each tab holds groups of buttons made from the menu commands. Design shows while a form is in front, and Code takes its place while source text is.
+click: 82 21
+wait-idle: 1 8
+highlight: 185 6 60 30 2
+pause: 1.5
+click: 650 162
+wait-idle: 1.5 8
+highlight: 185 6 60 30 2
+pause: 1.5
+click: 396 162
+wait-idle: 1.5 8
+click: 82 21
+wait-idle: 1 8
+sync:
+say: The last group, All commands, holds every menu command that no other group places. It fills the free width, and the arrow at its end lists the rest.
+highlight: 1113 37 425 85 3
+pause: 2
+click: 1531 71
+wait-idle: 1 8
+feature: guide.ide-tour.the-ribbon
+pause: 2
+key: Escape
+wait-idle: 1 8
+sync:
+say: Every shortcut works with the ribbon on or off. Tap Alt to show the key tips, then press V for the View tab and B for Bottom Pane. Esc hides the tips again.
+key: alt
+pause: 1.5
+key: v
+pause: 1.5
+key: b
+wait-idle: 1 8
+pause: 1
+key: alt
+pause: 1.5
+key: Escape
+wait-idle: 1 8
+sync:
+say: Ctrl+F1 collapses the ribbon to its tab strip, and Ctrl+F1 again expands it.
+key: ctrl+F1
+wait-idle: 1 8
+pause: 1.5
+key: ctrl+F1
+wait-idle: 1 8
+feature: guide.keyboard-shortcuts.the-ribbon
+sync:
+say: A right click on the ribbon offers Use Classic Menu Bar, which brings the menu bar back. The terminal IDE has no ribbon and always keeps its menu bar.
+rightclick: 1200 21
+wait-idle: 1 8
+click: text "Classic Menu Bar" in 1150 20 450 200
+wait-idle: 1.5 8
+sync:
+say: In summary, you show, hide, dock and reset tool windows, Final Forge remembers the layout, and the optional ribbon holds the menu commands.
+sync:

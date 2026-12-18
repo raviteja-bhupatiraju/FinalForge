@@ -1,0 +1,20 @@
+== a template called like a function ==
+LOG: status = approved
+LOG: answer = 42
+== a block template ==
+hello
+hello
+hello
+laps 4
+== a template with two blocks ==
+x is big
+== a macro ==
+expectation ok: arithmetic
+expectation ok: length
+[OK] block template result
+
+[OK] exercise: unless runs on False only
+[OK] exercise: unless skips on True
+[OK] exercise: swap
+[OK] exercise: record
+lesson11: 5 passed, 0 failed, 0 skipped

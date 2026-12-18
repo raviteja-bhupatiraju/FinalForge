@@ -1,0 +1,28 @@
+object ShellForm: Form
+    width = 411
+    height = 891
+    caption = "CCL Gallery"
+    width = 411
+    height = 891
+    object AppBar: MdAppBar
+        align = "top"
+        width = 411
+        tab_order = 0
+        caption = "Material"
+        actions = "moon"
+        on Action = app_bar_action
+        nav_icon = "layers"
+    object Nav: MdNavBar
+        align = "bottom"
+        top = 811
+        width = 411
+        tab_order = 1
+        items = "palette:Material|sparkles:Modern|layout-grid:Classic|chart-bar:Data|layers:Dialogs|boxes:All"
+        on Select = nav_select
+    object Stage: Panel
+        top = 64
+        width = 411
+        height = 747
+        align = "client"
+        tab_order = 2
+        bevel_outer = "none"

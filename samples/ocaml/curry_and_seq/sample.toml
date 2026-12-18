@@ -1,0 +1,3 @@
+title = "Functions, Folds and Lazy Streams"
+pitch = "Currying, partial application, folds, lazy Seq pipelines (primes, Collatz, Fibonacci) and memoization, with Harbor Foods sales as the data."
+open = "lib/fp.ml"

@@ -1,0 +1,161 @@
+# Lesson 01: Hello, Craw: print, comments, values and variables
+# ==============================================================
+#
+# Welcome to the Craw Tour. Each lesson is one runnable Craw file. Read it
+# from top to bottom: the comments are the tutorial, the code is the example.
+#
+# How to use this tour in Final Forge
+# -----------------------------------
+# * F9 runs the lesson in the active editor with the Craw interpreter
+#   (`craw repl lessons/lesson01_hello.craw`). The output (a short walkthrough
+#   followed by test results) appears in the Output pane.
+# * Ctrl+Alt+PgDn / Ctrl+Alt+PgUp move to the next / previous lesson.
+# * Every lesson ends with exercises. Find the TODO comments, replace the
+#   `return None` (or `None`) with your answer, then run Check Lesson
+#   (Ctrl+Alt+K). An exercise you have not solved yet shows as [SKIPPED];
+#   the lesson is done when every line says [OK].
+# * `solutions/lesson01_hello.craw` has the finished version of every lesson.
+#
+# From a terminal the same thing is:
+#
+#   craw repl lessons/lesson01_hello.craw   # walkthrough + checks
+#   craw run lessons/lesson01_hello.craw    # compile through Rust and run
+#
+# What Craw is
+# ------------
+# Craw is a Python-like language that is both interpreted (`craw repl`, no
+# compiler needed, used by this tour) and transpiled to Rust (`craw run`).
+# Values are dynamically typed. Indentation groups statements, like Python.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Comments
+# ---------------------------------------------------------------------------
+# A `#` starts a comment that runs to the end of the line.
+
+# ---------------------------------------------------------------------------
+# print
+# ---------------------------------------------------------------------------
+# `print` takes any number of arguments and writes them separated by single
+# spaces, then a newline.
+
+print("== print ==")
+print("Hello, world!")
+print("several", "arguments", 42, 3.14, True)
+
+# ---------------------------------------------------------------------------
+# The scalar types
+# ---------------------------------------------------------------------------
+# Int   64-bit signed integers           42   1_000_000   0xFF   0b1010
+# Float 64-bit floating point            3.14   1e3
+# String UTF-8 text                      "double"  or  'single' quotes
+# Bool  True and False (capitalized)
+# None  the "no value" value
+
+print("== values ==")
+print(42, 0xFF, 0b1010, 1_000_000)
+print(3.14, 1e3, 2.5e-3)
+print("text", 'also text')
+print(True, False, None)
+
+# ---------------------------------------------------------------------------
+# Variables
+# ---------------------------------------------------------------------------
+# Assignment creates a variable; there is no declaration. A variable can hold
+# a value of any type, and you can reassign it.
+
+count = 10
+count = count + 1
+count += 1                 # augmented assignment: -=  *=  /=  also work
+name = "Craw"
+print("== variables ==")
+print(name, count)
+
+# `;` separates statements on one line.
+a = 1; b = 2
+print("a + b =", a + b)
+
+# ---------------------------------------------------------------------------
+# Arithmetic
+# ---------------------------------------------------------------------------
+# +  -  *   as usual.     /  is ALWAYS float division.     //  is integer
+# division.   %  is the remainder (its sign follows the left operand, as in
+# Rust).    **  is the power. Be careful: ** is left-associative and has the
+# same precedence as *, so 2 ** 3 ** 2 is 64. Use parentheses.
+
+print("== arithmetic ==")
+print(7 + 2, 7 - 2, 7 * 2)
+print(7 / 2, 7 // 2, 7 % 2, -7 % 3, 2 ** 10)
+print(0.1 + 0.2)           # floating point, as everywhere
+print(0.1 + 0.2 ≈ 0.3)     # ≈ compares with a relative tolerance of 1e-9
+
+# Comparisons give Bools; `and`, `or` and `not` combine them. Careful: a
+# chained comparison like 1 < 2 < 3 is NOT Python's: compare twice instead.
+print("== comparisons ==")
+print(1 < 2, 2 == 2.0, "a" < "b", not True, 1 < 2 and 2 < 3)
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("integer division", 7 // 2, 3)
+check("float division", 7 / 2, 3.5)
+check("remainder keeps the sign of the dividend", -7 % 3, -1)
+check("power", 2 ** 10, 1024)
+check("approximately equal", 0.1 + 0.2 ≈ 0.3, True)
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+# Replace each `None` with the answer. Run Check Lesson (Ctrl+Alt+K).
+
+# TODO 1: make `seconds_per_day` the number of seconds in a day (24 hours of
+# 60 minutes of 60 seconds). Write it as a product so that you can see where
+# the number comes from.
+seconds_per_day = None
+
+# TODO 2: `half_of_seven` must be the float 3.5 and `whole_halves` the
+# integer 3 (how many whole times 2 fits into 7). Use / and //.
+half_of_seven = None
+whole_halves = None
+
+# TODO 3: swap the two variables with a tuple assignment: after the line,
+# left must be "right" and right must be "left". (Tuple assignment is the
+# subject of lesson 03; here it is `(x, y) = (y, x)`.)
+left = "left"
+right = "right"
+
+def test_exercises():
+    check("exercise: seconds per day", seconds_per_day, 86400)
+    check("exercise: / gives a float", half_of_seven, 3.5)
+    check("exercise: // gives an integer", whole_halves, 3)
+    if left == "left":
+        check("exercise: swap", None, True)
+    else:
+        check("exercise: swap", left + " " + right, "right left")
+
+print()
+test_exercises()
+finish("lesson01")

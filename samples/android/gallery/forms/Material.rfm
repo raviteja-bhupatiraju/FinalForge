@@ -1,0 +1,563 @@
+object MaterialPage: Form
+  Width = 360
+  Height = 2674
+  StyleName = 'Material Light'
+  Caption = 'Material'
+  ClientWidth = 360
+  ClientHeight = 2674
+  object Section1: Panel
+    Width = 360
+    Height = 344
+    TabOrder = 0
+    BevelOuter = bvNone
+    object MdText1001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Buttons'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Divider1: MdDivider
+      Left = 16
+      Top = 31
+      Width = 328
+      Height = 1
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+    end
+    object MdCard1002: MdCard
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 296
+      Anchors = [akTop, akLeft, akRight]
+      Color = clForm
+      ParentColor = False
+      TabOrder = 1
+      Kind = mckOutlined
+      object MdButton100201: MdButton
+        Left = 16
+        Top = 12
+        Width = 296
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 0
+        Caption = 'Filled'
+        IconName = 'plus'
+      end
+      object MdButton100202: MdButton
+        Left = 16
+        Top = 68
+        Width = 296
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 1
+        Caption = 'Tonal'
+        Kind = mbkTonal
+      end
+      object MdButton100203: MdButton
+        Left = 16
+        Top = 124
+        Width = 296
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 2
+        Caption = 'Outlined'
+        Kind = mbkOutlined
+      end
+      object MdButton100204: MdButton
+        Left = 16
+        Top = 180
+        Width = 296
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 3
+        Caption = 'Text'
+        Kind = mbkText
+      end
+      object MdButton100205: MdButton
+        Left = 16
+        Top = 236
+        Width = 296
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 4
+        Caption = 'Elevated'
+        Kind = mbkElevated
+        IconName = 'send'
+      end
+    end
+  end
+  object Section2: Panel
+    Top = 356
+    Width = 360
+    Height = 196
+    TabOrder = 1
+    BevelOuter = bvNone
+    object MdText2001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Floating action buttons'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Fab1: MdFab
+      Left = 16
+      Top = 36
+      TabOrder = 1
+      IconName = 'pencil'
+    end
+    object Fab2: MdFab
+      Left = 96
+      Top = 36
+      Width = 168
+      TabOrder = 2
+      Caption = 'Compose'
+      Extended = True
+    end
+    object MdText2002: MdText
+      Left = 16
+      Top = 108
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      Caption = 'Segmented buttons'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object MdSegmented2003: MdSegmented
+      Left = 16
+      Top = 140
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Items = 'Day|Week|Month|Year'
+      Selected = 1
+    end
+  end
+  object Section3: Panel
+    Top = 564
+    Width = 360
+    Height = 472
+    TabOrder = 2
+    BevelOuter = bvNone
+    object MdText3001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Selection controls'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object MdCard3002: MdCard
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 424
+      Anchors = [akTop, akLeft, akRight]
+      Color = clBtnFace
+      ParentColor = False
+      TabOrder = 1
+      object MdSwitch300201: MdSwitch
+        Left = 16
+        Top = 12
+        Width = 296
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 0
+        Caption = 'Notifications'
+        On = True
+      end
+      object DarkSwitch: MdSwitch
+        Left = 16
+        Top = 76
+        Width = 296
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 1
+        Caption = 'Dark theme'
+        OnChange = DarkSwitchChange
+      end
+      object MdCheck300202: MdCheck
+        Left = 16
+        Top = 140
+        Width = 296
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 2
+        Caption = 'Email me updates'
+        Checked = True
+      end
+      object MdCheck300203: MdCheck
+        Left = 16
+        Top = 196
+        Width = 296
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 3
+        Caption = 'Share usage data'
+      end
+      object MdRadio300204: MdRadio
+        Left = 16
+        Top = 252
+        Width = 296
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 4
+        Caption = 'Small'
+        Checked = True
+      end
+      object MdRadio300205: MdRadio
+        Left = 16
+        Top = 308
+        Width = 296
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 5
+        Caption = 'Medium'
+      end
+      object MdRadio300206: MdRadio
+        Left = 16
+        Top = 364
+        Width = 296
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 6
+        Caption = 'Large'
+      end
+    end
+  end
+  object Section4: Panel
+    Top = 1048
+    Width = 360
+    Height = 228
+    TabOrder = 3
+    BevelOuter = bvNone
+    object MdText4001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Slider'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object MdSlider4002: MdSlider
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 56
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Value = 40.0
+    end
+    object MdText4003: MdText
+      Left = 16
+      Top = 100
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'Progress'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object MdProgress4004: MdProgress
+      Left = 16
+      Top = 132
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      Value = 0.6
+    end
+    object MdProgress4005: MdProgress
+      Left = 16
+      Top = 148
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+    end
+    object Spin1: MdProgress
+      Left = 16
+      Top = 164
+      Width = 56
+      Height = 56
+      TabOrder = 5
+      Kind = mpkCircular
+    end
+    object Spin2: MdProgress
+      Left = 88
+      Top = 164
+      Width = 56
+      Height = 56
+      TabOrder = 6
+      Kind = mpkCircular
+      Value = 0.7
+    end
+  end
+  object Section5: Panel
+    Top = 1288
+    Width = 360
+    Height = 288
+    TabOrder = 4
+    BevelOuter = bvNone
+    object MdText5001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Text fields'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object MdTextField5002: MdTextField
+      Left = 16
+      Top = 36
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Label = 'Name'
+      Supporting = 'As it appears on your ID'
+    end
+    object MdTextField5003: MdTextField
+      Left = 16
+      Top = 120
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Label = 'Email'
+      LeadingIcon = 'mail'
+    end
+    object MdTextField5004: MdTextField
+      Left = 16
+      Top = 204
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      Label = 'Password'
+      Supporting = 'Use at least 8 characters'
+      Error = True
+    end
+  end
+  object Section6: Panel
+    Top = 1588
+    Width = 360
+    Height = 324
+    TabOrder = 5
+    BevelOuter = bvNone
+    object MdText6001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Cards'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object MdCard6002: MdCard
+      Left = 16
+      Top = 36
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Kind = mckElevated
+      object MdText600201: MdText
+        Left = 16
+        Top = 12
+        Width = 296
+        Height = 28
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 0
+        Caption = 'Elevated card'
+        Role = mtrTitle
+      end
+      object MdText600202: MdText
+        Left = 16
+        Top = 48
+        Width = 296
+        Height = 44
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 1
+        Caption = 'A raised surface with a soft shadow, for content that stands apart.'
+        Secondary = True
+      end
+      object MdButton600203: MdButton
+        Left = 224
+        Top = 100
+        Width = 88
+        Anchors = [akTop, akRight]
+        TabOrder = 2
+        Caption = 'Action'
+        Kind = mbkText
+      end
+    end
+    object MdCard6003: MdCard
+      Left = 16
+      Top = 208
+      Width = 328
+      Height = 104
+      Anchors = [akTop, akLeft, akRight]
+      Color = clBtnFace
+      ParentColor = False
+      TabOrder = 2
+      object MdText600301: MdText
+        Left = 16
+        Top = 12
+        Width = 296
+        Height = 28
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 0
+        Caption = 'Filled card'
+        Role = mtrTitle
+      end
+      object MdText600302: MdText
+        Left = 16
+        Top = 48
+        Width = 296
+        Height = 44
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 1
+        Caption = 'A tonal surface, calmer than an elevated one.'
+        Secondary = True
+      end
+    end
+  end
+  object Section7: Panel
+    Top = 1924
+    Width = 360
+    Height = 426
+    TabOrder = 6
+    BevelOuter = bvNone
+    object MdText7001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'List items'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object MdCard7002: MdCard
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 378
+      Anchors = [akTop, akLeft, akRight]
+      Color = clForm
+      ParentColor = False
+      TabOrder = 1
+      Kind = mckFilled
+      object MdListTile700201: MdListTile
+        Left = 0
+        Top = 6
+        Width = 328
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 0
+        Caption = 'Ada Lovelace'
+        Subtitle = 'Mathematician'
+        Leading = 'AL'
+        Trailing = '2 min'
+      end
+      object MdListTile700202: MdListTile
+        Left = 0
+        Top = 86
+        Width = 328
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 1
+        Caption = 'Grace Hopper'
+        Subtitle = 'Computer scientist'
+        Leading = 'GH'
+        Trailing = '1 h'
+        Selected = True
+      end
+      object MdListTile700203: MdListTile
+        Left = 0
+        Top = 166
+        Width = 328
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 2
+        Caption = 'Alan Turing'
+        Subtitle = 'Logician'
+        Leading = 'AT'
+        Trailing = 'Yesterday'
+      end
+      object MdListTile700204: MdListTile
+        Left = 0
+        Top = 246
+        Width = 328
+        Height = 56
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 3
+        Caption = 'Wi-Fi'
+        Leading = 'wifi'
+        Trailing = 'chevron-right'
+      end
+      object MdListTile700205: MdListTile
+        Left = 0
+        Top = 310
+        Width = 328
+        Height = 56
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 4
+        Caption = 'Bluetooth'
+        Leading = 'bluetooth'
+        Trailing = 'chevron-right'
+      end
+    end
+  end
+  object Section8: Panel
+    Top = 2362
+    Width = 360
+    Height = 300
+    TabOrder = 7
+    BevelOuter = bvNone
+    object MdText8001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Disabled states'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object DisabledButton: MdButton
+      Left = 16
+      Top = 36
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Enabled = False
+      Caption = 'Disabled'
+    end
+    object DisabledSwitch: MdSwitch
+      Left = 16
+      Top = 96
+      Width = 296
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Enabled = False
+      Caption = 'Disabled switch'
+      On = True
+    end
+    object DisabledCheck: MdCheck
+      Left = 16
+      Top = 152
+      Width = 296
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      Enabled = False
+      Caption = 'Disabled check box'
+      Checked = True
+    end
+    object DisabledField: MdTextField
+      Left = 16
+      Top = 208
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Enabled = False
+      Label = 'Disabled'
+      Supporting = 'Not editable'
+    end
+  end
+end

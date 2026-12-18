@@ -1,0 +1,154 @@
+# Lesson 17: The interpreter versus the compiler
+# ==============================================
+#
+# Craw has two ways to run the same program:
+#
+#   craw repl file.craw      INTERPRETER. Starts at once, needs no Rust
+#                            toolchain, has a REPL (`craw repl` alone). It is
+#                            what F9 uses in this tour and what the debugger
+#                            steps through.
+#   craw run file.craw       COMPILER. Transpiles the program (with the
+#                            imported modules) to one Rust file, runs `rustc`
+#                            on it and then runs the executable. Needs
+#                            `rustc` on the PATH, takes seconds to build,
+#                            and runs much faster.
+#
+#   craw run file.craw --release   optimized build (slower to build)
+#   craw build file.craw           build only (release unless --debug)
+#   craw transpile file.craw       just write the Rust source (file.rs)
+#   craw new name                  create a project
+#
+# `craw build` and `craw run` keep the generated `.rs` and the executable in
+# a `.craw/` folder next to the source, one per build profile (so switching
+# between debug and release always rebuilds). It is safe to delete.
+#
+# Try it on this very file from a terminal in the tour folder:
+#
+#   craw repl lessons/lesson17_interpreter_vs_compiler.craw
+#   craw run lessons/lesson17_interpreter_vs_compiler.craw
+#   craw transpile lessons/lesson17_interpreter_vs_compiler.craw
+#
+# Both print the same text. Syntax errors are reported the same way by both
+# tools: `file:line:col: error: message`.
+#
+# What only works in one of them (the README keeps the complete list):
+#
+#   compiled programs only (`craw run`)         interpreter only
+#   ---------------------------------------     ----------------------------
+#   rust: blocks and the ®(...) escapes          generator arguments to other
+#   top-level use/let/fn Rust items              generators (see lesson 13)
+#   `shell commands` in backticks                a REPL
+#   the ? operator returning an Err early        stepping in the debugger
+#   LINQ queries: from x in xs where ... select
+#   formulas: y ~ x + z
+#   Rust-speed loops
+#
+# (`craw repl` can run a rust: block too: it compiles the Rust into a cached
+# native module while the Craw statements stay interpreted, which needs a Rust
+# toolchain; see README section 9. Custom operators work in both.)
+#
+# Everything else in this tour runs the same in both.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# A workload where the compiler pays off
+# ---------------------------------------------------------------------------
+def is_prime(n):
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
+
+def count_primes(limit):
+    count = 0
+    for n in range(2, limit):
+        if is_prime(n):
+            count += 1
+    return count
+
+print("== a workload ==")
+print("primes below 1000:", count_primes(1000))
+print("primes below 20000:", count_primes(20000))
+
+# Make the loop bigger (200000, a few million operations) and compare how
+# long `craw repl` and `craw run --release` take: the compiled program wins
+# by a large factor, while the interpreter has no build step.
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("is_prime", [n for n in range(20) if is_prime(n)], [2, 3, 5, 7, 11, 13, 17, 19])
+check("count_primes", count_primes(100), 25)
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+
+def runner_for(feature):
+    # TODO 1: which tool must run a program that uses `feature`? Return
+    # "craw" for the features that exist only in compiled programs (see the
+    # table above: "rust block", "shell command", "linq query", "early ?")
+    # and "either" for everything else.
+    match feature:
+        case "rust block":
+            return "craw"
+        case "shell command":
+            return "craw"
+        case "linq query":
+            return "craw"
+        case "early ?":
+            return "craw"
+        case _:
+            return "either"
+
+def sum_of_primes(limit):
+    # TODO 2: the sum of all primes below `limit`, with is_prime:
+    # sum_of_primes(10) is 17 (2 + 3 + 5 + 7).
+    return sum([n for n in range(2, limit) if is_prime(n)])
+
+def twin_primes(limit):
+    # TODO 3: how many pairs (p, p + 2) with both prime and p + 2 < limit?
+    # twin_primes(30) is 4: (3,5) (5,7) (11,13) (17,19) -- and (29,31) is
+    # excluded because 31 >= 30.
+    count = 0
+    for p in range(2, limit - 2):
+        if is_prime(p) and is_prime(p + 2):
+            count += 1
+    return count
+
+def test_exercises():
+    check("exercise: rust block needs craw", runner_for("rust block"), "craw")
+    check("exercise: lists run anywhere", runner_for("list comprehension"), "either")
+    check("exercise: sum_of_primes", sum_of_primes(10), 17)
+    check("exercise: twin_primes", twin_primes(30), 4)
+
+print()
+test_exercises()
+finish("lesson17")

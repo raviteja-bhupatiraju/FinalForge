@@ -1,0 +1,275 @@
+object look_page: Form
+    caption = "Window Look"
+    width = 1150
+    height = 690
+    object look_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 90
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object look_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "Window Look"
+            anchors = "left,top,right"
+        object look_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 16
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "The window's backdrop, title bar and corners (Windows 11), the desktop's accent color, and animated page changes."
+            anchors = "left,top,right"
+        object look_page_classes: Label
+            left = 16
+            top = 53
+            width = 1118
+            height = 14
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            caption = "RadioGroup, CheckBox, ComboBox, Shape, Button, CardPanel"
+            anchors = "left,top,right"
+    object look_top_row: Panel
+        left = 0
+        top = 90
+        width = 1150
+        height = 198
+        tab_order = 1
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object backdrop_box: GroupBox
+            left = 16
+            top = 0
+            width = 272
+            height = 182
+            tab_order = 0
+            caption = "Backdrop"
+            anchors = "left,top,bottom"
+            object backdrop_group: RadioGroup
+                left = 10
+                top = 6
+                width = 248
+                height = 104
+                tab_order = 0
+                caption = "Behind the window"
+                items = ["None", "Mica", "Mica Alt", "Acrylic"]
+                item_index = 0
+                on SelectionChanged = backdrop_group_selection_changed
+            object backdrop_note: Label
+                left = 10
+                top = 118
+                width = 248
+                height = 44
+                tab_order = 1
+                caption = "The form and the controls without a color\nof their own show it; edits and lists stay\nsolid."
+        object title_bar_box: GroupBox
+            left = 304
+            top = 0
+            width = 272
+            height = 182
+            tab_order = 1
+            caption = "Title bar"
+            anchors = "left,top,bottom"
+            object title_bar_group: RadioGroup
+                left = 10
+                top = 6
+                width = 248
+                height = 104
+                tab_order = 0
+                caption = "Light or dark"
+                items = ["As the style", "As the desktop", "Light", "Dark"]
+                item_index = 0
+                on SelectionChanged = title_bar_group_selection_changed
+            object accent_caption_check: CheckBox
+                left = 10
+                top = 118
+                width = 95
+                height = 16
+                tab_order = 1
+                on Click = accent_caption_check_click
+                caption = "Accent frame"
+            object corners_combo: ComboBox
+                left = 138
+                top = 116
+                width = 120
+                height = 23
+                tab_order = 2
+                style = "drop_down_list"
+                items = ["Default corners", "Round", "Slightly round", "Square"]
+                item_index = 0
+                text = "Default corners"
+                on Select = corners_combo_select
+        object accent_box: GroupBox
+            left = 592
+            top = 0
+            width = 542
+            height = 182
+            tab_order = 2
+            caption = "Accent color"
+            anchors = "left,top,right,bottom"
+            object accent_swatch: Shape
+                left = 10
+                top = 6
+                width = 64
+                height = 64
+                tab_order = 0
+                shape = "round_rect"
+                brush_color = "accent"
+                pen_color = "accent"
+            object accent_label: Label
+                left = 86
+                top = 6
+                width = 172
+                height = 64
+                tab_order = 1
+                caption = "clAccent is the desktop's\naccent color. Change it in the\nWindows settings: this swatch\nfollows."
+            object accent_button: Button
+                left = 10
+                top = 82
+                width = 150
+                height = 25
+                tab_order = 2
+                on Click = accent_button_click
+                caption = "Accent title &bar"
+    object look_bottom_row: Panel
+        left = 0
+        top = 288
+        width = 1150
+        height = 402
+        tab_order = 2
+        bevel_outer = "none"
+        anchors = "left,top,right,bottom"
+        object transition_box: GroupBox
+            left = 16
+            top = 0
+            width = 1118
+            height = 386
+            tab_order = 0
+            caption = "Transitions"
+            anchors = "left,top,right,bottom"
+            object transition_label: Label
+                left = 10
+                top = 10
+                width = 68
+                height = 16
+                tab_order = 0
+                caption = "Transition:"
+            object transition_combo: ComboBox
+                left = 112
+                top = 6
+                width = 180
+                height = 23
+                tab_order = 1
+                style = "drop_down_list"
+                items = ["None", "Fade", "Slide left", "Slide right", "Slide up", "Slide down", "Zoom"]
+                item_index = 2
+                text = "Slide left"
+                on Select = transition_combo_select
+            object look_next_button: Button
+                left = 304
+                top = 5
+                width = 140
+                height = 25
+                tab_order = 2
+                on Click = look_next_button_click
+                caption = "Next &card"
+            object transition_note: Label
+                left = 456
+                top = 10
+                width = 239
+                height = 16
+                tab_order = 3
+                caption = "Off when Windows' animations are off."
+            object look_cards: CardPanel
+                left = 8
+                top = 42
+                width = 1098
+                height = 316
+                tab_order = 4
+                active_card = "look_card1"
+                transition = "slide_left"
+                transition_duration = 250
+                anchors = "left,top,right,bottom"
+                object look_card1: Card
+                    left = 0
+                    top = 0
+                    width = 726
+                    height = 179
+                    color = "#FFECC8"
+                    tab_order = 0
+                    caption = "Morning"
+                    object look_card_title1: Label
+                        left = 16
+                        top = 14
+                        width = 89
+                        height = 25
+                        font_size = 14
+                        font_color = "#282828"
+                        font_bold = True
+                        tab_order = 0
+                        caption = "Morning"
+                    object look_card_text1: Label
+                        left = 16
+                        top = 50
+                        width = 640
+                        height = 16
+                        font_color = "#282828"
+                        tab_order = 1
+                        caption = "Cards, notebook pages, page control tabs, navigation pane pages and folding panels can fade, slide or zoom."
+                object look_card2: Card
+                    visible = False
+                    color = "#D6ECFF"
+                    tab_order = 1
+                    caption = "Noon"
+                    object look_card_title2: Label
+                        left = 16
+                        top = 14
+                        width = 400
+                        height = 25
+                        font_size = 14
+                        font_color = "#282828"
+                        font_bold = True
+                        tab_order = 0
+                        caption = "Noon"
+                    object look_card_text2: Label
+                        left = 16
+                        top = 50
+                        width = 640
+                        height = 34
+                        font_color = "#282828"
+                        tab_order = 1
+                        caption = "The old page is pictured, the new one shown beneath, and the two pictures are animated over it."
+                object look_card3: Card
+                    visible = False
+                    color = "#E2DCFA"
+                    tab_order = 2
+                    caption = "Evening"
+                    object look_card_title3: Label
+                        left = 16
+                        top = 14
+                        width = 400
+                        height = 25
+                        font_size = 14
+                        font_color = "#282828"
+                        font_bold = True
+                        tab_order = 0
+                        caption = "Evening"
+                    object look_card_text3: Label
+                        left = 16
+                        top = 50
+                        width = 640
+                        height = 34
+                        font_color = "#282828"
+                        tab_order = 1
+                        caption = "With Transition = ttNone (the default) a page change costs nothing extra."

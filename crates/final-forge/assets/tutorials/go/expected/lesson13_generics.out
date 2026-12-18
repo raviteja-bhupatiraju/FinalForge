@@ -1,0 +1,13 @@
+== functions ==
+6 4 9
+8 pear 2
+[* ** ***]
+== types ==
+age=30
+[a=1 b=2]
+== exercises ==
+Filter: [2 4 6]
+Reduce: abc
+Keys: 2
+Stack: b 1
+Index: 2 -1

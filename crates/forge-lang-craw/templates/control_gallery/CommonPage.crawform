@@ -1,0 +1,234 @@
+object common_page: Form
+    caption = "Common Controls"
+    width = 1150
+    height = 690
+    object common_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 90
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object common_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "Common Controls"
+            anchors = "left,top,right"
+        object common_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 16
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "The Windows common controls: sliders and progress, tree and list views, headers, tabs, and date pickers."
+            anchors = "left,top,right"
+        object common_page_classes: Label
+            left = 16
+            top = 53
+            width = 1118
+            height = 14
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            caption = "TrackBar, ProgressBar, Edit, UpDown, TabControl, TreeView, DateTimePicker, MonthCalendar, HeaderControl, ListView"
+            anchors = "left,top,right"
+    object common_left: Panel
+        left = 0
+        top = 90
+        width = 432
+        height = 600
+        tab_order = 1
+        bevel_outer = "none"
+        anchors = "left,top,bottom"
+        object slider_group: GroupBox
+            left = 16
+            top = 0
+            width = 416
+            height = 169
+            tab_order = 0
+            caption = "Track bar, progress bar and up-down"
+            anchors = "left,top,right"
+            object track_label: Label
+                left = 10
+                top = 6
+                width = 272
+                height = 16
+                tab_order = 0
+                caption = "Track bar (drag it; the progress bar follows):"
+            object track_bar1: TrackBar
+                left = 10
+                top = 26
+                width = 392
+                height = 30
+                tab_order = 1
+                max = 100
+                position = 40
+                frequency = 10
+                on Change = track_bar1_change
+            object progress_label: Label
+                left = 10
+                top = 64
+                width = 123
+                height = 16
+                tab_order = 2
+                caption = "Progress bar: 40 %"
+            object progress_bar1: ProgressBar
+                left = 10
+                top = 84
+                width = 392
+                height = 20
+                tab_order = 3
+                position = 40
+            object up_down_label: Label
+                left = 10
+                top = 120
+                width = 119
+                height = 16
+                tab_order = 4
+                caption = "Up-down (0 to 10):"
+            object up_down_edit: Edit
+                left = 170
+                top = 116
+                width = 60
+                height = 23
+                tab_order = 5
+                text = "5"
+            object up_down1: UpDown
+                left = 230
+                top = 116
+                width = 17
+                height = 23
+                tab_order = 6
+                max = 10
+                position = 5
+                associate = "up_down_edit"
+        object tab_control_group: GroupBox
+            left = 16
+            top = 185
+            width = 416
+            height = 132
+            tab_order = 1
+            caption = "Tab control"
+            anchors = "left,top,right"
+            object tab_control1: TabControl
+                left = 10
+                top = 6
+                width = 392
+                height = 96
+                tab_order = 0
+                tabs = ["General", "Layout", "Colors"]
+                tab_index = 0
+                on Change = tab_control1_change
+                object tab_label: Label
+                    left = 12
+                    top = 36
+                    width = 368
+                    height = 32
+                    tab_order = 0
+                    caption = "One control, several tabs: the program changes what it shows.\nThis is General."
+        object tree_group: GroupBox
+            left = 16
+            top = 333
+            width = 416
+            height = 251
+            tab_order = 2
+            caption = "Tree view"
+            anchors = "left,top,right,bottom"
+            object tree_view1: TreeView
+                left = 8
+                top = 6
+                width = 396
+                height = 217
+                tab_order = 0
+                items = ["Components", "\tStandard", "\t\tButton", "\t\tEdit", "\tAdditional", "\t\tChart", "\tCommon Controls", "\t\tTreeView"]
+                on Change = tree_view1_change
+                anchors = "left,top,right,bottom"
+    object common_right: Panel
+        left = 432
+        top = 90
+        width = 718
+        height = 600
+        tab_order = 2
+        bevel_outer = "none"
+        anchors = "left,top,right,bottom"
+        object date_group: GroupBox
+            left = 16
+            top = 368
+            width = 686
+            height = 216
+            tab_order = 0
+            caption = "Date and time pickers, month calendar"
+            anchors = "left,right,bottom"
+            object date_pick_label: Label
+                left = 10
+                top = 10
+                width = 37
+                height = 16
+                tab_order = 0
+                caption = "Date:"
+            object date_time_picker1: DateTimePicker
+                left = 58
+                top = 6
+                width = 120
+                height = 23
+                tab_order = 1
+                time = "14:22:46"
+                on Change = date_time_picker1_change
+            object time_pick_label: Label
+                left = 10
+                top = 41
+                width = 38
+                height = 16
+                tab_order = 2
+                caption = "Time:"
+            object time_picker1: DateTimePicker
+                left = 58
+                top = 37
+                width = 120
+                height = 23
+                tab_order = 3
+                time = "14:22:46"
+                kind = "time"
+            object month_calendar1: MonthCalendar
+                left = 184
+                top = 6
+                width = 226
+                height = 180
+                tab_order = 4
+                show_week_numbers = True
+                on Change = month_calendar1_change
+        object list_view_group: GroupBox
+            left = 16
+            top = 0
+            width = 686
+            height = 352
+            tab_order = 1
+            caption = "List view and header control"
+            anchors = "left,top,right,bottom"
+            object header_control1: HeaderControl
+                left = 8
+                top = 6
+                width = 294
+                height = 24
+                tab_order = 0
+                on SectionClick = header_control1_section_click
+                align = "none"
+            object list_view1: ListView
+                left = 8
+                top = 36
+                width = 666
+                height = 288
+                tab_order = 1
+                on Click = list_view1_click
+                items = ["Delphi\t1995\tBorland", "Lazarus\t1999\tFree Pascal team", "Visual Basic\t1991\tMicrosoft", "WinForms\t2002\tMicrosoft", "CCL\t2026\tFinal Forge"]
+                row_select = True
+                grid_lines = True
+                anchors = "left,top,right,bottom"

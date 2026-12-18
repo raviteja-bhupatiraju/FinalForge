@@ -1,0 +1,15 @@
+title: Scratch ide two z
+goal: Exploring.
+project: ide/batch2/forms
+covers: form
+say: After this chapter you will be able to see the form.
+wait-idle: 2 10
+click: 1450 729
+click: 600 330
+wait-idle: 1 8
+dblclick: 617 342
+wait-idle: 2 12
+click: 394 195
+wait-idle: 1.5 8
+snap: e1
+sync:

@@ -1,0 +1,160 @@
+# Craw chapter 4: the container literals.  Slide-only, real output.
+# Features: coll.list, coll.tuple, coll.dict, coll.set, coll.frozenset, coll.multiset, coll.matrix-literal.
+title: Collections and sets
+goal: Pick the right container literal for the data you have.
+mode: slides
+covers: list, tuple, dict, set, frozenset, multiset, matrix, literal, container, element, key, value, row, column, order, hash, mutable, immutable, member
+
+say: After this chapter you will be able to write seven kinds of container literal, and to choose between them.
+slide: bullets
+  title: The problem: you pick a container before you know the data
+  - Does the data change after you build it?
+  - Is it found by position, or by a key?
+  - Can an element repeat?
+say: Every program holds groups of values, and each group needs a container. You choose it early, before the data has taken its final shape.
+next:
+say: Three questions decide the choice: does the group change after you build it, and is each value found by position or by a key.
+next:
+say: The third question is whether the same element may appear twice. Craw answers with a literal for each case, so the choice costs one line.
+slide: code
+  title: List: ordered and mutable
+  lang: craw
+  run: yes
+  stages: 1-2, 3, output
+  > xs = [1, 2, 3]
+  > xs.append(4)
+  > print(xs, xs.len())
+say: A list is written with square brackets. It keeps its order, and it is mutable, so the group can grow.
+next:
+say: The append method adds one element at the end. The len method returns the number of elements.
+next:
+say: The list now holds four elements, so use a list when order matters and the data changes.
+feature: coll.list
+slide: code
+  title: Tuple: ordered and fixed
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > t = (1, 2, 3)
+  > print(t, t[0])
+say: A tuple is written with parentheses, and it is immutable, so it is the container for a group that must not change.
+next:
+say: You read an element by position, starting at zero. The first element of this tuple is 1.
+feature: coll.tuple
+slide: code
+  title: A tuple refuses assignment
+  lang: craw
+  run: yes
+  expect: error "TypeError"
+  > t = (1, 2, 3)
+  > t[0] = 5
+say: Assigning to a position of a tuple is an error. The message says that a tuple does not support item assignment.
+slide: code
+  title: Dict: values found by key
+  lang: craw
+  run: yes
+  stages: 1, 2-3, output
+  > d = {"a": 1, "b": 2}
+  > d["c"] = 3
+  > print(d["a"], len(d))
+say: A dict maps keys to values, and it is written with braces and colons. Here the keys are the strings a and b.
+next:
+say: Assigning to a new key adds an entry, and the dict now has three entries.
+next:
+say: Reading a key returns its value, and the len function counts the entries. The key a gives 1, and the length is 3.
+feature: coll.dict
+slide: code
+  title: Dict methods
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > d = {"a": 1, "b": 2}
+  > print("a" in d, d.get("a"))
+say: Membership uses the in operator and tests the keys. The get method returns the value of a key.
+next:
+say: Both lines refer to the dict by name, and the output shows True and the value 1.
+slide: code
+  title: Set: no duplicates, no order
+  lang: craw
+  run: yes
+  stages: 1-2, 3, output
+  > a = s{1, 2, 3}
+  > b = Set(3, 4)
+  > print(len(a), 2 in a, len(b))
+say: A set holds each element once, and you write it with an s before the braces, or you call the Set function with the elements.
+next:
+say: Both forms build the same set type. The plain braces without an s also build a set when the elements are not pairs.
+next:
+say: The len function counts the members, and the in operator tests membership. The set a has 3 members and contains 2.
+feature: coll.set
+slide: code
+  title: Set operators
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > a = s{1, 2, 3}
+  > print(len(a | s{3, 4}), a & s{3, 4}, s{1} ⊆ a)
+say: Sets have operators from mathematics, where the vertical bar is the union, and the ampersand is the intersection.
+next:
+say: The union has 4 members and the intersection holds only 3. The subset sign tests whether one set is inside another, and here it is True.
+slide: code
+  title: Frozenset: a set that cannot change
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > f = f{1, 2}
+  > print(len(f), 1 in f)
+say: A frozenset is a set that cannot change. You write it with an f before the braces, or with the Frozenset function.
+next:
+say: It answers the same questions as a set. It has 2 members, and it contains 1.
+feature: coll.frozenset
+slide: code
+  title: Multiset: elements may repeat
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > m = m{1, 1, 2}
+  > print(len(m))
+say: A multiset counts how often an element occurs. You write it with an m before the braces, or with the Multiset function.
+next:
+say: The length is 3, not 2, because the multiset keeps the repeated 1.
+feature: coll.multiset
+slide: code
+  title: Matrix literal: rows and columns
+  lang: craw
+  run: yes
+  stages: 1, 2-3, output
+  > M = [1, 2; 3, 4]
+  > print(M)
+  > print(M[1, 0])
+say: A matrix literal is a list with semicolons between the rows. Commas separate the columns inside each row.
+next:
+say: Printing the matrix shows the two rows in the same notation. Indexing takes the row first, then the column.
+next:
+say: The element at row 1 and column 0 is 3, because indexes start at zero.
+feature: coll.matrix-literal
+slide: table
+  title: Choosing a container
+  reveal: rows
+  cols: Container | Literal | Changes | Duplicates
+  row: List | [1, 2, 3] | yes | yes
+  row: Tuple | (1, 2, 3) | no | yes
+  row: Dict | {"a": 1} | yes | one value per key
+  row: Set | s{1, 2, 3} | yes | no
+  row: Frozenset | f{1, 2} | no | no
+  row: Multiset | m{1, 1, 2} | yes | yes, counted
+say: This table puts the six containers side by side. A list changes and repeats, and a tuple repeats but does not change. A dict changes and keeps one value for each key. A set changes and does not repeat, a frozenset does neither, and a multiset repeats and counts.
+slide: code
+  title: The limit: set order is unspecified
+  lang: craw
+  run: yes
+  > print(s{3, 1, 2})
+say: Sets print in hash order, and that order is not specified. The elements 3, 1 and 2 may appear in any order, and the interpreter and the compiled program can differ.
+slide: bullets
+  title: What to keep
+  - [1, 2, 3] list, (1, 2, 3) tuple, {k: v} dict
+  - s{ } set, f{ } frozenset, m{ } multiset
+  - [1, 2; 3, 4] is a matrix
+  - Never rely on set order
+say: Do not write code that depends on the order of a set. If the order matters, use a list.
+say: In summary, each container has a literal, and you choose by whether the data changes, how it is found, and whether an element may repeat.

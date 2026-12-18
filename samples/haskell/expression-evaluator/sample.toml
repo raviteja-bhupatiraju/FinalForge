@@ -1,0 +1,3 @@
+key = "expression_evaluator"
+title = "Expression Evaluator"
+pitch = "A parser built from small functions you combine, an expression tree, and errors as values: parse '2 * (3 + 4)' without any library."

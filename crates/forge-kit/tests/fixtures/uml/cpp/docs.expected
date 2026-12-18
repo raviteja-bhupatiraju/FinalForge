@@ -1,0 +1,124 @@
+include::doc::node::doc::Block <<class>> : Node
+  + span: Option<Span>
+include::doc::node::doc::CodeBlock <<class>> : NodeImpl
+  + code: std::string
+  + language: Option<std::string>
+include::doc::node::doc::ConstVisitor <<interface>> abstract
+  + ~ConstVisitor()
+  + visit(_: Text) abstract
+  + visit(_: Heading) abstract
+include::doc::node::doc::Document <<class>> : NodeImpl
+  + title: std::string
+  + meta: Option<variant<std::string, int>>
+include::doc::node::doc::Emphasis <<class>> : NodeImpl
+  + strong: bool
+include::doc::node::doc::Heading <<class>> : NodeImpl
+  + level: int
+include::doc::node::doc::Inline <<class>> : Node
+include::doc::node::doc::Link <<class>> : NodeImpl
+  + url: std::string
+  + title: std::string
+include::doc::node::doc::List <<class>> : NodeImpl
+  + ordered: bool
+  + items: Vec<Rc<Block>>
+include::doc::node::doc::Node <<abstract class>> abstract
+  # parent_: &Node
+  # children_: Vec<unique_ptr<Node>>
+  + ~Node()
+  + accept(v: Visitor) abstract
+  + accept(v: ConstVisitor) abstract
+  + parent(): &Node
+  + children(): Vec<unique_ptr<Node>>
+  + emplace(args: Args): T
+include::doc::node::doc::NodeImpl <<class>> <typename Derived, typename Base = Node> : Base
+  + accept(v: Visitor)
+  + accept(v: ConstVisitor)
+include::doc::node::doc::Paragraph <<class>> : NodeImpl
+include::doc::node::doc::Span <<struct>>
+  + begin: std::size_t
+  + end: std::size_t
+include::doc::node::doc::Text <<class>> : NodeImpl
+  + value: std::string
+include::doc::node::doc::Visitor <<interface>> abstract
+  + ~Visitor()
+  + visit(_: Text) abstract
+  + visit(_: Emphasis) abstract
+  + visit(_: Link) abstract
+  + visit(_: Paragraph) abstract
+  + visit(_: Heading) abstract
+  + visit(_: CodeBlock) abstract
+  + visit(_: List) abstract
+  + visit(_: Document) abstract
+include::doc::render::Entry <<struct>>
+  + level: int
+  + title: std::string
+  + node: &Heading
+include::doc::render::doc::HtmlRenderer <<class>> : Renderer
+  - escapes_: HashMap<std::string, std::string>
+  + visit(h: Heading)
+include::doc::render::doc::Outline <<class>> : ConstVisitor
+  - entries_: Vec<Entry>
+  + visit(_: Text)
+  + visit(h: Heading)
+  + entries(): Vec<Entry>
+  impl doc::ConstVisitor
+include::doc::render::doc::Renderer <<class>> : Visitor
+  # out_: &std::ostream
+  # depth_: int
+  + Renderer(out: std::ostream)
+  + visit(t: Text)
+  + visit(e: Emphasis)
+  + visit(l: Link)
+  + visit(p: Paragraph)
+  + visit(h: Heading)
+  + visit(c: CodeBlock)
+  + visit(l: List)
+  + visit(d: Document)
+  impl doc::Visitor
+--
+include::doc::node::doc::Block -Composition-> include::doc::node::doc::Span .span [0..1]
+include::doc::node::doc::Block -Generalization-> include::doc::node::doc::Node
+include::doc::node::doc::CodeBlock -Generalization-> include::doc::node::doc::NodeImpl
+include::doc::node::doc::ConstVisitor -Dependency-> include::doc::node::doc::Heading
+include::doc::node::doc::ConstVisitor -Dependency-> include::doc::node::doc::Text
+include::doc::node::doc::Document -Generalization-> include::doc::node::doc::NodeImpl
+include::doc::node::doc::Emphasis -Generalization-> include::doc::node::doc::NodeImpl
+include::doc::node::doc::Heading -Generalization-> include::doc::node::doc::NodeImpl
+include::doc::node::doc::Inline -Generalization-> include::doc::node::doc::Node
+include::doc::node::doc::Link -Generalization-> include::doc::node::doc::NodeImpl
+include::doc::node::doc::List -Aggregation-> include::doc::node::doc::Block .items [*]
+include::doc::node::doc::List -Generalization-> include::doc::node::doc::NodeImpl
+include::doc::node::doc::Node -Association-> include::doc::node::doc::Node .parent_ [1]
+include::doc::node::doc::Node -Composition-> include::doc::node::doc::Node .children_ [*]
+include::doc::node::doc::Node -Dependency-> include::doc::node::doc::ConstVisitor
+include::doc::node::doc::Node -Dependency-> include::doc::node::doc::Visitor
+include::doc::node::doc::NodeImpl -Dependency-> include::doc::node::doc::ConstVisitor
+include::doc::node::doc::NodeImpl -Dependency-> include::doc::node::doc::Visitor
+include::doc::node::doc::Paragraph -Generalization-> include::doc::node::doc::NodeImpl
+include::doc::node::doc::Text -Generalization-> include::doc::node::doc::NodeImpl
+include::doc::node::doc::Visitor -Dependency-> include::doc::node::doc::CodeBlock
+include::doc::node::doc::Visitor -Dependency-> include::doc::node::doc::Document
+include::doc::node::doc::Visitor -Dependency-> include::doc::node::doc::Emphasis
+include::doc::node::doc::Visitor -Dependency-> include::doc::node::doc::Heading
+include::doc::node::doc::Visitor -Dependency-> include::doc::node::doc::Link
+include::doc::node::doc::Visitor -Dependency-> include::doc::node::doc::List
+include::doc::node::doc::Visitor -Dependency-> include::doc::node::doc::Paragraph
+include::doc::node::doc::Visitor -Dependency-> include::doc::node::doc::Text
+include::doc::render::Entry -Association-> include::doc::node::doc::Heading .node [1]
+include::doc::render::doc::HtmlRenderer -Dependency-> include::doc::node::doc::Heading
+include::doc::render::doc::HtmlRenderer -Generalization-> include::doc::render::doc::Renderer
+include::doc::render::doc::Outline -Composition-> include::doc::render::Entry .entries_ [*]
+include::doc::render::doc::Outline -Dependency-> include::doc::node::doc::Heading
+include::doc::render::doc::Outline -Dependency-> include::doc::node::doc::Text
+include::doc::render::doc::Outline -Realization-> include::doc::node::doc::ConstVisitor
+include::doc::render::doc::Renderer -Dependency-> include::doc::node::doc::CodeBlock
+include::doc::render::doc::Renderer -Dependency-> include::doc::node::doc::Document
+include::doc::render::doc::Renderer -Dependency-> include::doc::node::doc::Emphasis
+include::doc::render::doc::Renderer -Dependency-> include::doc::node::doc::Heading
+include::doc::render::doc::Renderer -Dependency-> include::doc::node::doc::Link
+include::doc::render::doc::Renderer -Dependency-> include::doc::node::doc::List
+include::doc::render::doc::Renderer -Dependency-> include::doc::node::doc::Paragraph
+include::doc::render::doc::Renderer -Dependency-> include::doc::node::doc::Text
+include::doc::render::doc::Renderer -Realization-> include::doc::node::doc::Visitor
+--
+include::doc::render => include::doc::node

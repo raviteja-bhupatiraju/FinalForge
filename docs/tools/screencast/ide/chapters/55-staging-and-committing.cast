@@ -1,0 +1,257 @@
+# Chapter 55: staging and committing.  The To Do sample is not a repository at the start; Initialize Repository makes it one.
+title: Staging and committing
+goal: Commit exactly the changes you mean, by file or by line, and take a commit back.
+project: samples/todo
+covers: Source Control, stage, unstage, commit, amend, sign off, undo, revert, discard, cherry-pick, staging area, Git menu
+shell: printf '[user]\n\tname = Dana Reyes\n\temail = dana@example.com\n[init]\n\tdefaultBranch = main\n' > /tmp/ffcast/home-ide-55/.gitconfig
+
+say: After this chapter you will be able to commit exactly the changes you mean, by file or by line, and to take a commit back.
+sync:
+say: A commit should hold one idea. Your working copy often holds several: a fix, a rename and a debugging line you forgot to remove.
+slide: bullets for 9
+  title: The problem
+  - Your working copy holds several ideas
+  - A commit should hold exactly one
+  - A mistake should be easy to take back
+sync:
+say: Git solves this with a staging area. You stage what belongs in the next commit, and the commit takes only that.
+sync:
+say: A new project is not a repository yet. The Source Control pane offers Initialize Repository, and so does the Git menu.
+click: 461 21
+pause: 0.8
+move: 461 44
+click: 520 44
+wait-idle: 1 10
+click: 1488 241
+pause: 2
+feature: cmd.git.initialize-repository
+sync:
+say: At first every file is untracked. Git, then Stage All Changes, moves all of them into Staged Changes.
+click: 461 21
+pause: 0.8
+move: 461 160
+click: 520 160
+pause: 2
+zoom: 1380 60 220 260 4
+feature: cmd.git.stage-all-changes
+sync:
+zoom: out
+say: Type a message in the box and choose Git, then Commit. The pane reports the commit, and the working tree is clean.
+click: 1490 135
+type: Start the To Do sample
+click: 461 21
+pause: 0.8
+move: 461 137
+click: 520 137
+pause: 2
+feature: cmd.git.commit
+shell: $HERE/ide/batch7/mkremote.sh $PROJ /tmp/Projects/origin.git && $HERE/ide/batch7/mkside.sh $PROJ /tmp/Projects/side
+sync:
+say: Edit the file: a new line, a deleted line and a changed line. Suppose that only the new line belongs in the next commit.
+cmd: edit src/main_form.rs 89
+key: End
+key: Return
+type: // Ignore blank text.
+cmd: edit src/main_form.rs 99
+key: Home
+key: shift+Down
+key: Delete
+cmd: edit src/main_form.rs 154
+key: End
+key: space
+type: // nothing left
+key: ctrl+s
+pause: 2
+sync:
+say: Open the diff of the file. Put the caret on the new line and run Stage Selected Lines from the command bar.
+dblclick: 1485 200
+pause: 2
+key: alt+F5
+pause: 1.5
+click: text "Ignore blank" in 845 100 520 700
+key: ctrl+shift+p
+type: stage selected lines
+key: Return
+pause: 2
+snap: a1
+feature: cmd.git.stage-selected-lines
+sync:
+say: Only that line is under Staged Changes. The other two edits stay under Changes, so they will not be in the commit.
+zoom: 1380 60 220 260 5
+sync:
+zoom: out
+say: If you staged too much, open the staged diff and run Unstage Selected Lines. The line goes back to Changes.
+dblclick: 1485 200
+pause: 2
+key: alt+F5
+pause: 1.5
+click: text "Ignore blank" in 845 100 520 700
+key: ctrl+shift+p
+type: unstage selected lines
+key: Return
+pause: 2
+snap: a2
+feature: cmd.git.unstage-selected-lines
+sync:
+say: Git, then Stage All Changes, stages every file, and Git, then Unstage All, takes everything out of the staging area again.
+click: 461 21
+pause: 0.8
+move: 461 160
+click: 520 160
+pause: 2.5
+click: 461 21
+pause: 0.8
+move: 461 183
+click: 520 183
+pause: 2.5
+feature: cmd.git.unstage-all
+sync:
+say: Stage the new line again. Revert Selected Lines, on the deleted line, puts that line back in your working copy. A copy of the change is kept in the stash list first.
+dblclick: 1485 200
+pause: 2
+key: alt+F5
+pause: 1.5
+click: text "Ignore blank" in 845 100 520 700
+key: ctrl+shift+p
+type: stage selected lines
+key: Return
+pause: 2
+dblclick: 1485 238
+pause: 2
+key: alt+F5
+pause: 1.5
+click: text "set_focus" in 345 100 495 700
+key: ctrl+shift+p
+type: revert selected lines
+key: Return
+pause: 2
+snap: a3
+feature: cmd.git.revert-selected-lines
+sync:
+say: Discard All Changes throws away every other unstaged change, after asking. Again a copy is kept as a stash.
+click: 900 600
+key: ctrl+shift+p
+type: discard all changes
+key: Return
+pause: 2.5
+snap: a4
+key: Return
+pause: 2
+feature: cmd.git.discard-all-changes
+sync:
+say: Only the new line is left, staged. Toggle Sign Off adds a Signed-off-by line with your name. Type a message and choose Git, then Commit.
+click: 900 600
+key: ctrl+shift+p
+type: toggle sign off
+key: Return
+pause: 1.5
+feature: cmd.git.toggle-sign-off
+click: 1490 135
+type: Ignore blank task text
+click: 461 21
+pause: 0.8
+move: 461 137
+click: 520 137
+pause: 2
+snap: a5
+feature: cmd.git.commit
+sync:
+say: Toggle Amend makes the next commit replace the last one. The box fills with the last message, and the button reads Amend.
+click: 900 600
+key: ctrl+shift+p
+type: toggle amend
+key: Return
+pause: 2
+snap: a6
+feature: cmd.git.toggle-amend
+click: 1490 135
+key: End
+key: space
+type: in the add handler
+click: 461 21
+pause: 0.8
+move: 461 137
+click: 520 137
+pause: 2
+snap: a7
+sync:
+say: Undo Last Commit, under Merge and Rebase, removes the last commit and keeps its changes staged. Final Forge asks first.
+click: 461 21
+pause: 0.8
+move: 461 90
+click: 520 90
+pause: 0.8
+move: 850 90
+click: 850 206
+pause: 2
+snap: a8
+key: Return
+pause: 2
+feature: cmd.git.merge-and-rebase-undo-last-commit
+sync:
+say: Commit and Push commits what is staged and sends it to the remote in one step.
+click: 900 600
+key: ctrl+shift+p
+type: commit and push
+key: Return
+pause: 3.5
+snap: a9
+feature: cmd.git.commit-and-push
+sync:
+say: Revert Commit adds a new commit that cancels an older one, so shared history stays intact. Type a revision, here the last commit.
+click: 461 21
+pause: 0.8
+move: 461 90
+click: 520 90
+pause: 0.8
+move: 850 90
+click: 850 183
+pause: 1.5
+type: HEAD
+pause: 1
+key: Return
+pause: 3
+snap: b1
+feature: cmd.git.merge-and-rebase-revert-commit
+sync:
+say: Cherry-pick Commit copies a commit from another branch into this one. Type the branch name, topic.
+click: 461 21
+pause: 0.8
+move: 461 90
+click: 520 90
+pause: 0.8
+move: 850 90
+click: 850 160
+pause: 1.5
+type: topic
+pause: 1
+key: Return
+pause: 3
+snap: b2
+feature: cmd.git.merge-and-rebase-cherry-pick-commit
+sync:
+say: Turn blame on with Git, then Toggle Blame, and run Show Commit of Current Line. The Git page shows the commit that last changed the line under the caret.
+click: 461 21
+pause: 0.8
+move: 461 509
+click: 520 509
+pause: 2
+cmd: edit src/main_form.rs 90
+pause: 1
+click: 461 21
+pause: 0.8
+move: 461 463
+click: 520 463
+pause: 2
+click: 900 215
+key: ctrl+shift+p
+type: show commit of current line
+key: Return
+pause: 3
+snap: b3
+feature: cmd.git.show-commit-of-current-line
+sync:
+say: Commits are made by your own git, so hooks run as they do in a terminal. A hook that fails stops the commit, and its message appears in the Git page.
+sync:
+say: In summary, you stage files or single lines, commit with the options you need, and undo, revert or discard when a change was a mistake.
+sync:

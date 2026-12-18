@@ -1,0 +1,195 @@
+[Chip]
+use = "A compact tag made of a caption with an optional icon, close button and check mark. Use it for filter chips, applied tags or recipients in a list. With Selectable set, a click checks and unchecks it."
+avoid = "Not for a set of related chips that wrap into rows or need single/multi selection; use `ChipGroup`. For a plain action use `Button`."
+start = "Caption, IconName, Closable, Selectable, Checked, Variant, Color"
+events = "OnChange, OnClose"
+usage = "Set Caption and, for a filter chip, Selectable; react to the user toggling it in OnChange. Set Closable to show a close button and remove or hide the chip in OnClose."
+
+[ChipGroup]
+use = "A set of chips that wraps into rows, with no, single or multiple selection. Use it for tag pickers, filter bars or category selectors, with items added in the Object Inspector or filled by a ListBinding."
+avoid = "Not for a single tag or toggle; use `Chip`. For a long list that needs scrolling or checkboxes, use `CheckListBox`."
+start = "Items, SelectionMode, Variant, ChipHeight, Spacing"
+events = "OnSelectionChange, OnItemClick, OnItemClose"
+usage = "Fill Items in the Object Inspector and choose SelectionMode (csmNone, csmSingle or csmMulti). Handle OnSelectionChange to react to the user's choice."
+
+[Badge]
+use = "A small count or dot that sits on the corner of another control, such as unread messages on a button or tab. It shows the Count (capped with MaxCount as MaxCount+), a Text such as New, or just a Dot."
+avoid = "Not for general status text or labels; use `Label`. It is not a button or a tag the user interacts with; use `Chip` for that."
+start = "Attached, Count, Corner, MaxCount, Dot, Text, ShowZero"
+events = ""
+usage = "Set Attached to the control the badge should decorate and choose its Corner, then change Count at run time as the number changes. OffsetX and OffsetY nudge it from the corner."
+
+[Avatar]
+use = "Shows a person as a picture or as initials on a color derived from their name, with an optional presence dot. Use it in user lists, comment threads, chat headers or toolbars."
+avoid = "Not for general images; use `Image`. For several people shown together, use `AvatarGroup`."
+start = "Caption, Picture, Initials, Shape, Status, Color"
+events = "OnClick"
+usage = "Set Caption to the person's name (initials are derived from it unless Initials is set) or assign a Picture. Set Status to show online, away, busy or offline."
+
+[AvatarGroup]
+use = "Several avatars stacked with an overlap and a +N bubble for the rest. Use it to show the members of a team, the participants of a conversation or the people assigned to an item."
+avoid = "Not for a single person; use `Avatar`. It is not a scrollable member list; use `ListBox` or `ListView`."
+start = "Items, AvatarSize, Overlap, MaxVisible, Shape"
+events = "OnItemClick"
+usage = "Add the people in Items in the Object Inspector. MaxVisible limits how many avatars show before the +N bubble (0 shows all); handle OnItemClick to open a person's details."
+
+[Rating]
+use = "A row of stars for entering or showing a rating, with optional half steps, a hover preview and keyboard control. Use it for reviews, quality scores or priority markers."
+avoid = "Not for a continuous numeric value; use `TrackBar` or `SpinEdit`. For a numeric range with a visible scale, use `TrackBar`."
+start = "MaxValue, Value, AllowHalf, ReadOnly, AllowClear, StarSize, StarColor"
+events = "OnChange"
+usage = "Set MaxValue to the number of stars and read or set Value. Turn on ReadOnly to just display an average, and handle OnChange to store the user's rating."
+
+[Stepper]
+use = "Shows the steps of a process as done, current or error, in a row or a column. Use it with a multi-step form, an installer-style flow or an order status. It can also follow a Wizard, taking its pages as the steps."
+avoid = "Not for switching between unrelated pages; use `PageControl` or `TabBar`. It shows progress only; a continuous progress value belongs in `ProgressBar`."
+start = "Steps, CurrentStep, Orientation, Clickable, Wizard, CircleSize"
+events = "OnStepClick, OnChange"
+usage = "Add the Steps in the Object Inspector (or set Wizard to follow its pages) and update CurrentStep as the user advances. Clickable chooses which steps a click can jump to."
+
+[Breadcrumb]
+use = "Shows the path to the current place as clickable links; the middle folds into a menu when narrow. Use it for folder navigation, hierarchical categories or page trails. Path is bindable and is the captions joined by PathDelimiter."
+avoid = "Not for picking from a hierarchy of unknown depth; use `TreeView`. It is not a document tab strip; use `TabBar`."
+start = "Items, Path, PathDelimiter, AutoNavigate"
+events = "OnItemClick, OnChange"
+usage = "Fill Items, or set Path to a delimited string such as a folder path. With AutoNavigate on, a click trims the trail to that item and fires OnChange; otherwise handle OnItemClick yourself."
+
+[Skeleton]
+use = "A shimmering placeholder (text lines, a rectangle, a rounded rectangle or a circle) shown while content loads. Place one where the real content will appear so the layout does not jump."
+avoid = "Not for showing actual progress; use `ProgressBar`. To gray out a whole group of existing controls while loading, use `SkeletonPanel`."
+start = "Shape, Lines, LastLineWidth, Radius, Animate"
+events = ""
+usage = "Choose a Shape and size it like the content it stands in for. Hide it (Visible) and show the real control once the data has arrived."
+
+[SkeletonPanel]
+use = "A panel that shows skeletons in place of its controls while Loading is set. Use it to give a whole card or form a loading state without building separate placeholders."
+avoid = "Not for a single placeholder; use `Skeleton`. For a plain container with no loading state, use `Panel`."
+start = "Loading, Animate"
+events = ""
+usage = "Drop the real controls into the panel, then set Loading to True while data is fetched and back to False when done. The controls hide or show at the next idle cycle."
+
+[EmptyState]
+use = "What an empty list or page shows: an icon, a title, a line of text and an optional action button. Use it for an empty inbox, a search with no results or a first-run page."
+avoid = "Not for errors or confirmations that need an answer; use a message dialog. It is not a generic card; use `Panel`."
+start = "Title, Text, IconName, ActionCaption, Picture, IconSize"
+events = "OnAction"
+usage = "Set Title and Text, optionally an IconName or Picture, and ActionCaption to show the button (empty hides it). Handle OnAction to start the thing the user should do next, such as adding the first item."
+
+[CommandPalette]
+use = "A popup, opened by Ctrl+Shift+P by default, that fuzzy-searches the form's actions, main menu items and your own commands. Use it in editor-like or tool-heavy applications to make every command reachable from the keyboard."
+avoid = "Not for searching data records or file lists; use a filter edit such as `ListFilterEdit`. It is a non-visual component, not an on-form control."
+start = "ShortCut, Items, IncludeActions, IncludeMenu, Placeholder, MaxResults, RecentCount"
+events = "OnExecute"
+usage = "Drop it on the form; with IncludeActions and IncludeMenu on, the form's actions and menu leaf items are offered automatically. Add custom entries in Items and handle OnExecute."
+
+[SpinEdit]
+use = "An edit for whole numbers with up/down arrows. Use it for quantities, counts or ports that have a sensible range, with MinValue, MaxValue and Increment. It can also be bound to a DataSource field."
+avoid = "Not for decimals; use `FloatSpinEdit`. For free-form numeric text with format control, use `ValidateEdit`."
+start = "Value, MinValue, MaxValue, Increment, EditorEnabled, ReadOnly, DataSource, DataField"
+events = "OnChange"
+usage = "Set MinValue, MaxValue and Increment in the Object Inspector and read or set Value. Turn EditorEnabled off to allow stepping only."
+
+[FloatSpinEdit]
+use = "An edit for decimal numbers with up/down arrows. Use it for prices, measurements or ratios where a range and step are known; DecimalPlaces controls the digits shown."
+avoid = "Not for whole numbers; use `SpinEdit`. For currency or percent display formats, use `ValidateEdit`."
+start = "Value, MinValue, MaxValue, Increment, DecimalPlaces, EditorEnabled, DataSource, DataField"
+events = "OnChange"
+usage = "Set the range, Increment and DecimalPlaces, then read or set Value. DataSource and DataField bind it to a dataset field."
+
+[EditButton]
+use = "An edit with a button beside it that runs your own code. Use it when the value is typed or picked by something custom, such as a lookup dialog or a generator."
+avoid = "When the button should pick a file or folder, use `FileNameEdit` or `DirectoryEdit`. For a plain text field, use `Edit`."
+start = "Text, ButtonCaption, ButtonWidth, DirectInput, ButtonHint, TextHint, Images, ImageIndex"
+events = "OnButtonClick, OnChange"
+usage = "Handle OnButtonClick to show your own dialog and put the result in Text. Turn DirectInput off so the text can only be set with the button."
+
+[FileNameEdit]
+use = "An edit for a file name with a button that opens a file dialog. Use it in settings or import/export forms where the user must choose a file path."
+avoid = "Not for folders; use `DirectoryEdit`. For a button that runs custom code, use `EditButton`."
+start = "FileName, Filter, DialogKind, DefaultExt, InitialDir, DialogTitle, DialogOptions"
+events = "OnAcceptFileName, OnButtonClick, OnChange"
+usage = "Set DialogKind to dkOpen or dkSave and a Filter such as Text|*.txt|All|*.*, then read FileName after the user picks. OnAcceptFileName fires when a file has been chosen."
+
+[DirectoryEdit]
+use = "An edit for a folder with a button that opens a folder picker. Use it for output folders, workspace roots or backup locations."
+avoid = "Not for files; use `FileNameEdit`. For custom pickers, use `EditButton`."
+start = "Directory, RootDir, DialogTitle, DirectInput, ButtonHint, TextHint"
+events = "OnAcceptDirectory, OnButtonClick, OnChange"
+usage = "Read Directory after the user picks or types. OnAcceptDirectory gives the chosen folder and the handler may change it."
+
+[DateEdit]
+use = "An edit for a date with a drop-down calendar. Use it for birth dates, due dates or report ranges; MinDate and MaxDate restrict what can be picked. It can be bound to a DataSource field."
+avoid = "Not for a time of day; use `TimeEdit`. For a calendar always visible on the form, use `Calendar`."
+start = "Date, DateFormat, MinDate, MaxDate, DefaultToday, DirectInput, ReadOnly, TextHint"
+events = "OnAcceptDate, OnChange, OnEditingDone"
+usage = "Set DateFormat to a FormatDateTime pattern such as dd/mm/yyyy and optionally MinDate and MaxDate. An empty Date means no date is chosen; handle OnAcceptDate or OnEditingDone to use the value."
+
+[TimeEdit]
+use = "An edit for a time of day, typed or stepped. Use it for opening hours, alarms or timestamps; ShowSeconds adds the seconds part. It can be bound to a DataSource field."
+avoid = "Not for dates; use `DateEdit`. For durations or plain numbers, use `SpinEdit`."
+start = "Time, ShowSeconds, DirectInput, ReadOnly, TextHint, DataSource, DataField"
+events = "OnAcceptTime, OnChange, OnEditingDone"
+usage = "Set ShowSeconds if needed and read or set Time. An empty Time means no time; use OnEditingDone to react when the user finishes."
+
+[CalcEdit]
+use = "An edit for a number with a calculator to drop down. Use it for amounts where users may want to compute the value, such as prices or quantities."
+avoid = "Not for values with a small fixed range; use `SpinEdit` or `FloatSpinEdit`. For formatted or restricted entry, use `ValidateEdit`."
+start = "Value, DecimalPlaces, DialogTitle, DirectInput, ReadOnly, DataSource, DataField"
+events = "OnAcceptValue, OnChange"
+usage = "Set DecimalPlaces and read or set Value. OnAcceptValue reports the calculator's result before it is taken."
+
+[HotKey]
+use = "An edit that captures a key combination. Use it in settings screens where the user assigns a shortcut."
+avoid = "Not for reading ordinary typed text; use `Edit`. To run a shortcut on a form, use an action's ShortCut property rather than this control."
+start = "HotKey, InvalidKeys, Modifiers"
+events = "OnChange"
+usage = "The user presses the combination while the control has focus; read HotKey in OnChange. InvalidKeys lists the modifier combinations that are not accepted, and Modifiers is put on a rejected combination."
+
+[ValidateEdit]
+use = "An edit that accepts only characters valid for its DisplayFormat (integer, float, currency, percent, hex, octal, binary, alphabetic, alphanumeric or a custom character set) and keeps numbers within limits. Use it for typed numeric or code fields that need format control."
+avoid = "For plain stepped numbers, use `SpinEdit` or `FloatSpinEdit`. For free text, use `Edit`."
+start = "DisplayFormat, Text, DecimalPlaces, MinValue, MaxValue, HasMinValue, HasMaxValue, CheckChars"
+events = "OnValueChanged, OnChange"
+usage = "Choose DisplayFormat, then turn on HasMinValue and HasMaxValue to enforce MinValue and MaxValue. For dfCheckChars, list the allowed characters in CheckChars; OnValueChanged fires when the edit is left."
+
+[ComboBoxEx]
+use = "A combo box whose items have an image and an indent. Use it for pickers where an icon helps, such as countries, file types or hierarchical choices."
+avoid = "Not for plain text items; use `ComboBox`. For multi-selection, use `CheckComboBox`."
+start = "ItemsEx, Images, ItemIndex, Style, DropDownCount, Text"
+events = "OnSelect, OnChange, OnDropDown, OnCloseUp"
+usage = "Assign an image list to Images, fill ItemsEx in the Object Inspector with captions and ImageIndex values, and choose Style. Read ItemIndex or handle OnSelect when an item is picked."
+
+[CheckComboBox]
+use = "A combo box whose list has a check box per item, so several items can be chosen. The checked items are shown in Text, separated by Delimiter."
+avoid = "Not for a single choice; use `ComboBox`. For a list that is always visible, use `CheckListBox`."
+start = "Items, Delimiter, AllowGrayed, DropDownCount, ItemIndex"
+events = "OnItemChange, OnChange"
+usage = "Fill Items in the Object Inspector and react to the user checking or unchecking items in OnItemChange. Set Delimiter to change the separator shown in Text."
+
+[ImageListBox]
+use = "A list box whose items have an image and an indent. Use it for icon lists such as tool selectors, categories or file kinds."
+avoid = "Not for plain text lists; use `ListBox`. For columns or details, use `ListView`."
+start = "Items, Images, ItemIndex, ItemHeight"
+events = "OnSelectionChange"
+usage = "Assign an image list to Images and fill Items with captions and ImageIndex values. ItemHeight of 0 fits the text and images; read ItemIndex in OnSelectionChange."
+
+[ListFilterEdit]
+use = "A search edit that filters a `ListBox` as you type. Use it above a long list so users can narrow it down quickly."
+avoid = "For a ListView or tree, use `ListViewFilterEdit` or `TreeFilterEdit`. Not for searching database records."
+start = "FilteredListbox, TextHint, FilterOptions, Filter"
+events = "OnFilterItem, OnAfterFilter, OnChange"
+usage = "Point FilteredListbox at the list box on the form and set TextHint. FilterOptions adds case sensitivity or matching only at the start of items."
+
+[ListViewFilterEdit]
+use = "A search edit that filters a `ListView` as you type. Use it above a report-style list; ByAllFields makes the sub-items count too."
+avoid = "For a plain list box, use `ListFilterEdit`; for a tree, use `TreeFilterEdit`."
+start = "FilteredListview, ByAllFields, TextHint, FilterOptions, Filter"
+events = "OnFilterItem, OnAfterFilter, OnChange"
+usage = "Point FilteredListview at the list view on the form. Turn on ByAllFields to search the sub-items and not only the caption."
+
+[TreeFilterEdit]
+use = "A search edit that filters a `TreeView` as you type. Use it above a large tree so users can find a node by its text."
+avoid = "For list boxes or list views, use `ListFilterEdit` or `ListViewFilterEdit`."
+start = "FilteredTreeview, TextHint, FilterOptions, Filter"
+events = "OnFilterItem, OnAfterFilter, OnChange"
+usage = "Point FilteredTreeview at the tree view on the form and set TextHint. FilterOptions adds case sensitivity or matching only at the start."

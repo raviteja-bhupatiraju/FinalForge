@@ -1,0 +1,54 @@
+╭─ Summary ───────────╮
+│ Total Time: 0.0200s │
+╰─────────────────────╯
+╭─ Projection ─────────────────────────────╮
+│ Projections:                             │
+│ __internal_decompress_string(#0), #1, #2 │
+│ 3 rows                               0µs │
+╰─────────────────────┬────────────────────╯
+╭─ Order By ──────────┴────────────────────╮
+│ Order By: count_star() DESC              │
+│ 3 rows                               0µs │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections:                             │
+│ __internal_compress_string_uinteger(#0), │
+│ #1, #2                                   │
+│ 3 rows                               0µs │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections:                             │
+│ __internal_decompress_string(#0), #1, #2 │
+│ 3 rows                               0µs │
+╰─────────────────────┬────────────────────╯
+╭─ Hash Group By ─────┴────────────────────╮
+│ Groups: #0                               │
+│ Aggregates: count_star(), sum(#1)        │
+│ 3 rows                               0µs │
+╰─────────────────────┒┎───────────────────╯
+╭─ Projection ────────┚┖───────────────────╮
+│ Projections: country, total              │
+│ 15,960 rows                          0µs │
+╰─────────────────────┒┎───────────────────╯
+╭─ Projection ────────┚┖───────────────────╮
+│ Projections:                             │
+│ #0,                                      │
+│ __internal_compress_string_uinteger(#1)  │
+│ 15,960 rows                          0µs │
+╰─────────────────────┒┎───────────────────╯
+╭─ Hash Join ─────────┚┖───────────────────╮
+│ Join Type: INNER                         │
+│ Conditions: cust_id = id                 │
+│ 15,960 rows                          0µs │
+╰─────────────────────┰┰───────────────────╯
+                      ┃┠────────────────────────────────────╮
+╭─ Table Scan ────────┚┖───────────────────╮  ╭─ Table Scan ┴─────────────╮
+│ Table: memory.main.ord                   │  │ Table: memory.main.cust   │
+│ Type: Sequential Scan                    │  │ Type: Sequential Scan     │
+│ Projections: cust_id, total              │  │ Projections: id, country  │
+│ Filters: total > 100                     │  │ Row Groups Scanned: 1 / 1 │
+│ Dynamic Filters:                         │  │ 2,000 rows            0µs │
+│ optional: cust_id IN PRF(id)             │  ╰───────────────────────────╯
+│ Row Groups Scanned: 1 / 1                │
+│ 15,960 rows                          0µs │
+╰──────────────────────────────────────────╯

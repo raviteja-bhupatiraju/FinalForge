@@ -1,0 +1,149 @@
+# Lesson 15: Optional values and error handling
+# =============================================
+#
+# Craw has no exceptions. Absence and failure are values:
+#
+# * `None` is "no value"; `??` supplies a default and `?.` chains safely;
+# * `Ok(value)` and `Err(reason)` model success and failure; take them
+#   apart with `match`;
+# * a postfix `?` returns early from the function when it sees an `Err`
+#   (compiled programs only: see the note below).
+#
+# NOTE: in the interpreter `?` on an `Err` aborts the whole program instead
+# of returning the `Err`; programs that use `?` for control flow must be run
+# with `craw run`. This lesson (which runs in the interpreter) therefore
+# shows `?` only in a comment. Also, printing an `Ok(5)` shows
+# `Expected(5)`: match on it instead.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# None, ??, ?.
+# ---------------------------------------------------------------------------
+data Address(city)
+data User(name, address)
+
+def city_of(user):
+    return user?.address?.city ?? "unknown"
+
+print("== None ==")
+print(city_of(User("ann", Address("Paris"))))
+print(city_of(User("bob", None)))
+print(city_of(None))
+
+settings = {"theme": "dark"}
+print(settings.get("theme") ?? "light", settings.get("font") ?? "mono")
+print(None == None, 0 == None, "" == None)     # None is only equal to None
+
+# ---------------------------------------------------------------------------
+# Result values
+# ---------------------------------------------------------------------------
+def parse_digit(text):
+    if len(text) != 1:
+        return Err("not a single character: " + text)
+    if text in "0123456789":
+        return Ok(text)
+    return Err("not a digit: " + text)
+
+def describe(result):
+    match result:
+        case Ok(value):
+            return "ok " + str(value)
+        case Err(reason):
+            return "error: " + reason
+
+print("== Ok and Err ==")
+for t in ["7", "x", "42"]:
+    print(describe(parse_digit(t)))
+
+# Compose steps by hand (these two digits are joined as TEXT: "1" + "2"). With `?` (compiled programs only) the early return
+# is automatic:
+#
+#     def join_digits(a, b):
+#         x = parse_digit(a)?
+#         y = parse_digit(b)?
+#         return Ok(x + y)
+def join_digits(a, b):
+    first = parse_digit(a)
+    match first:
+        case Err(reason):
+            return Err(reason)
+        case Ok(x):
+            second = parse_digit(b)
+            match second:
+                case Err(reason):
+                    return Err(reason)
+                case Ok(y):
+                    return Ok(x + y)
+
+print(describe(join_digits("1", "2")), "|", describe(join_digits("1", "z")))
+
+# safe_call(f, args...) runs f and returns Ok(result), or Err(message) when
+# f panics (for example on an out-of-range index). The panic message is
+# still written to stderr, so this lesson only shows the success case.
+print(describe(safe_call(x => x * 2, 21)))
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("?? picks the default for None", None ?? "dflt", "dflt")
+check("?. short-circuits", city_of(None), "unknown")
+check("Ok", describe(parse_digit("5")), "ok 5")
+check("Err", describe(parse_digit("55")), "error: not a single character: 55")
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+
+def safe_divide(a, b):
+    # TODO 1: return Err("division by zero") when b is 0, otherwise
+    # Ok(a / b).
+    return None
+
+def first_word(text):
+    # TODO 2: return Ok(first word) of the text, or Err("empty") when the
+    # text has no words (split(" ") of "" gives [""]).
+    return None
+
+def lookup(table, key, default):
+    # TODO 3: the value of key in the dict, or `default` when it is
+    # missing. Use .get(key) and ??.
+    return None
+
+def test_exercises():
+    r = safe_divide(7, 2)
+    check("exercise: safe_divide ok", None if r is None else describe(r), "ok 3.5")
+    r = safe_divide(7, 0)
+    check("exercise: safe_divide err", None if r is None else describe(r), "error: division by zero")
+    r = first_word("hello world")
+    check("exercise: first_word ok", None if r is None else describe(r), "ok hello")
+    r = first_word("")
+    check("exercise: first_word err", None if r is None else describe(r), "error: empty")
+    check("exercise: lookup found", lookup({"a": 1}, "a", 0), 1)
+    check("exercise: lookup missing", lookup({"a": 1}, "b", 0), 0)
+
+print()
+test_exercises()
+finish("lesson15")

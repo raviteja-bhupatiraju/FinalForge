@@ -1,0 +1,368 @@
+object ClassicPage: Form
+  Width = 360
+  Height = 2162
+  StyleName = 'Material Light'
+  Caption = 'Classic'
+  ClientWidth = 360
+  ClientHeight = 2162
+  OnCreate = ClassicCreate
+  object Section1: Panel
+    Width = 360
+    Height = 252
+    TabOrder = 0
+    BevelOuter = bvNone
+    object MdText1001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Buttons and labels'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Button1002: Button
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 48
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Caption = 'Button'
+    end
+    object BitBtn1003: BitBtn
+      Left = 16
+      Top = 92
+      Width = 328
+      Height = 48
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'BitBtn'
+      IconName = 'save'
+    end
+    object Label1004: Label
+      Left = 16
+      Top = 148
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      Caption = 'A label'
+    end
+    object StaticText1005: StaticText
+      Left = 16
+      Top = 180
+      Width = 328
+      Height = 28
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Caption = 'Static text'
+    end
+    object LinkLabel1006: LinkLabel
+      Left = 16
+      Top = 216
+      Width = 328
+      Height = 28
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+      Caption = '<a href="https://example.com">A link label</a>'
+    end
+  end
+  object Section2: Panel
+    Top = 264
+    Width = 360
+    Height = 332
+    TabOrder = 1
+    BevelOuter = bvNone
+    object MdText2001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Edits'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Edit2002: Edit
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 48
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Text = 'Edit'
+      TextHint = 'Type here'
+    end
+    object MaskEdit2003: MaskEdit
+      Left = 16
+      Top = 92
+      Width = 328
+      Height = 48
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      EditMask = '000-000;0;_'
+      Text = '123456'
+    end
+    object SpinEdit2004: SpinEdit
+      Left = 16
+      Top = 148
+      Width = 328
+      Height = 48
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      Value = 7
+    end
+    object Memo2005: Memo
+      Left = 16
+      Top = 204
+      Width = 328
+      Height = 120
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Lines.Strings = (
+        'A memo holds several lines.'
+        'It scrolls when they do not fit.'
+      )
+    end
+  end
+  object Section3: Panel
+    Top = 608
+    Width = 360
+    Height = 748
+    TabOrder = 2
+    BevelOuter = bvNone
+    object MdText3001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Choices'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object CheckBox3002: CheckBox
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 48
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Caption = 'Check box'
+      Checked = True
+      State = cbChecked
+    end
+    object RadioButton3003: RadioButton
+      Left = 16
+      Top = 92
+      Width = 328
+      Height = 48
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'Radio button'
+    end
+    object ClassicCombo: ComboBox
+      Left = 16
+      Top = 148
+      Width = 328
+      Height = 48
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      Text = 'Combo box'
+    end
+    object ClassicList: ListBox
+      Left = 16
+      Top = 204
+      Width = 328
+      Height = 192
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+    end
+    object ClassicChecks: CheckListBox
+      Left = 16
+      Top = 404
+      Width = 328
+      Height = 144
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+      Items.Strings = (
+        'Wash the car'
+        'Write the report'
+        'Call the bank'
+        'Water the plants'
+      )
+    end
+    object RadioGroup3004: RadioGroup
+      Left = 16
+      Top = 556
+      Width = 328
+      Height = 184
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 6
+      Caption = 'Radio group'
+      Items.Strings = (
+        'One'
+        'Two'
+        'Three'
+      )
+      ItemIndex = 1
+    end
+  end
+  object Section4: Panel
+    Top = 1368
+    Width = 360
+    Height = 564
+    TabOrder = 3
+    BevelOuter = bvNone
+    object MdText4001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Values'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ProgressBar4002: ProgressBar
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 16
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Position = 60
+    end
+    object TrackBar4003: TrackBar
+      Left = 16
+      Top = 60
+      Width = 328
+      Height = 48
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Position = 5
+    end
+    object ScrollBar4004: ScrollBar
+      Left = 16
+      Top = 116
+      Width = 328
+      Height = 24
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      Position = 30
+    end
+    object DateTimePicker4005: DateTimePicker
+      Left = 16
+      Top = 148
+      Width = 328
+      Height = 48
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+    end
+    object MonthCalendar4006: MonthCalendar
+      Left = 16
+      Top = 204
+      Width = 328
+      Height = 352
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+    end
+  end
+  object Section5: Panel
+    Top = 1944
+    Width = 360
+    Height = 298
+    TabOrder = 4
+    BevelOuter = bvNone
+    object MdText5001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Containers'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object GroupBox5002: GroupBox
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 96
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Caption = 'Group box'
+      object GroupInside5003: CheckBox
+        Left = 12
+        Top = 22
+        Width = 290
+        Height = 48
+        TabOrder = 0
+        Caption = 'Inside a group box'
+      end
+    end
+    object ClassicPages: PageControl
+      Left = 16
+      Top = 140
+      Width = 328
+      Height = 150
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      object TabGeneral: TabSheet
+        Caption = 'General'
+        object TabGeneralText: Label
+          Left = 12
+          Top = 12
+          Width = 280
+          Caption = 'Tabs hold a page each.'
+        end
+      end
+      object TabAdvanced: TabSheet
+        Caption = 'Advanced'
+      end
+    end
+  end
+  object Section6: Panel
+    Top = 2254
+    Width = 360
+    Height = 742
+    TabOrder = 5
+    BevelOuter = bvNone
+    object MdText6001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Grids and trees'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ClassicGrid: StringGrid
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 245
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      ColCount = 3
+    end
+    object ClassicTree: TreeView
+      Left = 16
+      Top = 289
+      Width = 328
+      Height = 192
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+    end
+    object ClassicListView: ListView
+      Left = 16
+      Top = 489
+      Width = 328
+      Height = 245
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+    end
+  end
+end

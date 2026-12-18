@@ -1,0 +1,3 @@
+title = "Type Inference: Hindley-Milner"
+pitch = "Infer the types of a small functional language with no annotations (unification, let-polymorphism), then run it. The core of OCaml itself."
+open = "lib/infer.ml"

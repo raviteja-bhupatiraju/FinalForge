@@ -1,0 +1,17 @@
+# The workspace: this package (the program) and the crates under crates/.
+# They share Cargo.lock and target/; `cargo test --workspace` tests them all.
+
+[package]
+name = "$NAME"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+$NAME-core = { path = "crates/core" }
+
+[workspace]
+members = ["crates/core"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"

@@ -1,0 +1,62 @@
+# Craw chapter 2 (expert voice, pilot): what differs from Python and Rust in the scalar types and the arithmetic operators.  Slide-only.
+# Output slides come from the real craw (run: yes).  The overflow table is hand-written from `craw repl`, `craw run` and `craw run --release` on the same build.
+# Features: scalar.types, scalar.float-division, scalar.integer-division, scalar.remainder-sign.
+title: Numbers, for Python and Rust programmers
+goal: Where Craw's arithmetic agrees with Rust, and where it parts from Python.
+style: expert
+mode: slides
+covers: Int, Float, String, Bool, None, slash, double slash, percent, remainder, overflow, integer division, float division, Python, Rust
+
+say: Five scalar types, and none of them will surprise you. Int and Float are 64 bit, String is UTF-8, Bool is True and False, and None is None. There's no int or float function to convert between them, and you won't miss them for long.
+slide: code
+  title: The five scalars
+  lang: craw
+  run: yes
+  > print(7, 2.5, "text", True, None)
+  > print(True and False, not True)
+feature: scalar.types
+sync:
+say: The operators are where it gets interesting, because Craw takes Python's spelling and Rust's answers. Slash is true division like Python 3, so eight over two is 4.0 and the type never depends on the values.
+slide: code
+  title: Three operators, three conventions
+  lang: craw
+  run: yes
+  stages: 1, 2, 3, output
+  > print(7 / 2, 8 / 2)
+  > print(-7 // 2, 7 ÷ 2, -7.5 // 2)
+  > print(-7 % 3, 7 % -3, -7.5 % 2)
+feature: scalar.float-division
+next:
+say: Double slash truncates toward zero, like Rust's integer division, so minus seven over two is minus three where Python says minus four. The division sign is the same operator in Unicode.
+feature: scalar.integer-division
+next:
+say: Percent keeps the sign of the dividend, again like Rust. Minus seven mod three is minus one, and seven mod minus three is plus one. Python gives two and minus two.
+feature: scalar.remainder-sign
+next:
+say: The trap is on floats. Double slash floors in this build, so minus seven and a half over two is minus four, while the same operation on ints gives minus three. I wouldn't use double slash on negative floats until that's settled.
+sync:
+say: Ints are 64 bit and there are no bignums. What happens at the edge depends on how you run the program, and it matches Rust. The interpreter and debug builds raise an OverflowError. A release build wraps silently.
+slide: table
+  title: Int overflow: 9223372036854775807 + 1
+  cols: How it runs | Result
+  row: craw repl | error: OverflowError: integer overflow in add
+  row: craw run | error: OverflowError: integer overflow in add
+  row: craw run --release | -9223372036854775808
+sync:
+say: So a program that behaves under F9 can print a large negative number in production. Python never does that, and Rust only does it in release.
+slide: code
+  title: Float division by zero
+  lang: craw
+  run: yes
+  > print(1 / 0.0)
+say: Floats follow IEEE, so dividing by zero gives inf. Python raises an exception here, and Rust agrees with Craw.
+sync:
+say: Ints are stricter.
+slide: code
+  title: Int division by zero
+  lang: craw
+  run: yes
+  expect: error "ZeroDivisionError"
+  > print(1 / 0)
+sync:
+say: Division by zero on ints stops the program with the line and column.

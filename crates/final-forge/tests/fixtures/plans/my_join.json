@@ -1,0 +1,87 @@
+{
+  "query": "/* select#1 */ select `c`.`country` AS `country`,count(0) AS `count(*)`,sum(`o`.`total`) AS `sum(o.total)` from `ccl_test`.`fx_ord` `o` join `ccl_test`.`fx_cust` `c` where ((`c`.`id` = `o`.`cust_id`) and (`o`.`total` > 100.00)) group by `c`.`country` order by count(0) desc",
+  "query_plan": {
+    "inputs": [
+      {
+        "inputs": [
+          {
+            "inputs": [
+              {
+                "inputs": [
+                  {
+                    "inputs": [
+                      {
+                        "alias": "o",
+                        "operation": "Table scan on o",
+                        "table_name": "fx_ord",
+                        "access_type": "table",
+                        "schema_name": "ccl_test",
+                        "used_columns": [
+                          "id",
+                          "cust_id",
+                          "total"
+                        ],
+                        "estimated_rows": 1000.0,
+                        "estimated_total_cost": 101.0
+                      }
+                    ],
+                    "condition": "((o.total > 100.00) and (o.cust_id is not null))",
+                    "operation": "Filter: ((o.total > 100.00) and (o.cust_id is not null))",
+                    "access_type": "filter",
+                    "estimated_rows": 333.29999446868896,
+                    "filter_columns": [
+                      "o.cust_id",
+                      "o.total"
+                    ],
+                    "estimated_total_cost": 101.0
+                  },
+                  {
+                    "alias": "c",
+                    "covering": false,
+                    "operation": "Single-row index lookup on c using PRIMARY (id = o.cust_id)",
+                    "index_name": "PRIMARY",
+                    "table_name": "fx_cust",
+                    "access_type": "index",
+                    "key_columns": [
+                      "id"
+                    ],
+                    "schema_name": "ccl_test",
+                    "used_columns": [
+                      "id",
+                      "country"
+                    ],
+                    "estimated_rows": 1.0,
+                    "lookup_condition": "id = o.cust_id",
+                    "index_access_type": "index_lookup",
+                    "lookup_references": [
+                      "ccl_test.o.cust_id"
+                    ],
+                    "estimated_total_cost": 0.25030003000797946
+                  }
+                ],
+                "join_type": "inner join",
+                "operation": "Nested loop inner join",
+                "access_type": "join",
+                "estimated_rows": 333.29999446868896,
+                "join_algorithm": "nested_loop",
+                "estimated_total_cost": 217.65499806404114
+              }
+            ],
+            "operation": "Aggregate using temporary table",
+            "access_type": "temp_table_aggregate"
+          }
+        ],
+        "operation": "Table scan on <temporary>",
+        "table_name": "<temporary>",
+        "access_type": "table"
+      }
+    ],
+    "operation": "Sort: count(*) DESC",
+    "access_type": "sort",
+    "sort_fields": [
+      "count(*) DESC"
+    ]
+  },
+  "query_type": "select",
+  "json_schema_version": "2.0"
+}

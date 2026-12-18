@@ -1,0 +1,28 @@
+cabal-version:      2.4
+name:               expression-evaluator
+version:            0.1.0.0
+synopsis:           Parser combinators and an evaluator, from scratch
+build-type:         Simple
+
+common shared
+    default-language: Haskell2010
+    ghc-options:      -Wall
+
+library
+    import:           shared
+    exposed-modules:  Parser, Expr
+    hs-source-dirs:   src
+    build-depends:    base >=4.14 && <5
+
+executable expression-evaluator
+    import:           shared
+    main-is:          Main.hs
+    hs-source-dirs:   app
+    build-depends:    base >=4.14 && <5, expression-evaluator
+
+test-suite expression-evaluator-test
+    import:           shared
+    type:             exitcode-stdio-1.0
+    main-is:          Spec.hs
+    hs-source-dirs:   test
+    build-depends:    base >=4.14 && <5, expression-evaluator

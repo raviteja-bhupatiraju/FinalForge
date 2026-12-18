@@ -1,0 +1,4524 @@
+# Feature inventory of the craw series: ONE ROW PER FEATURE.  Source of truth for FEATURES.md and for `verify`:
+# every row must be demonstrated (a `feature: <id>` step at the moment it is shown running or in use) in some chapter.
+# status: working (the snippet was run on the current build), pending (does not work yet: do not demonstrate), live (shown in the IDE or on a slide: not run here).
+
+[[feature]]
+id = "intro.interpreter-run"
+source = "README#Highlights"
+chapter = "01-why-craw"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "pilot"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(Craw 01: F9 in Debug)
+'''
+
+[[feature]]
+id = "intro.native-release"
+source = "README#Highlights"
+chapter = "01-why-craw"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "pilot"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(Craw 01: Release build)
+'''
+
+[[feature]]
+id = "intro.binary-size"
+source = "README#Highlights"
+chapter = "01-why-craw"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "pilot"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(Craw 01: ls -lhgG .craw)
+'''
+
+[[feature]]
+id = "intro.rust-door"
+source = "README#Highlights"
+chapter = "01-why-craw"
+backend = "slide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "pilot slide"
+recipe = "slide: bullets / diagram / table (not run: shown in the IDE or a concept)"
+snippet = '''
+(Craw 01: slide)
+'''
+
+[[feature]]
+id = "scalar.types"
+source = "README#Scalars"
+chapter = "02-scalars-and-arithmetic-part1"
+backend = "interp"
+status = "working"
+visual = "slide: the five scalar types; then run"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(7, 2.5, "text", True, None)
+print(True and False, not True)
+'''
+
+[[feature]]
+id = "scalar.float-division"
+source = "README#Scalars"
+chapter = "02-scalars-and-arithmetic-part1"
+backend = "interp"
+status = "working"
+visual = "callout on 3.5"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(7 / 2)
+print(8 / 2)
+'''
+
+[[feature]]
+id = "scalar.integer-division"
+source = "README#Scalars"
+chapter = "02-scalars-and-arithmetic-part1"
+backend = "interp"
+status = "working"
+visual = "callout: // and ÷ are the same"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(7 // 2)
+print(7 ÷ 2)
+'''
+
+[[feature]]
+id = "scalar.remainder-sign"
+source = "README#Scalars"
+chapter = "02-scalars-and-arithmetic-part1"
+backend = "interp"
+status = "working"
+visual = "callout: sign follows the dividend"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(-7 % 3)
+print(7 % 3)
+'''
+
+[[feature]]
+id = "scalar.power"
+source = "README#Scalars"
+chapter = "03-scalars-and-arithmetic-part2"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(2 ** 10)
+print(2 ** 3 ** 2)
+'''
+
+[[feature]]
+id = "scalar.str-conversion"
+source = "README#Scalars"
+chapter = "03-scalars-and-arithmetic-part2"
+backend = "interp"
+status = "working"
+visual = "callout: the only conversion builtin"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print("n = " + str(5))
+print(str(2.5) + "!")
+'''
+
+[[feature]]
+id = "op.arithmetic"
+source = "README#Operators reference"
+chapter = "03-scalars-and-arithmetic-part2"
+backend = "interp"
+status = "working"
+visual = "slide: operator table rows"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(2 + 3, 5 - 8, 4 * 6, 9 / 4)
+'''
+
+[[feature]]
+id = "op.power-precedence"
+source = "README#Operators reference"
+chapter = "03-scalars-and-arithmetic-part2"
+backend = "interp"
+status = "working"
+visual = "slide: precedence note, then run"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(2 ** 3 ** 2)
+print(2 * 3 ** 2)
+print(-2 ** 2)
+print(2 ** (3 ** 2))
+'''
+
+[[feature]]
+id = "coll.list"
+source = "README#Collections"
+chapter = "04-collections-and-sets"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+xs = [1, 2, 3]
+xs.append(4)
+print(xs, xs.len())
+'''
+
+[[feature]]
+id = "coll.tuple"
+source = "README#Collections"
+chapter = "04-collections-and-sets"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+t = (1, 2, 3)
+print(t, t[0])
+'''
+
+[[feature]]
+id = "coll.dict"
+source = "README#Collections"
+chapter = "04-collections-and-sets"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+d = {"a": 1, "b": 2}
+d["c"] = 3
+print(d["a"], len(d))
+'''
+
+[[feature]]
+id = "coll.set"
+source = "README#Collections"
+chapter = "04-collections-and-sets"
+backend = "interp"
+status = "working"
+visual = "callout: hash order"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+a = s{1, 2, 3}
+b = Set(3, 4)
+print(len(a), 2 in a, len(b))
+'''
+
+[[feature]]
+id = "coll.frozenset"
+source = "README#Collections"
+chapter = "04-collections-and-sets"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+f = f{1, 2}
+print(len(f), 1 in f)
+'''
+
+[[feature]]
+id = "coll.multiset"
+source = "README#Collections"
+chapter = "04-collections-and-sets"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+m = m{1, 1, 2}
+print(len(m))
+'''
+
+[[feature]]
+id = "coll.matrix-literal"
+source = "README#Arrays"
+chapter = "04-collections-and-sets"
+backend = "interp"
+status = "working"
+visual = "zoom on the printed matrix"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+M = [1, 2; 3, 4]
+print(M)
+print(M[1, 0])
+'''
+
+[[feature]]
+id = "str.fstring"
+source = "README#String literals"
+chapter = "05-strings-and-text"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+x = 21
+name = "Craw"
+print(f"result is {x * 2}")
+print(f"hello {name}")
+'''
+
+[[feature]]
+id = "str.triple-quoted"
+source = "README#String literals"
+chapter = "05-strings-and-text"
+backend = "interp"
+status = "working"
+visual = "callout: kept verbatim"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+msg = """
+hello
+world
+"""
+print(msg)
+'''
+
+[[feature]]
+id = "str.concat-repeat"
+source = "README#String literals"
+chapter = "05-strings-and-text"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print("a" + "b")
+print("hi" * 2)
+'''
+
+[[feature]]
+id = "str.format-spec-limit"
+source = "README#String literals"
+chapter = "05-strings-and-text"
+backend = "interp"
+status = "working"
+visual = "callout: not supported; honest limit"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+x = 3.14159
+print(f"{x:.2f}")
+'''
+
+[[feature]]
+id = "str.len-bytes"
+source = "README#String literals"
+chapter = "05-strings-and-text"
+backend = "interp"
+status = "working"
+visual = "callout: bytes versus characters"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+s = "héllo"
+print(len(s))
+print(s[1])
+print(s[::-1])
+'''
+
+[[feature]]
+id = "str.methods"
+source = "README#Builtins and methods"
+chapter = "05-strings-and-text"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+s = "  Craw Language  "
+print(s.strip().upper())
+print(s.lower().strip())
+print(s.replace("Craw", "Rust").strip())
+print("a,b,c".split(","))
+print(s.strip().startswith("Craw"))
+print(", ".join(["x", "y", "z"]))
+'''
+
+[[feature]]
+id = "str.chars-bytes"
+source = "README#Generators"
+chapter = "05-strings-and-text"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+for ch in "hé".chars():
+    print(ch)
+print("hé".bytes())
+'''
+
+[[feature]]
+id = "num.hex-octal-binary"
+source = "README#Numeric literals"
+chapter = "06-numbers-and-coefficients"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(0xFF, 0o17, 0b1010)
+'''
+
+[[feature]]
+id = "num.separators"
+source = "README#Numeric literals"
+chapter = "06-numbers-and-coefficients"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(1_000_000)
+'''
+
+[[feature]]
+id = "num.scientific"
+source = "README#Numeric literals"
+chapter = "06-numbers-and-coefficients"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(1e9)
+print(1.5e-3)
+'''
+
+[[feature]]
+id = "num.coefficient"
+source = "README#Numeric literals"
+chapter = "06-numbers-and-coefficients"
+backend = "interp"
+status = "working"
+visual = "zoom on 2x; callout: 2 * x"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+x = 5
+print(2x + 1)
+print(2.5x)
+a = 1
+b = 2
+print(3(a + b))
+print(-2x)
+'''
+
+[[feature]]
+id = "num.coefficient-precedence"
+source = "README#Numeric literals"
+chapter = "06-numbers-and-coefficients"
+backend = "interp"
+status = "working"
+visual = "callout: ranks with *; space breaks it"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+x = 5
+print(2x**2)
+print(10 / 2x)
+print(2 * x)
+'''
+
+[[feature]]
+id = "op.approx-equal"
+source = "README#Operators"
+chapter = "06-numbers-and-coefficients"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(0.1 + 0.2 == 0.3)
+print(0.1 + 0.2 ≈ 0.3)
+'''
+
+[[feature]]
+id = "ctl.if-else"
+source = "README#Conditionals"
+chapter = "07-control-flow-part1"
+backend = "interp"
+status = "working"
+visual = "callout: no elif; nest in else"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+x = 5
+if x > 10:
+    print("big")
+else:
+    if x > 3:
+        print("medium")
+    else:
+        print("small")
+'''
+
+[[feature]]
+id = "ctl.ternary"
+source = "README#Ternary"
+chapter = "07-control-flow-part1"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+x = 3
+print(if x > 0 then "pos" else "non-pos")
+print("yes" if x > 0 else "no")
+'''
+
+[[feature]]
+id = "ctl.while"
+source = "README#Loops"
+chapter = "07-control-flow-part1"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+n = 0
+while n < 3:
+    print(n)
+    n += 1
+'''
+
+[[feature]]
+id = "ctl.for-collections"
+source = "README#Loops"
+chapter = "07-control-flow-part1"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+for item in [10, 20]:
+    print(item)
+for ch in "ab":
+    print(ch)
+for k in {"x": 1}:
+    print(k)
+'''
+
+[[feature]]
+id = "ctl.range-literal"
+source = "README#Loops"
+chapter = "07-control-flow-part1"
+backend = "interp"
+status = "working"
+visual = "callout: inclusive"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+for i in 1..4:
+    print(i)
+'''
+
+[[feature]]
+id = "ctl.range-function"
+source = "README#Loops"
+chapter = "08-control-flow-part2"
+backend = "interp"
+status = "working"
+visual = "callout: exclusive; step"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(range(1, 5))
+print(range(0, 10, 3))
+'''
+
+[[feature]]
+id = "ctl.break-continue"
+source = "README#Loops"
+chapter = "08-control-flow-part2"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+for i in 1..6:
+    if i == 2:
+        continue
+    if i == 5:
+        break
+    print(i)
+'''
+
+[[feature]]
+id = "ctl.augmented-assignment"
+source = "README#Loops"
+chapter = "08-control-flow-part2"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+x = 1
+x += 2
+x *= 3
+s = "a"
+s += "b"
+a = 0; b = 1
+print(x, s, a, b)
+'''
+
+[[feature]]
+id = "op.inclusive-range"
+source = "README#Operators reference"
+chapter = "08-control-flow-part2"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+for i in 2..4:
+    print(i)
+'''
+
+[[feature]]
+id = "comp.list"
+source = "README#Comprehensions"
+chapter = "09-comprehensions"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print([n * n for n in range(5)])
+'''
+
+[[feature]]
+id = "comp.filter"
+source = "README#Comprehensions"
+chapter = "09-comprehensions"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print([n for n in range(10) if n % 2 == 0])
+'''
+
+[[feature]]
+id = "comp.string"
+source = "README#Comprehensions"
+chapter = "09-comprehensions"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print([c for c in "xy"])
+'''
+
+[[feature]]
+id = "comp.lazy"
+source = "README#Comprehensions"
+chapter = "09-comprehensions"
+backend = "compiled"
+status = "working"
+visual = "callout: craw run only"
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+g = (n * n for n in range(3))
+print(next(g))
+print(next(g))
+'''
+
+[[feature]]
+id = "comp.dict-set-limit"
+source = "README#Comprehensions"
+chapter = "09-comprehensions"
+backend = "interp-error"
+status = "working"
+visual = "callout: parse error; honest limit"
+recipe = "slide: code  /  run: yes  /  expect: error \"error\""
+snippet = '''
+d = {k: k for k in range(3)}
+'''
+
+[[feature]]
+id = "fn.one-liner"
+source = "README#Defining functions"
+chapter = "10-functions"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def add(a, b) = a + b
+print(add(2, 3))
+'''
+
+[[feature]]
+id = "fn.block-return"
+source = "README#Defining functions"
+chapter = "10-functions"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def greet(name):
+    return "hello, " + name
+print(greet("Craw"))
+'''
+
+[[feature]]
+id = "fn.annotations"
+source = "README#Defining functions"
+chapter = "10-functions"
+backend = "interp"
+status = "working"
+visual = "callout: optional"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def square(x: Int) -> Int = x * x
+print(square(7))
+'''
+
+[[feature]]
+id = "fn.recursion"
+source = "README#Defining functions"
+chapter = "10-functions"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def fact(n):
+    if n <= 1:
+        return 1
+    return n * fact(n - 1)
+print(fact(10))
+'''
+
+[[feature]]
+id = "fn.nested-def"
+source = "README#Defining functions"
+chapter = "10-functions"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def adder(n):
+    return x => x + n
+add5 = adder(5)
+print(add5(1))
+'''
+
+[[feature]]
+id = "fn.fn-keyword-is-rust"
+source = "README#Defining functions"
+chapter = "10-functions"
+backend = "interp"
+status = "working"
+visual = "callout: def not fn"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def twice(x) = x * 2
+print(twice(21))
+'''
+
+[[feature]]
+id = "arg.default"
+source = "README#Named & optional arguments, varargs"
+chapter = "11-arguments-and-varargs"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def solve(a, b, tol=1e-9):
+    return a + b + tol
+print(solve(1.0, 2.0))
+print(solve(1.0, 2.0, 1e-6))
+'''
+
+[[feature]]
+id = "arg.varargs-splat"
+source = "README#Named & optional arguments, varargs"
+chapter = "11-arguments-and-varargs"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def sum3(*xs):
+    return xs |> reduce((a, b) => a + b)
+nums = [1, 2, 3]
+print(sum3(*nums))
+'''
+
+[[feature]]
+id = "arg.keyword-limit"
+source = "README#Named & optional arguments, varargs"
+chapter = "11-arguments-and-varargs"
+backend = "interp"
+status = "working"
+note = "README describes positional binding; the build rejects labels with an error (README stale)"
+visual = "callout: labels are discarded"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def f(a, b):
+    return a * 10 + b
+print(f(b=2, a=1))
+'''
+
+[[feature]]
+id = "fn.where-clause"
+source = "README#where clause"
+chapter = "11-arguments-and-varargs"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def f(x, y) = x + y
+result = f(a, b) where:
+    a = 10
+    b = a * 2
+print(result)
+'''
+
+[[feature]]
+id = "scope.global"
+source = "README#Scoping & variables"
+chapter = "11-arguments-and-varargs"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+counter = 0
+def incr():
+    global counter
+    counter = counter + 1
+incr()
+incr()
+print(counter)
+'''
+
+[[feature]]
+id = "scope.nonlocal"
+source = "README#Scoping & variables"
+chapter = "11-arguments-and-varargs"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def make_counter():
+    n = 0
+    def bump():
+        nonlocal n
+        n = n + 1
+        return n
+    return bump
+c = make_counter()
+print(c())
+print(c())
+'''
+
+[[feature]]
+id = "lam.arrow"
+source = "README#Lambdas"
+chapter = "12-lambdas-and-closures"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+add1 = x => x + 1
+print(add1(4))
+'''
+
+[[feature]]
+id = "lam.multi-param"
+source = "README#Lambdas"
+chapter = "12-lambdas-and-closures"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+mul = (a, b) => a * b
+print(mul(6, 7))
+'''
+
+[[feature]]
+id = "lam.lambda-keyword"
+source = "README#Lambdas"
+chapter = "12-lambdas-and-closures"
+backend = "interp"
+status = "working"
+visual = "callout: single expression only"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+sq = lambda x: x * x
+print(sq(9))
+'''
+
+[[feature]]
+id = "lam.closure-capture"
+source = "README#Defining functions"
+chapter = "12-lambdas-and-closures"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def adder(n):
+    return x => x + n
+a = adder(10)
+b = adder(100)
+print(a(1), b(1))
+'''
+
+[[feature]]
+id = "lam.implicit"
+source = "README#Implicit lambdas & partial application"
+chapter = "13-implicit-lambdas-and-partials"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+inc = (_ + 1)
+print(inc(41))
+print([1, 2, 3] |> map((_ * 10)))
+'''
+
+[[feature]]
+id = "lam.partial-dollar"
+source = "README#Implicit lambdas & partial application"
+chapter = "13-implicit-lambdas-and-partials"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def add(a, b) = a + b
+add_ten = add$(10)
+print(add_ten(5))
+'''
+
+[[feature]]
+id = "lam.partial-hole"
+source = "README#Implicit lambdas & partial application"
+chapter = "13-implicit-lambdas-and-partials"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def add(a, b) = a + b
+partial_add = add$(_, 1)
+print(partial_add(5))
+'''
+
+[[feature]]
+id = "lam.implicit-caveat"
+source = "README#Implicit lambdas & partial application"
+chapter = "13-implicit-lambdas-and-partials"
+backend = "interp"
+status = "working"
+visual = "callout: (_ + _) returns 6"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+f = (_ + _)
+print(f(3, 4))
+g = (a, b) => a + b
+print(g(3, 4))
+'''
+
+[[feature]]
+id = "op.partial-application"
+source = "README#Operators reference"
+chapter = "13-implicit-lambdas-and-partials"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def add(a, b) = a + b
+print(1 |> add$(_, 10))
+'''
+
+[[feature]]
+id = "pipe.forward"
+source = "README#Piping"
+chapter = "14-pipes"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def over_18(p) = p[1] > 18
+def get_name(p) = p[0]
+people = [["Ann", 20], ["Bo", 15], ["Cy", 30]]
+print(people |> filter(over_18) |> map(get_name))
+'''
+
+[[feature]]
+id = "pipe.none-aware"
+source = "README#Piping"
+chapter = "14-pipes"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def transform(x) = x * 2
+maybe = None
+print(maybe |?> transform)
+maybe = 4
+print(maybe |?> transform)
+'''
+
+[[feature]]
+id = "pipe.splat"
+source = "README#Piping"
+chapter = "14-pipes"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def add(a, b) = a + b
+print([1, 2] |*> add)
+'''
+
+[[feature]]
+id = "pipe.backward"
+source = "README#Piping"
+chapter = "14-pipes"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def sq(x) = x * x
+print(sq <| 4)
+'''
+
+[[feature]]
+id = "pipe.into-partial"
+source = "README#Piping"
+chapter = "14-pipes"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def add(a, b) = a + b
+print(1 |> add$(_, 10))
+'''
+
+[[feature]]
+id = "pipe.fusion"
+source = "README#Piping"
+chapter = "14-pipes"
+backend = "interp"
+status = "working"
+visual = "callout: stages fused per element"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print([1, 2, 3, 4] |> filter((_ % 2 == 0)) |> map((_ * 10)))
+'''
+
+[[feature]]
+id = "op.pipes-table"
+source = "README#Operators reference"
+chapter = "14-pipes"
+backend = "interp"
+status = "working"
+visual = "slide: the four pipe operators"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def add(a, b) = a + b
+print(3 |> add$(1, _))
+'''
+
+[[feature]]
+id = "compose.circle"
+source = "README#Composition"
+chapter = "15-composition"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def double(x) = x * 2
+def inc(x) = x + 1
+h = double ∘ inc
+print(h(5))
+'''
+
+[[feature]]
+id = "compose.forward"
+source = "README#Composition"
+chapter = "15-composition"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def double(x) = x * 2
+def inc(x) = x + 1
+g = inc >> double
+print(g(5))
+'''
+
+[[feature]]
+id = "compose.backward"
+source = "README#Composition"
+chapter = "15-composition"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def double(x) = x * 2
+def inc(x) = x + 1
+k = double << inc
+print(k(5))
+'''
+
+[[feature]]
+id = "bc.add"
+source = "README#Broadcasting"
+chapter = "16-broadcasting-operators-part1"
+backend = "interp"
+status = "working"
+visual = "callout: element-wise"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print([1, 2, 3] .+ [10, 20, 30])
+'''
+
+[[feature]]
+id = "bc.scalar"
+source = "README#Broadcasting"
+chapter = "16-broadcasting-operators-part1"
+backend = "interp"
+status = "working"
+visual = "callout: scalars broadcast"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print([1, 2, 3] .+ 10)
+'''
+
+[[feature]]
+id = "bc.subtract"
+source = "README#Broadcasting"
+chapter = "16-broadcasting-operators-part1"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+a = [10, 20, 30]
+b = [1, 2, 3]
+print(a .- b)
+'''
+
+[[feature]]
+id = "bc.multiply"
+source = "README#Broadcasting"
+chapter = "16-broadcasting-operators-part1"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+a = [1, 2, 3]
+b = [4, 5, 6]
+print(a .* b)
+print(a .* 2)
+'''
+
+[[feature]]
+id = "bc.divide"
+source = "README#Broadcasting"
+chapter = "16-broadcasting-operators-part1"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+a = [10, 20, 30]
+b = [2, 4, 5]
+print(a ./ b)
+'''
+
+[[feature]]
+id = "bc.call"
+source = "README#Broadcasting"
+chapter = "17-broadcasting-operators-part2"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def double(x) = x * 2
+nums = [1, 2, 3]
+print(double.(nums))
+'''
+
+[[feature]]
+id = "bc.records"
+source = "README#Broadcasting"
+chapter = "17-broadcasting-operators-part2"
+backend = "interp"
+status = "working"
+visual = "callout: gathered field then broadcast"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+data Reading(t, value)
+rs = [Reading(1, 10.0), Reading(2, 20.0)]
+print(rs..value .* 2)
+'''
+
+[[feature]]
+id = "bc.matrix"
+source = "README#Broadcasting"
+chapter = "17-broadcasting-operators-part2"
+backend = "interp"
+status = "working"
+visual = "zoom on matrix result"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+M = [1, 2; 3, 4]
+print(M .* 10)
+'''
+
+[[feature]]
+id = "op.broadcast-table"
+source = "README#Operators reference"
+chapter = "17-broadcasting-operators-part2"
+backend = "interp"
+status = "working"
+visual = "slide: .+ .- .* ./ and f.(xs)"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print([2, 4] ./ [1, 2])
+'''
+
+[[feature]]
+id = "gen.yield"
+source = "README#Generators"
+chapter = "18-generators"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+gen naturals():
+    n = 0
+    while True:
+        yield n
+        n = n + 1
+g = naturals()
+print([next(g) for _ in range(5)])
+'''
+
+[[feature]]
+id = "gen.for-loop"
+source = "README#Generators"
+chapter = "18-generators"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+gen three():
+    yield 1
+    yield 2
+    yield 3
+for x in three():
+    print(x)
+'''
+
+[[feature]]
+id = "gen.safe-call"
+source = "README#Generators"
+chapter = "18-generators"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+gen one():
+    yield 1
+g = one()
+print(next(g))
+print(safe_call(next, g))
+'''
+
+[[feature]]
+id = "gen.identity"
+source = "README#Generators"
+chapter = "18-generators"
+backend = "interp"
+status = "working"
+visual = "callout: yielded objects keep identity"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+gen boxes():
+    xs = [0]
+    while True:
+        yield xs
+        xs.append(1)
+g = boxes()
+a = next(g)
+b = next(g)
+print(a is b, len(a))
+'''
+
+[[feature]]
+id = "builtin.print-len-str"
+source = "README#Builtins and methods"
+chapter = "19-builtins-and-methods-part1"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(len("abc"), len([1, 2]), str(3))
+'''
+
+[[feature]]
+id = "builtin.sqrt-abs-sum"
+source = "README#Builtins and methods"
+chapter = "19-builtins-and-methods-part1"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(sqrt(16), abs(-3), sum([1, 2, 3]))
+'''
+
+[[feature]]
+id = "builtin.range-next"
+source = "README#Builtins and methods"
+chapter = "19-builtins-and-methods-part1"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(range(3))
+'''
+
+[[feature]]
+id = "builtin.map-filter-reduce"
+source = "README#Builtins and methods"
+chapter = "19-builtins-and-methods-part1"
+backend = "interp"
+status = "working"
+visual = "callout: reduce takes either order"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+xs = [1, 2, 3, 4]
+print(map((_ + 1), xs))
+print(filter((_ > 2), xs))
+print(reduce((a, b) => a + b, xs))
+print(xs |> reduce((a, b) => a + b))
+'''
+
+[[feature]]
+id = "builtin.enumerate"
+source = "README#Builtins and methods"
+chapter = "20-builtins-and-methods-part2"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+for p in enumerate(["a", "b"]):
+    print(p)
+'''
+
+[[feature]]
+id = "list.methods"
+source = "README#Builtins and methods"
+chapter = "20-builtins-and-methods-part2"
+backend = "interp"
+status = "working"
+visual = "callout: no sort or reverse"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+xs = [1, 2]
+xs.append(3)
+print(xs.pop(), xs.len(), 2 in xs)
+'''
+
+[[feature]]
+id = "dict.methods"
+source = "README#Builtins and methods"
+chapter = "20-builtins-and-methods-part2"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+d = {"a": 1, "b": 2}
+print(d.keys(), d.values(), d.get("a"), "b" in d, len(d))
+for pair in d.items():
+    print(pair)
+'''
+
+[[feature]]
+id = "builtin.not-builtins"
+source = "README#Builtins and methods"
+chapter = "20-builtins-and-methods-part2"
+backend = "interp-error"
+status = "working"
+visual = "callout: int, max, sorted ... are not builtins"
+recipe = "slide: code  /  run: yes  /  expect: error \"NameError\""
+snippet = '''
+print(max([1, 2]))
+'''
+
+[[feature]]
+id = "ufcs.free-function"
+source = "README#UFCS"
+chapter = "21-ufcs"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def double(x) = x * 2
+print(5.double())
+'''
+
+[[feature]]
+id = "ufcs.builtin"
+source = "README#UFCS"
+chapter = "21-ufcs"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print([1, 2].len())
+a = 3
+b = 10
+print((a - b).abs())
+'''
+
+[[feature]]
+id = "ufcs.callable-field"
+source = "README#UFCS"
+chapter = "21-ufcs"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+data Box(fn)
+b = Box(x => x + 1)
+print(b.fn(10))
+'''
+
+[[feature]]
+id = "match.literal"
+source = "README#Pattern matching"
+chapter = "22-pattern-matching-basics"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def kind(v):
+    match v:
+        case 0:
+            return "zero"
+        case "hi":
+            return "greeting"
+        case None:
+            return "nothing"
+        case _:
+            return "other"
+print(kind(0), kind("hi"), kind(None), kind(7))
+'''
+
+[[feature]]
+id = "match.constructor"
+source = "README#Pattern matching"
+chapter = "22-pattern-matching-basics"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+data Point(x, y)
+def locate(p):
+    match p:
+        case Point(0, y):
+            return "on the Y axis at " + str(y)
+        case Point(x, 0):
+            return "on the X axis at " + str(x)
+        case _:
+            return "elsewhere"
+print(locate(Point(0, 5)), locate(Point(3, 0)), locate(Point(1, 1)))
+'''
+
+[[feature]]
+id = "match.tuple-list"
+source = "README#Pattern matching"
+chapter = "22-pattern-matching-basics"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def shape(v):
+    match v:
+        case (1, x, _):
+            return "tuple starts with 1"
+        case [a, b]:
+            return "two-element list"
+        case _:
+            return "other"
+print(shape((1, 2, 3)), shape([4, 5]), shape(9))
+'''
+
+[[feature]]
+id = "match.guard"
+source = "README#Pattern matching"
+chapter = "22-pattern-matching-basics"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def sign(v):
+    match v:
+        case n if n > 0:
+            return "positive"
+        case n if n < 0:
+            return "negative"
+        case _:
+            return "zero"
+print(sign(5), sign(-5), sign(0))
+'''
+
+[[feature]]
+id = "match.statement-limit"
+source = "README#Pattern matching"
+chapter = "22-pattern-matching-basics"
+backend = "interp-error"
+status = "working"
+visual = "callout: match is a statement; r = match x is a parse error"
+recipe = "slide: code  /  run: yes  /  expect: error \"error\""
+snippet = '''
+x = 1
+r = match x:
+    case 1:
+        "one"
+'''
+
+[[feature]]
+id = "match.view-pattern"
+source = "README#View patterns"
+chapter = "23-view-and-string-patterns"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def check(n):
+    match n:
+        case (abs) -> m if m < 1e-9:
+            return "near zero"
+        case _:
+            return "not zero"
+print(check(0.0), check(-5))
+'''
+
+[[feature]]
+id = "match.string-split"
+source = "README#String split patterns"
+chapter = "23-view-and-string-patterns"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def parse(s):
+    match s:
+        case "id:" + rest:
+            return rest
+        case _:
+            return "none"
+print(parse("id:42"), parse("name:x"))
+'''
+
+[[feature]]
+id = "match.qualified"
+source = "README#Modules"
+chapter = "23-view-and-string-patterns"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+#!file geometry.craw
+data Point(x, y)
+#!file main.craw
+import geometry
+p = geometry.Point(1, 2)
+match p:
+    case geometry.Point(x, y):
+        print(x, y)
+'''
+
+[[feature]]
+id = "destr.tuple"
+source = "README#Destructuring"
+chapter = "24-destructuring"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+(a, b, c) = (1, 2, 3)
+print(a, b, c)
+'''
+
+[[feature]]
+id = "destr.swap"
+source = "README#Destructuring"
+chapter = "24-destructuring"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+a = 1
+b = 2
+(a, b) = (b, a)
+print(a, b)
+'''
+
+[[feature]]
+id = "destr.list-star"
+source = "README#Destructuring"
+chapter = "24-destructuring"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+[head, *tail] = [1, 2, 3, 4, 5]
+print(head, tail)
+[px, py] = [10.5, 20.5]
+print(px, py)
+'''
+
+[[feature]]
+id = "destr.for-target"
+source = "README#Destructuring"
+chapter = "24-destructuring"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+points = [(1, 2), (3, 4)]
+for (x, y) in points:
+    print(x + y)
+'''
+
+[[feature]]
+id = "destr.parameters"
+source = "README#Destructuring"
+chapter = "24-destructuring"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def dist((x, y)) = sqrt(x * x + y * y)
+print(dist((3, 4)))
+'''
+
+[[feature]]
+id = "destr.dict-items"
+source = "README#Destructuring"
+chapter = "24-destructuring"
+backend = "interp"
+status = "working"
+visual = "callout: square brackets for items()"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+d = {"a": 1}
+for [k, v] in d.items():
+    print(k, v)
+'''
+
+[[feature]]
+id = "destr.record-limit"
+source = "README#Destructuring"
+chapter = "24-destructuring"
+backend = "interp-error"
+status = "working"
+visual = "callout: not implemented; honest limit"
+recipe = "slide: code  /  run: yes  /  expect: error \"error\""
+snippet = '''
+data P(name, age)
+p = P("a", 1)
+{name, age} = p
+'''
+
+[[feature]]
+id = "opt.chaining"
+source = "README#Operators"
+chapter = "25-optional-values"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+data Addr(city)
+data User(address)
+u = User(Addr("Oslo"))
+print(u?.address?.city)
+n = None
+print(n?.address)
+'''
+
+[[feature]]
+id = "opt.coalesce"
+source = "README#Operators"
+chapter = "25-optional-values"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+val = None
+print(val ?? "default")
+print(5 ?? "default")
+'''
+
+[[feature]]
+id = "opt.chaining-coalesce"
+source = "README#Optional values & error handling"
+chapter = "25-optional-values"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+data Addr(city)
+data User(address)
+user = User(None)
+print(user?.address?.city ?? "unknown")
+'''
+
+[[feature]]
+id = "op.is-reference"
+source = "README#Operators"
+chapter = "25-optional-values"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+x = None
+print(x is None)
+a = [1]
+b = a
+c = [1]
+print(a is b, a is c)
+'''
+
+[[feature]]
+id = "res.ok-err"
+source = "README#Result, Ok/Err, and `?`"
+chapter = "26-results-and-the-question-mark"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def half(n):
+    if n % 2 == 0:
+        return Ok(n / 2)
+    else:
+        return Err("odd number")
+match half(10):
+    case Ok(v):
+        print("ok:", v)
+    case Err(e):
+        print("err:", e)
+match half(7):
+    case Ok(v):
+        print("ok:", v)
+    case Err(e):
+        print("err:", e)
+'''
+
+[[feature]]
+id = "res.question-propagation"
+source = "README#Result, Ok/Err, and `?`"
+chapter = "26-results-and-the-question-mark"
+backend = "compiled"
+status = "working"
+visual = "callout: craw run only"
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+def half(n):
+    if n % 2 == 0:
+        return Ok(n / 2)
+    else:
+        return Err("odd number")
+def compute(n):
+    v = half(n)?
+    return Ok(v + 1)
+match compute(10):
+    case Ok(v):
+        print("ok:", v)
+    case Err(e):
+        print("err:", e)
+match compute(7):
+    case Ok(v):
+        print("ok:", v)
+    case Err(e):
+        print("err:", e)
+'''
+
+[[feature]]
+id = "res.question-interpreter-limit"
+source = "README#Result, Ok/Err, and `?`"
+chapter = "26-results-and-the-question-mark"
+backend = "interp-error"
+status = "working"
+visual = "callout: interpreter aborts"
+recipe = "slide: code  /  run: yes  /  expect: error \"UnwrapError\""
+snippet = '''
+def half(n):
+    if n % 2 == 0:
+        return Ok(n / 2)
+    return Err("odd")
+def compute(n):
+    v = half(n)?
+    return Ok(v + 1)
+print(compute(7))
+'''
+
+[[feature]]
+id = "err.index-error"
+source = "README#Runtime errors"
+chapter = "27-runtime-errors-and-stacks"
+backend = "interp-error"
+status = "working"
+visual = "zoom on the caret and stack"
+recipe = "slide: code  /  run: yes  /  expect: error \"IndexError\""
+snippet = '''
+def third(xs):
+    return xs[5]
+def outer(xs):
+    return third(xs)
+print(outer([1, 2, 3]))
+'''
+
+[[feature]]
+id = "err.zero-division"
+source = "README#Runtime errors"
+chapter = "27-runtime-errors-and-stacks"
+backend = "interp-error"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  expect: error \"ZeroDivisionError\""
+snippet = '''
+print(1 // 0)
+'''
+
+[[feature]]
+id = "err.syntax-position"
+source = "README#Runtime errors"
+chapter = "27-runtime-errors-and-stacks"
+backend = "interp-error"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  expect: error \"error\""
+snippet = '''
+x = (1 +
+'''
+
+[[feature]]
+id = "err.name-error"
+source = "README#Runtime errors"
+chapter = "27-runtime-errors-and-stacks"
+backend = "interp-error"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  expect: error \"NameError\""
+snippet = '''
+print(undefined_name)
+'''
+
+[[feature]]
+id = "err.recursion-limit"
+source = "README#Runtime errors"
+chapter = "27-runtime-errors-and-stacks"
+backend = "interp-error"
+status = "working"
+visual = "callout: RecursionError after 6000 calls"
+recipe = "slide: code  /  run: yes  /  expect: error \"error\""
+snippet = '''
+def f(n) = f(n + 1)
+f(0)
+'''
+
+[[feature]]
+id = "rec.data"
+source = "README#Immutable records"
+chapter = "28-records"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+data Person(name, age)
+p = Person("Amy", 30)
+print(p.name, p.age)
+print(p)
+'''
+
+[[feature]]
+id = "rec.replace"
+source = "README#Immutable records"
+chapter = "28-records"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+data Person(name, age)
+p = Person("Amy", 30)
+p = Person(p.name, 31)
+print(p)
+'''
+
+[[feature]]
+id = "rec.field-defaults"
+source = "README#Immutable records"
+chapter = "28-records"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+data User(name, id=0)
+print(User("a").id)
+print(User("b", 7).id)
+'''
+
+[[feature]]
+id = "rec.readonly"
+source = "README#Immutable records"
+chapter = "28-records"
+backend = "interp-error"
+status = "working"
+visual = "callout: fields are read-only"
+recipe = "slide: code  /  run: yes  /  expect: error \"AttributeError\""
+snippet = '''
+data P(x)
+p = P(1)
+p.x = 2
+'''
+
+[[feature]]
+id = "idx.slice"
+source = "README#Advanced indexing"
+chapter = "29-indexing-gathering-and-masks"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+vals = [10, 20, 30, 40, 50]
+print(vals[1:3])
+print("hello"[1:3])
+'''
+
+[[feature]]
+id = "idx.negative-step"
+source = "README#Advanced indexing"
+chapter = "29-indexing-gathering-and-masks"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+vals = [10, 20, 30, 40, 50]
+print(vals[-1])
+print(vals[::2])
+print(vals[::-1])
+'''
+
+[[feature]]
+id = "idx.mask-gather"
+source = "README#Advanced indexing"
+chapter = "29-indexing-gathering-and-masks"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+vals = [10, 20, 30, 40, 50]
+print(vals[[True, False, True, False, True]])
+print(vals[[0, 2, 4]])
+'''
+
+[[feature]]
+id = "idx.field-mask"
+source = "README#Advanced indexing"
+chapter = "29-indexing-gathering-and-masks"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+data Player(name, height)
+players = [Player("a", 170), Player("b", 190), Player("c", 185)]
+print(players[.height > 180])
+'''
+
+[[feature]]
+id = "rec.gather-field"
+source = "README#Gathering a field across a collection of records"
+chapter = "29-indexing-gathering-and-masks"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+data Reading(t, value)
+readings = [Reading(1, 10.0), Reading(2, 20.0)]
+print(readings..value)
+'''
+
+[[feature]]
+id = "op.gather-mask-table"
+source = "README#Operators reference"
+chapter = "29-indexing-gathering-and-masks"
+backend = "interp"
+status = "working"
+visual = "slide: ..field and xs[.field > v]"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+data R(v)
+rs = [R(1), R(5)]
+print(rs..v, rs[.v > 2])
+'''
+
+[[feature]]
+id = "arr.annotated-float"
+source = "README#Optional numeric arrays"
+chapter = "30-numeric-arrays-and-matrices"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+values: Array<Float> = [1.0, 2.0, 3.0]
+values[0] = 4.0
+print(values)
+'''
+
+[[feature]]
+id = "arr.annotated-int"
+source = "README#Optional numeric arrays"
+chapter = "30-numeric-arrays-and-matrices"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+counts: Array<Int> = [1, 2, 3]
+counts[1] = 20
+print(counts)
+'''
+
+[[feature]]
+id = "arr.matrix-index"
+source = "README#Arrays"
+chapter = "30-numeric-arrays-and-matrices"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+M = [1, 2; 3, 4]
+print(M[0, 1], M[1, 0])
+'''
+
+[[feature]]
+id = "cls.fields-init"
+source = "README#Classes, properties and events"
+chapter = "31-classes-and-reflection"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+class Counter:
+    count = 0
+    def init(self, start):
+        self.count = start
+    def bump(self):
+        self.count = self.count + 1
+c = Counter(5)
+c.bump()
+print(c.count)
+'''
+
+[[feature]]
+id = "cls.constructor-fields"
+source = "README#Classes, properties and events"
+chapter = "31-classes-and-reflection"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+class Pt(a, b):
+    pass
+p = Pt(1, 2)
+print(p.a, p.b)
+'''
+
+[[feature]]
+id = "cls.extends-super"
+source = "README#Classes, properties and events"
+chapter = "31-classes-and-reflection"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+class Animal:
+    def speak(self):
+        print("...")
+class Dog extends Animal:
+    def speak(self):
+        super.speak()
+        print("woof")
+Dog().speak()
+'''
+
+[[feature]]
+id = "cls.reflection"
+source = "README#Classes, properties and events"
+chapter = "31-classes-and-reflection"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+class Box:
+    w = 1
+    h = 2
+b = Box()
+print(class_of(b), is_a(b, Box))
+print(properties(b))
+'''
+
+[[feature]]
+id = "cls.component-published"
+source = "README#Classes, properties and events"
+chapter = "31-classes-and-reflection"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+component Control:
+    published property caption = ""
+c = Control()
+c.caption = "OK"
+print(get_property(c, "caption"))
+set_property(c, "caption", "Cancel")
+print(c.caption)
+print(class_info(c))
+'''
+
+[[feature]]
+id = "prop.auto"
+source = "README#Classes, properties and events"
+chapter = "32-properties"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+class Control:
+    property caption = ""
+c = Control()
+c.caption = "OK"
+print(c.caption)
+'''
+
+[[feature]]
+id = "prop.custom-accessors"
+source = "README#Classes, properties and events"
+chapter = "32-properties"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+class Rect:
+    w = 3
+    h = 4
+    property area:
+        get:
+            return self.w * self.h
+        set(v):
+            self.w = v
+r = Rect()
+print(r.area)
+r.area = 10
+print(r.w, r.area)
+'''
+
+[[feature]]
+id = "prop.read-only"
+source = "README#Classes, properties and events"
+chapter = "32-properties"
+backend = "interp-error"
+status = "working"
+visual = "callout: get-only property"
+recipe = "slide: code  /  run: yes  /  expect: error \"AttributeError\""
+snippet = '''
+class Rect:
+    w = 3
+    h = 4
+    property area:
+        get:
+            return self.w * self.h
+r = Rect()
+r.area = 5
+'''
+
+[[feature]]
+id = "prop.published"
+source = "README#Classes, properties and events"
+chapter = "32-properties"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+component Panel:
+    published property title = "untitled"
+p = Panel()
+print(properties(p))
+'''
+
+[[feature]]
+id = "evt.declare-raise"
+source = "README#Classes, properties and events"
+chapter = "33-events"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+class Button:
+    event Click(sender)
+    def press(self):
+        self.Click(self)
+b = Button()
+b.Click += (s) => print("clicked")
+b.press()
+'''
+
+[[feature]]
+id = "evt.multicast"
+source = "README#Classes, properties and events"
+chapter = "33-events"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+class Button:
+    event Click(sender)
+    def press(self):
+        self.Click(self)
+b = Button()
+b.Click += (s) => print("first")
+b.Click += (s) => print("second")
+b.press()
+'''
+
+[[feature]]
+id = "evt.unsubscribe"
+source = "README#Classes, properties and events"
+chapter = "33-events"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+class Button:
+    event Click(sender)
+    def press(self):
+        self.Click(self)
+def h(s) = print("h")
+b = Button()
+b.Click += h
+b.press()
+b.Click -= h
+b.press()
+print("done")
+'''
+
+[[feature]]
+id = "evt.assign-replaces"
+source = "README#Classes, properties and events"
+chapter = "33-events"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+class Button:
+    event Click(sender)
+    def press(self):
+        self.Click(self)
+def h1(s) = print("one")
+def h2(s) = print("two")
+b = Button()
+b.Click += h1
+b.Click = h2
+b.press()
+b.Click = None
+b.press()
+print("cleared")
+'''
+
+[[feature]]
+id = "evt.with-properties"
+source = "README#Classes, properties and events"
+chapter = "33-events"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+component Control:
+    name = ""
+    event Click(sender)
+    published property caption = ""
+    def init(self, name):
+        self.name = name
+    def press(self):
+        self.Click(self)
+class Button extends Control:
+    def press(self):
+        super.press()
+b = Button("ok")
+b.caption = "OK"
+b.Click += (s) => print("clicked", s.caption)
+b.press()
+'''
+
+[[feature]]
+id = "op.logical"
+source = "README#Operators"
+chapter = "34-operators-tour"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(True and False, True or False, not True)
+'''
+
+[[feature]]
+id = "op.membership"
+source = "README#Operators"
+chapter = "34-operators-tour"
+backend = "interp"
+status = "working"
+visual = "callout: notin is one word"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+xs = [1, 2, 3]
+print(2 in xs, 5 notin xs)
+'''
+
+[[feature]]
+id = "op.none-coalesce-table"
+source = "README#Operators reference"
+chapter = "34-operators-tour"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(None ?? 7)
+'''
+
+[[feature]]
+id = "op.comparison"
+source = "README#Operators reference"
+chapter = "34-operators-tour"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(1 == 1, 1 != 2, 1 < 2, 2 <= 2, 3 > 2, 3 >= 4)
+'''
+
+[[feature]]
+id = "op.unicode-builtins"
+source = "README#Custom operators"
+chapter = "34-operators-tour"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+print(∑ [1, 2, 3])
+print(7 ÷ 2)
+'''
+
+[[feature]]
+id = "op.set-algebra"
+source = "README#Operators reference"
+chapter = "34-operators-tour"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+a = s{1, 2, 3}
+b = s{2, 3, 4}
+print(len(a | b), len(a & b))
+print(s{2} ⊆ a)
+'''
+
+[[feature]]
+id = "op.reserved-lexemes"
+source = "README#Operators reference"
+chapter = "34-operators-tour"
+backend = "interp-error"
+status = "working"
+visual = "callout: ± and units lex but do nothing"
+recipe = "slide: code  /  run: yes  /  expect: error \"Unknown operator\""
+snippet = '''
+x = 3 ± 1
+'''
+
+[[feature]]
+id = "ops.infix"
+source = "README#Custom operators"
+chapter = "35-custom-operators"
+backend = "compiled"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+def `⊕`(a, b) = a + b
+print(1 ⊕ 2)
+'''
+
+[[feature]]
+id = "ops.prefix"
+source = "README#Custom operators"
+chapter = "35-custom-operators"
+backend = "compiled"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+def `√`(x) = sqrt(x)
+print(√64)
+'''
+
+[[feature]]
+id = "ops.interpreter-limit"
+source = "README#Custom operators"
+chapter = "35-custom-operators"
+backend = "interp"
+status = "working"
+visual = "callout: the interpreter runs it too (prints 3); only the operator statement form fails, in both backends"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def `⊕`(a, b) = a + b
+print(1 ⊕ 2)
+'''
+
+[[feature]]
+id = "mod.import"
+source = "README#8. Modules"
+chapter = "36-modules-and-imports"
+backend = "interp"
+status = "working"
+visual = "slide: folder tree"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+#!file geometry.craw
+data Point(x, y)
+def area(w, h):
+    return w * h
+#!file main.craw
+import geometry
+print(geometry.area(3, 4))
+print(geometry.Point(1, 2))
+'''
+
+[[feature]]
+id = "mod.from-import-as"
+source = "README#8. Modules"
+chapter = "36-modules-and-imports"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+#!file geometry.craw
+data Point(x, y)
+def area(w, h):
+    return w * h
+#!file main.craw
+from geometry import area, Point as P
+from geometry import (
+    area as rect_area,
+)
+print(area(1, 2), P(0, 0), rect_area(2, 5))
+'''
+
+[[feature]]
+id = "mod.package"
+source = "README#8. Modules"
+chapter = "36-modules-and-imports"
+backend = "interp"
+status = "working"
+visual = "slide: package layout"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+#!file shapes/__init__.craw
+name = "shapes"
+#!file shapes/circle.craw
+def origin():
+    return (0, 0)
+#!file main.craw
+import shapes.circle
+import shapes.circle as circle
+print(shapes.circle.origin(), circle.origin())
+'''
+
+[[feature]]
+id = "mod.star-and-underscore"
+source = "README#8. Modules"
+chapter = "36-modules-and-imports"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+#!file util.craw
+def shown():
+    return 1
+def _hidden():
+    return 2
+#!file main.craw
+from util import *
+print(shown())
+'''
+
+[[feature]]
+id = "mod.relative"
+source = "README#8. Modules"
+chapter = "37-packages-resolution-and-errors"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+#!file geometry.craw
+data Point(x, y)
+#!file shapes/__init__.craw
+x = 0
+#!file shapes/circle.craw
+from ..geometry import Point
+def origin():
+    return Point(0, 0)
+#!file main.craw
+import shapes.circle
+print(shapes.circle.origin())
+'''
+
+[[feature]]
+id = "mod.runs-once"
+source = "README#8. Modules"
+chapter = "37-packages-resolution-and-errors"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+#!file once.craw
+print("loading once")
+value = 7
+#!file other.craw
+import once
+#!file main.craw
+import once
+import other
+print(once.value)
+'''
+
+[[feature]]
+id = "mod.own-namespace"
+source = "README#8. Modules"
+chapter = "37-packages-resolution-and-errors"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+#!file a.craw
+def helper():
+    return "a"
+#!file b.craw
+def helper():
+    return "b"
+#!file main.craw
+import a
+import b
+print(a.helper(), b.helper())
+'''
+
+[[feature]]
+id = "mod.circular-error"
+source = "README#8. Modules"
+chapter = "37-packages-resolution-and-errors"
+backend = "interp-error"
+status = "working"
+visual = "zoom on the error line"
+recipe = "slide: code  /  run: yes  /  expect: error \"circular import\""
+snippet = '''
+#!file a.craw
+import b
+#!file b.craw
+import a
+#!file main.craw
+import a
+'''
+
+[[feature]]
+id = "mod.missing-name-error"
+source = "README#8. Modules"
+chapter = "37-packages-resolution-and-errors"
+backend = "interp-error"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  expect: error \"error\""
+snippet = '''
+#!file geometry.craw
+def area(w, h):
+    return w * h
+#!file main.craw
+from geometry import volume
+'''
+
+[[feature]]
+id = "mod.not-a-value"
+source = "README#8. Modules"
+chapter = "37-packages-resolution-and-errors"
+backend = "interp-error"
+status = "working"
+visual = "callout: a module is not a value"
+recipe = "slide: code  /  run: yes  /  expect: error \"error\""
+snippet = '''
+#!file geometry.craw
+x = 1
+#!file main.craw
+import geometry
+m = geometry
+'''
+
+[[feature]]
+id = "tmpl.repeat"
+source = "README#Templates"
+chapter = "38-templates"
+backend = "interp"
+status = "working"
+visual = "slide: template and call side by side"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+template repeat(count, body):
+    i = 0
+    while i < count:
+        body
+        i = i + 1
+
+repeat 3:
+    print("hello")
+'''
+
+[[feature]]
+id = "tmpl.branches"
+source = "README#Templates"
+chapter = "38-templates"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+template when(cond, then_body, branch_kw, else_body):
+    matched = cond
+    if matched:
+        then_body
+    if not matched:
+        else_body
+
+x = 5
+when x > 0:
+    print("positive")
+otherwise:
+    print("non-positive")
+'''
+
+[[feature]]
+id = "tmpl.non-hygienic"
+source = "README#Templates"
+chapter = "38-templates"
+backend = "interp"
+status = "working"
+visual = "callout: parameters are not hygienic"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+template twice(body):
+    i = 0
+    while i < 2:
+        body
+        i = i + 1
+
+i = 100
+twice:
+    print(i)
+'''
+
+[[feature]]
+id = "tmpl.expansion"
+source = "README#Templates"
+chapter = "38-templates"
+backend = "transpile"
+status = "working"
+visual = "code card: the expanded Rust or Craw"
+recipe = "slide: rust  (the Rust is the real craw transpile output)  /  or steps showing the expansion"
+snippet = '''
+template repeat(count, body):
+    i = 0
+    while i < count:
+        body
+        i = i + 1
+
+repeat 2:
+    print("hello")
+'''
+
+[[feature]]
+id = "tmpl.arity-error"
+source = "README#Templates"
+chapter = "38-templates"
+backend = "interp-error"
+status = "working"
+visual = "callout: a located error at the call: template `wrap` expects 2 arguments, found 1 (error E0112)"
+recipe = "slide: code  /  run: yes  /  expect: error \"expects 2 arguments\""
+snippet = '''
+template wrap(a, body):
+    body
+
+wrap:
+    print("x")
+'''
+
+[[feature]]
+id = "macro.call"
+source = "README#Macros"
+chapter = "39-macros"
+backend = "interp"
+status = "working"
+visual = "slide: macro and call"
+recipe = "slide: code  /  run: yes"
+snippet = '''
+macro check(cond, msg):
+    if not cond:
+        print("FAIL:", msg)
+    if cond:
+        print("OK:", msg)
+
+@check(1 < 2, "math")
+@check(2 < 1, "order")
+'''
+
+[[feature]]
+id = "macro.not-decorator"
+source = "README#Macros"
+chapter = "39-macros"
+backend = "interp-error"
+status = "working"
+visual = "callout: @name is a macro call, not a decorator"
+recipe = "slide: code  /  run: yes  /  expect: error \"error\""
+snippet = '''
+@memo
+def f(x) = x
+'''
+
+[[feature]]
+id = "macro.expansion"
+source = "README#Macros"
+chapter = "39-macros"
+backend = "transpile"
+status = "working"
+visual = "code card: the expanded program"
+recipe = "slide: rust  (the Rust is the real craw transpile output)  /  or steps showing the expansion"
+snippet = '''
+macro check(cond, msg):
+    if not cond:
+        print("FAIL:", msg)
+    if cond:
+        print("OK:", msg)
+
+@check(1 < 2, "math")
+'''
+
+[[feature]]
+id = "shell.backtick"
+source = "README#10. Shell & scripting"
+chapter = "40-shell-and-scripting"
+backend = "compiled"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+output = `echo hello`
+print(output)
+'''
+
+[[feature]]
+id = "shell.interpreter-limit"
+source = "README#10. Shell & scripting"
+chapter = "40-shell-and-scripting"
+backend = "interp-error"
+status = "working"
+visual = "callout: transpiler only"
+recipe = "slide: code  /  run: yes  /  expect: error \"error\""
+snippet = '''
+output = `echo hello`
+print(output)
+'''
+
+[[feature]]
+id = "cli.new"
+source = "README#Usage"
+chapter = "41-cli-project-commands"
+backend = "cli"
+status = "working"
+visual = "terminal"
+recipe = "slide: code  /  run: yes  /  via: shell  (the commands and their real output)"
+snippet = '''
+craw new demo
+ls demo
+'''
+
+[[feature]]
+id = "cli.run"
+source = "README#Usage"
+chapter = "41-cli-project-commands"
+backend = "cli"
+status = "working"
+visual = "terminal"
+recipe = "slide: code  /  run: yes  /  via: shell  (the commands and their real output)"
+snippet = '''
+echo 'print("from craw run")' > hello.craw
+craw run hello.craw
+'''
+
+[[feature]]
+id = "cli.run-release"
+source = "README#Usage"
+chapter = "41-cli-project-commands"
+backend = "cli"
+status = "working"
+visual = "terminal"
+recipe = "slide: code  /  run: yes  /  via: shell  (the commands and their real output)"
+snippet = '''
+echo 'print("release")' > hello.craw
+craw run hello.craw --release
+'''
+
+[[feature]]
+id = "cli.build"
+source = "README#Usage"
+chapter = "41-cli-project-commands"
+backend = "cli"
+status = "working"
+visual = "terminal; ls -lh"
+recipe = "slide: code  /  run: yes  /  via: shell  (the commands and their real output)"
+snippet = '''
+echo 'print("built")' > hello.craw
+craw build hello.craw
+ls .craw
+'''
+
+[[feature]]
+id = "cli.transpile"
+source = "README#Usage"
+chapter = "41-cli-project-commands"
+backend = "cli"
+status = "working"
+visual = "terminal; code card of the Rust"
+recipe = "slide: code  /  run: yes  /  via: shell  (the commands and their real output)"
+snippet = '''
+echo 'print("t")' > hello.craw
+craw transpile hello.craw | head -20
+'''
+
+[[feature]]
+id = "cli.repl-file"
+source = "README#Usage"
+chapter = "42-the-repl"
+backend = "cli"
+status = "working"
+visual = "terminal"
+recipe = "slide: code  /  run: yes  /  via: shell  (the commands and their real output)"
+snippet = '''
+echo 'print(1 + 2)' > hello.craw
+craw repl hello.craw
+'''
+
+[[feature]]
+id = "cli.repl-interactive"
+source = "README#Usage"
+chapter = "42-the-repl"
+backend = "cli-interactive"
+status = "working"
+visual = "terminal"
+recipe = "slide: code  /  run: yes  /  via: shell  (the commands and their real output)"
+snippet = '''
+printf '1 + 2\nx = 5\nx * 2\n' | craw repl
+'''
+
+[[feature]]
+id = "cli.version"
+source = "README#Installation"
+chapter = "42-the-repl"
+backend = "cli"
+status = "working"
+visual = "terminal"
+recipe = "slide: code  /  run: yes  /  via: shell  (the commands and their real output)"
+snippet = '''
+craw --version
+'''
+
+[[feature]]
+id = "cli.debug-flag"
+source = "README#Runtime errors"
+chapter = "43-build-profiles-and-the-craw-folder"
+backend = "cli"
+status = "working"
+visual = "zoom on the stack depth"
+recipe = "slide: code  /  run: yes  /  via: shell  (the commands and their real output)"
+snippet = '''
+printf 'def f(n):\n    return [1][n]\nprint(f(3))\n' > e.craw
+craw run e.craw || true
+craw run e.craw --release || true
+'''
+
+[[feature]]
+id = "build.craw-folder"
+source = "README#Usage"
+chapter = "43-build-profiles-and-the-craw-folder"
+backend = "cli"
+status = "working"
+visual = "terminal; ls .craw"
+recipe = "slide: code  /  run: yes  /  via: shell  (the commands and their real output)"
+snippet = '''
+echo 'print(1)' > a.craw
+craw run a.craw
+craw run a.craw --release
+ls .craw
+'''
+
+[[feature]]
+id = "cli.legacy-names"
+source = "README#One executable"
+chapter = "44-one-executable-lsp-dap-shadow"
+backend = "cli"
+status = "working"
+visual = "slide: one executable, four modes"
+recipe = "slide: code  /  run: yes  /  via: shell  (the commands and their real output)"
+snippet = '''
+ln -s $(command -v craw) ./crawler
+echo 'print("via crawler")' > a.craw
+./crawler a.craw
+'''
+
+[[feature]]
+id = "cli.lsp"
+source = "README#Usage"
+chapter = "44-one-executable-lsp-dap-shadow"
+backend = "cli"
+status = "working"
+visual = "terminal; slide: stdio protocol"
+recipe = "slide: code  /  run: yes  /  via: shell  (the commands and their real output)"
+snippet = '''
+printf 'Content-Length: 0\r\n\r\n' | timeout 3 craw lsp | head -c 100
+echo lsp-started
+'''
+
+[[feature]]
+id = "cli.dap"
+source = "README#Usage"
+chapter = "44-one-executable-lsp-dap-shadow"
+backend = "cli"
+status = "working"
+visual = "terminal"
+recipe = "slide: code  /  run: yes  /  via: shell  (the commands and their real output)"
+snippet = '''
+printf 'Content-Length: 0\r\n\r\n' | timeout 3 craw dap | head -c 100
+echo dap-started
+'''
+
+[[feature]]
+id = "cli.shadow"
+source = "README#Rust files of the project"
+chapter = "44-one-executable-lsp-dap-shadow"
+backend = "cli"
+status = "working"
+visual = "terminal; tree of the shadow crate"
+recipe = "slide: code  /  run: yes  /  via: shell  (the commands and their real output)"
+snippet = '''
+echo 'print(1)' > a.craw
+craw shadow a.craw out
+ls out
+'''
+
+[[feature]]
+id = "rust.block-expression"
+source = "README#Inline Rust blocks"
+chapter = "45-rust-inline-blocks"
+backend = "compiled"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+cores = rust:
+    let t = std::thread::available_parallelism().unwrap().get();
+    t as i64
+print(cores > 0)
+'''
+
+[[feature]]
+id = "rust.block-statement"
+source = "README#Inline Rust blocks"
+chapter = "45-rust-inline-blocks"
+backend = "compiled"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+rust:
+    let greeting = "hi";
+    println!("{greeting}");
+'''
+
+[[feature]]
+id = "rust.convertible-types"
+source = "README#Inline Rust blocks"
+chapter = "45-rust-inline-blocks"
+backend = "compiled"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+n = rust:
+    let t: i64 = 42;
+    t
+s = rust:
+    String::from("text")
+v = rust:
+    vec![1i64, 2, 3]
+print(n, s, v)
+'''
+
+[[feature]]
+id = "rust.untyped-literal-error"
+source = "README#Inline Rust blocks"
+chapter = "45-rust-inline-blocks"
+backend = "compiled-error"
+status = "working"
+visual = "callout: i32 does not convert"
+recipe = "slide: code  /  run: yes  /  via: compiled  /  expect: error \"...\""
+snippet = '''
+n = rust:
+    let t = 42;
+    t
+print(n)
+'''
+
+[[feature]]
+id = "rust.expr-registered"
+source = "README#Inline Rust expressions"
+chapter = "46-rust-inline-expressions-and-items"
+backend = "compiled"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+val = ®(40i64 + 2)
+print(val)
+'''
+
+[[feature]]
+id = "rust.expr-gear-crab"
+source = "README#Inline Rust expressions"
+chapter = "46-rust-inline-expressions-and-items"
+backend = "compiled"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+a = ⚙(2.5f64 * 2.0)
+b = 🦀(String::from("hi"))
+print(a, b)
+'''
+
+[[feature]]
+id = "rust.line-form"
+source = "README#Inline Rust expressions"
+chapter = "46-rust-inline-expressions-and-items"
+backend = "compiled"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+🦀 println!("from rust");
+'''
+
+[[feature]]
+id = "rust.top-level-items"
+source = "README#Top-level Rust items"
+chapter = "46-rust-inline-expressions-and-items"
+backend = "compiled"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+use std::collections::HashMap;
+let LIMIT: i64 = 5;
+print(®(LIMIT * 2))
+'''
+
+[[feature]]
+id = "rust.top-level-fn"
+source = "README#Top-level Rust items"
+chapter = "46-rust-inline-expressions-and-items"
+backend = "compiled"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+fn twice(x: i64) -> i64 { x * 2 }
+print(twice(21))
+'''
+
+[[feature]]
+id = "rust.files-import"
+source = "README#Rust files of the project"
+chapter = "47-rust-files-and-opaque-types"
+backend = "compiled"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+#!rust helpers.rs
+pub fn checksum(text: &str) -> i64 { text.bytes().map(|b| b as i64).sum() }
+pub const LIMIT: i64 = 5;
+#!file main.craw
+from rust.helpers import checksum, LIMIT
+print(checksum("hello"), LIMIT)
+'''
+
+[[feature]]
+id = "rust.files-opaque"
+source = "README#Rust files of the project"
+chapter = "47-rust-files-and-opaque-types"
+backend = "compiled"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+#!rust helpers.rs
+pub struct Gauge { sum: f64, n: i64 }
+pub fn new_gauge() -> Gauge { Gauge { sum: 0.0, n: 0 } }
+pub fn gauge_push(g: &mut Gauge, v: f64) { g.sum += v; g.n += 1; }
+pub fn gauge_mean(g: &Gauge) -> f64 { g.sum / g.n as f64 }
+#!file main.craw
+from rust.helpers import new_gauge, gauge_push, gauge_mean
+g = new_gauge()
+gauge_push(g, 2.0)
+gauge_push(g, 4.0)
+print(gauge_mean(g))
+'''
+
+[[feature]]
+id = "rust.files-hashmap"
+source = "README#Rust files of the project"
+chapter = "47-rust-files-and-opaque-types"
+backend = "compiled"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+#!rust helpers.rs
+use std::collections::HashMap;
+pub fn word_counts(text: &str) -> HashMap<String, i64> {
+    let mut m = HashMap::new();
+    for w in text.split_whitespace() { *m.entry(w.to_string()).or_insert(0) += 1; }
+    m
+}
+#!file main.craw
+from rust.helpers import word_counts
+print(word_counts("a b a")["a"])
+'''
+
+[[feature]]
+id = "rust.inline-names-module"
+source = "README#Rust files of the project"
+chapter = "47-rust-files-and-opaque-types"
+backend = "compiled"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  /  via: compiled  (craw run)"
+snippet = '''
+#!rust helpers.rs
+pub fn checksum(text: &str) -> i64 { text.len() as i64 }
+#!file main.craw
+print(®(helpers::checksum("hi") + 1))
+'''
+
+[[feature]]
+id = "guide.craw.rust-inside-craw"
+source = "guides/craw.markdown#rust inside craw"
+chapter = "47-rust-files-and-opaque-types"
+backend = "ide"
+status = "live"
+note = "shown in the IDE"
+visual = "the IDE (Craw project)"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE)
+'''
+
+[[feature]]
+id = "guide.craw.a-shared-library-c-abi"
+source = "guides/craw.markdown#a shared library c abi"
+chapter = "48-craw-libraries"
+backend = "ide"
+status = "live"
+note = "shown in the IDE"
+visual = "the IDE (Craw project)"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE)
+'''
+
+[[feature]]
+id = "guide.craw.a-python-extension-pyo3"
+source = "guides/craw.markdown#a python extension pyo3"
+chapter = "48-craw-libraries"
+backend = "ide"
+status = "live"
+note = "shown in the IDE"
+visual = "the IDE (Craw project)"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE)
+'''
+
+[[feature]]
+id = "ui.form-in-code"
+source = "README#Windows and forms (`import ui`)"
+chapter = "49-ui-forms-in-code"
+backend = "ui"
+status = "working"
+visual = "screen capture of the window"
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+form = ui.Form()
+form.caption = "Greeter"
+form.width = 300
+form.height = 110
+name = ui.Edit()
+name.set_bounds(16, 16, 268, 23)
+form.add_child(name)
+go = ui.Button()
+go.caption = "Greet"
+go.set_bounds(16, 56, 100, 28)
+form.add_child(go)
+print(form.caption, len(form.children))
+'''
+
+[[feature]]
+id = "ui.component-properties"
+source = "ui-library#Components"
+chapter = "49-ui-forms-in-code"
+backend = "ui"
+status = "working"
+visual = "table of Control properties"
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+b = ui.Button()
+b.caption = "OK"
+b.left = 10
+b.top = 20
+b.width = 80
+b.height = 24
+b.visible = True
+b.align = "none"
+print(b.caption, b.left, b.width)
+'''
+
+[[feature]]
+id = "ui.geometry-convention"
+source = "ui-library#The geometry convention (for the designer)"
+chapter = "49-ui-forms-in-code"
+backend = "ui"
+status = "working"
+visual = "slide: geometry rules"
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+f = ui.Form()
+l = ui.Label()
+l.set_bounds(5, 5, 100, 17)
+f.add_child(l)
+print(l.left, l.top, l.parent is f)
+'''
+
+[[feature]]
+id = "ui.load-crawform"
+source = "ui-library#Forms from `.crawform` files"
+chapter = "50-ui-forms-from-the-designer"
+backend = "ui"
+status = "working"
+visual = "designer and the run"
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+#!file main.crawform
+object F: Form
+    caption = "Hi"
+    width = 200
+    height = 100
+#!file main.craw
+import ui
+form = ui.load_form("main.crawform")
+print(form.caption)
+'''
+
+[[feature]]
+id = "ui.handler-lookup"
+source = "ui-library#Forms from `.crawform` files"
+chapter = "50-ui-forms-from-the-designer"
+backend = "ui"
+status = "working"
+visual = "callout: on Click = name"
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+#!file main.crawform
+object F: Form
+    caption = "Hi"
+    width = 200
+    height = 100
+    object B: Button
+        caption = "Go"
+        left = 10
+        top = 10
+        width = 80
+        height = 24
+        on Click = go_click
+#!file main.craw
+import ui
+def go_click(sender):
+    print("clicked", sender.caption)
+form = ui.load_form("main.crawform")
+form.show()
+form.find("B").click()
+'''
+
+[[feature]]
+id = "ui.designer-roundtrip"
+source = "ui-library#Forms from `.crawform` files"
+chapter = "50-ui-forms-from-the-designer"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "IDE designer: place, set property, run"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE) New Items > Craw: Application; drop a Button; set Caption; double-click: handler in main.craw
+'''
+
+[[feature]]
+id = "guide.craw.designing-forms-in-craw"
+source = "guides/craw.markdown#designing forms in craw"
+chapter = "50-ui-forms-from-the-designer"
+backend = "ide"
+status = "live"
+note = "shown in the IDE"
+visual = "the IDE (Craw project)"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE)
+'''
+
+[[feature]]
+id = "ui.event-click"
+source = "ui-library#Events and handlers"
+chapter = "51-ui-events"
+backend = "ui"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+b = ui.Button()
+def on_click(sender):
+    print("click")
+b.Click += on_click
+f = ui.Form()
+f.add_child(b)
+f.show()
+b.click()
+'''
+
+[[feature]]
+id = "ui.event-change"
+source = "ui-library#Events and handlers"
+chapter = "51-ui-events"
+backend = "ui"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+e = ui.Edit()
+def changed(sender):
+    print("changed", sender.text)
+e.Change += changed
+e.text = "abc"
+'''
+
+[[feature]]
+id = "ui.event-keys-mouse"
+source = "ui-library#Components"
+chapter = "51-ui-events"
+backend = "ui"
+status = "working"
+visual = "slide: the event list"
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+b = ui.Button()
+def key_down(sender, key, shift):
+    print("key")
+b.KeyDown += key_down
+print("subscribed")
+'''
+
+[[feature]]
+id = "ui.event-timer"
+source = "ui-library#Components"
+chapter = "51-ui-events"
+backend = "ui"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+t = ui.Timer()
+t.interval = 500
+def tick(sender):
+    print("tick")
+t.Timer += tick
+print(t.interval)
+'''
+
+[[feature]]
+id = "ui.controls-standard"
+source = "ui-library#Components"
+chapter = "52-ui-controls"
+backend = "ui"
+status = "working"
+visual = "form with Label Edit Memo CheckBox RadioButton"
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+f = ui.Form()
+for cls in [ui.Label, ui.Edit, ui.Memo, ui.CheckBox, ui.RadioButton, ui.Panel, ui.GroupBox, ui.Image, ui.ProgressBar, ui.TrackBar]:
+    f.add_child(cls())
+print(len(f.children))
+'''
+
+[[feature]]
+id = "ui.controls-choice"
+source = "ui-library#Components"
+chapter = "52-ui-controls"
+backend = "ui"
+status = "live"
+visual = "form with ComboBox ListBox RadioGroup"
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+c = ui.ComboBox()
+c.add_item("one")
+c.add_item("two")
+l = ui.ListBox()
+l.add_item("x")
+print(len(c.items), len(l.items))
+'''
+
+[[feature]]
+id = "ui.controls-grid"
+source = "ui-library#Components"
+chapter = "52-ui-controls"
+backend = "ui"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+f = ui.Form()
+g = ui.StringGrid()
+g.col_count = 3
+g.row_count = 2
+f.add_child(g)
+f.show()
+g.set_cell(0, 0, "a")
+print(g.cell(0, 0), g.col_count)
+'''
+
+[[feature]]
+id = "ui.controls-status-tool"
+source = "ui-library#Components"
+chapter = "52-ui-controls"
+backend = "ui"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+s = ui.StatusBar()
+s.text = "ready"
+tb = ui.ToolBar()
+print(s.text)
+'''
+
+[[feature]]
+id = "ui.palette-extended-edits"
+source = "ui-library#All components by palette page"
+chapter = "52-ui-controls"
+backend = "ui"
+status = "working"
+visual = "slide: palette pages"
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+for cls in [ui.SpinEdit, ui.FloatSpinEdit, ui.DateEdit, ui.TimeEdit]:
+    cls()
+print("extended edits")
+'''
+
+[[feature]]
+id = "ui.palette-layout"
+source = "ui-library#All components by palette page"
+chapter = "52-ui-controls"
+backend = "ui"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+for cls in [ui.StackPanel, ui.SplitView, ui.CardPanel, ui.Notebook]:
+    cls()
+print("layout")
+'''
+
+[[feature]]
+id = "ui.palette-dashboard-modern"
+source = "ui-library#All components by palette page"
+chapter = "52-ui-controls"
+backend = "ui"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+for cls in [ui.KpiCard, ui.Sparkline, ui.RadialGauge, ui.Chip, ui.Badge, ui.Rating]:
+    cls()
+print("dashboard and modern")
+'''
+
+[[feature]]
+id = "ui.menus"
+source = "ui-library#Components"
+chapter = "53-ui-menus-dialogs-and-timers"
+backend = "ui"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+m = ui.MainMenu()
+i = ui.MenuItem()
+i.caption = "File"
+m.add_child(i)
+print(len(m.children))
+'''
+
+[[feature]]
+id = "ui.message-boxes"
+source = "ui-library#Message boxes and file dialogs"
+chapter = "53-ui-menus-dialogs-and-timers"
+backend = "ui"
+status = "working"
+visual = "screen capture of the message box"
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+print("ui.message shows a box; ui.ask returns an answer")
+print(ui.message is not None)
+'''
+
+[[feature]]
+id = "ui.file-dialogs"
+source = "ui-library#Message boxes and file dialogs"
+chapter = "53-ui-menus-dialogs-and-timers"
+backend = "ui"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+d = ui.OpenDialog()
+d.title = "Open"
+d.filter = "Text|*.txt"
+print(d.title)
+'''
+
+[[feature]]
+id = "ui.palette-dialogs-system"
+source = "ui-library#All components by palette page"
+chapter = "53-ui-menus-dialogs-and-timers"
+backend = "ui"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+for cls in [ui.ColorDialog, ui.FontDialog, ui.TrayIcon, ui.Timer]:
+    cls()
+print("dialogs and system")
+'''
+
+[[feature]]
+id = "ui.nogui"
+source = "ui-library#Testing without a display"
+chapter = "54-ui-testing-and-linking"
+backend = "ui"
+status = "working"
+visual = "terminal: CRAW_UI_WIDGETSET=nogui"
+recipe = "slide: code  /  run: yes  (nogui widgetset; add a screenshot slide: slide: image  file: craw/images/craw-form-window.png)"
+snippet = '''
+import ui
+f = ui.Form()
+f.caption = "headless"
+print(f.caption)
+'''
+
+[[feature]]
+id = "ui.ccl-loading"
+source = "ui-library#How a program reaches CCL"
+chapter = "54-ui-testing-and-linking"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "slide: search order for libccl; CRAW_CCL_LIB"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+echo $CRAW_CCL_LIB
+'''
+
+[[feature]]
+id = "ui.compiled-program"
+source = "ui-library#Compiled programs"
+chapter = "54-ui-testing-and-linking"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "terminal: craw run on a form program"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+craw run main.craw
+'''
+
+[[feature]]
+id = "ui.shake"
+source = "ui-library#What `craw build` generates"
+chapter = "54-ui-testing-and-linking"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "slide: tree shaking of lib/ui.craw"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+craw build main.craw
+'''
+
+[[feature]]
+id = "cli.build-android"
+source = "README#Android and Skia"
+chapter = "55-android-and-skia"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "slide: flags --target android --abi --serial --run"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+craw build --target android --run app.craw
+'''
+
+[[feature]]
+id = "cli.widgetset-skia"
+source = "README#Android and Skia"
+chapter = "55-android-and-skia"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "screen capture of the Skia window"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+craw run --widgetset=skia app.craw
+'''
+
+[[feature]]
+id = "ui.material-android"
+source = "ui-library#Material controls (Android, Skia)"
+chapter = "55-android-and-skia"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "slide and Skia capture"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+import ui
+print("Material controls come with the Skia and Android backends")
+'''
+
+[[feature]]
+id = "ui.theme-snackbars"
+source = "ui-library#Theme, snackbars, sheets, menus and pickers (Material look)"
+chapter = "55-android-and-skia"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = ""
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+import ui
+print("theme, snackbars, sheets")
+'''
+
+[[feature]]
+id = "guide.craw.android-and-skia"
+source = "guides/craw.markdown#android and skia"
+chapter = "55-android-and-skia"
+backend = "ide"
+status = "live"
+note = "shown in the IDE"
+visual = "the IDE (Craw project)"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE)
+'''
+
+[[feature]]
+id = "ide.object-model"
+source = "ide-integration#The object model"
+chapter = "56-the-ide-for-craw-part1"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "slide: component, class, property"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE) hover a component class
+'''
+
+[[feature]]
+id = "ide.lsp-completion-hover"
+source = "ide-integration#Language server requests"
+chapter = "56-the-ide-for-craw-part1"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "zoom on the popup"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE) completion, hover, signature help
+'''
+
+[[feature]]
+id = "ide.lsp-definition-references"
+source = "ide-integration#Language server requests"
+chapter = "56-the-ide-for-craw-part1"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = ""
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE) go to definition, find references, rename
+'''
+
+[[feature]]
+id = "ide.standard-components"
+source = "ide-integration#Language server requests"
+chapter = "56-the-ide-for-craw-part1"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = ""
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE) completion for import ui classes
+'''
+
+[[feature]]
+id = "ide.refactoring"
+source = "ide-integration#Refactoring"
+chapter = "56-the-ide-for-craw-part1"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "before and after split"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE) rename; organize imports
+'''
+
+[[feature]]
+id = "ide.runtime-errors"
+source = "ide-integration#Runtime errors"
+chapter = "56-the-ide-for-craw-part1"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = ""
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE) run a failing program; error in Output with stack
+'''
+
+[[feature]]
+id = "ide.debugging-dap"
+source = "ide-integration#Debugging (`craw dap`)"
+chapter = "56-the-ide-for-craw-part1"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = ""
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE) breakpoint, step, locals, exception stop
+'''
+
+[[feature]]
+id = "ide.editor-conventions"
+source = "ide-integration#Editor features and language conventions (added with the parity work)"
+chapter = "57-the-ide-for-craw-part2"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = ""
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE) folding, inlay hints, call hierarchy, code actions
+'''
+
+[[feature]]
+id = "ide.parity"
+source = "ide-integration#Parity with rust-analyzer in Final Forge"
+chapter = "57-the-ide-for-craw-part2"
+backend = "ide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "slide: what is and is not at parity"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(slide)
+'''
+
+[[feature]]
+id = "guide.craw.what-you-need"
+source = "guides/craw.markdown#what you need"
+chapter = "57-the-ide-for-craw-part2"
+backend = "ide"
+status = "live"
+note = "shown in the IDE"
+visual = "the IDE (Craw project)"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE)
+'''
+
+[[feature]]
+id = "guide.craw.projects-and-files"
+source = "guides/craw.markdown#projects and files"
+chapter = "57-the-ide-for-craw-part2"
+backend = "ide"
+status = "live"
+note = "shown in the IDE"
+visual = "the IDE (Craw project)"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE)
+'''
+
+[[feature]]
+id = "guide.craw.editing"
+source = "guides/craw.markdown#editing"
+chapter = "57-the-ide-for-craw-part2"
+backend = "ide"
+status = "live"
+note = "shown in the IDE"
+visual = "the IDE (Craw project)"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE)
+'''
+
+[[feature]]
+id = "guide.craw.running-and-debugging"
+source = "guides/craw.markdown#running and debugging"
+chapter = "57-the-ide-for-craw-part2"
+backend = "ide"
+status = "live"
+note = "shown in the IDE"
+visual = "the IDE (Craw project)"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE)
+'''
+
+[[feature]]
+id = "diag.e0001-syntax"
+source = "diagnostics#Diagnostic codes"
+chapter = "58-diagnostic-codes-part1"
+backend = "lsp"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "IDE squiggle and hover"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+x = (1 +
+'''
+
+[[feature]]
+id = "diag.e0100-name"
+source = "diagnostics#Diagnostic codes"
+chapter = "58-diagnostic-codes-part1"
+backend = "lsp"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "quick fixes"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+print(missing_name)
+'''
+
+[[feature]]
+id = "diag.e0101-duplicate"
+source = "diagnostics#Diagnostic codes"
+chapter = "58-diagnostic-codes-part1"
+backend = "lsp"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "related information"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+x = 1
+def f(a, a):
+    return a
+'''
+
+[[feature]]
+id = "diag.e0102-arity"
+source = "diagnostics#Diagnostic codes"
+chapter = "58-diagnostic-codes-part1"
+backend = "lsp"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = ""
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+def f(a, b):
+    return a
+f(1)
+'''
+
+[[feature]]
+id = "diag.e0103-misplaced"
+source = "diagnostics#Diagnostic codes"
+chapter = "58-diagnostic-codes-part1"
+backend = "lsp"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = ""
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+break
+'''
+
+[[feature]]
+id = "diag.e0106-imports"
+source = "diagnostics#Diagnostic codes"
+chapter = "58-diagnostic-codes-part1"
+backend = "lsp"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = ""
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+import nothing_here
+'''
+
+[[feature]]
+id = "diag.w0200-unused-local"
+source = "diagnostics#Diagnostic codes"
+chapter = "59-diagnostic-codes-part2"
+backend = "lsp"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "quick fix: prefix with underscore"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+def f():
+    x = 1
+    return 2
+'''
+
+[[feature]]
+id = "diag.w0201-native-import"
+source = "diagnostics#Diagnostic codes"
+chapter = "59-diagnostic-codes-part2"
+backend = "lsp"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = ""
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+from std.collections import HashMap
+'''
+
+[[feature]]
+id = "diag.w0202-unused-import"
+source = "diagnostics#Diagnostic codes"
+chapter = "59-diagnostic-codes-part2"
+backend = "lsp"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = ""
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+import geometry
+'''
+
+[[feature]]
+id = "diag.w0300-unreachable"
+source = "diagnostics#Diagnostic codes"
+chapter = "59-diagnostic-codes-part2"
+backend = "lsp"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = ""
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+def f():
+    return 1
+    print(2)
+'''
+
+[[feature]]
+id = "diag.w0301-deprecated"
+source = "diagnostics#Diagnostic codes"
+chapter = "59-diagnostic-codes-part2"
+backend = "lsp"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = ""
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+# @deprecated
+def old():
+    return 1
+old()
+'''
+
+[[feature]]
+id = "vscode.extension"
+source = "README#VS Code extension"
+chapter = "60-scripts-and-vscode"
+backend = "slide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "slide: extension features (VS Code cannot run on dn1)"
+recipe = "slide: bullets / diagram / table (not run: shown in the IDE or a concept)"
+snippet = '''
+(slide)
+'''
+
+[[feature]]
+id = "scripts.build-extension"
+source = "README#Scripts"
+chapter = "60-scripts-and-vscode"
+backend = "slide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "terminal: scripts/"
+recipe = "slide: bullets / diagram / table (not run: shown in the IDE or a concept)"
+snippet = '''
+(slide)
+'''
+
+[[feature]]
+id = "scripts.run-samples"
+source = "README#Scripts"
+chapter = "60-scripts-and-vscode"
+backend = "cli"
+status = "working"
+visual = "terminal"
+recipe = "slide: code  /  run: yes  /  via: shell  (the commands and their real output)"
+snippet = '''
+ls samples | head -5
+'''
+
+[[feature]]
+id = "scripts.test"
+source = "README#Scripts"
+chapter = "60-scripts-and-vscode"
+backend = "slide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "slide"
+recipe = "slide: bullets / diagram / table (not run: shown in the IDE or a concept)"
+snippet = '''
+(slide)
+'''
+
+[[feature]]
+id = "ebnf.lexical"
+source = "ebnf#Lexical Structure"
+chapter = "61-the-grammar"
+backend = "slide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "slide: identifiers literals keywords"
+recipe = "slide: bullets / diagram / table (not run: shown in the IDE or a concept)"
+snippet = '''
+print("identifiers, literals and keywords are defined in docs/ebnf.md")
+'''
+
+[[feature]]
+id = "ebnf.statements"
+source = "ebnf#Grammar"
+chapter = "61-the-grammar"
+backend = "slide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "slide: statement productions"
+recipe = "slide: bullets / diagram / table (not run: shown in the IDE or a concept)"
+snippet = '''
+x = 1
+if x > 0:
+    print("a statement from the grammar")
+'''
+
+[[feature]]
+id = "ebnf.expressions-patterns"
+source = "ebnf#Grammar"
+chapter = "61-the-grammar"
+backend = "slide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "slide: expression and pattern productions"
+recipe = "slide: bullets / diagram / table (not run: shown in the IDE or a concept)"
+snippet = '''
+print((1 + 2) * 3)
+'''
+
+[[feature]]
+id = "lesson.01"
+source = "tutorial-project#lesson01"
+chapter = "62-the-tour-lessons-part1"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+01
+'''
+
+[[feature]]
+id = "lesson.02"
+source = "tutorial-project#lesson02"
+chapter = "62-the-tour-lessons-part1"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+02
+'''
+
+[[feature]]
+id = "lesson.03"
+source = "tutorial-project#lesson03"
+chapter = "62-the-tour-lessons-part1"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+03
+'''
+
+[[feature]]
+id = "lesson.04"
+source = "tutorial-project#lesson04"
+chapter = "62-the-tour-lessons-part1"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+04
+'''
+
+[[feature]]
+id = "lesson.05"
+source = "tutorial-project#lesson05"
+chapter = "62-the-tour-lessons-part1"
+backend = "lesson"
+status = "live"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+05
+'''
+
+[[feature]]
+id = "lesson.06"
+source = "tutorial-project#lesson06"
+chapter = "62-the-tour-lessons-part1"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+06
+'''
+
+[[feature]]
+id = "lesson.07"
+source = "tutorial-project#lesson07"
+chapter = "63-the-tour-lessons-part2"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+07
+'''
+
+[[feature]]
+id = "lesson.08"
+source = "tutorial-project#lesson08"
+chapter = "63-the-tour-lessons-part2"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+08
+'''
+
+[[feature]]
+id = "lesson.09"
+source = "tutorial-project#lesson09"
+chapter = "63-the-tour-lessons-part2"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+09
+'''
+
+[[feature]]
+id = "lesson.10"
+source = "tutorial-project#lesson10"
+chapter = "63-the-tour-lessons-part2"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+10
+'''
+
+[[feature]]
+id = "lesson.11"
+source = "tutorial-project#lesson11"
+chapter = "63-the-tour-lessons-part2"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+11
+'''
+
+[[feature]]
+id = "lesson.12"
+source = "tutorial-project#lesson12"
+chapter = "63-the-tour-lessons-part2"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+12
+'''
+
+[[feature]]
+id = "lesson.13"
+source = "tutorial-project#lesson13"
+chapter = "64-the-tour-lessons-part3"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+13
+'''
+
+[[feature]]
+id = "lesson.14"
+source = "tutorial-project#lesson14"
+chapter = "64-the-tour-lessons-part3"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+14
+'''
+
+[[feature]]
+id = "lesson.15"
+source = "tutorial-project#lesson15"
+chapter = "64-the-tour-lessons-part3"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+15
+'''
+
+[[feature]]
+id = "lesson.16"
+source = "tutorial-project#lesson16"
+chapter = "64-the-tour-lessons-part3"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+16
+'''
+
+[[feature]]
+id = "lesson.17"
+source = "tutorial-project#lesson17"
+chapter = "64-the-tour-lessons-part3"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+17
+'''
+
+[[feature]]
+id = "lesson.18"
+source = "tutorial-project#lesson18"
+chapter = "64-the-tour-lessons-part3"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+18
+'''
+
+[[feature]]
+id = "lesson.19"
+source = "tutorial-project#lesson19"
+chapter = "65-the-tour-lessons-part4"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+19
+'''
+
+[[feature]]
+id = "lesson.20"
+source = "tutorial-project#lesson20"
+chapter = "65-the-tour-lessons-part4"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+20
+'''
+
+[[feature]]
+id = "lesson.21"
+source = "tutorial-project#lesson21"
+chapter = "65-the-tour-lessons-part4"
+backend = "lesson"
+status = "working"
+visual = "run the lesson in the IDE and press Check"
+recipe = "slide: code  /  file: tutorial-project/lessons/<lesson>.craw  lines: a-b  /  run: yes"
+snippet = '''
+21
+'''
+
+[[feature]]
+id = "guide.craw.learn-craw"
+source = "guides/craw.markdown#learn craw"
+chapter = "65-the-tour-lessons-part4"
+backend = "ide"
+status = "live"
+note = "shown in the IDE"
+visual = "the IDE (Craw project)"
+recipe = "slide: diagram or image (or a recorded chapter where the IDE is the point)"
+snippet = '''
+(in the IDE)
+'''
+
+[[feature]]
+id = "perf.typed-untyped"
+source = "docs/reports#performance"
+chapter = "66-typed-and-untyped"
+backend = "cli"
+status = "working"
+visual = "slide: numbers from the report; run both versions"
+recipe = "slide: code  /  run: yes  /  via: shell  (the commands and their real output)"
+snippet = '''
+cat > fib.craw <<'X'
+def fib(n):
+    if n < 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+print(fib(24))
+X
+time craw repl fib.craw
+craw run fib.craw --release
+'''
+
+[[feature]]
+id = "perf.typed-annotations"
+source = "README#Defining functions"
+chapter = "66-typed-and-untyped"
+backend = "interp"
+status = "working"
+visual = ""
+recipe = "slide: code  /  run: yes"
+snippet = '''
+def fib(n: Int) -> Int:
+    if n < 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+print(fib(24))
+'''
+
+[[feature]]
+id = "ide.known-limits"
+source = "ide-integration#Known limits (found in review, not fixed)"
+chapter = "67-where-craw-is-not-right"
+backend = "slide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "slide: the limits"
+recipe = "slide: bullets / diagram / table (not run: shown in the IDE or a concept)"
+snippet = '''
+(slide)
+'''
+
+[[feature]]
+id = "intro.experimental-status"
+source = "README#Status"
+chapter = "67-where-craw-is-not-right"
+backend = "slide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "slide"
+recipe = "slide: bullets / diagram / table (not run: shown in the IDE or a concept)"
+snippet = '''
+(slide)
+'''
+
+[[feature]]
+id = "install.rustc-crash-note"
+source = "README#Installation"
+chapter = "67-where-craw-is-not-right"
+backend = "slide"
+status = "live"
+note = "shown in the IDE or on a slide"
+visual = "slide: the rustc SIGSEGV note"
+recipe = "slide: bullets / diagram / table (not run: shown in the IDE or a concept)"
+snippet = '''
+(slide)
+'''

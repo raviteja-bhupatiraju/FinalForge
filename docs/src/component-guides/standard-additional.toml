@@ -1,0 +1,314 @@
+[MainMenu]
+use = "The menu bar of a form. Drop one on the form and double-click it to open the Menu Designer, where you build the menu items. A form normally has one main menu."
+avoid = "Not for context menus that appear on a right click; use `PopupMenu`. Not for repeated commands shared with buttons by itself; pair it with an `ActionList`."
+start = "Images, AutoHotkeys, AutoLineReduction, AutoMerge"
+events = ""
+usage = "Double-click the component to design the items, then set `Images` if the items use icons through their ImageIndex. Handle each item's click in its own event."
+
+[PopupMenu]
+use = "A context menu shown on a right click on every control (or tray icon) whose PopupMenu property names it. Use it for commands that apply to the control or selection under the mouse, such as Cut, Copy, Paste or Delete."
+avoid = "Not for the form's menu bar; use `MainMenu`. Not for a menu that must open from a button click; use a `Button` with Style set to split button and a DropDownMenu instead."
+start = "AutoPopup, Images, Alignment, TrackButton"
+events = "OnPopup, OnClose"
+usage = "Build the items by double-clicking the component, then assign it to the PopupMenu property of the controls that should show it. Use `OnPopup` to enable, disable or hide items just before the menu opens."
+
+[Button]
+use = "A push button that runs code when clicked. It is the standard way to start an action, and with ModalResult it closes a modal dialog with a result. Default and Cancel make it respond to Enter and Escape on the form."
+avoid = "Not for toggling a state; use `CheckBox`, `ToggleBox` or `ToggleSwitch`. For a button that shows a glyph and ready-made OK/Cancel kinds use `BitBtn`; for tool bars use `SpeedButton`."
+start = "Caption, Default, Cancel, ModalResult, OnClick"
+events = "OnClick, OnDropDownClick"
+usage = "Set Caption and write the OnClick handler in the Object Inspector. In a dialog, set ModalResult (for example mrOk) and mark the main button Default and the dismissing one Cancel."
+
+[Label]
+use = "Static text on a form that the user cannot edit: captions for other controls, notes and result texts. Setting FocusControl and an ampersand accelerator in the Caption lets the label move focus to its neighbor. It can also show a field of a data source."
+avoid = "Not for text the user should type or select and copy; use `Edit` or `Memo`. For text with clickable links use `LinkLabel`, and for a label with its own window and border use `StaticText`."
+start = "Caption, FocusControl, Alignment, WordWrap, AutoSize, Font"
+events = "OnClick"
+usage = "Set Caption (and FocusControl for a field caption), then change the text at run time through the Caption property. Turn WordWrap on and give the label a width for multi-line notes."
+
+[Edit]
+use = "A single-line text box for names, search terms, paths and other short input. It supports a placeholder hint, password entry, upper/lower case conversion, digits-only input and optional completion from a list. It can be bound to a data field."
+avoid = "Not for several lines of text; use `Memo`. For numbers with stepping use `NumberBox`, for pattern-restricted input use `MaskEdit`, and for an edit with an attached caption use `LabeledEdit`."
+start = "Text, TextHint, ReadOnly, MaxLength, PasswordChar, CharCase"
+events = "OnChange, OnEditingDone"
+usage = "Set Text and TextHint in the Object Inspector and read the Text property from a handler. Use `OnChange` to react to every keystroke and `OnEditingDone` to react once when the user finishes (Enter, or focus leaves after a change)."
+
+[Memo]
+use = "A multi-line text box for notes, descriptions, log output and any text that spans several lines. Each line is an entry of Lines, and ScrollBars controls which scroll bars show. It can be bound to a data field."
+avoid = "Not for a single line of input; use `Edit`. Not for formatted or clickable text; use `MarkupLabel` or `LinkLabel` for display."
+start = "Lines, ScrollBars, WordWrap, ReadOnly, WantTabs, WantReturns"
+events = "OnChange"
+usage = "Fill Lines in the Object Inspector or from code and turn on ScrollBars (for example ssVertical or ssAutoVertical). Set ReadOnly for a log view, and WantReturns off if Enter should click the default button instead of inserting a line break."
+
+[ToggleBox]
+use = "A push button that stays down while it is checked, so it reads as a button but behaves like a check box. Use it for modes the user switches on and off, where a button look fits better than a tick box, such as a Bold or Pin toggle."
+avoid = "Not for a one-shot command; use `Button`. For a plain tick box use `CheckBox`, and for a tool bar toggle that does not take the focus use `SpeedButton` with a GroupIndex."
+start = "Caption, Checked, State, AllowGrayed"
+events = "OnChange"
+usage = "Set Caption and the initial Checked value, then read Checked in the OnChange handler to apply the mode. Turn on AllowGrayed only if you need the third state."
+
+[CheckBox]
+use = "A box the user ticks on or off, optionally with a third grayed state. Use it for independent yes/no options such as Remember me or Enable logging. It can be bound to a data field, with ValueChecked and ValueUnchecked defining the stored values."
+avoid = "Not for choosing exactly one of several options; use `RadioButton` or `RadioGroup`. For many related ticks generated from a list use `CheckGroup` or `CheckListBox`."
+start = "Caption, Checked, State, AllowGrayed, Alignment"
+events = "OnChange"
+usage = "Set Caption and Checked in the Object Inspector, and read Checked in a handler to apply the option. Use State and AllowGrayed when a mixed, undetermined state is meaningful."
+
+[RadioButton]
+use = "One choice among several: checking it unchecks the other radio buttons with the same parent. Use it for a small set of mutually exclusive options, placing each set in its own container such as a `GroupBox` or `Panel`."
+avoid = "Not for independent on/off options; use `CheckBox`. If the choices are a plain list of captions, `RadioGroup` builds the buttons from Items and is simpler."
+start = "Caption, Checked, Alignment, WordWrap"
+events = "OnChange"
+usage = "Put the related buttons in the same container, set each Caption, and mark one Checked as the default. Read Checked on each button, or react in its OnChange handler."
+
+[ListBox]
+use = "A list of text items from which the user picks one or several. Use it to show a set of options, file names or search results that can be scrolled. Items holds the entries and ItemIndex the selected one; MultiSelect allows several."
+avoid = "Not for a pick that should take little space; use `ComboBox`. For items with tick boxes use `CheckListBox`, and for tabular or tree data use a grid or tree component instead."
+start = "Items, ItemIndex, MultiSelect, Sorted, Style, Columns"
+events = "OnSelectionChange, OnClick, OnDblClick"
+usage = "Fill Items in the Object Inspector or from code and read ItemIndex in OnSelectionChange. Use Style with the owner-draw values and handle `OnDrawItem` for custom row painting."
+
+[ComboBox]
+use = "An edit with a drop-down list of choices. With the csDropDown style the user may type a new value or pick one; with csDropDownList the user can only pick. Use it for choosing from a moderate list in little space."
+avoid = "Not for a long list that must stay visible; use `ListBox`. If there are only two or three choices, `RadioGroup` is clearer."
+start = "Items, ItemIndex, Style, Text, DropDownCount, Sorted"
+events = "OnChange, OnSelect, OnDropDown"
+usage = "Fill Items and choose Style. Read ItemIndex (or Text for an editable box) in OnSelect, and use `OnGetItems` to fill the list late, right before it drops down."
+
+[ScrollBar]
+use = "A stand-alone scroll bar for scrolling something of your own, or for picking a value in a range. Min, Max and Position define the range and thumb, and PageSize sets the visible part. The step sizes are SmallChange and LargeChange."
+avoid = "Not for scrolling a form or a group of controls; use `ScrollBox`, which scrolls automatically. For a plain value slider use a `TrackBar`."
+start = "Kind, Min, Max, Position, PageSize, SmallChange, LargeChange"
+events = "OnChange, OnScroll"
+usage = "Choose Kind, set Min and Max, and read Position in OnChange to scroll your own content. Set PageSize to make the thumb length reflect the visible part."
+
+[GroupBox]
+use = "A frame with a caption that groups related controls, such as a set of radio buttons or the fields of one section of a form. Controls dropped on it belong to it and move with it."
+avoid = "Not for plain layout without a visible frame or when you need bevels and alignment; use `Panel`. To generate radio buttons or check boxes from a list use `RadioGroup` or `CheckGroup`."
+start = "Caption, Align, Anchors, Enabled"
+events = ""
+usage = "Set Caption and drop the related controls onto it. Disabling the group box disables its children as well."
+
+[RadioGroup]
+use = "A group box of radio buttons generated from its Items; ItemIndex is the one checked. Use it for a small set of mutually exclusive options without placing every button by hand."
+avoid = "Not for independent options; use `CheckGroup`. If you need unusual layout or per-button control, use individual `RadioButton` controls in a `GroupBox`."
+start = "Caption, Items, ItemIndex, Columns, ColumnLayout, AutoFill"
+events = "OnSelectionChanged"
+usage = "Enter the captions in Items, choose Columns, and set ItemIndex for the default choice (-1 for none). Read ItemIndex in OnSelectionChanged."
+
+[CheckGroup]
+use = "A group box of check boxes generated from its Items. Use it for a set of independent options that belong together, such as a list of features to enable, without placing every check box by hand."
+avoid = "Not for a single choice among several; use `RadioGroup`. For a long scrollable list with ticks use `CheckListBox`."
+start = "Caption, Items, Columns, ColumnLayout, AutoFill"
+events = "OnItemClick"
+usage = "Enter the captions in Items and choose Columns. Use the OnItemClick handler to react when an item is clicked."
+
+[Panel]
+use = "A container with an optional bevel and caption; the usual way to group controls and to build a form layout with Align and Anchors. Use panels for tool bars, side areas and status strips, and nest them to split a form."
+avoid = "Not for a framed group with a caption line; use `GroupBox`. For automatic wrapping or grid placement of children use `FlowPanel` or `GridPanel`."
+start = "Align, Caption, BevelOuter, BevelInner, BorderWidth, ShowCaption"
+events = "OnPaint, OnResize"
+usage = "Drop it on the form, set Align (for example alClient or alLeft), clear Caption when you do not want text, and place child controls on it. Set BevelOuter to bvNone for a flat panel."
+
+[ActionList]
+use = "Holds Action objects: commands shared by menu items, buttons and tool buttons. Double-click it to open the Action List Editor. Use it so that one command has one caption, shortcut, image and enabled state everywhere it appears."
+avoid = "Not for a single control with a single command; a plain event on the `Button` is simpler. The action itself is edited as an `Action`, not here."
+start = "Images, State"
+events = "OnExecute, OnUpdate"
+usage = "Add actions in the editor, set the Images list, then link controls to an action through their Action property. Use `OnUpdate` on the list to enable, disable or check actions while the program is idle."
+
+[Action]
+use = "A command with a caption, shortcut, image, hint, enabled and checked state, and an OnExecute handler. Every control linked to it through the Action property follows it. Use it to avoid duplicating logic between a menu item, a button and a shortcut."
+avoid = "Not for something that is used in only one place; a plain `OnClick` handler is enough. An action must live in an `ActionList`."
+start = "Caption, ShortCut, ImageIndex, Hint, Enabled, Checked"
+events = "OnExecute, OnUpdate"
+usage = "Create it in the Action List Editor, set Caption, ShortCut and ImageIndex, and write the OnExecute handler. Use OnUpdate to set Enabled or Checked from the program state."
+
+[BitBtn]
+use = "A push button with a picture (glyph) and caption. The Kind property gives ready-made OK, Cancel, Help, Yes, No and similar buttons with their caption, glyph and modal result. Use it in dialogs and wherever an icon helps recognize the button."
+avoid = "Not for a plain text button; use `Button`. For flat tool bar buttons that do not take focus use `SpeedButton`."
+start = "Kind, Caption, Glyph, Images, ImageIndex, Layout, ModalResult"
+events = "OnClick"
+usage = "Pick a Kind for a standard dialog button, or leave bkCustom and set Caption and the glyph through Images and ImageIndex. Set Default and Cancel for the Enter and Escape keys in a dialog."
+
+[SpeedButton]
+use = "A flat button, typically on a tool bar, that never takes the focus. With a non-zero GroupIndex buttons act like radio buttons, and AllowAllUp lets the pressed one be released. It can also show a drop-down arrow with a menu."
+avoid = "Not for dialog buttons that must be reachable by Tab; use `Button` or `BitBtn`. Not for a stand-alone on/off state; use `ToggleBox` or `CheckBox`."
+start = "Caption, Images, ImageIndex, Flat, GroupIndex, Down, AllowAllUp"
+events = "OnClick, OnDropDownClick"
+usage = "Set Images and ImageIndex for the icon and Flat for a tool bar look. For a toggle set the same GroupIndex on related buttons and read Down in the handler."
+
+[ColorButton]
+use = "A button that shows a color and lets the user pick another, either through the system color dialog or a drop-down palette. Use it in settings forms for a single color choice such as text or background color."
+avoid = "Not for choosing among a visible list of colors; use `ColorListBox`, or `ColorBox` for a combo box version."
+start = "ButtonColor, DropDownPalette, ColorDialog, ButtonColorSize, Caption"
+events = "OnColorChanged"
+usage = "Set the initial ButtonColor and read it in OnColorChanged to apply the color. Turn on DropDownPalette to open a palette instead of the dialog."
+
+[ToggleSwitch]
+use = "An on/off switch with a sliding thumb, as in mobile and settings screens. Use it for options that take effect immediately, such as enabling a feature."
+avoid = "Not for options confirmed later with an OK button or for a third state; use `CheckBox`. For mutually exclusive choices use `RadioGroup`."
+start = "State, StateCaptions, ShowStateCaption, SwitchWidth, SwitchHeight, ReadOnly"
+events = "OnChange"
+usage = "Set State (tssOff or tssOn) and the StateCaptions texts, then read State in OnChange. ReadOnly stops the user from changing it."
+
+[StaticText]
+use = "A label with its own window and an optional border (none, single or sunken). Use it when a label needs a visible frame or has to be a real child window. It can show a field of a data source."
+avoid = "For ordinary captions use `Label`, which is lighter and transparent by default. For links in the text use `LinkLabel`."
+start = "Caption, BorderStyle, Alignment, Layout, Transparent, FocusControl"
+events = "OnClick"
+usage = "Set Caption and BorderStyle. Use Alignment and Layout to place the text inside the control."
+
+[LinkLabel]
+use = "A label with clickable links in its text, such as a help or web address in an about box. The link and hover colors are set by LinkColor and HotLinkColor."
+avoid = "Not for plain text; use `Label`. For bold, italic and colored text mixed with links use `MarkupLabel`."
+start = "Caption, LinkColor, HotLinkColor, WordWrap, Alignment"
+events = "OnLinkClick"
+usage = "Write the Caption with its links, and handle `OnLinkClick` to open the target or run an action."
+
+[MarkupLabel]
+use = "A label that shows simple markup: bold, italic, colors and links. It builds on `LinkLabel`, so it has the same alignment, wrapping and link colors. Use it for short rich texts such as hints or about-box lines."
+avoid = "Not for editable or long formatted text; use `Memo` for editing. For plain text use `Label`."
+start = "Caption, WordWrap, Alignment, Layout, LinkColor"
+events = "OnLinkClick"
+usage = "Enter the markup in Caption and turn WordWrap on for multi-line text. Handle `OnLinkClick` for links in it."
+
+[Image]
+use = "Shows a picture (PNG, JPEG, GIF, BMP, ICO, WebP) stored in the form. Animated GIF, APNG and WebP play when Animate is on. Use it for logos, illustrations and icons, or to show an entry of an `ImageList`."
+avoid = "Not for custom drawing; use `PaintBox`. For button pictures use `BitBtn` or the Images properties of `Button`."
+start = "Picture, Stretch, Proportional, Center, Transparent, Animate"
+events = "OnPictureChanged, OnAnimationEnd, OnClick"
+usage = "Load the Picture in the Object Inspector and choose how it fits with Center, Stretch and Proportional. For animations set Animate and optionally LoopCount."
+
+[Shape]
+use = "A geometric figure (rectangle, rounded rectangle, ellipse, circle, diamond, triangle, star or polygon) filled with a brush and outlined with a pen. Use it for simple decoration, status lights and diagrams."
+avoid = "Not for complex or dynamic drawing; use `PaintBox`. For a plain separator line or frame use `Bevel`."
+start = "Shape, BrushColor, PenColor, PenWidth, Brush, Pen"
+events = "OnShapeClick, OnPaint"
+usage = "Choose Shape and set BrushColor and PenColor. Use `OnShapeClick` to react to clicks inside the figure only; for stPolygon provide the points in `OnShapePoints`."
+
+[Bevel]
+use = "A sunken or raised box, frame or line, used to separate parts of a form visually. It is purely decorative and takes no children."
+avoid = "Not as a container; use `Panel` or `GroupBox`. For colored figures use `Shape`."
+start = "Shape, Style, Align"
+events = ""
+usage = "Choose Shape (for example bsTopLine as a separator or bsFrame as a box) and Style (lowered or raised), then size or align it."
+
+[PaintBox]
+use = "An empty area that your code draws in its OnPaint handler. Use it for custom graphics, charts and indicators that no ready-made component provides."
+avoid = "Not for static pictures; use `Image`. Not as a container for other controls; use `Panel`."
+start = "Align, Width, Height, Anchors"
+events = "OnPaint, OnMouseDown, OnMouseMove"
+usage = "Size or align the box, then draw in the OnPaint handler using the canvas supplied there. The handler is called again whenever the area needs repainting."
+
+[LabeledEdit]
+use = "An edit with its own label attached, placed above, below, left or right. Use it for compact forms where every field needs a caption and the pair must stay together."
+avoid = "Not when a caption is shared or laid out separately; use a `Label` and an `Edit`. For other value types use `NumberBox` or `MaskEdit`."
+start = "LabelCaption, Text, LabelPosition, LabelSpacing, TextHint, ReadOnly"
+events = "OnChange, OnEditingDone"
+usage = "Set LabelCaption and LabelPosition, then use Text as for a normal edit. Read Text in a handler or react in OnChange or OnEditingDone."
+
+[MaskEdit]
+use = "An edit that accepts only input matching an edit mask, such as dates, phone numbers and codes. Use it where the format is fixed and invalid characters should be rejected as they are typed."
+avoid = "Not for free text; use `Edit`. For numeric values with ranges and stepping use `NumberBox`."
+start = "EditMask, Text, SpaceChar, ReadOnly, TextHint"
+events = "OnChange, OnValidateError"
+usage = "Enter an EditMask in the Object Inspector and read Text in a handler. Use `OnValidateError` to react when focus leaves with a required position empty."
+
+[NumberBox]
+use = "A numeric edit for integer, float or currency values, typed or stepped with the arrow keys and the wheel. MinValue, MaxValue and the step sizes limit and move the value. Use it for quantities, prices and settings."
+avoid = "Not for free text; use `Edit`. For fixed-format codes such as dates use `MaskEdit`."
+start = "Mode, Value, MinValue, MaxValue, Decimal, SmallStep, DisplayFormat"
+events = "OnChangeValue, OnChange"
+usage = "Choose Mode, set the limits and initial Value, and read Value in OnChangeValue. Use DisplayFormat for a display pattern and UseMouseWheel to allow wheel stepping."
+
+[SearchBox]
+use = "An edit with a search button and a clear button, for search and filter fields. Use it above lists, trees and grids. With InvokeOnChange every change searches instantly."
+avoid = "Not for ordinary text input; use `Edit`."
+start = "TextHint, Text, InvokeOnChange, ShowSearchButton, ShowClearButton"
+events = "OnInvokeSearch, OnChange"
+usage = "Handle `OnInvokeSearch` (Enter or the search button) to run the search from Text. Turn on InvokeOnChange for instant filtering."
+
+[Splitter]
+use = "A bar the user drags to resize the control aligned next to it. Use it between side panels and main areas so the user can change the layout. MinSize keeps the neighbor from becoming too small."
+avoid = "Not for scrolling or for fixed layouts; use `Panel` with fixed sizes. It resizes only an aligned neighbor, not free-positioned controls."
+start = "Align, MinSize, ResizeStyle, AutoSnap, ShowButton"
+events = "OnMoved, OnCanResize"
+usage = "Align the neighbor (for example alLeft), then add the splitter with the same alignment next to it. Set MinSize to limit how small the neighbor can get."
+
+[CheckListBox]
+use = "A list box with a check box per item. Use it to pick any number of items from a list, such as files to process or features to install. Items can be grayed when AllowGrayed is on."
+avoid = "Not for plain selection without ticks; use `ListBox`. For a few generated options use `CheckGroup`."
+start = "Items, ItemIndex, AllowGrayed, MultiSelect, Sorted, Style"
+events = "OnClickCheck, OnItemClick, OnSelectionChange"
+usage = "Fill Items in the Object Inspector or from code and react to ticks in OnClickCheck. Sorting keeps each item's check state."
+
+[ScrollBox]
+use = "A container that scrolls its children when they do not fit. Use it for large forms or content panels that may exceed the window. With AutoScroll on, scroll bars appear when children extend past the visible area."
+avoid = "Not for scrolling your own drawing with a value; use a `ScrollBar`. For a fixed layout without scrolling use `Panel`."
+start = "AutoScroll, Align, BorderStyle, HorzScrollBar, VertScrollBar"
+events = ""
+usage = "Drop it on the form, set Align, and place the children on it. The scroll bars adjust to the children's extent."
+
+[FlowPanel]
+use = "A panel that places its children one after another and wraps at the edge, like text. Use it for tag lists, button strips and tiles that must reflow when resized."
+avoid = "Not when you need rows and columns; use `GridPanel`. For free layout with Align and Anchors use `Panel`."
+start = "FlowStyle, AutoWrap, ControlCollection, Caption, BevelOuter"
+events = "OnPaint"
+usage = "Choose FlowStyle and AutoWrap, then drop controls onto the panel; they are arranged in order. ControlCollection lists the children."
+
+[GridPanel]
+use = "A panel that places its children in a grid of columns and rows. Use it for forms and dialogs where controls line up in a table and the columns and rows should size consistently."
+avoid = "Not for content that should wrap like text; use `FlowPanel`. For tabular data use `StringGrid`."
+start = "ColumnCollection, RowCollection, ControlCollection, ExpandStyle, Caption, BevelOuter"
+events = "OnPaint"
+usage = "Define the columns and rows in ColumnCollection and RowCollection, then drop controls so they fill the cells. ExpandStyle decides whether rows or columns are added when the grid is full."
+
+[StringGrid]
+use = "A grid of text cells, with fixed header rows and columns, editing and sorting. Use it for small tables of text such as a data entry sheet, a list with several columns or a settings table."
+avoid = "Not for huge data sets or complex tree data. When cells need custom drawing from your own data use `DrawGrid`; for name/value pairs use `ValueListEditor`."
+start = "ColCount, RowCount, FixedCols, FixedRows, Options, Columns, ColumnClickSorts"
+events = "OnSelectCell, OnSetEditText, OnHeaderClick, OnDrawCell"
+usage = "Set the column and row counts and the fixed header size, then add goEditing to Options to let the user edit cells. Use `OnDrawCell` for custom painting."
+
+[DrawGrid]
+use = "A grid whose cells your code draws in OnDrawCell, with no text storage of its own. Use it for calendars, color pickers, tile maps and other cell-based displays driven by your data."
+avoid = "Not for text tables you want to store and edit in the grid; use `StringGrid`."
+start = "ColCount, RowCount, FixedCols, FixedRows, DefaultColWidth, DefaultRowHeight, Options"
+events = "OnDrawCell, OnSelectCell"
+usage = "Set the counts and cell sizes, then paint each cell in `OnDrawCell` from your own data. Use OnSelectCell to track the selected cell."
+
+[ValueListEditor]
+use = "A two-column grid of names and values, for editing settings or properties. Strings holds the rows as Name=Value. Use it for key/value data such as options and configuration."
+avoid = "Not for general tables; use `StringGrid`. For a handful of settings with proper controls, normal edits are clearer."
+start = "Strings, TitleCaptions, KeyOptions, DisplayOptions, ShowTitles, ItemProps"
+events = "OnValidate, OnStringsChange"
+usage = "Fill Strings with Name=Value lines and set KeyOptions to allow adding, editing or deleting keys. Use ItemProps for per-key editing rules and `OnValidate` to check the value."
+
+[ColorBox]
+use = "A combo box for picking a color from a list of standard, extended and system colors, plus optional None and Default entries. Use it in settings forms where a compact color choice is needed."
+avoid = "For a button that shows the color use `ColorButton`; for a visible list use `ColorListBox`."
+start = "Selected, Style, NoneColorColor, DefaultColorColor"
+events = "OnChange, OnGetColors"
+usage = "Set Style to choose which colors are offered and read Selected in OnChange. Use `OnGetColors` to supply your own list."
+
+[ColorListBox]
+use = "A list box of colors to pick from. Use it where the choice should stay visible, such as a palette list in a settings dialog."
+avoid = "For a compact drop-down use `ColorBox`; for a single color button use `ColorButton`."
+start = "Selected, Style, NoneColorColor, DefaultColorColor"
+events = "OnChange, OnGetColors"
+usage = "Set Style to choose which colors are listed and read Selected in OnChange. Use `OnGetColors` to supply your own list."
+
+[ActivityIndicator]
+use = "An animated spinner that shows the program is busy. Use it next to or over content that is loading when the length of the wait is unknown."
+avoid = "Not when progress can be measured; use a progress bar. It is not interactive."
+start = "Animate, IndicatorType, IndicatorSize, IndicatorColor, FrameDelay"
+events = ""
+usage = "Choose IndicatorType and IndicatorSize and turn Animate on while the work runs, off when it is done. IndicatorColor picks dark or light marks to match the background."
+
+[ImageList]
+use = "A non-visual list of same-sized pictures that menus, tool bars, buttons and list controls draw from by index. Double-click it to open the ImageList Editor. Use it to keep all icons of a form in one place."
+avoid = "Not for showing a picture on the form; use `Image`. It has no visual appearance of its own."
+start = "Width, Height, Bitmap, Names, Icons, DrawingStyle"
+events = ""
+usage = "Set Width and Height before adding pictures, add them in the editor, then assign the list to the Images property of the consuming components and pick pictures with their ImageIndex."

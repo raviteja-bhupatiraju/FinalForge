@@ -1,0 +1,33 @@
+title: shots 92-shots58
+goal: x
+project: craw/samples/diagnostics
+covers: x
+setup: edit main.craw 1
+
+say: After this chapter you will be able to x.
+pause: 2
+click: 22 879
+pause: 4
+snap: problems
+move: 480 135
+pause: 4
+snap: e0106
+move: 459 275
+pause: 4
+snap: e0101
+move: 491 335
+pause: 4
+snap: e0102
+move: 431 375
+pause: 4
+snap: e0104
+move: 447 395
+pause: 4
+snap: e0001
+move: 476 356
+pause: 4
+snap: e0100
+click: 476 356
+key: alt+Return
+pause: 4
+snap: fixed

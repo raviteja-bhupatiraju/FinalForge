@@ -1,0 +1,21 @@
+object Form1: Form
+  Caption = 'CCL from Python'
+  ClientWidth = 360
+  ClientHeight = 140
+  Position = poScreenCenter
+  object button1: Button
+    Left = 24
+    Top = 24
+    Width = 120
+    Height = 32
+    Caption = 'Click me'
+  end
+  object label1: Label
+    Left = 24
+    Top = 76
+    Width = 312
+    Height = 24
+    AutoSize = False
+    Caption = 'Ready'
+  end
+end

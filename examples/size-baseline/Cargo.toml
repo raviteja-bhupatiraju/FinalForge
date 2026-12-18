@@ -1,0 +1,61 @@
+# The binary-size baseline: two small programs as Final Forge generates
+# them, built as an application builds (CCL without features, the
+# release profile of a new project).  A package that adds code measures
+# both before and after:
+#
+#   cd examples/size-baseline && cargo build --release
+#   ls -l target/release/lean.exe target/release/full.exe
+#
+# Its own workspace (not the root's): the root's dev-dependencies turn on
+# every feature for the examples and tests.
+[package]
+name = "size-baseline"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+ccl = { path = "../../crates/ccl", default-features = false }
+
+# Which database classes a program carries follows the engine features it
+# turns on (`dbclasses` checks it, and its size shows the saving):
+#
+#   cargo build --release --bin dbclasses --features db-sqlite
+#   cargo build --release --bin dbclasses --features db-sqlite,db-postgres
+#   cargo build --release --bin dbclasses --features db
+#   (`db` alone: no engine, so no engine class)
+#
+# Exact decimals and typed dates are features of their own; `dbtypes`
+# checks them, and its size with and without them shows what they cost:
+#
+#   cargo build --release --bin dbtypes --features db-sqlite
+#   cargo build --release --bin dbtypes --features db-sqlite,db-decimal,db-datetime
+[features]
+db-decimal = ["ccl/db-decimal"]
+db-datetime = ["ccl/db-datetime"]
+db = ["ccl/db"]
+db-sqlite = ["ccl/db-sqlite"]
+db-csv = ["ccl/db-csv"]
+db-parquet = ["ccl/db-parquet"]
+db-postgres = ["ccl/db-postgres"]
+db-mysql = ["ccl/db-mysql"]
+db-odbc = ["ccl/db-odbc"]
+db-classes = ["ccl/db-classes"]
+
+[[bin]]
+name = "dbclasses"
+path = "src/bin/dbclasses.rs"
+required-features = ["db"]
+
+[[bin]]
+name = "dbtypes"
+path = "src/bin/dbtypes.rs"
+required-features = ["db", "db-sqlite"]
+
+[workspace]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true

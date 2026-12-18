@@ -1,0 +1,138 @@
+# Chapter 62: WSL (explained with slides: WSL exists only on Windows) and dev containers (recorded for real with Podman on the build server).
+title: WSL and dev containers
+goal: Use a WSL distribution or a dev container as the place where your project builds and runs.
+project: ide/batch7/devapp
+covers: WSL, distribution, dev container, Podman, container, target, toolchains, remote, project
+env: PATH=/tmp/ffcast/bin:/usr/local/bin:/usr/bin:/bin
+env: XDG_CACHE_HOME=/tmp/ffcast/home-ide-62/.cache
+settings: feature.trust.folder.remote=/tmp/ffcast
+shell: $HERE/ide/batch7/setup-remote.sh 62 nokill && /tmp/ffcast/bin/podman ps -aq --filter name=final-forge-devapp | xargs -r /tmp/ffcast/bin/podman rm -f; true
+
+say: After this chapter you will be able to use a WSL distribution or a dev container as the place where your project builds and runs.
+sync:
+say: On Windows, many tools are Linux tools. Or a project needs exactly one compiler version, and every colleague should have the same one.
+slide: bullets for 9
+  title: The problem
+  - Linux tools on a Windows computer
+  - One exact environment for every colleague
+  - Your own machine kept clean
+sync:
+say: Final Forge treats both as targets. A WSL distribution is a target on Windows. A dev container is a target that a file in the project describes.
+sync:
+say: WSL exists only on Windows, so this part is explained with slides, and nothing of it is recorded on this Linux machine. The dev container part is recorded for real.
+slide: diagram for 10
+  title: How Final Forge talks to a WSL distribution
+  flow: Final Forge on Windows -> wsl.exe -d distribution -> bash, cargo, gdb in the distribution
+  flow: Windows files -> shared with the distribution -> no copy
+sync:
+say: Choose Run, then Select Target, and pick Local or a distribution. The status bar then shows the target, and the choice is saved in the run configuration of the project.
+slide: bullets for 11
+  title: Choosing the target
+  - Run > Select Target (Local or WSL)...
+  - Pick Local or a distribution
+  - The status bar shows Target: WSL: Arch
+  - Saved in .rust-studio/run.toml as host = "wsl:Arch"
+feature: guide.wsl.choosing-the-target
+sync:
+say: With a WSL target, F9 builds inside the distribution and runs the program there. The tests, the debugger and the profiler run there too, with your Windows paths in the messages.
+slide: bullets for 12
+  title: What runs where
+  - F9 and Run: cargo build in the distribution, then the program
+  - Test Explorer: the test runner in the distribution
+  - Debug: gdb in the distribution, with Windows paths
+  - Profile: perf in the distribution
+feature: guide.wsl.what-runs-where
+sync:
+say: The command bar has three WSL commands: Build the Project in WSL, Build and Run in WSL, and Build and Debug in WSL.
+slide: bullets for 9
+  title: The WSL commands
+  - WSL: Build the Project in WSL
+  - WSL: Build and Run in WSL
+  - WSL: Build and Debug in WSL
+feature: cmd.wsl.build-the-project-in-wsl cmd.wsl.build-and-run-in-wsl cmd.wsl.build-and-debug-in-wsl
+sync:
+say: Tools, then WSL Toolchains, checks each distribution for cargo, gdb, perf and the other tools, and says how to install what is missing. Refresh the Toolchains checks again.
+slide: bullets for 10
+  title: Toolchains in WSL
+  - Tools > WSL Toolchains...
+  - cargo, nim, zig, gdb, perf, kcov, samply
+  - WSL: Refresh the Toolchains after an install
+feature: guide.wsl.toolchains-in-wsl cmd.wsl.refresh-the-toolchains
+sync:
+say: A WSL distribution can also be a whole workspace. The folder opens at a path under wsl dot localhost, nothing is copied, and the language server runs inside the distribution too.
+slide: bullets for 10
+  title: WSL as a workspace
+  - Import the distribution as a host in the Remote pane
+  - The folder opens at \\wsl.localhost\Arch\...
+  - Windows and the distribution share the files
+  - The language server, builds and debugger run inside
+feature: guide.remote-development.wsl-as-a-workspace
+sync:
+say: The limits are plain. With Select Target alone, rust-analyzer still runs on Windows. Projects with CCL forms build for Windows only.
+slide: bullets for 9
+  title: WSL: not yet
+  - Select Target alone: rust-analyzer stays on Windows
+  - Open the folder as a remote workspace to move it
+  - Projects with CCL forms build for Windows only
+feature: guide.wsl.not-yet
+sync:
+say: A dev container is described by a file named devcontainer dot json in the project. It says which image to use and which commands to run when the container starts.
+slide: code for 10
+  title: .devcontainer/devcontainer.json
+  lang: json
+  > {
+  >   "name": "devapp",
+  >   "image": "mcr.microsoft.com/devcontainers/rust:1-bookworm",
+  >   "postCreateCommand": "cargo --version"
+  > }
+feature: guide.remote-development.dev-containers
+sync:
+say: Open the Remote page and choose Reopen in Container. This recording uses Podman on the build server. Docker works the same way.
+click: 676 21
+pause: 0.8
+click: 709 161
+pause: 0.8
+click: 1155 161
+pause: 2
+zoom: 345 675 1030 200 4
+sync:
+zoom: out
+say: Final Forge reads the configuration, starts a container with the project folder mounted, and runs the lifecycle commands. The Output pane shows each step, and the first start may pull the image.
+click: 532 716
+fast: 8
+wait-text: "Working inside" 240
+fast: off
+zoom: 345 675 1030 200 5
+sync:
+zoom: out
+say: The language server, builds, terminal and debugger now run inside the container. The terminal opens a shell in it, and the system it reports is the image's, not your computer's.
+click: 644 692
+pause: 1.5
+click: 578 716
+wait-idle: 1.5 20
+type: cat /etc/os-release
+key: Return
+pause: 3
+snap: c1
+sync:
+say: Run the program with F9. It is built and started inside the container, and the Output pane shows the image's system.
+click: 700 300
+key: F9
+fast: 8
+wait-text: "Running in a container" 240
+fast: off
+snap: c2
+sync:
+say: Reopen Folder Locally leaves the container, and Rebuild and Reopen recreates it from the configuration. The container is named after the folder, so the next Reopen finds it again. Exiting the IDE stops the container, unless devcontainer dot json sets shutdown action to none.
+sync:
+say: Some things are not supported yet. File watching on a remote polls every few seconds, only one remote workspace is active at a time, and Docker Compose and dev container features are not supported.
+slide: bullets for 11
+  title: Remote and container: not yet
+  - Remote files are watched by polling every 3 seconds
+  - One remote workspace is active at a time
+  - No Docker Compose, dev container features or initializeCommand
+  - No containers on a remote SSH host
+feature: guide.remote-development.not-yet
+sync:
+say: In summary, a WSL distribution or a dev container is a target where the language server, the build and the debugger run.
+sync:

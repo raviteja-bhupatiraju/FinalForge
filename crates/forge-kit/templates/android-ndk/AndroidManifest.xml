@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="@PACKAGE@">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+    <application android:label="@LABEL@" android:hasCode="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <!-- Rotation and resizing are handled by CCL: the form is laid out again, the activity is not recreated. -->
+        <!-- libccl.so is the activity (android_main); it loads libapp.so, your program, and calls its ccl_app_main(). -->
+        <activity android:name="android.app.NativeActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|uiMode|density|fontScale|layoutDirection"
+            android:windowSoftInputMode="adjustResize"
+            android:screenOrientation="unspecified">
+            <meta-data android:name="android.app.lib_name" android:value="ccl" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

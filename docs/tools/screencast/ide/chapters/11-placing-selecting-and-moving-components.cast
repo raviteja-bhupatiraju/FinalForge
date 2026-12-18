@@ -1,0 +1,131 @@
+# Chapter 11: drawing a window instead of typing coordinates: placing by rectangle, selecting, moving and sizing with guides, lock, order, clipboard, undo.
+title: Placing, selecting and moving components
+goal: Draw a window with the mouse, arrange its components and step back with Undo.
+project: ide/batch2/forms
+covers: form designer, Tool Palette, component, Structure, Object Inspector, guides, status bar, Lock Controls, Bring to Front, Send to Back, clipboard, Undo, Panel, CheckBox, Edit, Memo, arrow keys, Shift, Control, rubber band
+theme: light
+
+say: After this chapter you will be able to place, select, move and size components on a form, and to undo what you did.
+sync:
+say: Building a window by typing coordinates is slow, and you see the result only when you run the program. The form designer turns that around.
+slide: compare for 9
+  title: Two ways to build a window
+  left: Typing coordinates | A left, top, width and height for every control | Run the program to see the result
+  right: Drawing in the designer | Drag, and the control is there at once | The coordinates are written for you
+sync:
+say: You draw the window, and Final Forge writes the coordinates into the form file. Click a class on the Tool Palette, then drag a rectangle on the form. The component gets exactly that size.
+click: 1441 436
+drag: 400 170 -> 520 202
+wait-idle: 0.8 8
+zoom: 0 285 340 580 4
+sync:
+say: The Object Inspector already shows the new Left, Top, Width and Height. Positions snap to the grid of dots, so edges line up without effort.
+zoom: out
+sync:
+say: Do the same for an Edit, a CheckBox and a Panel. Each one lands in the container under the mouse, here the form itself.
+click: 1433 477
+drag: 470 236 -> 630 260
+click: 1450 540
+drag: 430 300 -> 550 324
+click: 1438 708
+drag: 650 170 -> 830 290
+wait-idle: 0.8 8
+sync:
+say: To select a component, click it. Shift plus click adds or removes one, and Control plus drag draws a rubber band around several.
+click: 460 186
+click: 440 312
+keys: "Shift+click" for 2.5
+move: 550 248
+shell: xdotool keydown shift click 1 keyup shift
+pause: 1.2
+click: 500 430
+keys: "Ctrl+drag" for 3
+shell: xdotool mousemove 770 300 sleep 0.4 keydown ctrl mousedown 1 sleep 0.2 mousemove 900 420 sleep 0.2 mousemove 1100 560 sleep 0.2 mousemove 1280 670 sleep 0.4 mouseup 1 keyup ctrl
+pause: 1.5
+snap: sel
+feature: guide.form-designer.selecting
+sync:
+say: You can also click a name in the Structure tree. Edit, then Select All, or Control plus A, selects every component on the form.
+click: 100 129
+pause: 0.8
+click: 500 430
+key: ctrl+a
+pause: 1.2
+feature: cmd.edit.select-all
+sync:
+say: To move a component, drag it. To size it, drag one of its handles. The status bar shows the position and size as you work.
+click: 500 430
+click: 550 248
+zoom: 0 856 700 34 for 3
+drag: 550 248 -> 730 332
+wait-idle: 0.8 6
+sync:
+say: While you drag, guides show when an edge or a center lines up with a neighbor. The component snaps to that line.
+drag: 810 332 -> 830 332
+wait-idle: 0.8 6
+zoom: out
+feature: guide.form-designer.moving-and-sizing
+sync:
+say: Control plus the arrow keys move the selection by one pixel. Shift plus the arrow keys resize it by one pixel.
+click: 460 186
+key: ctrl+Right ctrl+Right ctrl+Right ctrl+Down ctrl+Down
+key: shift+Right shift+Right shift+Right shift+Right
+sync:
+say: When the layout is right, choose Edit, then Lock Controls. A locked control ignores the mouse until you unlock it.
+lower: "Edit > Lock Controls" for 4
+menu: Edit > Lock Controls
+drag: 460 190 -> 460 270
+wait-idle: 0.8 6
+feature: cmd.edit.lock-controls
+sync:
+say: Choosing the command again unlocks the controls.
+menu: Edit > Lock Controls
+sync:
+say: Components can overlap. Draw a Memo over the Panel, then select the Panel and choose Bring to Front, and the Panel is on top.
+click: 1441 498
+drag: 740 240 -> 840 300
+click: 680 190
+lower: "Edit > Bring to Front" for 4
+menu: Edit > Bring to Front
+wait-idle: 0.8 6
+zoom: 640 160 220 150 3.5
+feature: cmd.edit.bring-to-front
+sync:
+say: Send to Back puts it behind again.
+zoom: out
+menu: Edit > Send to Back
+wait-idle: 0.8 6
+zoom: 640 160 220 150 3
+feature: cmd.edit.send-to-back
+sync:
+say: Copy and Paste go through the clipboard as form text. The pasted component gets a new name, and it can land in another form as well.
+zoom: out
+click: 460 186
+key: ctrl+c
+feature: cmd.edit.copy
+key: ctrl+v
+wait-idle: 0.8 6
+feature: cmd.edit.paste
+sync:
+say: Cut removes the selection and keeps it on the clipboard. Delete removes it without keeping it.
+lower: "Edit > Cut" for 3
+menu: Edit > Cut
+wait-idle: 0.8 6
+feature: cmd.edit.cut
+key: ctrl+v
+wait-idle: 0.8 6
+key: Delete
+wait-idle: 0.8 6
+feature: cmd.edit.delete
+sync:
+say: Undo and Redo are unlimited. Control plus Z steps back through everything you did, and Control plus Y goes forward again.
+key: ctrl+z ctrl+z ctrl+z
+feature: cmd.edit.undo guide.form-designer.cut-copy-paste-and-undo
+key: ctrl+y ctrl+y
+feature: cmd.edit.redo
+sync:
+say: The designer edits published properties only. A field you add to your own struct does not appear in the Object Inspector.
+highlight: 0 285 340 580 3
+sync:
+say: In summary, you draw and arrange components with the mouse, and every change is saved as text that you can undo.
+sync:

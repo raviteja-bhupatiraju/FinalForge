@@ -1,0 +1,76 @@
+== form 400x300 client 400x300 ==
+Outer 0 0 400 300
+  Bar 0 0 396 24
+  Side 0 24 70 272
+  Fill 70 24 326 272
+    Inner 5 5 75 25
+== form 640x480 client 640x480 ==
+Outer 0 0 640 480
+  Bar 0 0 636 24
+  Side 0 24 70 452
+  Fill 70 24 566 452
+    Inner 245 185 75 25
+== form 320x240 client 320x240 ==
+Outer 0 0 320 240
+  Bar 0 0 316 24
+  Side 0 24 70 212
+  Fill 70 24 246 212
+    Inner -75 -55 75 25
+== form 1024x768 client 1024x768 ==
+Outer 0 0 1024 768
+  Bar 0 0 1020 24
+  Side 0 24 70 740
+  Fill 70 24 950 740
+    Inner 629 473 75 25
+== form 640x480 client 640x480 ==
+Outer 0 0 640 480
+  Bar 0 0 636 24
+  Side 0 24 70 452
+  Fill 70 24 566 452
+    Inner 245 185 75 25
+== stream ==
+object F: Form
+  Width = 640
+  Height = 480
+  Visible = True
+  ClientWidth = 640
+  ClientHeight = 480
+  ActiveControl = Inner
+  object Outer: Panel
+    Width = 640
+    Height = 480
+    Align = alClient
+    TabOrder = 0
+    BorderStyle = bsSingle
+    object Bar: Panel
+      Width = 636
+      Height = 24
+      Align = alTop
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object Side: Panel
+      Top = 24
+      Width = 70
+      Height = 452
+      Align = alLeft
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object Fill: Panel
+      Left = 70
+      Top = 24
+      Width = 566
+      Height = 452
+      Align = alClient
+      TabOrder = 2
+      BevelOuter = bvNone
+      object Inner: Button
+        Left = 245
+        Top = 185
+        Anchors = [akRight, akBottom]
+        TabOrder = 0
+      end
+    end
+  end
+end

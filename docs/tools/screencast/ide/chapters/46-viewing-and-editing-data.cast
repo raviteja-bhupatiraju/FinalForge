@@ -1,0 +1,210 @@
+# Chapter 46: the data viewer: paging, filters, the record view, editing in a transaction, copying and exporting.
+title: Viewing and editing data
+goal: A grid with filters, paging, a record view and a transaction lets you check and fix rows safely.
+project: samples/todo
+covers: data viewer, grid, filter, Filter by This Value, page, row, transaction, commit, Commit, primary key, foreign key, Follow the Foreign Key, record view, Column Statistics, Distinct Values, Find in the Grid, Choose the Columns, Manual Commit, Add a Row, Apply the Changes, Delete the Row, Export, Copy, Harbor Foods, customers, Is null, equals
+setup: exec Add Sample Database
+theme: light
+
+say: After this chapter you will be able to browse a table in the data viewer, filter and page its rows, and change data inside a transaction.
+cmd: exec Database Explorer
+wait-idle: 1.2 20
+click: 82 114
+key: Right
+wait-idle: 1.2 8
+sync:
+say: Checking and fixing rows with a new query each time is slow. The data viewer is a grid backed by the database. Sorting and filtering run as order and where clauses in the database, so it stays quick on large tables.
+slide: diagram for 11
+  title: The data viewer
+  flow: Grid -> Sort and filter -> Database
+sync:
+say: Double-click a table and its rows open in a tab, 200 to a page. The page buttons move through them, and Count the Rows asks the database for the total.
+dblclick: 110 191
+wait-idle: 2 15
+feature: guide.sql-database.the-data-viewer
+cmd: exec Data Viewer: Last Page
+wait-idle: 1 5
+feature: cmd.data-viewer.last-page
+cmd: exec Data Viewer: First Page
+wait-idle: 1 5
+feature: cmd.data-viewer.first-page
+cmd: exec Data Viewer: Count the Rows
+wait-idle: 1.2 5
+highlight: 350 855 600 26 2.5
+feature: cmd.data-viewer.count-the-rows
+sync:
+say: Right-click a cell in the grid for its commands. Filter by This Value builds a condition from the cell: equals, not equals, less, greater, contains, starts with, is null and is not null.
+click: 818 229
+rightclick: 818 229
+wait-idle: 1 5
+click: text "Filter by This Value" in 700 380 400 400
+wait-idle: 1 5
+key: Escape
+key: Escape
+sync:
+say: Choose equals, and the grid shows only the customers from that country, and the filter box shows the condition the database ran.
+cmd: exec Data Viewer: Filter by This Value, = this value
+wait-idle: 1.5 8
+feature: cmd.data-viewer.filter-by-this-value-this-value
+pause: 1
+cmd: exec Data Viewer: Clear the Filter
+wait-idle: 1 5
+feature: cmd.data-viewer.clear-the-filter
+sync:
+say: The other choices work the same way. Here are not equals, less than, greater than, contains and starts with in turn.
+cmd: exec Data Viewer: Filter by This Value, <> this value
+wait-idle: 1.2 8
+feature: cmd.data-viewer.filter-by-this-value-this-value-2
+pause: 0.8
+cmd: exec Data Viewer: Clear the Filter
+wait-idle: 0.8 5
+cmd: exec Data Viewer: Filter by This Value, < this value
+wait-idle: 1.2 8
+feature: cmd.data-viewer.filter-by-this-value-this-value-3
+pause: 0.8
+cmd: exec Data Viewer: Clear the Filter
+wait-idle: 0.8 5
+cmd: exec Data Viewer: Filter by This Value, > this value
+wait-idle: 1.2 8
+feature: cmd.data-viewer.filter-by-this-value-this-value-4
+pause: 0.8
+cmd: exec Data Viewer: Clear the Filter
+wait-idle: 0.8 5
+cmd: exec Data Viewer: Filter by This Value, contains this text
+wait-idle: 1.2 8
+feature: cmd.data-viewer.filter-by-this-value-contains-this-text
+pause: 0.8
+cmd: exec Data Viewer: Clear the Filter
+wait-idle: 0.8 5
+cmd: exec Data Viewer: Filter by This Value, starts with this text
+wait-idle: 1.2 8
+feature: cmd.data-viewer.filter-by-this-value-starts-with-this-text
+pause: 0.8
+cmd: exec Data Viewer: Clear the Filter
+wait-idle: 0.8 5
+sync:
+say: Is null and is not null find missing values. You can also type any condition into the filter box and press Apply the Filter.
+cmd: exec Data Viewer: Filter by This Value, is NULL
+wait-idle: 1.2 8
+feature: cmd.data-viewer.filter-by-this-value-is-null
+pause: 0.8
+cmd: exec Data Viewer: Clear the Filter
+wait-idle: 0.8 5
+cmd: exec Data Viewer: Filter by This Value, is not NULL
+wait-idle: 1.2 8
+feature: cmd.data-viewer.filter-by-this-value-is-not-null
+pause: 0.8
+cmd: exec Data Viewer: Clear the Filter
+wait-idle: 0.8 5
+click: 560 148
+type: country = 'Italy'
+cmd: exec Data Viewer: Apply the Filter
+wait-idle: 1.5 8
+feature: cmd.data-viewer.apply-the-filter
+sync:
+say: Find in the Grid looks for text among the rows on this page, and Choose the Columns hides the columns you do not need.
+cmd: exec Data Viewer: Clear the Filter
+wait-idle: 1 5
+cmd: exec Data Viewer: Find in the Grid
+wait-idle: 1 5
+type: Lyon
+key: Return
+pause: 1
+feature: cmd.data-viewer.find-in-the-grid
+key: Escape
+cmd: exec Data Viewer: Choose the Columns
+wait-idle: 1.5 5
+pause: 1.5
+feature: cmd.data-viewer.choose-the-columns
+key: Escape
+sync:
+say: Distinct Values lists what a column holds, and Column Statistics counts rows, nulls and the most frequent values.
+click: 818 229
+cmd: exec Data Viewer: Distinct Values of the Column
+wait-idle: 1.5 8
+pause: 2
+feature: cmd.data-viewer.distinct-values-of-the-column
+key: Escape
+wait-idle: 0.8 5
+cmd: exec Data Viewer: Column Statistics
+wait-window: "Statistics" 8
+pause: 2.5
+feature: cmd.data-viewer.column-statistics
+key: Escape
+sync:
+say: The record view shows one row as a list of columns. Follow the Foreign Key jumps from a value to the row it points at.
+wait-idle: 0.8 5
+cmd: exec Data Viewer: Record View
+wait-idle: 1.5 8
+pause: 2
+key: Escape
+click: 992 229
+cmd: exec Data Viewer: Follow the Foreign Key
+wait-idle: 2 10
+feature: cmd.data-viewer.follow-the-foreign-key
+sync:
+say: Copy puts the rows on the clipboard, with headers or as a format such as CSV, JSON, Markdown or INSERT statements, and Export writes them to a file.
+cmd: exec Data Viewer: Copy with Headers
+pause: 1
+feature: cmd.data-viewer.copy-with-headers
+cmd: exec Data Viewer: Copy As
+wait-idle: 1.2 8
+pause: 1.5
+feature: cmd.data-viewer.copy-as
+key: Escape
+wait-idle: 0.8 5
+cmd: exec Data Viewer: Export
+wait-window: "Export" 8
+pause: 2
+feature: cmd.data-viewer.export
+key: Escape
+sync:
+say: To edit, open the categories table and turn on Manual Commit. Changes then wait in an open transaction until you commit or roll back.
+wait-idle: 0.8 5
+click: 110 152
+dblclick: 110 152
+wait-idle: 2 10
+cmd: exec Data Viewer: Manual Commit
+pause: 1
+feature: cmd.data-viewer.manual-commit
+sync:
+say: Add a Row appends an empty row. Type the new values into its cells, and the status line counts the pending change.
+cmd: exec Data Viewer: Add a Row
+wait-idle: 1 5
+feature: cmd.data-viewer.add-a-row
+dblclick: 536 349
+type: Zenith Teas
+key: Return
+wait-idle: 1 5
+pause: 1
+sync:
+say: Apply the Changes writes the pending rows as one unit. Edits need a primary key, because the key tells the database which row you changed.
+cmd: exec Data Viewer: Apply the Changes
+wait-idle: 1.5 8
+feature: cmd.data-viewer.apply-the-changes
+pause: 1.5
+sync:
+say: Duplicate the Row copies the selected row, and Revert the Changes drops the pending edits.
+cmd: exec Data Viewer: Duplicate the Row
+wait-idle: 1 5
+feature: cmd.data-viewer.duplicate-the-row
+pause: 1.5
+cmd: exec Data Viewer: Revert the Changes
+wait-idle: 1 5
+sync:
+say: Delete the Row removes the selected row, and Commit makes everything permanent. Roll Back would undo it instead.
+click: 536 349
+cmd: exec Data Viewer: Delete the Row
+wait-idle: 1.2 8
+feature: cmd.data-viewer.delete-the-row
+cmd: exec Data Viewer: Apply the Changes
+wait-idle: 1.2 8
+cmd: exec Data Viewer: Commit
+wait-idle: 1.2 8
+feature: cmd.data-viewer.commit
+pause: 1
+sync:
+say: A table without a primary key opens read-only, because Final Forge cannot say which row an edit belongs to.
+sync:
+say: In summary, the data viewer allows you to filter, page and edit rows in a transaction that you commit or roll back.
+sync:

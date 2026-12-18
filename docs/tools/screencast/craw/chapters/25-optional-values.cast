@@ -1,0 +1,135 @@
+# Craw chapter 25: optional values.  Slide-only; every output is produced by the real craw at render time.
+# Features: opt.chaining, opt.coalesce, opt.chaining-coalesce, op.is-reference.
+title: Optional values
+goal: Handle a missing value with optional chaining and None coalescing, and compare identity with is.
+mode: slides
+covers: None, city, optional, chaining, coalescing, default, field, identity, is, reference, check, record, type, TypeError
+
+say: After this chapter you will be able to handle a missing value with optional chaining and None coalescing, and compare identity with the word is.
+slide: code
+  title: The problem: a None check at every step
+  lang: craw
+  run: yes
+  stages: 1-3, 4, 5-7, 8, output
+  > data Addr(city)
+  > data User(address)
+  > user = User(None)
+  > city = "unknown"
+  > if user != None:
+  >     if user.address != None:
+  >         city = user.address.city
+  > print(city)
+say: A value that may be missing is called optional, and in Craw the missing value is None. This user record has an address field, and the address is None.
+next:
+say: The program wants the city, and it falls back to the word unknown when there is none.
+next:
+say: Every step on the way needs its own check against None, and each check adds a level of nesting.
+next:
+say: The last line prints the city variable.
+next:
+say: The output is unknown. The code is correct, but most of its lines only guard against None.
+slide: diagram
+  title: The idea: two operators for the two jobs
+  flow: user?.address?.city -[a None stops the chain]-> None -[?? supplies a default]-> "unknown"
+say: Craw has two operators for this. The first is optional chaining, a question mark before the dot.
+next:
+say: If the value in front of it is None, the whole chain stops and gives None, instead of failing.
+next:
+say: The second is the None coalescing operator, two question marks. It replaces a None result with a default.
+slide: code
+  title: Optional chaining
+  lang: craw
+  run: yes
+  stages: 1-3, 4, 5-6, output
+  > data Addr(city)
+  > data User(address)
+  > u = User(Addr("Oslo"))
+  > print(u?.address?.city)
+  > n = None
+  > print(n?.address)
+say: Two records are nested here. A user holds an address, and an address holds a city.
+next:
+say: The chain reads the address field and then the city field. Every value on the way is present, so the result is the city.
+next:
+say: The variable n holds None, and the next line reads a field of it with the optional dot.
+next:
+say: The first line prints Oslo. The second line prints None, and the program continues. A plain dot on None would be an error.
+feature: opt.chaining
+slide: code
+  title: None coalescing
+  lang: craw
+  run: yes
+  stages: 1-2, 3, output
+  > val = None
+  > print(val ?? "default")
+  > print(5 ?? "default")
+say: The left side of the double question mark is used when it is present. The right side is used only when the left side is None.
+next:
+say: The second line gives a number on the left, so the number is used and the default is ignored.
+next:
+say: The output is the word default for the missing value, and then 5.
+feature: opt.coalesce
+slide: code
+  title: Chaining and coalescing together
+  lang: craw
+  run: yes
+  stages: 1-3, 4, output
+  > data Addr(city)
+  > data User(address)
+  > user = User(None)
+  > print(user?.address?.city ?? "unknown")
+say: The two operators combine into one expression. This is the same user with no address as in the first example.
+next:
+say: The chain stops at the missing address and gives None, and the coalescing operator turns it into the default.
+next:
+say: The output is unknown, and the nested ifs of the first example are now a single line.
+feature: opt.chaining-coalesce
+slide: code
+  title: Only None counts as missing
+  lang: craw
+  run: yes
+  > print(0 ?? "default")
+  > print(False ?? "default")
+  > print([] ?? "default")
+say: The coalescing operator treats only None as missing. A zero, a false value and an empty list are values, so they are kept.
+say: If you want a default for those, you write an explicit test.
+slide: code
+  title: Checking for None, and identity
+  lang: craw
+  run: yes
+  stages: 1-2, 3-6, 7, output
+  caption: is compares identity (the same object); == compares contents
+  > x = None
+  > print(x is None)
+  > a = [1]
+  > b = a
+  > c = [1]
+  > print(a is b, a is c)
+  > print(a == c)
+say: The word is compares identity. The usual use is a test against None. The variable x holds None, so the first line prints True.
+next:
+say: The list a is bound to a second name b, so both names refer to one list. The list c is a separate list with the same contents.
+next:
+say: The last line compares the two lists by contents, with the equals operator, for contrast with identity.
+next:
+say: The output is True, then True and False, then True. The names a and b are one object, and c is another with equal contents.
+feature: op.is-reference
+slide: code
+  title: The limit: nothing warns you
+  lang: craw
+  run: yes
+  expect: error "TypeError"
+  caption: Craw has no static types: a missing value is found when the line runs
+  > data Addr(city)
+  > data User(address)
+  > user = User(None)
+  > print(user.address.city)
+say: Craw has no types that say whether a field may be None. A plain dot on a missing address is accepted, and nothing warns you in advance.
+say: The program fails when the line runs, with a TypeError that says the attribute is not found. Use the optional dot wherever a value may be missing.
+slide: bullets
+  title: What to keep
+  - ?. stops a chain at None and gives None
+  - ?? replaces a None with a default, and only None
+  - x is None tests for a missing value; is compares identity
+  - No types: a missing value is found at run time
+say: In summary, optional chaining and the coalescing operator replace chains of None checks, and the word is compares identity.

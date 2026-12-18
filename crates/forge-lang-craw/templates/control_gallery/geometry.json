@@ -1,0 +1,6054 @@
+{
+ "StandardPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "StandardPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     105
+    ]
+   },
+   "StandardPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "StandardPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "StandardPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "StandardLeft": {
+    "r": [
+     0,
+     105,
+     432,
+     585
+    ]
+   },
+   "ChoiceGroup": {
+    "r": [
+     16,
+     363,
+     416,
+     206
+    ]
+   },
+   "ToggleBox1": {
+    "r": [
+     10,
+     6,
+     120,
+     25
+    ]
+   },
+   "CheckBox1": {
+    "r": [
+     146,
+     9,
+     213,
+     16
+    ]
+   },
+   "RadioButton1": {
+    "r": [
+     10,
+     42,
+     86,
+     16
+    ]
+   },
+   "RadioButton2": {
+    "r": [
+     146,
+     42,
+     85,
+     16
+    ]
+   },
+   "RadioGroup1": {
+    "r": [
+     10,
+     72,
+     192,
+     104
+    ]
+   },
+   "CheckGroup1": {
+    "r": [
+     210,
+     72,
+     192,
+     104
+    ]
+   },
+   "TextGroup": {
+    "r": [
+     16,
+     0,
+     416,
+     347
+    ]
+   },
+   "NameRow": {
+    "r": [
+     8,
+     6,
+     396,
+     25
+    ]
+   },
+   "NameLabel": {
+    "r": [
+     0,
+     5,
+     45,
+     16
+    ]
+   },
+   "GreetButton": {
+    "r": [
+     300,
+     0,
+     96,
+     25
+    ]
+   },
+   "NameEdit": {
+    "r": [
+     78,
+     1,
+     214,
+     23
+    ]
+   },
+   "Memo1": {
+    "r": [
+     8,
+     39,
+     396,
+     280
+    ]
+   },
+   "StandardRight": {
+    "r": [
+     432,
+     105,
+     718,
+     585
+    ]
+   },
+   "PanelGroup": {
+    "r": [
+     16,
+     469,
+     686,
+     100
+    ]
+   },
+   "Panel1": {
+    "r": [
+     8,
+     6,
+     192,
+     66
+    ]
+   },
+   "Panel2": {
+    "r": [
+     208,
+     6,
+     466,
+     66
+    ]
+   },
+   "ListGroup": {
+    "r": [
+     16,
+     0,
+     686,
+     453
+    ]
+   },
+   "ListSide": {
+    "r": [
+     482,
+     6,
+     192,
+     427
+    ]
+   },
+   "ComboLabel": {
+    "r": [
+     0,
+     0,
+     79,
+     16
+    ]
+   },
+   "ComboBox1": {
+    "r": [
+     0,
+     20,
+     192,
+     23
+    ]
+   },
+   "ScrollLabel": {
+    "r": [
+     0,
+     55,
+     184,
+     16
+    ]
+   },
+   "ScrollBar1": {
+    "r": [
+     0,
+     75,
+     192,
+     17
+    ]
+   },
+   "ListMain": {
+    "r": [
+     0,
+     0,
+     482,
+     433
+    ]
+   },
+   "ListLabel": {
+    "r": [
+     8,
+     6,
+     466,
+     16
+    ]
+   },
+   "ListBox1": {
+    "r": [
+     8,
+     25,
+     466,
+     400
+    ]
+   }
+  }
+ },
+ "ButtonsPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "ButtonsPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "ButtonsPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "ButtonsPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "ButtonsPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "ButtonsLeft": {
+    "r": [
+     0,
+     90,
+     432,
+     600
+    ]
+   },
+   "ButtonGroupBox": {
+    "r": [
+     16,
+     0,
+     416,
+     104
+    ]
+   },
+   "BitBtn1": {
+    "r": [
+     10,
+     6,
+     96,
+     32
+    ]
+   },
+   "BitBtn2": {
+    "r": [
+     114,
+     6,
+     96,
+     32
+    ]
+   },
+   "SpeedButton1": {
+    "r": [
+     218,
+     6,
+     184,
+     32
+    ]
+   },
+   "ColorButtonLabel": {
+    "r": [
+     10,
+     53,
+     83,
+     16
+    ]
+   },
+   "ColorButton1": {
+    "r": [
+     130,
+     46,
+     150,
+     28
+    ]
+   },
+   "SpecialEditGroup": {
+    "r": [
+     16,
+     120,
+     416,
+     134
+    ]
+   },
+   "LabeledEdit1": {
+    "r": [
+     10,
+     26,
+     192,
+     23
+    ]
+   },
+   "PhoneLabel": {
+    "r": [
+     210,
+     6,
+     181,
+     16
+    ]
+   },
+   "PhoneEdit": {
+    "r": [
+     210,
+     26,
+     192,
+     23
+    ]
+   },
+   "NumberLabel": {
+    "r": [
+     10,
+     61,
+     146,
+     16
+    ]
+   },
+   "NumberBox1": {
+    "r": [
+     10,
+     81,
+     192,
+     23
+    ]
+   },
+   "SearchLabel": {
+    "r": [
+     210,
+     61,
+     162,
+     16
+    ]
+   },
+   "SearchBox1": {
+    "r": [
+     210,
+     81,
+     192,
+     23
+    ]
+   },
+   "KindGroup": {
+    "r": [
+     16,
+     270,
+     416,
+     314
+    ]
+   },
+   "KindBtn1": {
+    "r": [
+     10,
+     6,
+     125,
+     30
+    ]
+   },
+   "KindBtn2": {
+    "r": [
+     143,
+     6,
+     125,
+     30
+    ]
+   },
+   "KindBtn3": {
+    "r": [
+     276,
+     6,
+     125,
+     30
+    ]
+   },
+   "KindBtn4": {
+    "r": [
+     10,
+     44,
+     125,
+     30
+    ]
+   },
+   "KindBtn5": {
+    "r": [
+     143,
+     44,
+     125,
+     30
+    ]
+   },
+   "KindBtn6": {
+    "r": [
+     276,
+     44,
+     125,
+     30
+    ]
+   },
+   "ButtonsRight": {
+    "r": [
+     432,
+     90,
+     718,
+     600
+    ]
+   },
+   "LabelGroup": {
+    "r": [
+     16,
+     0,
+     686,
+     184
+    ]
+   },
+   "StaticText1": {
+    "r": [
+     8,
+     6,
+     666,
+     23
+    ]
+   },
+   "LinkLabel1": {
+    "r": [
+     8,
+     37,
+     666,
+     14
+    ]
+   },
+   "MarkupLabel1": {
+    "r": [
+     8,
+     59,
+     666,
+     14
+    ]
+   },
+   "BigLabel": {
+    "r": [
+     8,
+     81,
+     666,
+     28
+    ]
+   },
+   "SwitchGroup": {
+    "r": [
+     16,
+     200,
+     686,
+     68
+    ]
+   },
+   "ToggleSwitch1": {
+    "r": [
+     10,
+     11,
+     110,
+     22
+    ]
+   },
+   "ActivityIndicator1": {
+    "r": [
+     128,
+     6,
+     32,
+     32
+    ]
+   },
+   "SwitchLabel": {
+    "r": [
+     168,
+     15,
+     245,
+     16
+    ]
+   },
+   "StateGroup": {
+    "r": [
+     16,
+     284,
+     686,
+     300
+    ]
+   },
+   "DefaultButton": {
+    "r": [
+     10,
+     6,
+     130,
+     25
+    ]
+   },
+   "DisabledButton": {
+    "r": [
+     148,
+     6,
+     130,
+     25
+    ]
+   },
+   "TriStateCheck": {
+    "r": [
+     10,
+     42,
+     189,
+     16
+    ]
+   }
+  }
+ },
+ "ModernPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "ModernPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     105
+    ]
+   },
+   "ModernPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "ModernPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     28
+    ]
+   },
+   "ModernPageClasses": {
+    "r": [
+     16,
+     67,
+     1118,
+     14
+    ]
+   },
+   "ModernLeft": {
+    "r": [
+     0,
+     105,
+     432,
+     585
+    ]
+   },
+   "ChipsGroup": {
+    "r": [
+     16,
+     0,
+     416,
+     136
+    ]
+   },
+   "ChipGroup1": {
+    "r": [
+     10,
+     6,
+     392,
+     64
+    ]
+   },
+   "Chip1": {
+    "r": [
+     10,
+     78,
+     116,
+     28
+    ]
+   },
+   "Chip2": {
+    "r": [
+     142,
+     78,
+     150,
+     28
+    ]
+   },
+   "PeopleGroup": {
+    "r": [
+     16,
+     152,
+     416,
+     116
+    ]
+   },
+   "InboxButton": {
+    "r": [
+     10,
+     14,
+     96,
+     25
+    ]
+   },
+   "Badge1": {
+    "r": [
+     93,
+     9,
+     18,
+     18
+    ]
+   },
+   "Avatar1": {
+    "r": [
+     134,
+     6,
+     40,
+     40
+    ]
+   },
+   "Avatar2": {
+    "r": [
+     182,
+     6,
+     40,
+     40
+    ]
+   },
+   "AvatarGroup1": {
+    "r": [
+     234,
+     10,
+     108,
+     36
+    ]
+   },
+   "Rating1": {
+    "r": [
+     10,
+     56,
+     126,
+     30
+    ]
+   },
+   "RatingLabel": {
+    "r": [
+     154,
+     62,
+     258,
+     16
+    ]
+   },
+   "EmptyGroup": {
+    "r": [
+     16,
+     284,
+     416,
+     285
+    ]
+   },
+   "EmptyState1": {
+    "r": [
+     8,
+     6,
+     396,
+     251
+    ]
+   },
+   "ModernRight": {
+    "r": [
+     432,
+     105,
+     718,
+     585
+    ]
+   },
+   "StepperGroup": {
+    "r": [
+     16,
+     0,
+     686,
+     141
+    ]
+   },
+   "Stepper1": {
+    "r": [
+     10,
+     6,
+     392,
+     72
+    ]
+   },
+   "StepBackButton": {
+    "r": [
+     234,
+     86,
+     80,
+     25
+    ]
+   },
+   "StepNextButton": {
+    "r": [
+     322,
+     86,
+     80,
+     25
+    ]
+   },
+   "BreadcrumbGroup": {
+    "r": [
+     16,
+     157,
+     686,
+     87
+    ]
+   },
+   "Breadcrumb1": {
+    "r": [
+     10,
+     6,
+     392,
+     28
+    ]
+   },
+   "BreadcrumbLabel": {
+    "r": [
+     10,
+     42,
+     424,
+     16
+    ]
+   },
+   "SkeletonGroup": {
+    "r": [
+     16,
+     260,
+     686,
+     309
+    ]
+   },
+   "ReloadButton": {
+    "r": [
+     10,
+     6,
+     110,
+     25
+    ]
+   },
+   "SkeletonLabel": {
+    "r": [
+     128,
+     11,
+     275,
+     16
+    ]
+   },
+   "SkeletonPanel1": {
+    "r": [
+     10,
+     39,
+     392,
+     112
+    ]
+   },
+   "Avatar3": {
+    "r": [
+     8,
+     8,
+     40,
+     40
+    ]
+   },
+   "PostTitle": {
+    "r": [
+     56,
+     10,
+     147,
+     16
+    ]
+   },
+   "PostDate": {
+    "r": [
+     56,
+     30,
+     125,
+     16
+    ]
+   },
+   "PostText": {
+    "r": [
+     8,
+     58,
+     368,
+     46
+    ],
+    "lines": [
+     "Skeletons stand in for content that is on its way: the same",
+     "shapes, shimmering, so the page does not jump when it arrives."
+    ]
+   },
+   "Skeleton1": {
+    "r": [
+     10,
+     161,
+     36,
+     36
+    ]
+   },
+   "Skeleton2": {
+    "r": [
+     56,
+     163,
+     346,
+     34
+    ]
+   }
+  }
+ },
+ "EditorsPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "EditorsPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "EditorsPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "EditorsPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "EditorsPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "EditorsRow": {
+    "r": [
+     0,
+     90,
+     1150,
+     261
+    ]
+   },
+   "NumberGroup": {
+    "r": [
+     16,
+     0,
+     416,
+     245
+    ]
+   },
+   "SpinLabel": {
+    "r": [
+     10,
+     10,
+     62,
+     16
+    ]
+   },
+   "SpinEdit1": {
+    "r": [
+     154,
+     6,
+     160,
+     23
+    ]
+   },
+   "FloatSpinLabel": {
+    "r": [
+     10,
+     41,
+     94,
+     16
+    ]
+   },
+   "FloatSpinEdit1": {
+    "r": [
+     154,
+     37,
+     160,
+     23
+    ]
+   },
+   "CalcEditLabel": {
+    "r": [
+     10,
+     72,
+     62,
+     16
+    ]
+   },
+   "CalcEdit1": {
+    "r": [
+     154,
+     68,
+     160,
+     23
+    ]
+   },
+   "DateEditLabel": {
+    "r": [
+     10,
+     103,
+     64,
+     16
+    ]
+   },
+   "DateEdit1": {
+    "r": [
+     154,
+     99,
+     160,
+     23
+    ]
+   },
+   "TimeEditLabel": {
+    "r": [
+     10,
+     134,
+     65,
+     16
+    ]
+   },
+   "TimeEdit1": {
+    "r": [
+     154,
+     130,
+     160,
+     23
+    ]
+   },
+   "ValidateEditLabel": {
+    "r": [
+     10,
+     165,
+     83,
+     16
+    ]
+   },
+   "ValidateEdit1": {
+    "r": [
+     154,
+     161,
+     160,
+     23
+    ]
+   },
+   "DomainUpDownLabel": {
+    "r": [
+     10,
+     196,
+     113,
+     16
+    ]
+   },
+   "DomainUpDown1": {
+    "r": [
+     154,
+     192,
+     160,
+     23
+    ]
+   },
+   "ChoiceEditGroup": {
+    "r": [
+     448,
+     0,
+     686,
+     245
+    ]
+   },
+   "EditButtonLabel": {
+    "r": [
+     10,
+     10,
+     74,
+     16
+    ]
+   },
+   "EditButton1": {
+    "r": [
+     122,
+     6,
+     280,
+     23
+    ]
+   },
+   "FileNameLabel": {
+    "r": [
+     10,
+     41,
+     95,
+     16
+    ]
+   },
+   "FileNameEdit1": {
+    "r": [
+     146,
+     37,
+     280,
+     23
+    ]
+   },
+   "DirectoryLabel": {
+    "r": [
+     10,
+     72,
+     90,
+     16
+    ]
+   },
+   "DirectoryEdit1": {
+    "r": [
+     146,
+     68,
+     280,
+     23
+    ]
+   },
+   "HotKeyLabel": {
+    "r": [
+     10,
+     103,
+     55,
+     16
+    ]
+   },
+   "HotKey1": {
+    "r": [
+     122,
+     99,
+     280,
+     23
+    ]
+   },
+   "ComboExLabel": {
+    "r": [
+     10,
+     134,
+     97,
+     16
+    ]
+   },
+   "ComboBoxEx1": {
+    "r": [
+     130,
+     130,
+     280,
+     23
+    ]
+   },
+   "CheckComboLabel": {
+    "r": [
+     10,
+     165,
+     119,
+     16
+    ]
+   },
+   "CheckComboBox1": {
+    "r": [
+     154,
+     161,
+     280,
+     23
+    ]
+   },
+   "EditorNotes": {
+    "r": [
+     16,
+     351,
+     1118,
+     323
+    ]
+   },
+   "EditorNotesLabel": {
+    "r": [
+     8,
+     6,
+     1098,
+     289
+    ],
+    "lines": [
+     "The spin edits step with their arrows, the mouse wheel or the arrow keys. The calc edit opens a calculator, the date edit a calendar, the time edit a list of times; the validate edit takes digits only,",
+     "and the domain up-down steps through a list of words. The file name and directory edits open their dialogs. A hot key edit records the keys you press, the combo box ex shows glyphs, and the",
+     "check combo box checks several items at once."
+    ]
+   }
+  }
+ },
+ "ListsPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "ListsPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "ListsPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "ListsPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "ListsPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "ListsTopRow": {
+    "r": [
+     0,
+     90,
+     1150,
+     202
+    ]
+   },
+   "CheckListGroup": {
+    "r": [
+     16,
+     0,
+     272,
+     186
+    ]
+   },
+   "CheckListBox1": {
+    "r": [
+     8,
+     6,
+     252,
+     152
+    ]
+   },
+   "ColorListGroup": {
+    "r": [
+     304,
+     0,
+     272,
+     186
+    ]
+   },
+   "ColorBox1": {
+    "r": [
+     8,
+     6,
+     252,
+     23
+    ]
+   },
+   "ColorPreview": {
+    "r": [
+     212,
+     37,
+     48,
+     121
+    ]
+   },
+   "ColorListBox1": {
+    "r": [
+     8,
+     35,
+     196,
+     123
+    ]
+   },
+   "ImageListGroup": {
+    "r": [
+     592,
+     0,
+     542,
+     186
+    ]
+   },
+   "ImageListBox1": {
+    "r": [
+     8,
+     6,
+     522,
+     152
+    ]
+   },
+   "ListsBottomRow": {
+    "r": [
+     0,
+     292,
+     1150,
+     398
+    ]
+   },
+   "FilterListGroup": {
+    "r": [
+     16,
+     0,
+     272,
+     382
+    ]
+   },
+   "ListFilterEdit1": {
+    "r": [
+     8,
+     6,
+     252,
+     23
+    ]
+   },
+   "FilteredList": {
+    "r": [
+     8,
+     35,
+     252,
+     319
+    ]
+   },
+   "FilterViewGroup": {
+    "r": [
+     304,
+     0,
+     272,
+     382
+    ]
+   },
+   "ListViewFilterEdit1": {
+    "r": [
+     8,
+     6,
+     252,
+     23
+    ]
+   },
+   "FilteredListView": {
+    "r": [
+     8,
+     35,
+     252,
+     319
+    ]
+   },
+   "FilterTreeGroup": {
+    "r": [
+     592,
+     0,
+     542,
+     382
+    ]
+   },
+   "TreeFilterEdit1": {
+    "r": [
+     8,
+     6,
+     522,
+     23
+    ]
+   },
+   "FilteredTree": {
+    "r": [
+     8,
+     35,
+     522,
+     319
+    ]
+   }
+  }
+ },
+ "GridsPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "GridsPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "GridsPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "GridsPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "GridsPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "GridsTopRow": {
+    "r": [
+     0,
+     90,
+     1150,
+     228
+    ]
+   },
+   "StringGridGroup": {
+    "r": [
+     16,
+     0,
+     520,
+     212
+    ]
+   },
+   "StringGrid1": {
+    "r": [
+     8,
+     6,
+     500,
+     178
+    ]
+   },
+   "ValueListGroup": {
+    "r": [
+     552,
+     0,
+     582,
+     212
+    ]
+   },
+   "ValueListEditor1": {
+    "r": [
+     8,
+     6,
+     562,
+     178
+    ]
+   },
+   "GridExtrasGroup": {
+    "r": [
+     16,
+     318,
+     1118,
+     148
+    ]
+   },
+   "StringGrid2": {
+    "r": [
+     8,
+     6,
+     1098,
+     114
+    ]
+   },
+   "DrawGridGroup": {
+    "r": [
+     16,
+     482,
+     1118,
+     192
+    ]
+   },
+   "DrawGrid1": {
+    "r": [
+     8,
+     6,
+     1098,
+     158
+    ]
+   }
+  }
+ },
+ "CommonPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "CommonPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "CommonPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "CommonPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "CommonPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "CommonLeft": {
+    "r": [
+     0,
+     90,
+     432,
+     600
+    ]
+   },
+   "SliderGroup": {
+    "r": [
+     16,
+     0,
+     416,
+     169
+    ]
+   },
+   "TrackLabel": {
+    "r": [
+     10,
+     6,
+     272,
+     16
+    ]
+   },
+   "TrackBar1": {
+    "r": [
+     10,
+     26,
+     392,
+     30
+    ]
+   },
+   "ProgressLabel": {
+    "r": [
+     10,
+     64,
+     123,
+     16
+    ]
+   },
+   "ProgressBar1": {
+    "r": [
+     10,
+     84,
+     392,
+     20
+    ]
+   },
+   "UpDownLabel": {
+    "r": [
+     10,
+     120,
+     119,
+     16
+    ]
+   },
+   "UpDownEdit": {
+    "r": [
+     170,
+     116,
+     60,
+     23
+    ]
+   },
+   "UpDown1": {
+    "r": [
+     230,
+     116,
+     17,
+     23
+    ]
+   },
+   "TabControlGroup": {
+    "r": [
+     16,
+     185,
+     416,
+     132
+    ]
+   },
+   "TabControl1": {
+    "r": [
+     10,
+     6,
+     392,
+     96
+    ]
+   },
+   "TabLabel": {
+    "r": [
+     12,
+     36,
+     368,
+     32
+    ],
+    "lines": [
+     "One control, several tabs: the program changes what it shows.",
+     "This is General."
+    ]
+   },
+   "TreeGroup": {
+    "r": [
+     16,
+     333,
+     416,
+     251
+    ]
+   },
+   "TreeView1": {
+    "r": [
+     8,
+     6,
+     396,
+     217
+    ]
+   },
+   "CommonRight": {
+    "r": [
+     432,
+     90,
+     718,
+     600
+    ]
+   },
+   "DateGroup": {
+    "r": [
+     16,
+     368,
+     686,
+     216
+    ]
+   },
+   "DatePickLabel": {
+    "r": [
+     10,
+     10,
+     37,
+     16
+    ]
+   },
+   "DateTimePicker1": {
+    "r": [
+     58,
+     6,
+     120,
+     23
+    ]
+   },
+   "TimePickLabel": {
+    "r": [
+     10,
+     41,
+     38,
+     16
+    ]
+   },
+   "TimePicker1": {
+    "r": [
+     58,
+     37,
+     120,
+     23
+    ]
+   },
+   "MonthCalendar1": {
+    "r": [
+     184,
+     6,
+     226,
+     180
+    ]
+   },
+   "ListViewGroup": {
+    "r": [
+     16,
+     0,
+     686,
+     352
+    ]
+   },
+   "HeaderControl1": {
+    "r": [
+     8,
+     6,
+     294,
+     24
+    ]
+   },
+   "ListView1": {
+    "r": [
+     8,
+     36,
+     666,
+     288
+    ]
+   }
+  }
+ },
+ "LayoutPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "LayoutPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "LayoutPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "LayoutPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "LayoutPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "LayoutLeft": {
+    "r": [
+     0,
+     90,
+     432,
+     600
+    ]
+   },
+   "FlowGroup": {
+    "r": [
+     16,
+     0,
+     416,
+     102
+    ]
+   },
+   "FlowPanel1": {
+    "r": [
+     8,
+     6,
+     396,
+     68
+    ]
+   },
+   "FlowButton1": {
+    "r": [
+     4,
+     4,
+     90,
+     25
+    ]
+   },
+   "FlowButton2": {
+    "r": [
+     102,
+     4,
+     90,
+     25
+    ]
+   },
+   "FlowButton3": {
+    "r": [
+     200,
+     4,
+     90,
+     25
+    ]
+   },
+   "FlowButton4": {
+    "r": [
+     298,
+     4,
+     90,
+     25
+    ]
+   },
+   "FlowButton5": {
+    "r": [
+     4,
+     37,
+     90,
+     25
+    ]
+   },
+   "FlowButton6": {
+    "r": [
+     102,
+     37,
+     90,
+     25
+    ]
+   },
+   "FlowButton7": {
+    "r": [
+     200,
+     37,
+     90,
+     25
+    ]
+   },
+   "GridPanelGroup": {
+    "r": [
+     16,
+     118,
+     416,
+     120
+    ]
+   },
+   "GridPanel1": {
+    "r": [
+     8,
+     6,
+     396,
+     86
+    ]
+   },
+   "CellLabel1": {
+    "r": [
+     79,
+     8,
+     49,
+     16
+    ]
+   },
+   "CellLabel2": {
+    "r": [
+     273,
+     8,
+     57,
+     16
+    ]
+   },
+   "CellLabel3": {
+    "r": [
+     72,
+     36,
+     67,
+     16
+    ]
+   },
+   "CellLabel4": {
+    "r": [
+     266,
+     36,
+     76,
+     16
+    ]
+   },
+   "CellLabel5": {
+    "r": [
+     70,
+     64,
+     70,
+     16
+    ]
+   },
+   "CellLabel6": {
+    "r": [
+     264,
+     64,
+     79,
+     16
+    ]
+   },
+   "UniformGridGroup": {
+    "r": [
+     16,
+     254,
+     416,
+     92
+    ]
+   },
+   "UniformGrid1": {
+    "r": [
+     8,
+     6,
+     396,
+     58
+    ]
+   },
+   "UniformButton1": {
+    "r": [
+     2,
+     2,
+     128,
+     25
+    ]
+   },
+   "UniformButton2": {
+    "r": [
+     134,
+     2,
+     128,
+     25
+    ]
+   },
+   "UniformButton3": {
+    "r": [
+     266,
+     2,
+     128,
+     25
+    ]
+   },
+   "UniformButton4": {
+    "r": [
+     2,
+     31,
+     128,
+     25
+    ]
+   },
+   "UniformButton5": {
+    "r": [
+     134,
+     31,
+     128,
+     25
+    ]
+   },
+   "UniformButton6": {
+    "r": [
+     266,
+     31,
+     128,
+     25
+    ]
+   },
+   "StackGroup": {
+    "r": [
+     16,
+     362,
+     416,
+     222
+    ]
+   },
+   "StackPanel1": {
+    "r": [
+     10,
+     6,
+     200,
+     99
+    ]
+   },
+   "StackButton1": {
+    "r": [
+     0,
+     0,
+     180,
+     25
+    ]
+   },
+   "StackButton2": {
+    "r": [
+     0,
+     27,
+     180,
+     25
+    ]
+   },
+   "StackButton3": {
+    "r": [
+     0,
+     54,
+     180,
+     25
+    ]
+   },
+   "LayoutRight": {
+    "r": [
+     432,
+     90,
+     718,
+     600
+    ]
+   },
+   "PairGroup": {
+    "r": [
+     16,
+     0,
+     686,
+     120
+    ]
+   },
+   "PairSplitter1": {
+    "r": [
+     8,
+     6,
+     666,
+     86
+    ]
+   },
+   "PairSplitterSide1": {
+    "r": [
+     0,
+     0,
+     196,
+     86
+    ]
+   },
+   "PairLabel1": {
+    "r": [
+     8,
+     8,
+     80,
+     16
+    ]
+   },
+   "PairSplitterSide2": {
+    "r": [
+     201,
+     0,
+     93,
+     86
+    ]
+   },
+   "PairLabel2": {
+    "r": [
+     8,
+     8,
+     85,
+     16
+    ]
+   },
+   "SplitterGroup": {
+    "r": [
+     16,
+     136,
+     686,
+     120
+    ]
+   },
+   "SplitterHost": {
+    "r": [
+     8,
+     6,
+     666,
+     86
+    ]
+   },
+   "SplitLeft": {
+    "r": [
+     -1,
+     -1,
+     150,
+     84
+    ]
+   },
+   "Splitter1": {
+    "r": [
+     149,
+     -1,
+     5,
+     84
+    ]
+   },
+   "SplitClient": {
+    "r": [
+     154,
+     -1,
+     509,
+     84
+    ]
+   },
+   "ViewboxGroup": {
+    "r": [
+     16,
+     272,
+     686,
+     116
+    ]
+   },
+   "Viewbox1": {
+    "r": [
+     8,
+     6,
+     666,
+     82
+    ]
+   },
+   "ViewboxPanel": {
+    "r": [
+     56,
+     0,
+     182,
+     82
+    ]
+   },
+   "ViewboxLabel": {
+    "r": [
+     8,
+     8,
+     77,
+     16
+    ]
+   },
+   "ViewboxButton": {
+    "r": [
+     8,
+     40,
+     114,
+     28
+    ]
+   },
+   "ScrollBoxGroup": {
+    "r": [
+     16,
+     404,
+     686,
+     180
+    ]
+   },
+   "ScrollBox1": {
+    "r": [
+     8,
+     6,
+     666,
+     146
+    ]
+   },
+   "ScrollItem1": {
+    "r": [
+     8,
+     8,
+     143,
+     16
+    ]
+   },
+   "ScrollItem2": {
+    "r": [
+     8,
+     32,
+     143,
+     16
+    ]
+   },
+   "ScrollItem3": {
+    "r": [
+     8,
+     56,
+     143,
+     16
+    ]
+   },
+   "ScrollItem4": {
+    "r": [
+     8,
+     80,
+     143,
+     16
+    ]
+   },
+   "ScrollItem5": {
+    "r": [
+     8,
+     104,
+     143,
+     16
+    ]
+   },
+   "ScrollItem6": {
+    "r": [
+     8,
+     128,
+     143,
+     16
+    ]
+   },
+   "ScrollItem7": {
+    "r": [
+     8,
+     152,
+     143,
+     -8
+    ]
+   },
+   "ScrollItem8": {
+    "r": [
+     8,
+     176,
+     143,
+     -32
+    ]
+   },
+   "ScrollItem9": {
+    "r": [
+     8,
+     200,
+     143,
+     -56
+    ]
+   },
+   "ScrollItem10": {
+    "r": [
+     8,
+     224,
+     150,
+     -80
+    ]
+   },
+   "ScrollItem11": {
+    "r": [
+     8,
+     248,
+     149,
+     -104
+    ]
+   },
+   "ScrollItem12": {
+    "r": [
+     8,
+     272,
+     150,
+     -128
+    ]
+   }
+  }
+ },
+ "ContainersPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "ContainersPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "ContainersPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "ContainersPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "ContainersPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "ContainersTopRow": {
+    "r": [
+     0,
+     90,
+     1150,
+     197
+    ]
+   },
+   "SplitViewGroup": {
+    "r": [
+     16,
+     0,
+     272,
+     181
+    ]
+   },
+   "SplitView1": {
+    "r": [
+     0,
+     0,
+     130,
+     161
+    ]
+   },
+   "SplitLabel": {
+    "r": [
+     8,
+     8,
+     63,
+     16
+    ]
+   },
+   "SplitViewButton": {
+    "r": [
+     10,
+     126,
+     140,
+     25
+    ]
+   },
+   "CardGroup": {
+    "r": [
+     304,
+     0,
+     272,
+     181
+    ]
+   },
+   "CardPanel1": {
+    "r": [
+     10,
+     6,
+     248,
+     112
+    ]
+   },
+   "Card1": {
+    "r": [
+     0,
+     0,
+     248,
+     112
+    ]
+   },
+   "CardLabel1": {
+    "r": [
+     12,
+     12,
+     85,
+     16
+    ]
+   },
+   "NextCardButton": {
+    "r": [
+     10,
+     126,
+     140,
+     25
+    ]
+   },
+   "NotebookGroup": {
+    "r": [
+     592,
+     0,
+     542,
+     181
+    ]
+   },
+   "Notebook1": {
+    "r": [
+     10,
+     6,
+     248,
+     112
+    ]
+   },
+   "NotebookPage1": {
+    "r": [
+     0,
+     0,
+     248,
+     112
+    ]
+   },
+   "NotebookLabel1": {
+    "r": [
+     12,
+     12,
+     136,
+     16
+    ]
+   },
+   "NextPageButton": {
+    "r": [
+     10,
+     126,
+     140,
+     25
+    ]
+   },
+   "ContainersBottomRow": {
+    "r": [
+     0,
+     287,
+     1150,
+     403
+    ]
+   },
+   "CategoryGroup": {
+    "r": [
+     16,
+     0,
+     272,
+     387
+    ]
+   },
+   "CategoryPanelGroup1": {
+    "r": [
+     8,
+     6,
+     252,
+     353
+    ]
+   },
+   "CategoryPanel1": {
+    "r": [
+     1,
+     1,
+     250,
+     90
+    ]
+   },
+   "CategoryCheck1": {
+    "r": [
+     12,
+     8,
+     113,
+     16
+    ]
+   },
+   "CategoryCheck2": {
+    "r": [
+     12,
+     34,
+     130,
+     16
+    ]
+   },
+   "CategoryPanel2": {
+    "r": [
+     1,
+     91,
+     250,
+     90
+    ]
+   },
+   "CategoryCheck3": {
+    "r": [
+     12,
+     8,
+     95,
+     16
+    ]
+   },
+   "CategoryCheck4": {
+    "r": [
+     12,
+     34,
+     121,
+     16
+    ]
+   },
+   "CaptionGroup": {
+    "r": [
+     304,
+     0,
+     272,
+     387
+    ]
+   },
+   "CaptionPanel1": {
+    "r": [
+     10,
+     6,
+     248,
+     112
+    ]
+   },
+   "CaptionLabel": {
+    "r": [
+     10,
+     10,
+     224,
+     32
+    ],
+    "lines": [
+     "A panel with a title bar. Its close button",
+     "hides it."
+    ]
+   },
+   "ShowCaptionPanelButton": {
+    "r": [
+     10,
+     126,
+     140,
+     25
+    ]
+   },
+   "DividerBevel1": {
+    "r": [
+     10,
+     167,
+     248,
+     17
+    ]
+   },
+   "DividerLabel": {
+    "r": [
+     10,
+     192,
+     248,
+     32
+    ],
+    "lines": [
+     "A captioned line between the parts of a",
+     "form."
+    ]
+   },
+   "ControlListGroup": {
+    "r": [
+     592,
+     0,
+     542,
+     387
+    ]
+   },
+   "ControlList1": {
+    "r": [
+     8,
+     6,
+     522,
+     353
+    ]
+   },
+   "ItemLabel": {
+    "r": [
+     8,
+     6,
+     124,
+     16
+    ]
+   }
+  }
+ },
+ "NavigationPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "NavigationPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "NavigationPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "NavigationPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "NavigationPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "NavigationTopRow": {
+    "r": [
+     0,
+     90,
+     1150,
+     103
+    ]
+   },
+   "TabBarGroup": {
+    "r": [
+     16,
+     0,
+     416,
+     87
+    ]
+   },
+   "TabBar1": {
+    "r": [
+     0,
+     0,
+     412,
+     28
+    ]
+   },
+   "TabBarLabel": {
+    "r": [
+     10,
+     42,
+     158,
+     16
+    ]
+   },
+   "TabSetGroup": {
+    "r": [
+     448,
+     0,
+     686,
+     87
+    ]
+   },
+   "TabSet1": {
+    "r": [
+     8,
+     6,
+     666,
+     24
+    ]
+   },
+   "TabSetLabel": {
+    "r": [
+     10,
+     42,
+     114,
+     16
+    ]
+   },
+   "NavigationBottomRow": {
+    "r": [
+     0,
+     193,
+     1150,
+     497
+    ]
+   },
+   "NavPaneGroup": {
+    "r": [
+     16,
+     0,
+     200,
+     481
+    ]
+   },
+   "NavigationPane1": {
+    "r": [
+     8,
+     6,
+     180,
+     447
+    ]
+   },
+   "NavPanePage1": {
+    "r": [
+     1,
+     26,
+     178,
+     199
+    ]
+   },
+   "NavLabel1": {
+    "r": [
+     10,
+     10,
+     92,
+     16
+    ]
+   },
+   "PageListGroup": {
+    "r": [
+     232,
+     0,
+     240,
+     481
+    ]
+   },
+   "PageListTreeView1": {
+    "r": [
+     8,
+     6,
+     220,
+     96
+    ]
+   },
+   "PageList1": {
+    "r": [
+     8,
+     108,
+     220,
+     345
+    ]
+   },
+   "SettingsPage1": {
+    "r": [
+     0,
+     0,
+     220,
+     208
+    ]
+   },
+   "SettingsLabel1": {
+    "r": [
+     10,
+     10,
+     139,
+     16
+    ]
+   },
+   "WizardGroup": {
+    "r": [
+     488,
+     0,
+     646,
+     481
+    ]
+   },
+   "Wizard1": {
+    "r": [
+     8,
+     6,
+     626,
+     447
+    ]
+   },
+   "WizardPage1": {
+    "r": [
+     0,
+     58,
+     254,
+     214
+    ]
+   },
+   "WizardLabel1": {
+    "r": [
+     12,
+     12,
+     260,
+     16
+    ]
+   }
+  }
+ },
+ "CommandPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "CommandPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "CommandPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "CommandPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "CommandPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "CommandTopRow": {
+    "r": [
+     0,
+     90,
+     1150,
+     116
+    ]
+   },
+   "ButtonGroupGroup": {
+    "r": [
+     16,
+     0,
+     416,
+     100
+    ]
+   },
+   "ButtonGroup1": {
+    "r": [
+     10,
+     6,
+     392,
+     64
+    ]
+   },
+   "ButtonPanelGroup": {
+    "r": [
+     448,
+     0,
+     686,
+     100
+    ]
+   },
+   "ButtonPanelLabel": {
+    "r": [
+     10,
+     6,
+     315,
+     16
+    ]
+   },
+   "ButtonPanel1": {
+    "r": [
+     0,
+     42,
+     310,
+     38
+    ]
+   },
+   "CommandBottomRow": {
+    "r": [
+     0,
+     206,
+     1150,
+     484
+    ]
+   },
+   "CategoryButtonsGroup": {
+    "r": [
+     16,
+     0,
+     416,
+     468
+    ]
+   },
+   "CategoryButtons1": {
+    "r": [
+     8,
+     6,
+     396,
+     434
+    ]
+   },
+   "EmbeddedGroup": {
+    "r": [
+     448,
+     0,
+     686,
+     468
+    ]
+   },
+   "EmbeddedFormPanel1": {
+    "r": [
+     8,
+     6,
+     666,
+     434
+    ]
+   }
+  }
+ },
+ "TextPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "TextPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "TextPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "TextPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "TextPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "RichEditGroup": {
+    "r": [
+     16,
+     90,
+     1118,
+     206
+    ]
+   },
+   "RichEdit1": {
+    "r": [
+     8,
+     6,
+     1098,
+     172
+    ]
+   },
+   "LogViewGroup": {
+    "r": [
+     16,
+     534,
+     1118,
+     140
+    ]
+   },
+   "LogView1": {
+    "r": [
+     8,
+     6,
+     1098,
+     106
+    ]
+   },
+   "CodeEditGroup": {
+    "r": [
+     16,
+     312,
+     1118,
+     206
+    ]
+   },
+   "CodeEdit1": {
+    "r": [
+     8,
+     6,
+     1098,
+     172
+    ]
+   }
+  }
+ },
+ "MarkdownPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "MarkdownPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "MarkdownPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "MarkdownPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "MarkdownPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "MarkdownGroup": {
+    "r": [
+     16,
+     90,
+     416,
+     584
+    ]
+   },
+   "MarkdownEdit": {
+    "r": [
+     8,
+     6,
+     396,
+     550
+    ]
+   },
+   "DiffGroup": {
+    "r": [
+     448,
+     90,
+     686,
+     584
+    ]
+   },
+   "DiffEdit": {
+    "r": [
+     8,
+     6,
+     666,
+     550
+    ]
+   }
+  }
+ },
+ "DataPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "DataPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "DataPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "DataPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "DataPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "DataControlGroup": {
+    "r": [
+     846,
+     90,
+     288,
+     584
+    ]
+   },
+   "DataEditLabel": {
+    "r": [
+     10,
+     6,
+     165,
+     16
+    ]
+   },
+   "DataEdit": {
+    "r": [
+     10,
+     26,
+     264,
+     23
+    ]
+   },
+   "LookupLabel": {
+    "r": [
+     10,
+     61,
+     175,
+     16
+    ]
+   },
+   "DBLookupComboBox1": {
+    "r": [
+     10,
+     81,
+     264,
+     23
+    ]
+   },
+   "LookupListLabel": {
+    "r": [
+     10,
+     116,
+     150,
+     16
+    ]
+   },
+   "DBLookupListBox1": {
+    "r": [
+     10,
+     136,
+     264,
+     112
+    ]
+   },
+   "RadioFieldLabel": {
+    "r": [
+     10,
+     260,
+     205,
+     16
+    ]
+   },
+   "DBRadioGroup1": {
+    "r": [
+     10,
+     280,
+     264,
+     120
+    ]
+   },
+   "GridGroup": {
+    "r": [
+     16,
+     90,
+     814,
+     584
+    ]
+   },
+   "NavigatorRow": {
+    "r": [
+     8,
+     6,
+     794,
+     25
+    ]
+   },
+   "DBNavigator1": {
+    "r": [
+     0,
+     0,
+     260,
+     25
+    ]
+   },
+   "DBGrid1": {
+    "r": [
+     8,
+     37,
+     794,
+     519
+    ]
+   }
+  }
+ },
+ "SqlPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "SqlPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "SqlPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "SqlPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "SqlPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "TotalsGroup": {
+    "r": [
+     762,
+     90,
+     372,
+     584
+    ]
+   },
+   "TotalsRow": {
+    "r": [
+     8,
+     6,
+     352,
+     25
+    ]
+   },
+   "AddOrderButton": {
+    "r": [
+     0,
+     0,
+     150,
+     25
+    ]
+   },
+   "TotalsGrid": {
+    "r": [
+     8,
+     37,
+     352,
+     519
+    ]
+   },
+   "OrdersGroup": {
+    "r": [
+     16,
+     90,
+     730,
+     584
+    ]
+   },
+   "OrdersRow": {
+    "r": [
+     8,
+     6,
+     710,
+     25
+    ]
+   },
+   "OrdersNavigator": {
+    "r": [
+     0,
+     0,
+     260,
+     25
+    ]
+   },
+   "OrdersGrid": {
+    "r": [
+     8,
+     37,
+     710,
+     519
+    ]
+   }
+  }
+ },
+ "BindingsPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "BindingsPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     105
+    ]
+   },
+   "BindingsPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "BindingsPageInfo": {
+    "r": [
+     16,
+     36,
+     1118,
+     16
+    ]
+   },
+   "BindingsPageClasses": {
+    "r": [
+     16,
+     54,
+     1118,
+     14
+    ]
+   },
+   "BindingsRow": {
+    "r": [
+     0,
+     105,
+     1150,
+     239
+    ]
+   },
+   "AnyPropertyGroup": {
+    "r": [
+     16,
+     0,
+     416,
+     223
+    ]
+   },
+   "VolumeTrackLabel": {
+    "r": [
+     10,
+     6,
+     392,
+     16
+    ]
+   },
+   "VolumeTrack": {
+    "r": [
+     10,
+     26,
+     392,
+     30
+    ]
+   },
+   "VolumeLabel": {
+    "r": [
+     10,
+     64,
+     392,
+     16
+    ]
+   },
+   "AnyPropertyNote": {
+    "r": [
+     10,
+     144,
+     392,
+     34
+    ],
+    "lines": [
+     "The label's Caption and the progress bar's Position follow the track",
+     "bar's Position; its Enabled follows the check box."
+    ]
+   },
+   "FieldsGroup": {
+    "r": [
+     448,
+     0,
+     686,
+     223
+    ]
+   },
+   "ProductNameLabel": {
+    "r": [
+     10,
+     43,
+     70,
+     16
+    ]
+   },
+   "ProductQtyLabel": {
+    "r": [
+     10,
+     74,
+     80,
+     16
+    ]
+   },
+   "ProductSummaryCaption": {
+    "r": [
+     10,
+     132,
+     80,
+     16
+    ]
+   },
+   "ProductSummaryLabel": {
+    "r": [
+     98,
+     132,
+     304,
+     16
+    ]
+   },
+   "FieldsNote": {
+    "r": [
+     10,
+     159,
+     392,
+     44
+    ],
+    "lines": [
+     "An edit, a spin edit and a check box bound to the fields of a",
+     "MemDataSet. The name is posted by the navigator; the quantity and",
+     "the check box post at once (AutoPost)."
+    ]
+   },
+   "ProductListGroup": {
+    "r": [
+     16,
+     344,
+     416,
+     330
+    ]
+   },
+   "ProductList": {
+    "r": [
+     8,
+     6,
+     396,
+     296
+    ]
+   },
+   "ProductViewGroup": {
+    "r": [
+     448,
+     344,
+     686,
+     330
+    ]
+   },
+   "ProductView": {
+    "r": [
+     8,
+     6,
+     666,
+     296
+    ]
+   }
+  }
+ },
+ "ChartPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "ChartPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "ChartPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "ChartPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "ChartPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "ChartsPackageGroup": {
+    "r": [
+     16,
+     90,
+     1118,
+     584
+    ]
+   },
+   "ChartsEmptyState": {
+    "r": [
+     8,
+     6,
+     1098,
+     550
+    ]
+   }
+  }
+ },
+ "DashboardPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "DashboardPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     105
+    ]
+   },
+   "DashboardPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "DashboardPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "DashboardPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "KpiRow": {
+    "r": [
+     0,
+     105,
+     1150,
+     146
+    ]
+   },
+   "RevenueCard": {
+    "r": [
+     16,
+     0,
+     200,
+     134
+    ]
+   },
+   "UsersCard": {
+    "r": [
+     232,
+     0,
+     200,
+     134
+    ]
+   },
+   "ConversionCard": {
+    "r": [
+     448,
+     0,
+     200,
+     134
+    ]
+   },
+   "LatencyCard": {
+    "r": [
+     664,
+     0,
+     200,
+     134
+    ]
+   },
+   "MiddleRow": {
+    "r": [
+     0,
+     251,
+     1150,
+     196
+    ]
+   },
+   "HealthCard": {
+    "r": [
+     16,
+     0,
+     330,
+     184
+    ]
+   },
+   "HealthCardTitle": {
+    "r": [
+     14,
+     12,
+     302,
+     16
+    ]
+   },
+   "CpuGauge": {
+    "r": [
+     8,
+     34,
+     150,
+     148
+    ]
+   },
+   "MemoryGauge": {
+    "r": [
+     166,
+     34,
+     150,
+     46
+    ]
+   },
+   "DiskGauge": {
+    "r": [
+     166,
+     84,
+     150,
+     46
+    ]
+   },
+   "QueueGauge": {
+    "r": [
+     166,
+     134,
+     150,
+     46
+    ]
+   },
+   "RegionsCard": {
+    "r": [
+     882,
+     0,
+     252,
+     184
+    ]
+   },
+   "RegionsCardTitle": {
+    "r": [
+     14,
+     12,
+     224,
+     16
+    ]
+   },
+   "NorthAmericaLabel": {
+    "r": [
+     14,
+     40,
+     92,
+     16
+    ]
+   },
+   "NorthAmericaTrend": {
+    "r": [
+     128,
+     36,
+     66,
+     22
+    ]
+   },
+   "NorthAmericaTotal": {
+    "r": [
+     196,
+     40,
+     45,
+     16
+    ]
+   },
+   "EuropeLabel": {
+    "r": [
+     14,
+     64,
+     49,
+     16
+    ]
+   },
+   "EuropeTrend": {
+    "r": [
+     128,
+     60,
+     66,
+     22
+    ]
+   },
+   "EuropeTotal": {
+    "r": [
+     196,
+     64,
+     45,
+     16
+    ]
+   },
+   "AsiaPacificLabel": {
+    "r": [
+     14,
+     88,
+     76,
+     16
+    ]
+   },
+   "AsiaPacificTrend": {
+    "r": [
+     128,
+     84,
+     66,
+     22
+    ]
+   },
+   "AsiaPacificTotal": {
+    "r": [
+     196,
+     88,
+     45,
+     16
+    ]
+   },
+   "LatinAmericaLabel": {
+    "r": [
+     14,
+     112,
+     88,
+     16
+    ]
+   },
+   "LatinAmericaTrend": {
+    "r": [
+     128,
+     108,
+     66,
+     22
+    ]
+   },
+   "LatinAmericaTotal": {
+    "r": [
+     196,
+     112,
+     44,
+     16
+    ]
+   },
+   "OrdersCard": {
+    "r": [
+     362,
+     0,
+     504,
+     184
+    ]
+   },
+   "OrdersCardTitle": {
+    "r": [
+     14,
+     12,
+     476,
+     16
+    ]
+   },
+   "OrdersHeatMap": {
+    "r": [
+     10,
+     32,
+     484,
+     142
+    ]
+   },
+   "PlanCard": {
+    "r": [
+     16,
+     447,
+     1118,
+     227
+    ]
+   },
+   "PlanCardTitle": {
+    "r": [
+     14,
+     12,
+     1090,
+     16
+    ]
+   },
+   "ReleasePlan": {
+    "r": [
+     10,
+     32,
+     1098,
+     185
+    ]
+   }
+  }
+ },
+ "DialogsPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "DialogsPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "DialogsPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "DialogsPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "DialogsPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     28
+    ],
+    "lines": [
+     "OpenDialog, Button, SaveDialog, SelectDirectoryDialog, ColorDialog, FontDialog, FindDialog, ReplaceDialog, PrintDialog, PrinterSetupDialog, PageSetupDialog, PrintDocument, TaskDialog, DSADialog, LoginDialog,",
+     "CalendarDialog, ..."
+    ]
+   },
+   "DialogsColumn1": {
+    "r": [
+     0,
+     90,
+     288,
+     600
+    ]
+   },
+   "FileDialogGroup": {
+    "r": [
+     16,
+     0,
+     272,
+     127
+    ]
+   },
+   "OpenDialogButton": {
+    "r": [
+     10,
+     6,
+     248,
+     25
+    ]
+   },
+   "SaveDialogButton": {
+    "r": [
+     10,
+     39,
+     248,
+     25
+    ]
+   },
+   "SelectDirectoryDialogButton": {
+    "r": [
+     10,
+     72,
+     248,
+     25
+    ]
+   },
+   "TextDialogGroup": {
+    "r": [
+     16,
+     143,
+     272,
+     160
+    ]
+   },
+   "ColorDialogButton": {
+    "r": [
+     10,
+     6,
+     248,
+     25
+    ]
+   },
+   "FontDialogButton": {
+    "r": [
+     10,
+     39,
+     248,
+     25
+    ]
+   },
+   "FindDialogButton": {
+    "r": [
+     10,
+     72,
+     248,
+     25
+    ]
+   },
+   "ReplaceDialogButton": {
+    "r": [
+     10,
+     105,
+     248,
+     25
+    ]
+   },
+   "PrintDialogGroup": {
+    "r": [
+     16,
+     319,
+     272,
+     193
+    ]
+   },
+   "PrintDialogButton": {
+    "r": [
+     10,
+     6,
+     248,
+     25
+    ]
+   },
+   "PrinterSetupDialogButton": {
+    "r": [
+     10,
+     39,
+     248,
+     25
+    ]
+   },
+   "PageSetupDialogButton": {
+    "r": [
+     10,
+     72,
+     248,
+     25
+    ]
+   },
+   "PreviewButton": {
+    "r": [
+     10,
+     105,
+     248,
+     25
+    ]
+   },
+   "PrintDocumentButton": {
+    "r": [
+     10,
+     138,
+     248,
+     25
+    ]
+   },
+   "DialogsColumn2": {
+    "r": [
+     288,
+     90,
+     288,
+     600
+    ]
+   },
+   "MessageDialogGroup": {
+    "r": [
+     16,
+     0,
+     272,
+     160
+    ]
+   },
+   "MessageButton": {
+    "r": [
+     10,
+     6,
+     248,
+     25
+    ]
+   },
+   "TaskDialogButton": {
+    "r": [
+     10,
+     39,
+     248,
+     25
+    ]
+   },
+   "DSADialogButton": {
+    "r": [
+     10,
+     72,
+     248,
+     25
+    ]
+   },
+   "LoginDialogButton": {
+    "r": [
+     10,
+     105,
+     248,
+     25
+    ]
+   },
+   "PickerDialogGroup": {
+    "r": [
+     16,
+     176,
+     272,
+     160
+    ]
+   },
+   "CalendarDialogButton": {
+    "r": [
+     10,
+     6,
+     248,
+     25
+    ]
+   },
+   "CalculatorDialogButton": {
+    "r": [
+     10,
+     39,
+     248,
+     25
+    ]
+   },
+   "DualListDialogButton": {
+    "r": [
+     10,
+     72,
+     248,
+     25
+    ]
+   },
+   "ProgressDialogButton": {
+    "r": [
+     10,
+     105,
+     248,
+     25
+    ]
+   },
+   "ResultGroup": {
+    "r": [
+     592,
+     90,
+     542,
+     584
+    ]
+   },
+   "DialogResult": {
+    "r": [
+     8,
+     6,
+     522,
+     16
+    ]
+   },
+   "DialogMemo": {
+    "r": [
+     8,
+     26,
+     522,
+     530
+    ]
+   }
+  }
+ },
+ "ActionsPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "ActionsPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     105
+    ]
+   },
+   "ActionsPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "ActionsPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "ActionsPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     28
+    ],
+    "lines": [
+     "ActionList, ToolBar, EditCut, EditCopy, EditPaste, EditSelectAll, EditUndo, EditRedo, EditDelete, Memo, ListBox, TabControl, ListControlSelectAll, ListControlCopySelection, ListControlDeleteSelection, PreviousTab,",
+     "NextTab, ..."
+    ]
+   },
+   "ActionsTopRow": {
+    "r": [
+     0,
+     105,
+     1150,
+     377
+    ]
+   },
+   "EditActionsGroup": {
+    "r": [
+     16,
+     0,
+     416,
+     361
+    ]
+   },
+   "EditActionBar": {
+    "r": [
+     8,
+     6,
+     396,
+     30
+    ]
+   },
+   "EditActionTool1": {
+    "r": [
+     2,
+     2,
+     23,
+     26
+    ]
+   },
+   "EditActionTool2": {
+    "r": [
+     25,
+     2,
+     23,
+     26
+    ]
+   },
+   "EditActionTool3": {
+    "r": [
+     48,
+     2,
+     23,
+     26
+    ]
+   },
+   "EditActionTool4": {
+    "r": [
+     71,
+     2,
+     23,
+     26
+    ]
+   },
+   "EditActionTool5": {
+    "r": [
+     94,
+     2,
+     23,
+     26
+    ]
+   },
+   "EditActionTool6": {
+    "r": [
+     117,
+     2,
+     23,
+     26
+    ]
+   },
+   "EditActionTool7": {
+    "r": [
+     140,
+     2,
+     23,
+     26
+    ]
+   },
+   "ActionMemo": {
+    "r": [
+     8,
+     42,
+     396,
+     291
+    ]
+   },
+   "ListActionsGroup": {
+    "r": [
+     448,
+     0,
+     686,
+     361
+    ]
+   },
+   "ListActionBar": {
+    "r": [
+     8,
+     6,
+     294,
+     56
+    ]
+   },
+   "ListActionTool1": {
+    "r": [
+     2,
+     2,
+     81,
+     26
+    ]
+   },
+   "ListActionTool2": {
+    "r": [
+     83,
+     2,
+     111,
+     26
+    ]
+   },
+   "ListActionTool3": {
+    "r": [
+     2,
+     28,
+     117,
+     26
+    ]
+   },
+   "ListActionTool4": {
+    "r": [
+     119,
+     28,
+     77,
+     26
+    ]
+   },
+   "ListActionTool5": {
+    "r": [
+     196,
+     28,
+     56,
+     26
+    ]
+   },
+   "ActionListBox": {
+    "r": [
+     8,
+     70,
+     150,
+     263
+    ]
+   },
+   "ActionTabs": {
+    "r": [
+     166,
+     70,
+     508,
+     263
+    ]
+   },
+   "FileActionsGroup": {
+    "r": [
+     16,
+     568,
+     1118,
+     106
+    ]
+   },
+   "FileActionBar": {
+    "r": [
+     8,
+     6,
+     1098,
+     30
+    ]
+   },
+   "FileActionTool1": {
+    "r": [
+     2,
+     2,
+     71,
+     26
+    ]
+   },
+   "FileActionTool2": {
+    "r": [
+     73,
+     2,
+     86,
+     26
+    ]
+   },
+   "FileActionTool3": {
+    "r": [
+     159,
+     2,
+     65,
+     26
+    ]
+   },
+   "FileActionTool4": {
+    "r": [
+     224,
+     2,
+     82,
+     26
+    ]
+   },
+   "FileActionTool5": {
+    "r": [
+     306,
+     2,
+     85,
+     26
+    ]
+   },
+   "FileActionTool6": {
+    "r": [
+     391,
+     2,
+     106,
+     26
+    ]
+   },
+   "FileActionTool7": {
+    "r": [
+     497,
+     2,
+     98,
+     26
+    ]
+   },
+   "FileActionTool8": {
+    "r": [
+     595,
+     2,
+     51,
+     26
+    ]
+   },
+   "SayPanel": {
+    "r": [
+     0,
+     36,
+     1114,
+     50
+    ]
+   },
+   "SayButton": {
+    "r": [
+     10,
+     6,
+     140,
+     25
+    ]
+   },
+   "SayLabel": {
+    "r": [
+     162,
+     11,
+     498,
+     16
+    ]
+   },
+   "WindowActionsGroup": {
+    "r": [
+     16,
+     482,
+     1118,
+     70
+    ]
+   },
+   "WindowActionsNote": {
+    "r": [
+     8,
+     6,
+     1098,
+     44
+    ],
+    "lines": [
+     "WindowClose, WindowCascade, WindowTileHorizontal, WindowTileVertical, WindowArrange and WindowMinimizeAll act on the child windows of an MDI form: File > New > MDI Application",
+     "shows them."
+    ]
+   }
+  }
+ },
+ "SystemPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "SystemPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "SystemPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "SystemPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "SystemPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     28
+    ],
+    "lines": [
+     "Timer, IdleTimer, TrayIcon, BalloonHint, DesktopAlert, PopupNotifier, CheckBox, Toast, Button, ApplicationEvents, ApplicationProperties, ClipboardMonitor, Thread, Process, ChangeNotify, AppInstances, MRUManager,",
+     "SearchFiles, ..."
+    ]
+   },
+   "SystemTopRow": {
+    "r": [
+     0,
+     90,
+     1150,
+     103
+    ]
+   },
+   "TimerGroup": {
+    "r": [
+     16,
+     0,
+     416,
+     87
+    ]
+   },
+   "ClockLabel": {
+    "r": [
+     10,
+     6,
+     394,
+     27
+    ]
+   },
+   "IdleLabel": {
+    "r": [
+     10,
+     42,
+     394,
+     16
+    ]
+   },
+   "NotifyGroup": {
+    "r": [
+     448,
+     0,
+     686,
+     87
+    ]
+   },
+   "TrayCheck": {
+    "r": [
+     10,
+     6,
+     206,
+     16
+    ]
+   },
+   "BalloonButton": {
+    "r": [
+     10,
+     32,
+     92,
+     25
+    ]
+   },
+   "AlertButton": {
+    "r": [
+     110,
+     32,
+     92,
+     25
+    ]
+   },
+   "NotifierButton": {
+    "r": [
+     210,
+     32,
+     92,
+     25
+    ]
+   },
+   "ToastButton": {
+    "r": [
+     310,
+     32,
+     92,
+     25
+    ]
+   },
+   "ServicesGroup": {
+    "r": [
+     16,
+     193,
+     1118,
+     481
+    ]
+   },
+   "AnimatedBar": {
+    "r": [
+     8,
+     6,
+     1098,
+     14
+    ]
+   },
+   "ServicesList": {
+    "r": [
+     8,
+     26,
+     1098,
+     427
+    ]
+   }
+  }
+ },
+ "ValidationPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "ValidationPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     105
+    ]
+   },
+   "ValidationPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "ValidationPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "ValidationPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     28
+    ],
+    "lines": [
+     "Edit, Button, ValidationSummary, ErrorIndicator, Validators, RequiredFieldValidator, RangeValidator, RegularExpressionValidator, CustomValidator, ControlsCompareValidator, CompareValidator, IniFileStorage,",
+     "XMLStorage, ..."
+    ]
+   },
+   "ValidationRow": {
+    "r": [
+     0,
+     105,
+     1150,
+     264
+    ]
+   },
+   "ValidatorGroup": {
+    "r": [
+     16,
+     0,
+     428,
+     248
+    ]
+   },
+   "AgeLabel": {
+    "r": [
+     10,
+     10,
+     103,
+     16
+    ]
+   },
+   "AgeEdit": {
+    "r": [
+     154,
+     6,
+     264,
+     23
+    ]
+   },
+   "EmailLabel": {
+    "r": [
+     10,
+     41,
+     47,
+     16
+    ]
+   },
+   "EmailEdit": {
+    "r": [
+     154,
+     37,
+     264,
+     23
+    ]
+   },
+   "RepeatLabel": {
+    "r": [
+     10,
+     72,
+     85,
+     16
+    ]
+   },
+   "EmailAgainEdit": {
+    "r": [
+     154,
+     68,
+     264,
+     23
+    ]
+   },
+   "EvenLabel": {
+    "r": [
+     10,
+     103,
+     110,
+     16
+    ]
+   },
+   "EvenEdit": {
+    "r": [
+     154,
+     99,
+     264,
+     23
+    ]
+   },
+   "ValidateButton": {
+    "r": [
+     154,
+     130,
+     96,
+     25
+    ]
+   },
+   "ValidationLabel": {
+    "r": [
+     10,
+     167,
+     392,
+     16
+    ]
+   },
+   "StorageGroup": {
+    "r": [
+     460,
+     0,
+     674,
+     248
+    ]
+   },
+   "StorageLabel": {
+    "r": [
+     8,
+     6,
+     654,
+     214
+    ],
+    "lines": [
+     "AppStorage keeps settings under a root, in the registry or a file; IniFileStorage, XMLStorage and JSONStorage",
+     "keep them in an INI, XML or JSON file. FormStorage stores a form's place and size through an AppStorage: move",
+     "or resize the gallery and it opens there next time."
+    ]
+   },
+   "ErrorListGroup": {
+    "r": [
+     718,
+     369,
+     416,
+     305
+    ]
+   },
+   "ValidationSummaryList1": {
+    "r": [
+     8,
+     6,
+     396,
+     271
+    ]
+   },
+   "PropertyGridGroup": {
+    "r": [
+     16,
+     369,
+     686,
+     305
+    ]
+   },
+   "PropertyGrid1": {
+    "r": [
+     8,
+     6,
+     666,
+     271
+    ]
+   }
+  }
+ },
+ "GraphicsPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "GraphicsPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "GraphicsPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "GraphicsPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "GraphicsPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "ShapeGroup": {
+    "r": [
+     16,
+     90,
+     1118,
+     141
+    ]
+   },
+   "Shape1": {
+    "r": [
+     10,
+     6,
+     130,
+     84
+    ]
+   },
+   "Shape1Label": {
+    "r": [
+     10,
+     96,
+     130,
+     16
+    ]
+   },
+   "Shape2": {
+    "r": [
+     148,
+     6,
+     130,
+     84
+    ]
+   },
+   "Shape2Label": {
+    "r": [
+     148,
+     96,
+     144,
+     16
+    ]
+   },
+   "Shape3": {
+    "r": [
+     286,
+     6,
+     130,
+     84
+    ]
+   },
+   "Shape3Label": {
+    "r": [
+     300,
+     96,
+     130,
+     16
+    ]
+   },
+   "Shape4": {
+    "r": [
+     424,
+     6,
+     130,
+     84
+    ]
+   },
+   "Shape4Label": {
+    "r": [
+     438,
+     96,
+     130,
+     16
+    ]
+   },
+   "Shape5": {
+    "r": [
+     562,
+     6,
+     130,
+     84
+    ]
+   },
+   "Shape5Label": {
+    "r": [
+     576,
+     96,
+     130,
+     16
+    ]
+   },
+   "Shape6": {
+    "r": [
+     700,
+     6,
+     130,
+     84
+    ]
+   },
+   "Shape6Label": {
+    "r": [
+     714,
+     96,
+     130,
+     16
+    ]
+   },
+   "GraphicsRow": {
+    "r": [
+     0,
+     247,
+     1150,
+     443
+    ]
+   },
+   "PaintBoxGroup": {
+    "r": [
+     16,
+     0,
+     416,
+     427
+    ]
+   },
+   "PaintBox1": {
+    "r": [
+     8,
+     6,
+     396,
+     393
+    ]
+   },
+   "ImageGroup": {
+    "r": [
+     448,
+     0,
+     686,
+     427
+    ]
+   },
+   "ImageRow": {
+    "r": [
+     8,
+     6,
+     666,
+     64
+    ]
+   },
+   "Image1": {
+    "r": [
+     0,
+     0,
+     64,
+     64
+    ]
+   },
+   "ImageLabel": {
+    "r": [
+     72,
+     24,
+     183,
+     16
+    ]
+   },
+   "Bevel1": {
+    "r": [
+     8,
+     82,
+     666,
+     2
+    ]
+   },
+   "Bevel2": {
+    "r": [
+     8,
+     96,
+     666,
+     303
+    ]
+   },
+   "BevelLabel": {
+    "r": [
+     22,
+     108,
+     368,
+     32
+    ],
+    "lines": [
+     "Bevels draw lines and boxes: a line above, a lowered box",
+     "around this text."
+    ]
+   }
+  }
+ },
+ "MediaPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "MediaPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     105
+    ]
+   },
+   "MediaPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "MediaPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "MediaPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "MediaLeft": {
+    "r": [
+     0,
+     105,
+     432,
+     585
+    ]
+   },
+   "AnimGroup": {
+    "r": [
+     16,
+     0,
+     416,
+     192
+    ]
+   },
+   "ApngImage": {
+    "r": [
+     10,
+     6,
+     96,
+     96
+    ]
+   },
+   "ApngImageLabel": {
+    "r": [
+     0,
+     110,
+     116,
+     16
+    ]
+   },
+   "WebPImage": {
+    "r": [
+     150,
+     6,
+     96,
+     96
+    ]
+   },
+   "WebPImageLabel": {
+    "r": [
+     140,
+     110,
+     136,
+     16
+    ]
+   },
+   "AnimPauseButton": {
+    "r": [
+     10,
+     137,
+     110,
+     25
+    ]
+   },
+   "AnimLabel": {
+    "r": [
+     128,
+     142,
+     173,
+     16
+    ]
+   },
+   "LottieGroup": {
+    "r": [
+     16,
+     208,
+     416,
+     361
+    ]
+   },
+   "LottieView1": {
+    "r": [
+     10,
+     6,
+     140,
+     140
+    ]
+   },
+   "LottiePauseButton": {
+    "r": [
+     10,
+     154,
+     110,
+     25
+    ]
+   },
+   "LottieLabel": {
+    "r": [
+     162,
+     14,
+     240,
+     120
+    ],
+    "lines": [
+     "A LottieView plays Bodymovin JSON",
+     "exported from After Effects or LottieFiles:",
+     "shapes, gradients, trims and masks,",
+     "drawn at the screen's resolution."
+    ]
+   },
+   "MediaRight": {
+    "r": [
+     432,
+     105,
+     718,
+     585
+    ]
+   },
+   "VideoGroup": {
+    "r": [
+     16,
+     0,
+     686,
+     569
+    ]
+   },
+   "VideoLabel": {
+    "r": [
+     8,
+     6,
+     666,
+     16
+    ]
+   },
+   "MediaPlayer1": {
+    "r": [
+     8,
+     26,
+     666,
+     515
+    ]
+   }
+  }
+ },
+ "WebPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "WebPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "WebPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "WebPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "WebPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "WebViewGroup": {
+    "r": [
+     16,
+     90,
+     1118,
+     186
+    ]
+   },
+   "WebView1": {
+    "r": [
+     8,
+     6,
+     1098,
+     152
+    ]
+   },
+   "PreviewGroup": {
+    "r": [
+     16,
+     292,
+     1118,
+     382
+    ]
+   },
+   "PreviewRow": {
+    "r": [
+     8,
+     6,
+     1098,
+     25
+    ]
+   },
+   "RedrawPreviewButton": {
+    "r": [
+     0,
+     0,
+     150,
+     25
+    ]
+   },
+   "PreviewLabel": {
+    "r": [
+     158,
+     5,
+     386,
+     16
+    ]
+   },
+   "PrintPreview1": {
+    "r": [
+     8,
+     37,
+     1098,
+     317
+    ]
+   }
+  }
+ },
+ "ThemePage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "ThemePageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "ThemePageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "ThemePageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "ThemePageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "StyleGroupBox": {
+    "r": [
+     16,
+     90,
+     300,
+     584
+    ]
+   },
+   "ThemeStyleGroup": {
+    "r": [
+     8,
+     6,
+     280,
+     182
+    ]
+   },
+   "ThemeActive": {
+    "r": [
+     8,
+     204,
+     280,
+     16
+    ]
+   },
+   "ThemeNote": {
+    "r": [
+     8,
+     226,
+     280,
+     330
+    ],
+    "lines": [
+     "Native and System follow the desktop's light or",
+     "dark setting. The bundled styles are the same on",
+     "every platform. The high contrast style is white",
+     "on black, like the system's. The same style can",
+     "be given from the command line: --style",
+     "\"Windows11 Dark\"."
+    ]
+   },
+   "SampleGroupBox": {
+    "r": [
+     332,
+     90,
+     802,
+     584
+    ]
+   },
+   "SampleLeft": {
+    "r": [
+     0,
+     0,
+     260,
+     564
+    ]
+   },
+   "ThemeLabel": {
+    "r": [
+     8,
+     8,
+     244,
+     16
+    ]
+   },
+   "ThemeEdit": {
+    "r": [
+     8,
+     26,
+     244,
+     23
+    ]
+   },
+   "ThemeButton": {
+    "r": [
+     8,
+     57,
+     244,
+     25
+    ]
+   },
+   "ThemeCheck": {
+    "r": [
+     8,
+     90,
+     244,
+     16
+    ]
+   },
+   "ThemeCheckOff": {
+    "r": [
+     8,
+     114,
+     244,
+     16
+    ]
+   },
+   "ThemeRadio1": {
+    "r": [
+     8,
+     138,
+     244,
+     16
+    ]
+   },
+   "ThemeRadio2": {
+    "r": [
+     8,
+     162,
+     244,
+     16
+    ]
+   },
+   "ThemeCombo": {
+    "r": [
+     8,
+     186,
+     244,
+     23
+    ]
+   },
+   "SampleRight": {
+    "r": [
+     260,
+     0,
+     538,
+     564
+    ]
+   },
+   "ThemeProgress": {
+    "r": [
+     8,
+     8,
+     522,
+     14
+    ]
+   },
+   "ThemeTrack": {
+    "r": [
+     8,
+     30,
+     522,
+     30
+    ]
+   },
+   "ThemeSwitch": {
+    "r": [
+     8,
+     68,
+     522,
+     24
+    ]
+   },
+   "ThemeList": {
+    "r": [
+     8,
+     100,
+     522,
+     456
+    ]
+   }
+  }
+ },
+ "LookPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "LookPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     90
+    ]
+   },
+   "LookPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "LookPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "LookPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "LookTopRow": {
+    "r": [
+     0,
+     90,
+     1150,
+     198
+    ]
+   },
+   "BackdropBox": {
+    "r": [
+     16,
+     0,
+     272,
+     182
+    ]
+   },
+   "BackdropGroup": {
+    "r": [
+     10,
+     6,
+     248,
+     104
+    ]
+   },
+   "BackdropNote": {
+    "r": [
+     10,
+     118,
+     248,
+     44
+    ],
+    "lines": [
+     "The form and the controls without a color",
+     "of their own show it; edits and lists stay",
+     "solid."
+    ]
+   },
+   "TitleBarBox": {
+    "r": [
+     304,
+     0,
+     272,
+     182
+    ]
+   },
+   "TitleBarGroup": {
+    "r": [
+     10,
+     6,
+     248,
+     104
+    ]
+   },
+   "AccentCaptionCheck": {
+    "r": [
+     10,
+     118,
+     95,
+     16
+    ]
+   },
+   "CornersCombo": {
+    "r": [
+     138,
+     116,
+     120,
+     23
+    ]
+   },
+   "AccentBox": {
+    "r": [
+     592,
+     0,
+     542,
+     182
+    ]
+   },
+   "AccentSwatch": {
+    "r": [
+     10,
+     6,
+     64,
+     64
+    ]
+   },
+   "AccentLabel": {
+    "r": [
+     86,
+     6,
+     172,
+     64
+    ],
+    "lines": [
+     "clAccent is the desktop's",
+     "accent color. Change it in the",
+     "Windows settings: this swatch",
+     "follows."
+    ]
+   },
+   "AccentButton": {
+    "r": [
+     10,
+     82,
+     150,
+     25
+    ]
+   },
+   "LookBottomRow": {
+    "r": [
+     0,
+     288,
+     1150,
+     402
+    ]
+   },
+   "TransitionBox": {
+    "r": [
+     16,
+     0,
+     1118,
+     386
+    ]
+   },
+   "TransitionLabel": {
+    "r": [
+     10,
+     10,
+     68,
+     16
+    ]
+   },
+   "TransitionCombo": {
+    "r": [
+     112,
+     6,
+     180,
+     23
+    ]
+   },
+   "LookNextButton": {
+    "r": [
+     304,
+     5,
+     140,
+     25
+    ]
+   },
+   "TransitionNote": {
+    "r": [
+     456,
+     10,
+     239,
+     16
+    ]
+   },
+   "LookCards": {
+    "r": [
+     8,
+     42,
+     1098,
+     316
+    ]
+   },
+   "LookCard1": {
+    "r": [
+     0,
+     0,
+     726,
+     179
+    ]
+   },
+   "LookCardTitle1": {
+    "r": [
+     16,
+     14,
+     89,
+     25
+    ]
+   },
+   "LookCardText1": {
+    "r": [
+     16,
+     50,
+     640,
+     16
+    ]
+   }
+  }
+ },
+ "AccessPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "AccessPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     105
+    ]
+   },
+   "AccessPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "AccessPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "AccessPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "AccessTopRow": {
+    "r": [
+     0,
+     105,
+     1150,
+     196
+    ]
+   },
+   "AccessNamesGroup": {
+    "r": [
+     16,
+     0,
+     416,
+     180
+    ]
+   },
+   "AccessNameLabel": {
+    "r": [
+     10,
+     10,
+     106,
+     16
+    ]
+   },
+   "AccessNameEdit": {
+    "r": [
+     166,
+     6,
+     236,
+     23
+    ]
+   },
+   "AccessSaveButton": {
+    "r": [
+     10,
+     37,
+     150,
+     25
+    ]
+   },
+   "AccessSwitch": {
+    "r": [
+     166,
+     37,
+     110,
+     22
+    ]
+   },
+   "AccessCheck": {
+    "r": [
+     10,
+     68,
+     214,
+     16
+    ]
+   },
+   "AccessNote": {
+    "r": [
+     10,
+     99,
+     392,
+     32
+    ],
+    "lines": [
+     "Press Tab to move the focus ring through these controls. The status",
+     "bar says the name a screen reader gives the one that has it."
+    ]
+   },
+   "CultureGroup": {
+    "r": [
+     448,
+     0,
+     686,
+     180
+    ]
+   },
+   "CultureLabel": {
+    "r": [
+     10,
+     10,
+     53,
+     16
+    ]
+   },
+   "CultureCombo": {
+    "r": [
+     88,
+     6,
+     180,
+     23
+    ]
+   },
+   "CultureNumberCaption": {
+    "r": [
+     10,
+     37,
+     57,
+     16
+    ]
+   },
+   "CultureNumber": {
+    "r": [
+     80,
+     37,
+     594,
+     16
+    ]
+   },
+   "CultureMoneyCaption": {
+    "r": [
+     10,
+     68,
+     50,
+     16
+    ]
+   },
+   "CultureMoney": {
+    "r": [
+     76,
+     68,
+     598,
+     16
+    ]
+   },
+   "CultureDateCaption": {
+    "r": [
+     10,
+     99,
+     37,
+     16
+    ]
+   },
+   "CultureDate": {
+    "r": [
+     76,
+     99,
+     598,
+     16
+    ]
+   },
+   "CultureGreetingCaption": {
+    "r": [
+     10,
+     130,
+     61,
+     16
+    ]
+   },
+   "CultureGreeting": {
+    "r": [
+     96,
+     130,
+     578,
+     16
+    ]
+   },
+   "AccessBottomRow": {
+    "r": [
+     0,
+     301,
+     1150,
+     389
+    ]
+   },
+   "BidiGroup": {
+    "r": [
+     16,
+     0,
+     1118,
+     373
+    ]
+   },
+   "BidiPanel": {
+    "r": [
+     8,
+     6,
+     1098,
+     339
+    ]
+   },
+   "BidiLabel": {
+    "r": [
+     0,
+     0,
+     1098,
+     21
+    ]
+   },
+   "BidiEdit": {
+    "r": [
+     0,
+     22,
+     1098,
+     23
+    ]
+   },
+   "BidiCheck": {
+    "r": [
+     0,
+     53,
+     1098,
+     16
+    ]
+   },
+   "BidiList": {
+    "r": [
+     0,
+     77,
+     1098,
+     262
+    ]
+   }
+  }
+ },
+ "PackagesPage": {
+  "size": [
+   1150,
+   690
+  ],
+  "c": {
+   "PackagesPageHeader": {
+    "r": [
+     0,
+     0,
+     1150,
+     105
+    ]
+   },
+   "PackagesPageTitle": {
+    "r": [
+     16,
+     10,
+     1118,
+     25
+    ]
+   },
+   "PackagesPageInfo": {
+    "r": [
+     16,
+     35,
+     1118,
+     16
+    ]
+   },
+   "PackagesPageClasses": {
+    "r": [
+     16,
+     53,
+     1118,
+     14
+    ]
+   },
+   "PackageHowGroup": {
+    "r": [
+     16,
+     604,
+     1118,
+     70
+    ]
+   },
+   "PackageHowLabel": {
+    "r": [
+     8,
+     6,
+     1098,
+     36
+    ],
+    "lines": [
+     "Component > Install Package builds a package into Final Forge: its classes join the palette (Net, Python) and the form designer. A form that uses one gets the package as a dependency in its",
+     "Cargo.toml when it is saved."
+    ]
+   },
+   "PackageClassesGroup": {
+    "r": [
+     16,
+     105,
+     1118,
+     483
+    ]
+   },
+   "PackageClassesList": {
+    "r": [
+     8,
+     6,
+     1098,
+     449
+    ]
+   }
+  }
+ }
+}

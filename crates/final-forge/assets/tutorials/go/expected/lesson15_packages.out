@@ -1,0 +1,12 @@
+== using a package ==
+(0, 0) (3, 4) 5
+true
+init ran in: [geometry]
+== an internal package ==
+item-1 item-2
+== the module ==
+module: gotour
+== exercises ==
+Centroid: (2, 2)
+Longest side: 4
+Label: [pt-1=(0, 0) pt-2=(3, 4)]

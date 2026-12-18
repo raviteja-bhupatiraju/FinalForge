@@ -1,0 +1,11 @@
+def double(n):
+    "Return n multiplied by two."
+    return n * 2
+
+# Use double instead.
+# @deprecated use double instead
+def twice(n):
+    return n * 2
+
+def test_double():
+    assert double(4) == 8

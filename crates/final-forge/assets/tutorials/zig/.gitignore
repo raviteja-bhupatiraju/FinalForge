@@ -1,0 +1,4 @@
+# Build output and caches written by `zig build` / `zig test`.
+zig-out/
+.zig-cache/
+zig-cache/

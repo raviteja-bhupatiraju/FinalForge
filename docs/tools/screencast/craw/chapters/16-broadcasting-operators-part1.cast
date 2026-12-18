@@ -1,0 +1,87 @@
+# Craw chapter 16 (expert voice, pilot), slide-only: broadcasting operators compared with Python lists, NumPy and Rust iterators.
+# Every code output is produced by the real craw at render time (run: yes); the comparison table is hand-written and was verified with python3, numpy and rustc.
+# Features: bc.add, bc.scalar, bc.subtract, bc.multiply, bc.divide.
+title: Broadcasting operators, part 1
+goal: Element-wise operators on lists, and where they stop.
+style: expert
+mode: slides
+covers: element-wise, broadcasting, dot plus, list, scalar, NumPy, zip, length, TypeError, IndexError
+
+say: Add two lists in Python and you get a longer list. Add them in NumPy and you get sums, but only because someone wrapped them in arrays. Craw gives plain lists their own element-wise operators, and the first one is dot plus.
+slide: code
+  title: Dot plus adds element by element
+  lang: craw
+  run: yes
+  > print([1, 2, 3] .+ [10, 20, 30])
+feature: bc.add
+sync:
+say: Plain plus on two lists concatenates, as it does in Python, so the dot is what asks for element-wise work.
+slide: code
+  title: Plain plus on lists
+  lang: craw
+  run: yes
+  > print([1, 2, 3] + [10, 20, 30])
+sync:
+say: The same job in the languages you already use.
+slide: table
+  title: Add two lists element by element
+  reveal: rows
+  cols: Language | Spelling | Result
+  row: Python | [a + b for a, b in zip(xs, ys)] | [11, 22, 33]
+  row: NumPy | np.array(xs) + np.array(ys) | [11 22 33]
+  row: Rust | xs.iter().zip(&ys).map(\|(a, b)\| a + b).collect::<Vec<_>>() | [11, 22, 33]
+  row: Craw | xs .+ ys | [11, 22, 33]
+say: Python needs a comprehension and a zip.
+next:
+say: NumPy is the closest, once you've paid for the arrays.
+next:
+say: Rust is an iterator chain with a closure, and you pick the collection type yourself.
+next:
+say: Craw's version is one operator, and the operands stay lists.
+slide: code
+  title: A scalar is stretched
+  lang: craw
+  run: yes
+  > xs = [1, 2, 3]
+  > print(xs .+ 10, xs)
+say: A scalar is stretched across the list, the way NumPy does it, and the original isn't touched.
+feature: bc.scalar
+sync:
+say: The stretching is one dimensional. A list of lists isn't a matrix here, so this fails where NumPy would hand you a two by two result. Numeric arrays get their own chapter.
+slide: code
+  title: Nested lists do not broadcast
+  lang: craw
+  run: yes
+  expect: error "TypeError"
+  > print([[1, 2], [3, 4]] .+ 1)
+sync:
+say: The rest of the family follows the same rule. Dot minus takes the right list from the left.
+slide: table
+  title: Dot minus, dot star, dot slash
+  reveal: rows
+  cols: Operator | Meaning | Example | Result
+  row: .- | subtract | [10, 20, 30] .- [1, 2, 3] | @
+  row: .* | multiply | [1, 2, 3] .* [4, 5, 6] | @
+  row: ./ | divide | [10, 20, 30] ./ [2, 4, 5] | @
+feature: bc.subtract
+next:
+say: Dot star multiplies pairs. It is not a dot product, which is the NumPy trap in reverse.
+feature: bc.multiply
+next:
+say: Dot slash is true division like plain slash, so even exact results come back as floats.
+feature: bc.divide
+slide: code
+  title: The dot product is a sum
+  lang: craw
+  run: yes
+  > print(sum([1, 2, 3] .* [4, 5, 6]))
+say: For a dot product you sum the product.
+slide: code
+  title: Lengths must match
+  lang: craw
+  run: yes
+  expect: error "IndexError"
+  > print([1, 2, 3] .+ [1, 2])
+say: Mismatched lengths are an error. Python's zip and Rust's zip both stop at the shorter list and say nothing, which is where a lot of quiet bugs come from. NumPy raises a ValueError, and Craw raises too.
+sync:
+say: The message says wrong number of dimensions, which isn't what happened. I'd call that a rough edge.

@@ -1,0 +1,494 @@
+object shell_form: Form
+    caption = "CCL Component Gallery"
+    width = 1180
+    height = 860
+    object tool_bar1: ToolBar
+        height = 30
+        show_hint = True
+        tab_order = 0
+        show_captions = True
+        object open_tool: ToolButton
+            left = 2
+            top = 2
+            width = 63
+            height = 26
+            hint = "Open a file (an open dialog)"
+            tab_order = 0
+            on Click = open_button_click
+            caption = "Open"
+        object save_tool: ToolButton
+            left = 65
+            top = 2
+            width = 63
+            height = 26
+            hint = "Save a file (a save dialog)"
+            tab_order = 1
+            on Click = save_button_click
+            caption = "Save"
+        object tool_sep1: ToolButton
+            left = 128
+            top = 2
+            width = 8
+            height = 26
+            tab_order = 2
+        object font_tool: ToolButton
+            left = 136
+            top = 2
+            width = 63
+            height = 26
+            hint = "Pick a font (a font dialog)"
+            tab_order = 3
+            on Click = font_button_click
+            caption = "Font"
+        object color_tool: ToolButton
+            left = 199
+            top = 2
+            width = 71
+            height = 26
+            hint = "Pick a color (a color dialog)"
+            tab_order = 4
+            on Click = color_button_click
+            caption = "Color"
+        object tool_sep2: ToolButton
+            left = 270
+            top = 2
+            width = 8
+            height = 26
+            tab_order = 5
+        object preview_tool: ToolButton
+            left = 278
+            top = 2
+            width = 87
+            height = 26
+            hint = "Preview the printed page"
+            tab_order = 6
+            on Click = preview_button_click
+            caption = "Preview"
+        object print_tool: ToolButton
+            left = 365
+            top = 2
+            width = 71
+            height = 26
+            hint = "Print a page (a print dialog)"
+            tab_order = 7
+            on Click = print_button_click
+            caption = "Print"
+        object tool_sep3: ToolButton
+            left = 436
+            top = 2
+            width = 8
+            height = 26
+            tab_order = 8
+        object find_tool: ToolButton
+            left = 444
+            top = 2
+            width = 63
+            height = 26
+            hint = "Find text in the dialogs page's memo"
+            tab_order = 9
+            on Click = find_button_click
+            caption = "Find"
+        object about_tool: ToolButton
+            top = 2
+            height = 26
+            hint = "About the gallery"
+            tab_order = 10
+            on Click = about_item_click
+            caption = "About"
+            left = 2
+            width = 51
+    object title_band: Panel
+        height = 58
+        align = "top"
+        color = "#005499"
+        tab_order = 1
+        bevel_outer = "none"
+        object app_title: Label
+            left = 16
+            top = 8
+            width = 500
+            height = 25
+            font_size = 15
+            font_color = "white"
+            font_bold = True
+            tab_order = 0
+            caption = "CCL Component Gallery"
+        object app_subtitle: Label
+            left = 16
+            top = 35
+            width = 640
+            height = 15
+            font_color = "#D6E6F5"
+            tab_order = 1
+            caption = "Every component of the Common Component Library, at work. Pick a tab; the status bar tells what you did."
+        object gallery_search: SearchBox
+            width = 260
+            align = "right"
+            tab_order = 99
+            text_hint = "Find a component: Chart, Timer..."
+            on InvokeSearch = gallery_search_invoke_search
+    object status_text: Label
+        align = "bottom"
+        height = 24
+        caption = ""
+    object pages: PageControl
+        align = "client"
+        object category_tab0: TabSheet
+            caption = "Basics"
+            object sub_pages0: PageControl
+                align = "client"
+                object standard_page: TabSheet
+                    caption = "Standard"
+                object buttons_page: TabSheet
+                    caption = "Buttons and Labels"
+                object modern_page: TabSheet
+                    caption = "Modern Controls"
+        object category_tab1: TabSheet
+            caption = "Inputs"
+            object sub_pages1: PageControl
+                align = "client"
+                object editors_page: TabSheet
+                    caption = "Editors and Pickers"
+        object category_tab2: TabSheet
+            caption = "Lists and Grids"
+            object sub_pages2: PageControl
+                align = "client"
+                object lists_page: TabSheet
+                    caption = "Lists"
+                object grids_page: TabSheet
+                    caption = "Grids"
+                object common_page: TabSheet
+                    caption = "Common Controls"
+        object category_tab3: TabSheet
+            caption = "Layout"
+            object sub_pages3: PageControl
+                align = "client"
+                object layout_page: TabSheet
+                    caption = "Layout Panels"
+                object containers_page: TabSheet
+                    caption = "Containers"
+                object navigation_page: TabSheet
+                    caption = "Navigation"
+                object command_page: TabSheet
+                    caption = "Command Panels"
+        object category_tab4: TabSheet
+            caption = "Rich Text and Code"
+            object sub_pages4: PageControl
+                align = "client"
+                object text_page: TabSheet
+                    caption = "Text and Code"
+                object markdown_page: TabSheet
+                    caption = "Markdown and Diff"
+        object category_tab5: TabSheet
+            caption = "Data"
+            object sub_pages5: PageControl
+                align = "client"
+                object data_page: TabSheet
+                    caption = "Data-aware Controls"
+                object sql_page: TabSheet
+                    caption = "SQL Database"
+                object bindings_page: TabSheet
+                    caption = "Bindings"
+        object category_tab6: TabSheet
+            caption = "Charts"
+            object sub_pages6: PageControl
+                align = "client"
+                object chart_page: TabSheet
+                    caption = "Charts"
+                object dashboard_page: TabSheet
+                    caption = "Dashboard"
+        object category_tab7: TabSheet
+            caption = "Services"
+            object sub_pages7: PageControl
+                align = "client"
+                object dialogs_page: TabSheet
+                    caption = "Dialogs"
+                object actions_page: TabSheet
+                    caption = "Actions"
+                object system_page: TabSheet
+                    caption = "System and Services"
+                object validation_page: TabSheet
+                    caption = "Validation and Storage"
+        object category_tab8: TabSheet
+            caption = "Media and Web"
+            object sub_pages8: PageControl
+                align = "client"
+                object graphics_page: TabSheet
+                    caption = "Shapes and Images"
+                object media_page: TabSheet
+                    caption = "Media"
+                object web_page: TabSheet
+                    caption = "Web and Print Preview"
+        object category_tab9: TabSheet
+            caption = "Themes"
+            object sub_pages9: PageControl
+                align = "client"
+                object theme_page: TabSheet
+                    caption = "Theme Switcher"
+                object look_page: TabSheet
+                    caption = "Window Look"
+        object category_tab10: TabSheet
+            caption = "Access and i18n"
+            object sub_pages10: PageControl
+                align = "client"
+                object access_page: TabSheet
+                    caption = "Accessibility and i18n"
+        object category_tab11: TabSheet
+            caption = "Packages"
+            object sub_pages11: PageControl
+                align = "client"
+                object packages_page: TabSheet
+                    caption = "Network and Python"
+    object image_list1: ImageList
+    object main_menu1: MainMenu
+        object file_menu: MenuItem
+            caption = "&File"
+            object open_item: MenuItem
+                caption = "&Open..."
+                on Click = open_button_click
+            object save_item: MenuItem
+                caption = "&Save as..."
+                on Click = save_button_click
+            object file_sep1: MenuItem
+                caption = "-"
+            object page_setup_item: MenuItem
+                caption = "Page set&up..."
+                on Click = page_setup_button_click
+            object preview_item: MenuItem
+                caption = "Print pre&view..."
+                on Click = preview_button_click
+            object print_item: MenuItem
+                caption = "&Print..."
+                on Click = print_button_click
+            object file_sep2: MenuItem
+                caption = "-"
+            object exit_item: MenuItem
+                caption = "E&xit"
+                on Click = exit_item_click
+        object edit_menu: MenuItem
+            caption = "&Edit"
+            object find_item: MenuItem
+                caption = "&Find..."
+                on Click = find_button_click
+            object replace_item: MenuItem
+                caption = "&Replace..."
+                on Click = replace_button_click
+            object edit_sep1: MenuItem
+                caption = "-"
+            object font_item: MenuItem
+                caption = "F&ont..."
+                on Click = font_button_click
+            object color_item: MenuItem
+                caption = "&Color..."
+                on Click = color_button_click
+        object help_menu: MenuItem
+            caption = "&Help"
+            object about_item: MenuItem
+                caption = "&About the gallery..."
+                on Click = about_item_click
+    object action_list1: ActionList
+        images = "image_list1"
+        object greet_action: Action
+            caption = "&Greet"
+            hint = "Greets the name in the edit"
+            on Execute = greet_action_execute
+    object popup_menu1: PopupMenu
+        object clear_memo_item: MenuItem
+            caption = "&Clear the memo"
+            on Click = clear_memo_item_click
+        object reset_memo_item: MenuItem
+            caption = "&Put the text back"
+            on Click = reset_memo_item_click
+    object skeleton_timer: Timer
+        enabled = False
+        interval = 2000
+        on Timer = skeleton_timer_timer
+    object command_palette1: CommandPalette
+        on Execute = command_palette1_execute
+    object people: CSVDataSet
+    object people_source: DataSource
+        data_set = "people"
+    object field_list: MemDataSet
+    object field_list_source: DataSource
+        data_set = "field_list"
+    object data_set_exporter1: DataSetExporter
+        data_set = "people"
+    object people_objects: BindingSource
+    object people_object_set: ObjectDataSet
+        binding_source = "people_objects"
+    object name_binding: Binding
+        source = "people_objects"
+        source_path = "Name"
+    object people_list_binding: ListBinding
+    object gallery_db: SQLiteConnection
+    object orders_table: SQLiteTable
+        connection = "gallery_db"
+        table_name = "orders"
+    object totals_query: SQLiteQuery
+        connection = "gallery_db"
+        sql = ["SELECT customer, COUNT(*) AS orders, ROUND(SUM(total), 2) AS total FROM orders GROUP BY customer ORDER BY total DESC"]
+    object orders_source: DataSource
+        data_set = "orders_table"
+    object totals_source: DataSource
+        data_set = "totals_query"
+    object products: MemDataSet
+    object products_source: DataSource
+        data_set = "products"
+    object bind_volume_label_caption: Binding
+        source_path = "Position"
+        target_property = "Caption"
+        mode = "one_way"
+        format_string = "Volume: {0} %"
+    object bind_volume_bar_position: Binding
+        source_path = "Position"
+        target_property = "Position"
+        mode = "one_way"
+    object bind_volume_track_enabled: Binding
+        source_path = "Checked"
+        target_property = "Enabled"
+        mode = "one_way"
+    object bind_product_name_edit_text: Binding
+        source = "products_source"
+        source_path = "Name"
+        target_property = "Text"
+    object bind_product_qty_edit_value: Binding
+        source = "products_source"
+        source_path = "Qty"
+        target_property = "Value"
+        auto_post = True
+    object bind_product_in_stock_check_checked: Binding
+        source = "products_source"
+        source_path = "InStock"
+        target_property = "Checked"
+        update_source_trigger = "property_changed"
+        auto_post = True
+    object bind_product_summary_label_caption: Binding
+        source = "products_source"
+        source_path = "{Name}: {Price:N2} x {Qty}"
+        target_property = "Caption"
+        mode = "one_way"
+        fallback_value = "(no product)"
+    object product_list_binding: ListBinding
+        source = "products_source"
+        display_path = "Name"
+        value_path = "Name"
+    object product_view_binding: ListBinding
+        source = "products_source"
+        columns = ["Product=Name", "Price={Price:N2}", "Qty", "In stock=InStock"]
+    object open_dialog1: OpenDialog
+    object save_dialog1: SaveDialog
+    object select_directory_dialog1: SelectDirectoryDialog
+    object color_dialog1: ColorDialog
+    object font_dialog1: FontDialog
+    object find_dialog1: FindDialog
+        on Find = find_dialog1_find
+    object replace_dialog1: ReplaceDialog
+        on Replace = replace_dialog1_replace
+    object print_dialog1: PrintDialog
+    object printer_setup_dialog1: PrinterSetupDialog
+    object page_setup_dialog1: PageSetupDialog
+    object print_document1: PrintDocument
+        document_name = "CCL Gallery"
+        header_text = "[Title]||[Date]"
+        footer_text = "|Page [Page] of [Pages]|"
+        print_dialog = "print_dialog1"
+    object task_dialog1: TaskDialog
+        caption = "CCL Gallery"
+    object dsa_dialog1: DSADialog
+        text = "A message with a \"Do not show this message again\" check box."
+        dialog_id = "GalleryTip"
+    object login_dialog1: LoginDialog
+    object calendar_dialog1: CalendarDialog
+    object calculator_dialog1: CalculatorDialog
+    object dual_list_dialog1: DualListDialog
+        list1 = ["Apples", "Bananas", "Cherries", "Dates"]
+    object progress_dialog1: ProgressDialog
+        text = "Counting to a hundred..."
+        on Progress = progress_dialog1_progress
+    object std_action_list: ActionList
+    object timer1: Timer
+        on Timer = timer1_timer
+    object idle_timer1: IdleTimer
+        interval = 3000
+        on Timer = idle_timer1_timer
+    object tray_icon1: TrayIcon
+        balloon_title = "CCL Gallery"
+        balloon_hint = "Hello from the tray"
+    object balloon_hint1: BalloonHint
+        title = "A balloon hint"
+        description = "It points at the button that showed it."
+    object desktop_alert1: DesktopAlert
+        header_text = "CCL Gallery"
+        message_text = "A desktop alert, in the corner of the screen."
+    object popup_notifier1: PopupNotifier
+        title = "CCL Gallery"
+        text = "A popup notifier."
+    object toast1: Toast
+        title = "CCL Gallery"
+        text = "A native notification, from the system."
+        on Activated = toast1_activated
+    object application_events1: ApplicationEvents
+        on Activate = application_events1_activate
+    object application_properties1: ApplicationProperties
+        title = "CCL Gallery"
+    object clipboard_monitor1: ClipboardMonitor
+        on Change = clipboard_monitor1_change
+    object thread1: Thread
+    object process1: Process
+        executable = "sh"
+    object change_notify1: ChangeNotify
+    object app_instances1: AppInstances
+        active = False
+    object mru_manager1: MRUManager
+    object search_files1: SearchFiles
+    object str_holder1: StrHolder
+        strings = ["A string holder keeps text in the form."]
+    object multi_string_holder1: MultiStringHolder
+    object undo_stack1: UndoStack
+        undo_limit = 100
+    object app_settings1: AppSettings
+        app_name = "CCL Gallery"
+        auto_save = False
+        auto_load = False
+    object app_lifecycle1: AppLifecycle
+    object help_provider1: HelpProvider
+    object animator1: Animator
+        property_name = "Position"
+        duration = 2000
+        easing = "sine_in_out"
+        loop = True
+        auto_reverse = True
+        active = True
+    object validation_summary1: ValidationSummary
+    object error_indicator1: ErrorIndicator
+    object validators1: Validators
+        validation_summary = "validation_summary1"
+        error_indicator = "error_indicator1"
+        object age_required: RequiredFieldValidator
+            error_message = "Give an age."
+        object age_range: RangeValidator
+            error_message = "The age is 18 to 120."
+            minimum_value = "18"
+            maximum_value = "120"
+        object email_pattern: RegularExpressionValidator
+            error_message = "That is not an e-mail address."
+            validation_expression = "^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$"
+        object even_check: CustomValidator
+            error_message = "The number is odd."
+            on Validate = even_check_validate
+        object email_repeated: ControlsCompareValidator
+            error_message = "The e-mail addresses differ."
+        object even_not_zero: CompareValidator
+            error_message = "Zero is not allowed."
+            value_to_compare = "0"
+    object ini_file_storage1: IniFileStorage
+        root = "ccl-gallery"
+    object xml_storage1: XMLStorage
+        root = "ccl-gallery"
+    object json_storage1: JSONStorage
+        root = "ccl-gallery"
+    object app_storage1: AppStorage
+        root = "ccl-gallery"
+    object form_storage1: FormStorage
+        app_storage = "app_storage1"
+        app_storage_path = "Gallery"

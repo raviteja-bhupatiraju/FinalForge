@@ -1,0 +1,103 @@
+target/
+
+# Local configuration and secrets: never commit these.  (Final Forge keeps
+# its own settings, assistant.txt included, in %APPDATA%\Final Forge,
+# outside the repository; these cover copies and local overrides.)
+assistant.txt
+settings.txt
+.env
+.env.*
+*.key
+*.pem
+/.rust-studio/
+/.claude/settings.local.json
+
+# Design notes, plans and handoffs (working documents, not part of the product)
+/docs/superpowers/
+/.omo/
+
+# Build output and installer staging (regenerated on the build server)
+dist/
+build/
+/installer/stage/
+/docs/out/
+/.claude/
+
+# REL-29: build output, caches and tool state that must not become public
+target-*/
+**/target-bloat/
+/dist-linux/
+/.omo/
+/.codegraph/
+.craw/
+__pycache__/
+*.pyc
+*.log
+.forge/
+.rust-studio/
+zig-out/
+.zig-cache/
+nimcache/
+dist-newstyle/
+_build/
+.venv/
+node_modules/
+*.apk
+*.dmp
+
+# Stray file made by a mistyped test command
+/--nocapture
+
+# Working folders of agents and sessions (ledgers, spikes, screenshot backups)
+/.superpowers/
+
+# ccl-bindgen's default output; the bindings that are built and shipped live in bindings/<language>/
+/bindings/generated/
+
+# Compiled code, from any toolchain (the repository holds sources only)
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.pdb
+*.ilk
+*.exp
+*.obj
+*.o
+*.rlib
+*.msi
+*.aab
+*.idsig
+
+# Per-language build and tool folders not covered above
+.stack-work/
+_opam/
+.gradle/
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+*.spec
+!**/tests/**/snapshots/**/*.spec
+.pytest_cache/
+*.egg-info/
+
+# Coverage and profiling data
+*.profraw
+*.profdata
+lcov.info
+
+# OS clutter
+Thumbs.db
+.DS_Store
+
+# Temporary backup of the 1x README screenshots (replaced by the 2x set)
+/docs/src/images/readme-1x-backup/
+/docs/screencast/out/
+/docs/screencast/voice-samples/wav/
+
+# Empty settings files a run in the repository root leaves behind
+/final-forge.ini
+/final-forge.json
+/final-forge.xml

@@ -1,0 +1,114 @@
+# Craw chapter 20: the built-ins, part 2.  Slide-only; every output is produced by the real craw at render time.
+# Features: builtin.enumerate, list.methods, dict.methods, builtin.not-builtins.
+title: The built-ins (part 2 of 2)
+goal: Use enumerate and the methods of strings, lists and dictionaries, and know which common names are not built-ins.
+mode: slides
+covers: enumerate, method, list, dict, dictionary, string, append, pop, keys, values, items, built-in, NameError, membership
+
+say: After this chapter you will be able to use enumerate and the methods of lists and dictionaries, and know which common names Craw does not have.
+slide: code
+  title: The problem: an index next to each item
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > for p in enumerate(["a", "b"]):
+  >     print(p)
+say: A loop over a list often needs the position of each item as well as the item. Counting by hand with a separate variable invites mistakes.
+next:
+say: The enumerate built-in pairs each item with its index. The pairs are lists with the index first, so the output shows 0 with a and 1 with b.
+feature: builtin.enumerate
+slide: code
+  title: Take the pair apart in the loop header
+  lang: craw
+  run: yes
+  > for [i, name] in enumerate(["a", "b"]):
+  >     print(i, name)
+say: Because each pair is a list, you can take it apart in the loop header with square brackets. The body then uses i and name directly.
+slide: table
+  title: The idea: values carry their own methods
+  reveal: rows
+  cols: Type | Method | Example | Result
+  row: String | upper | "hello".upper() | @
+  row: String | strip | " x ".strip() | @
+  row: String | split | "a,b".split(",") | @
+  row: String | replace | "abc".replace("b", "-") | @
+  row: String | startswith | "abc".startswith("a") | @
+  row: String | join | ", ".join(["a", "b"]) | @
+say: Most of what you do with a value is a method, written after a dot. Strings have the most of them. The upper method changes the case.
+next:
+say: The strip method removes the spaces at both ends of the string.
+next:
+say: The split method cuts a string at a separator and returns a list.
+next:
+say: The replace method substitutes one piece of text for another.
+next:
+say: The startswith method answers true or false.
+next:
+say: The join method belongs to the separator, and it glues a list of strings together.
+slide: code
+  title: List methods: append, pop and len
+  lang: craw
+  run: yes
+  stages: 1-2, 3, output
+  caption: There is no sort or reverse: a list has only append, pop and len
+  > xs = [1, 2]
+  > xs.append(3)
+  > print(xs.pop(), xs.len(), 2 in xs)
+say: A list changes in place. The append method adds an item at the end, so xs holds 1, 2 and 3.
+next:
+say: The pop method removes the last item and returns it. The len method counts what is left. The word in tests membership.
+next:
+say: The output is 3, 2 and True. The list lost the 3 that pop returned, it has two items, and 2 is a member.
+feature: list.methods
+slide: code
+  title: The limit: a list has no sort
+  lang: craw
+  run: yes
+  expect: error "AttributeError"
+  > xs = [3, 1, 2]
+  > xs.sort()
+say: The list methods are only these three. A call to sort fails with an AttributeError that names the missing method.
+say: The same is true of the methods reverse, push and contains. When you need an order, you write the loop or the reduce yourself.
+slide: code
+  title: Dictionary methods
+  lang: craw
+  run: yes
+  stages: 1, 2, 3-4, output
+  > d = {"a": 1, "b": 2}
+  > print(d.keys(), d.values(), d.get("a"), "b" in d, len(d))
+  > for pair in d.items():
+  >     print(pair)
+say: A dictionary maps keys to values. This one has the keys a and b.
+next:
+say: The keys method returns the keys and the values method returns the values. The get method looks up one key and gives None when it is missing.
+next:
+say: The items method returns the key and value pairs, and a for loop reads them one at a time. The in word tests for a key, and len counts the entries.
+next:
+say: The output shows the keys, the values, 1, True and 2, and then one pair for each entry.
+feature: dict.methods
+slide: code
+  title: The limit: max is not a built-in
+  lang: craw
+  run: yes
+  expect: error "NameError"
+  caption: int, float, sorted, max, min, zip, reversed and type are not built-ins
+  > print(max([1, 2]))
+say: A few names that exist in other languages are missing here. The names int, float, sorted, max, min, zip, reversed and type are not built-ins.
+say: A call to max fails with a NameError, and the caret in the message points at the name that Craw cannot find.
+feature: builtin.not-builtins
+slide: code
+  title: The workaround: reduce with a function
+  lang: craw
+  run: yes
+  stages: 1, output
+  > print(reduce((a, b) => a if a > b else b, [3, 9, 2]))
+say: Most of the missing functions are short to write. This reduce keeps the larger of two values at each step, which finds the maximum.
+next:
+say: The output is 9. The cost is that you write the missing built-in yourself.
+slide: bullets
+  title: What to keep
+  - enumerate pairs each item with its index
+  - Strings, lists and dictionaries carry methods after a dot
+  - A list has append, pop and len, and no sort
+  - int, float, sorted, max, min, zip, reversed and type are not built-ins
+say: In summary, Craw gives you enumerate and a small set of methods, and it leaves out names such as max and sorted, so you write those yourself.

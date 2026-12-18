@@ -1,0 +1,27 @@
+[package]
+name = "rustkit"
+version = "0.1.0"
+edition = "2024"
+description = "Rust crates (pulldown-cmark, regex) behind a C interface, for the Nim and Zig applications beside it."
+
+# cdylib: a shared library (librustkit.so, rustkit.dll + rustkit.dll.lib)
+# for programs that already link another Rust static library (the Nim and
+# Zig applications link CCL's): two Rust static libraries in one program
+# clash, two Rust shared libraries do not.  staticlib: for programs with no
+# other Rust in them.  rlib: for `cargo test`.
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+regex = "1"
+
+[build-dependencies]
+cbindgen = "0.29"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[workspace]

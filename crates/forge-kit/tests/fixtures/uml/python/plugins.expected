@@ -1,0 +1,181 @@
+builtin::hello::HelloFactory <<class>> : PluginFactory
+  + create_plugin(ctx: Context): Plugin
+  + create_widget(plugin: Plugin): Widget
+  + create_loader(): Loader
+builtin::hello::HelloPlugin <<class>> : Plugin
+  + info: PluginInfo
+  + panel: Panel
+  + greeting: Label
+  + widgets: Vec<Widget>
+  + __init__(ctx: Context)
+  # _on_activate()
+plugkit::api::Capability <<enum>>
+  variant NONE
+  variant READ
+  variant WRITE
+  variant NETWORK
+  variant ALL
+plugkit::api::Context <<class>>
+  + manager: &PluginManager
+  + config: HashMap<str, Any>
+  + services: HashMap<type, object>
+  + __init__(manager: PluginManager, config: HashMap<str, Any>)
+  + service(kind: type<Any>): Any
+plugkit::api::Plugin <<abstract class>> abstract
+  + info: &PluginInfo
+  + ctx: &Context
+  # _state: &State
+  + state: &State
+  + widgets: Vec<Widget>
+  + __init__(ctx: Context)
+  + activate()
+  # _on_activate() abstract
+  + deactivate()
+plugkit::api::PluginError <<class>> : RuntimeError
+  + info: &PluginInfo
+  + __init__(info: PluginInfo, msg: str)
+plugkit::api::PluginFactory <<abstract class>> abstract
+  + create_plugin(ctx: Context): Plugin abstract
+  + create_widget(plugin: Plugin): Widget abstract
+  + create_loader(): Loader abstract
+  + for_kind(kind: str): PluginFactory static
+plugkit::api::PluginInfo <<dataclass>>
+  + name: str
+  + version: &Version
+  + requires: Vec<PluginInfo>
+  + capabilities: &Capability
+  + author: Option<str>
+plugkit::api::State <<enum>>
+  variant NEW
+  variant ACTIVE
+  variant STOPPED
+plugkit::api::Version <<namedtuple>>
+  + major: int
+  + minor: int
+  + patch: int
+plugkit::loaders::base::CompositeLoader <<class>> : Loader
+  + children: Vec<Loader>
+  + __init__(loaders: Loader)
+  + scan(): Vec<PluginInfo>
+  + load(info: PluginInfo, ctx: Context): Option<Plugin>
+plugkit::loaders::base::DirectoryLoader <<class>> : Loader
+  + root: &Path
+  + recursive: bool
+  # _cache: HashMap<str, PluginInfo>
+  + __init__(root: Path, recursive: bool)
+  + scan(): Vec<PluginInfo>
+  + load(info: PluginInfo, ctx: Context): Option<Plugin>
+plugkit::loaders::base::EntryPointLoader <<class>> : Loader
+  + group: str
+  + scan(): Vec<PluginInfo>
+  + load(info, ctx)
+plugkit::loaders::base::Loader <<abstract class>> abstract
+  + scan(): Vec<PluginInfo> abstract
+  + load(info: PluginInfo, ctx: Context): Option<Plugin> abstract
+plugkit::manager::PluginManager <<class>>
+  # _lock: Lock
+  + loaders: 
+  + plugins: HashMap<str, Plugin>
+  + factories: HashMap<str, PluginFactory>
+  + context: Context
+  + failed: Vec<PluginError>
+  + __init__(loaders: Option<Vec<Loader>>)
+  + discover(): Vec<PluginInfo>
+  + load(info: PluginInfo): Option<Plugin>
+  + active(): Vec<Plugin>
+  + __iter__()
+  + __len__(): int
+plugkit::ui::widgets::Container <<class>> : Widget
+  + children: Vec<Widget>
+  + __init__()
+  + add(w: Widget)
+  + paint(surface: Surface)
+plugkit::ui::widgets::Input <<class>> <T> : Widget
+  + value: &T
+  + listeners: list
+  + __init__(initial: T)
+  + paint(surface: Surface)
+plugkit::ui::widgets::Label <<class>> : Widget
+  + text: str
+  + __init__(text: str)
+  + paint(surface: Surface)
+plugkit::ui::widgets::Panel <<class>> : Container
+  + border: int
+plugkit::ui::widgets::Surface <<class>>
+  + draw_text(x: int, y: int, text: str)
+plugkit::ui::widgets::Widget <<abstract class>> abstract
+  + parent: Option<&Container>
+  + visible: bool
+  + x: 
+  + paint(surface: Surface) abstract
+  + move(dx: int, dy: int): Widget
+--
+builtin::hello::HelloFactory -Dependency-> plugkit::api::Context
+builtin::hello::HelloFactory -Dependency-> plugkit::api::Plugin
+builtin::hello::HelloFactory -Dependency-> plugkit::loaders::base::Loader
+builtin::hello::HelloFactory -Dependency-> plugkit::ui::widgets::Widget
+builtin::hello::HelloFactory -Generalization-> plugkit::api::PluginFactory
+builtin::hello::HelloPlugin -Composition-> plugkit::api::PluginInfo .info [1]
+builtin::hello::HelloPlugin -Composition-> plugkit::ui::widgets::Label .greeting [1]
+builtin::hello::HelloPlugin -Composition-> plugkit::ui::widgets::Panel .panel [1]
+builtin::hello::HelloPlugin -Composition-> plugkit::ui::widgets::Widget .widgets [*]
+builtin::hello::HelloPlugin -Dependency-> plugkit::api::Context
+builtin::hello::HelloPlugin -Generalization-> plugkit::api::Plugin
+plugkit::api::Context -Association-> plugkit::manager::PluginManager .manager [1]
+plugkit::api::Plugin -Association-> plugkit::api::Context .ctx [1]
+plugkit::api::Plugin -Association-> plugkit::api::PluginInfo .info [1]
+plugkit::api::Plugin -Association-> plugkit::api::State ._state [1]
+plugkit::api::Plugin -Association-> plugkit::api::State .state [1]
+plugkit::api::Plugin -Composition-> plugkit::ui::widgets::Widget .widgets [*]
+plugkit::api::PluginError -Association-> plugkit::api::PluginInfo .info [1]
+plugkit::api::PluginFactory -Dependency-> plugkit::api::Context
+plugkit::api::PluginFactory -Dependency-> plugkit::api::Plugin
+plugkit::api::PluginFactory -Dependency-> plugkit::loaders::base::Loader
+plugkit::api::PluginFactory -Dependency-> plugkit::ui::widgets::Widget
+plugkit::api::PluginInfo -Association-> plugkit::api::Capability .capabilities [1]
+plugkit::api::PluginInfo -Association-> plugkit::api::Version .version [1]
+plugkit::api::PluginInfo -Composition-> plugkit::api::PluginInfo .requires [*]
+plugkit::loaders::base::CompositeLoader -Composition-> plugkit::loaders::base::Loader .children [*]
+plugkit::loaders::base::CompositeLoader -Dependency-> plugkit::api::Context
+plugkit::loaders::base::CompositeLoader -Dependency-> plugkit::api::Plugin
+plugkit::loaders::base::CompositeLoader -Dependency-> plugkit::api::PluginInfo
+plugkit::loaders::base::CompositeLoader -Generalization-> plugkit::loaders::base::Loader
+plugkit::loaders::base::DirectoryLoader -Composition-> plugkit::api::PluginInfo ._cache [*]
+plugkit::loaders::base::DirectoryLoader -Dependency-> plugkit::api::Context
+plugkit::loaders::base::DirectoryLoader -Dependency-> plugkit::api::Plugin
+plugkit::loaders::base::DirectoryLoader -Generalization-> plugkit::loaders::base::Loader
+plugkit::loaders::base::EntryPointLoader -Dependency-> plugkit::api::PluginInfo
+plugkit::loaders::base::EntryPointLoader -Generalization-> plugkit::loaders::base::Loader
+plugkit::loaders::base::Loader -Dependency-> plugkit::api::Context
+plugkit::loaders::base::Loader -Dependency-> plugkit::api::Plugin
+plugkit::loaders::base::Loader -Dependency-> plugkit::api::PluginInfo
+plugkit::manager::PluginManager -Composition-> plugkit::api::Context .context [1]
+plugkit::manager::PluginManager -Composition-> plugkit::api::Plugin .plugins [*]
+plugkit::manager::PluginManager -Composition-> plugkit::api::PluginError .failed [*]
+plugkit::manager::PluginManager -Composition-> plugkit::api::PluginFactory .factories [*]
+plugkit::manager::PluginManager -Dependency-> plugkit::api::PluginInfo
+plugkit::manager::PluginManager -Dependency-> plugkit::loaders::base::Loader
+plugkit::ui::widgets::Container -Composition-> plugkit::ui::widgets::Widget .children [*]
+plugkit::ui::widgets::Container -Dependency-> plugkit::ui::widgets::Surface
+plugkit::ui::widgets::Container -Generalization-> plugkit::ui::widgets::Widget
+plugkit::ui::widgets::Input -Dependency-> plugkit::ui::widgets::Surface
+plugkit::ui::widgets::Input -Generalization-> plugkit::ui::widgets::Widget
+plugkit::ui::widgets::Label -Dependency-> plugkit::ui::widgets::Surface
+plugkit::ui::widgets::Label -Generalization-> plugkit::ui::widgets::Widget
+plugkit::ui::widgets::Panel -Generalization-> plugkit::ui::widgets::Container
+plugkit::ui::widgets::Widget -Association-> plugkit::ui::widgets::Container .parent [0..1]
+plugkit::ui::widgets::Widget -Dependency-> plugkit::ui::widgets::Surface
+--
+builtin::hello => plugkit::api
+builtin::hello => plugkit::loaders::base
+builtin::hello => plugkit::loaders::registry
+builtin::hello => plugkit::ui::widgets
+plugkit => plugkit::api
+plugkit => plugkit::manager
+plugkit::api => plugkit::loaders::base
+plugkit::api => plugkit::manager
+plugkit::api => plugkit::ui::widgets
+plugkit::loaders::base => plugkit::api
+plugkit::loaders::registry => plugkit::api
+plugkit::manager => plugkit::api
+plugkit::manager => plugkit::loaders::base

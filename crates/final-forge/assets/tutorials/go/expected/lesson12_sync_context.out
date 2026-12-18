@@ -1,0 +1,16 @@
+== WaitGroup and Mutex ==
+hits: 50
+== atomic ==
+total: 55
+== Once ==
+initialized once
+== context ==
+worker sees: context canceled
+gave up: context deadline exceeded
+value: ann
+== exercises ==
+ParallelSum: 55
+computing...
+Lazy: 42 42
+Sleep canceled: context canceled
+Sleep done: <nil>

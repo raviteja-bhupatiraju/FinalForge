@@ -1,0 +1,31 @@
+{
+  "query": "/* select#1 */ select `ccl_test`.`fx_ord`.`id` AS `id`,`ccl_test`.`fx_ord`.`cust_id` AS `cust_id`,`ccl_test`.`fx_ord`.`total` AS `total`,`ccl_test`.`fx_ord`.`placed` AS `placed` from `ccl_test`.`fx_ord` where (`ccl_test`.`fx_ord`.`total` = 5.00)",
+  "query_plan": {
+    "inputs": [
+      {
+        "operation": "Table scan on fx_ord",
+        "table_name": "fx_ord",
+        "access_type": "table",
+        "schema_name": "ccl_test",
+        "used_columns": [
+          "id",
+          "cust_id",
+          "total",
+          "placed"
+        ],
+        "estimated_rows": 1000.0,
+        "estimated_total_cost": 101.0
+      }
+    ],
+    "condition": "(fx_ord.total = 5.00)",
+    "operation": "Filter: (fx_ord.total = 5.00)",
+    "access_type": "filter",
+    "estimated_rows": 100.00000149011612,
+    "filter_columns": [
+      "ccl_test.fx_ord.total"
+    ],
+    "estimated_total_cost": 101.0
+  },
+  "query_type": "select",
+  "json_schema_version": "2.0"
+}

@@ -1,0 +1,4 @@
+# A Final Forge package (Delphi's .dpk).  Component > Install Package
+# builds it into the IDE; programs use the crate beside it.
+description = "Python4Rust: Python in your programs (engine, input/output, modules, functions, variables, form wrapper, scripts)."
+palette = "Python"

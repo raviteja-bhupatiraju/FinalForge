@@ -1,0 +1,102 @@
+# Lesson 12: Modules and packages
+# ===============================
+#
+# A `.craw` file is a module; a directory with an `__init__.craw` is a
+# package. This lesson imports two helpers that sit next to it:
+#
+#   lesson12_textutil.craw        a one-file module
+#   geom/__init__.craw            a package ...
+#   geom/shapes.craw              ... with a module for shapes
+#   geom/measure.craw             ... and one that uses it (relative import)
+#
+# Import forms:
+#   import a                  use as a.name
+#   import a.b                binds `a`; use as a.b.name
+#   import a.b as m           binds `m`
+#   from a import x, y as z   binds x and z
+#   from a import *           everything in `__all__`, else every name that
+#                             does not start with an underscore
+#   from . import sibling     relative imports: `.` is the current package,
+#   from ..pkg import y       `..` its parent
+#
+# How it behaves:
+# * Absolute imports search the directory of the program you run (the
+#   "entry file"), then every directory in the CRAWPATH environment variable.
+# * Each module runs ONCE, before the first module that imports it.
+# * Each module has its own namespace, types included: two modules can both
+#   define `helper` or `Point`.
+# * A module is not a value: `m = geom` is an error. Imports must be at the
+#   top level of a file.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+import lesson12_textutil
+from lesson12_textutil import shout, banner
+import geom.shapes
+import geom.measure as measure
+from geom.shapes import Rect, Square, area as shape_area
+
+print("== a one-file module ==")
+print(lesson12_textutil.shout("modules"), shout("again"))
+print(banner("Craw", 8))
+
+print("== a package ==")
+print(geom.UNIT)                                 # the package's own code
+r = Rect(2, 3)
+print(r, shape_area(r), geom.shapes.area(Square(4)))
+shapes = [Rect(2, 3), Square(2), Rect(1, 1)]
+print(measure.total_area(shapes), measure.biggest(shapes))
+
+# Qualified names work in patterns, as in Python:
+match r:
+    case geom.shapes.Rect(w, h):
+        print("a rectangle", w, "by", h)
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("module function", shout("hi"), "HI!")
+check("package function", measure.total_area(shapes), 11)
+check("renamed import", shape_area(Square(3)), 9)
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+# TODO 1: open lesson12_textutil.craw and write `title_case` there; this
+# file only calls it.
+# TODO 2: write `smallest` below with the help of the imported `shape_area`
+# (compare with biggest in geom/measure.craw): the shape with the smallest
+# area from a list.
+
+def smallest(shapes):
+    return None
+
+def test_exercises():
+    check("exercise: title_case", lesson12_textutil.title_case("hello big world"), "Hello Big World")
+    check("exercise: smallest", smallest(shapes), Rect(1, 1))
+
+print()
+test_exercises()
+finish("lesson12")

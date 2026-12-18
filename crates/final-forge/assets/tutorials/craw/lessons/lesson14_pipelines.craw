@@ -1,0 +1,142 @@
+# Lesson 14: Functional operators: pipes, composition and broadcasting
+# ====================================================================
+#
+# Craw has operators for building data-processing code without temporaries:
+#
+#   x |> f         pass x as the first argument of f           f(x)
+#   x |> f(a)      ... or as the first argument of a call      f(x, a)
+#   xs |*> f       splat: unpack the LIST xs into the arguments f(*xs)
+#   d |**> f       dict splat: unpack the dict into the arguments
+#   x |?> f        None-aware: skip f when x is None
+#   f <| x         backward pipe: f(x)
+#   f >> g         forward composition:  x => g(f(x))
+#   f << g         backward composition: x => f(g(x))        (also  f ∘ g)
+#   f$(a, _)       partial application (lesson 06)
+#   xs .+ ys       element-wise operators .+ .- .* ./ .% and .== .< ...
+#   f.(xs)         broadcast call: apply f to every element
+#
+# Careful: an implicit lambda such as (_ > 1) as an ARGUMENT needs its own
+# parentheses: `xs |> filter((_ > 1))`.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+def add(a, b):
+    return a + b
+
+def square(x):
+    return x * x
+
+def show(x):
+    return "got " + str(x)
+
+print("== pipes ==")
+print([1, 2, 3, 4, 5, 6] |> filter((_ % 2 == 0)) |> map(square) |> sum)
+print(5 |> add$(_, 10))                   # into a partial application
+print([10, 20] |*> add |> square)          # (10 + 20) squared
+print({"a": 1, "b": 2} |**> add)           # add(a=1, b=2), by position
+print(None |?> show, 5 |?> show)           # the None-aware pipe
+print(square <| 7)
+
+print("== composition ==")
+inc_then_square = (_ + 1) >> square        # first +1, then square
+square_then_inc = (_ + 1) << square        # first square, then +1
+print(inc_then_square(3), square_then_inc(3))
+chain = str ∘ square ∘ add$(_, 1)          # ∘ applies right to left
+print(chain(2))
+
+# ---------------------------------------------------------------------------
+# Element-wise operators and broadcasting
+# ---------------------------------------------------------------------------
+v = [1, 2, 3]
+print("== broadcasting ==")
+print(v .+ 10, v .* [4, 5, 6], v .- 1)
+print(square.([1, 2, 3]))                  # broadcast call
+print([1, 5, 3] .> 2)
+# NOTE: the result of an element-wise operator is an ARRAY value, not a
+# list: it prints like a list but `([1, 2] .* 3) == [3, 6]` is False and
+# sum() rejects it. Print it, or compare str(...) of it.
+
+# ---------------------------------------------------------------------------
+# More list helpers
+# ---------------------------------------------------------------------------
+print("== helpers ==")
+print(flatten([[1, 2], [3], [4, 5]]))
+print(groupsof(2, [1, 2, 3, 4, 5]))        # chunks (the last may be short)
+print(windowsof(2, [1, 2, 3, 4]))          # sliding windows
+print(cartesian_product([1, 2], ["a", "b"]))
+print(enumerate(["x", "y"]), sum([1, 2, 3]), product([1, 2, 3, 4]))
+print(any([False, True]), all([True, False]))
+
+# A pipeline reads left to right; the same thing as nested calls reads
+# inside out. Compare:
+words = ["pipes", "make", "code", "read", "left", "to", "right"]
+long_words = words |> filter((len(_) > 4)) |> map((_.upper()))
+nested = map((_.upper()), filter((len(_) > 4), words))
+print(long_words, long_words == nested)
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("pipe into a call", [1, 2, 3] |> map(square), [1, 4, 9])
+check("splat pipe", [2, 3] |*> add, 5)
+check("none-aware pipe runs on a value", 5 |?> show, "got 5")
+check("composition", (square >> (_ + 1))(3), 10)
+check("broadcast", str([1, 2] .* 3), "[3, 6]")
+check("windows", windowsof(3, [1, 2, 3, 4]), [[1, 2, 3], [2, 3, 4]])
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+
+def sum_of_odd_squares(xs):
+    # TODO 1: with ONE pipeline: keep the odd numbers, square them, add
+    # them up. sum_of_odd_squares([1, 2, 3, 4, 5]) is 35.
+    return None
+
+def normalize_all(words):
+    # TODO 2: strip the spaces around every word and make it lower case,
+    # with map and a lambda (or broadcast): normalize_all([" Ab ", "C"]) is
+    # ["ab", "c"].
+    return None
+
+# TODO 3: define `double_then_str` with composition (>>): it doubles a
+# number and turns the result into text: double_then_str(4) is "8".
+double_then_str = None
+
+def pair_sums(xs):
+    # TODO 4: the sum of each pair of neighbors: pair_sums([1, 2, 3, 4])
+    # is [3, 5, 7]. Hint: windowsof(2, xs) and a map that uses |*> add
+    # (or sum).
+    return None
+
+def test_exercises():
+    check("exercise: sum_of_odd_squares", sum_of_odd_squares([1, 2, 3, 4, 5]), 35)
+    check("exercise: normalize_all", normalize_all([" Ab ", "C"]), ["ab", "c"])
+    check("exercise: double_then_str", None if double_then_str is None else double_then_str(4), "8")
+    check("exercise: pair_sums", pair_sums([1, 2, 3, 4]), [3, 5, 7])
+
+print()
+test_exercises()
+finish("lesson14")

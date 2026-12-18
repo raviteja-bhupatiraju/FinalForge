@@ -1,0 +1,26 @@
+# path<TAB>word<TAB>reason.  A path ending in / covers the folder; the word * covers the whole file.
+# Lines starting with # are comments.  Keep this list short: user-visible text is US English.
+crates/ccl/src/i18n/	*	translation tables and bidi samples in other languages (French "Réorganiser" etc.)
+crates/ccl/src/icons/lucide_catalog.rs	*	icon search keywords list both spellings on purpose, so searching either finds the icon
+crates/ccl/tests/suite/binding_live.rs	*	fixture: a database field and component named Colour, matched by name
+crates/ccl/tests/suite/lists/grids.rs	*	fixture: an item property named Colour in a streamed .rfm
+crates/ccl/tests/suite/i18n.rs	*	culture tests use en-GB deliberately
+changes.md	colour	the change log entry that records the Colour to Color rename quotes the old word
+changes.md	colours	the same entry: the old style-file key is still read
+docs/src/guides/data-access.markdown	cancelled	file name of a screenshot (sql-editor-cancelled.png)
+docs/superpowers/specs/2026-10-23-firedac-parity-design.md	cancelled	names the DbErrorKind::Cancelled variant
+crates/forge-sql/src/dbdata/mock.rs	colour	column-name matcher accepts both spellings of a user's column name
+crates/forge-core/src/designer/mcp.rs	cancelled	MCP protocol method notifications/cancelled
+crates/forge-core/src/designer/templates.rs	colour	fixture: an unknown settings key
+crates/forge-lang-craw/src/lang/craw_forms.rs	colour	the Craw form reader still accepts the old property spelling
+crates/forge-kit/src/lsp/tests.rs	cancelled	fixture: a language server's own message text
+crates/final-forge/tests/suite/craw_lsp.rs	colour	fixture: an unknown property in a form
+crates/final-forge/tests/suite/designer.rs	colour	fixture: an item property named Colour
+samples/polyglot/showcase/src/native.rs	cancelled	identifier-like status string of the Zig filter library
+crates/ccl/src/db/errors.rs	cancelled	server error text is matched as the servers spell it
+crates/ccl/src/styles/style.rs	colours	old style files with the colours key still load
+crates/forge-core/templates/error/error_lib.rs	colour	fixture: an unknown settings key
+docs/reports/	*	the review reports quote product text and use British prose; they are not shipped
+crates/forge-feat-db/src/designer/ide/features/dbexplorer/guard.rs	analyse	SQL keyword: some servers accept EXPLAIN ANALYSE, so the guard must recognize it
+crates/final-forge/tests/suite/designer_editors.rs	Colour	fixture: a value-list property whose items are named Colour and Size, read back by name
+crates/forge-sql/src/sqltools/reserved.rs	ANALYSE	SQL keyword: PostgreSQL reserves both spellings

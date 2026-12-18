@@ -1,0 +1,24 @@
+== files ==
+19 bytes, 3 lines
+missing file is os.ErrNotExist: true
+line: first
+line: second
+line: third
+words: 3
+== JSON ==
+{"name":"demo","tags":["a","b"],"debug":false}
+{
+  "n": 3,
+  "ok": true
+}
+{Name:x Port:9000 Tags:[] Debug:false token:} <nil>
+map[list:[1 2 x] nested:map[k:<nil>]]
+wrong type: json: cannot unmarshal number into Go struct field Config.name of type string
+decoder: a <nil>
+== exercises ==
+LoadConfig: {Name:srv Port:8080 Tags:[x] Debug:false token:} <nil>
+LoadConfig without a name: config: name is required
+LoadConfig with bad JSON fails: true
+CountLines: 3 <nil>
+SaveJSON: <nil>
+"{\n  \"a\": 1\n}\n"

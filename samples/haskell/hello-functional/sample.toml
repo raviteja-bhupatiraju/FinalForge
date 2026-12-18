@@ -1,0 +1,3 @@
+key = "hello_functional"
+title = "Hello Functional"
+pitch = "Algebraic data types, pattern matching and type classes in 100 lines: shapes with areas, a Maybe-safe lookup and folds instead of loops."

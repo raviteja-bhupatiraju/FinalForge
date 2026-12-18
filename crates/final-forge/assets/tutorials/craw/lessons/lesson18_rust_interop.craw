@@ -1,0 +1,153 @@
+# Lesson 18: Rust interop: rust: blocks, escapes and shell commands
+# ==================================================================
+#
+# *** This lesson is a COMPILED program: run it with `craw run` (the tour
+# *** does that for you; Check Lesson uses `craw run` as well). The
+# *** interpreter cannot run Rust and treats these constructs as 0.0.
+#
+# Craw transpiles to Rust, so literal Rust can be embedded in a program:
+#
+#   rust:                a block of Rust. As an EXPRESSION (the right side
+#                        of an assignment) its last expression is the value;
+#                        as a bare STATEMENT every line must end in `;`.
+#   ®(expr)  ⚙(expr)  🦀(expr)   an inline Rust expression. Also `\(expr)`.
+#                        A line form `🦀 println!("x");` splices a statement.
+#   use ...;  let ...;   top-level Rust items (column 0) are copied as is
+#   `command`            a shell command; evaluates to its stdout (with the
+#                        trailing newline, so use .strip())
+#
+# Moving values across the border
+# -------------------------------
+# * A Craw variable is visible inside the Rust as a `CrawValue`. Turn it
+#   into a native value with `x.clone().try_into_native::<i64>().unwrap()`
+#   (clone it: Rust moves values). Supported native types: i64, f64, bool,
+#   String, usize, Vec<_> and HashMap<String, _>.
+# * The block's value must be a native value of one of those types (an
+#   untyped literal such as `42` is an i32: write 42i64) or a `CrawValue`.
+# * A top-level `fn` is compiled but cannot be called from Craw code yet:
+#   keep helpers inside `rust:` blocks.
+#
+# The generated program is plain Rust, so any crate in the standard library
+# is one `use` away.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+use std::collections::HashMap;
+# A top-level Rust constant. (Do not add a # comment at the END of a line
+# that is copied as Rust: the comment would be copied too.)
+let LIMIT: i64 = 5;
+
+# ---------------------------------------------------------------------------
+# rust: as an expression
+# ---------------------------------------------------------------------------
+cores = rust:
+    let t = std::thread::available_parallelism().unwrap().get();
+    t as i64
+print("== rust: as an expression ==")
+print("at least one core:", cores > 0)
+
+words = rust:
+    let w: Vec<String> = vec!["alpha".to_string(), "beta".to_string()];
+    w
+print(words, len(words))
+
+# ---------------------------------------------------------------------------
+# A Craw function whose body is Rust
+# ---------------------------------------------------------------------------
+def rust_square(n):
+    result = rust:
+        let k: i64 = n.clone().try_into_native().unwrap();
+        k * k
+    return result
+
+def distinct_words(text):
+    count = rust:
+        let t: String = text.clone().try_into_native().unwrap();
+        let mut seen: HashMap<String, i64> = HashMap::new();
+        for w in t.split_whitespace() {
+            *seen.entry(w.to_string()).or_insert(0) += 1;
+        }
+        seen.len() as i64
+    return count
+
+print("== functions with a Rust body ==")
+print(rust_square(7), distinct_words("a b a c b"))
+
+# ---------------------------------------------------------------------------
+# Inline escapes and statements
+# ---------------------------------------------------------------------------
+answer = 🦀(CrawValue::Int(40 + 2))
+twice = ®(LIMIT * 2)                       # uses the top-level `let`
+half = ⚙(5.0f64 / 2.0)
+print("== escapes ==")
+print(answer, twice, half)
+
+rust:
+    let msg = format!("{} + {} = {}", 1, 2, 1 + 2);
+    println!("{msg}");
+🦀 println!("the line form splices one statement");
+
+# ---------------------------------------------------------------------------
+# Shell commands
+# ---------------------------------------------------------------------------
+out = `echo hello from the shell`
+print("== shell ==")
+print(out.strip(), len(out.strip()))
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("rust: block value", rust_square(7), 49)
+check("native HashMap in a block", distinct_words("a b a c b"), 3)
+check("escape", answer, 42)
+check("shell", out.strip(), "hello from the shell")
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+
+def rust_factorial(n):
+    # TODO 1: compute n! (as an i64) in a rust: block, like rust_square:
+    # rust_factorial(10) is 3628800. In Rust: (1..=k).product::<i64>().
+    return None
+
+def rust_reverse(text):
+    # TODO 2: reverse a String in a rust: block:
+    # rust_reverse("craw") is "warc". In Rust: t.chars().rev().collect::<String>()
+    return None
+
+# TODO 3: use a shell command to compute `shell_sum`, the sum of 20 and 22:
+# the shell can do arithmetic: `echo $((20 + 22))` gives "42\n". Strip the
+# newline and keep the text.
+shell_sum = None
+
+def test_exercises():
+    check("exercise: rust_factorial", rust_factorial(10), 3628800)
+    check("exercise: rust_reverse", rust_reverse("craw"), "warc")
+    check("exercise: shell", shell_sum, "42")
+
+print()
+test_exercises()
+finish("lesson18")

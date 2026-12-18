@@ -1,0 +1,293 @@
+[DataSource]
+use = "The link between a dataset and the data-aware controls. Put one on the form, point DataSet at a dataset, and set the DataSource property of each `DBGrid`, `DBNavigator` or lookup control to it. Use its events to react when the current record, a field or the dataset state changes."
+avoid = "It holds no data itself; do not use it as a store of values, use a dataset such as `MemDataSet` for that."
+start = "DataSet, AutoEdit, Enabled"
+events = "OnDataChange, OnStateChange, OnUpdateData"
+usage = "Set DataSet to the dataset, then bind controls to this data source in the Object Inspector. Handle OnDataChange to refresh any display that is not data-aware, for example a status label."
+
+[MemDataSet]
+use = "A dataset kept entirely in memory, with no database engine. Define its fields in FieldDefs, fill it in code, or load it from a file named in FileName (JSON or the library's binary form). Use it for lookup lists, temporary working tables, staging data before it is saved, and the master or detail side of a screen that needs no database."
+avoid = "Not for data that must be queried or shared on a server; use `SQLiteTable` or `SQLiteQuery` (or another connection-based dataset) for that. For a plain delimited text file use `CSVDataSet`."
+start = "FieldDefs, FileName, Active, ReadOnly, IndexFieldNames, Filtered, MasterSource, MasterFields"
+events = "OnNewRecord, BeforePost, AfterScroll, OnFilterRecord"
+usage = "Add the fields in the FieldDefs editor, set Active to True, and bind a `DataSource` to it. Use IndexFieldNames to order the records (for example name;age, or age:D for descending)."
+
+[CSVDataSet]
+use = "Shows a comma-separated, tab-separated, semicolon-separated or pipe-separated text file as a dataset. Column types are inferred from the values, and changes rewrite the file. Use it to browse, edit or import small to medium delimited files."
+avoid = "Not for large or concurrently edited data, since a change rewrites the whole file; use `SQLiteTable` or `DuckDBQuery` there. For purely in-memory data use `MemDataSet`."
+start = "FileName, Separator, HasHeader, FileLocation, LocationPrompt, Active, ReadOnly"
+events = "AfterOpen, BeforePost, OnNewRecord"
+usage = "Set FileName (or FileLocation for a run-time path), choose the Separator, leave HasHeader on if the first row holds column names, then set Active to True and bind a `DataSource`."
+
+[ParquetDataSet]
+use = "Shows the rows of a Parquet file as a dataset. Whole numbers, numbers, text, booleans and binary columns keep their types; other types such as dates and decimals are shown as text. Use it to inspect or edit columnar data files produced by analytics tools."
+avoid = "Not for very large files or heavy analysis, since a change rewrites the file; query them with `DuckDBQuery` instead. For text files use `CSVDataSet`."
+start = "FileName, FileLocation, LocationPrompt, Active, ReadOnly, IndexFieldNames"
+events = "AfterOpen, BeforePost, OnNewRecord"
+usage = "Set FileName to the .parquet file, set ReadOnly if it must not be rewritten, set Active to True and bind a `DataSource`."
+
+[SQLiteConnection]
+use = "A connection to an SQLite database file, shared by the `SQLiteTable`, `SQLiteQuery`, `SQLTransaction` and `SQLScript` components that point at it. An empty DatabaseName or :memory: gives a database in memory. Use it for local, file-based application data."
+avoid = "Not for a database server; use `PostgreSQLConnection`, `MySQLConnection` or `ODBCConnection` there. DuckDB files need `DuckDBConnection`."
+start = "DatabaseName, DatabaseLocation, LocationPrompt, Connected, LoginPrompt, AutoCommit, TxIsolation"
+events = "BeforeConnect, AfterConnect, BeforeDisconnect, AfterDisconnect"
+usage = "Set DatabaseName (the file is created if missing), then set Connected to True. Point the Connection property of each table or query at this component."
+
+[SQLiteTable]
+use = "The rows of one table of an SQLite database, editable. Choose the Connection and TableName, set Active, and bind controls through a `DataSource`. Use it for simple master data screens that edit a table directly."
+avoid = "For joins, filters written in SQL or computed results use `SQLiteQuery`. For a table in another engine use the matching Table class, such as `PostgreSQLTable`."
+start = "Connection, TableName, Active, ReadOnly, KeyFields, IndexFieldNames, CachedUpdates, UpdateTransaction"
+events = "BeforePost, AfterPost, OnNewRecord, OnPostError"
+usage = "Set Connection to an `SQLiteConnection`, type the table's name in TableName and set Active to True. Turn on CachedUpdates to keep changes in the dataset until they are applied."
+
+[SQLiteQuery]
+use = "The result of an SQL statement run on an SQLite connection. Write the statement in SQL; :name parameters are found when ParamCheck is on and filled from Params, and a DataSource can supply them from a master dataset. Use it for joins, aggregates and filtered lists."
+avoid = "For plain editing of one table, `SQLiteTable` is simpler. For other engines use their Query class, such as `PostgreSQLQuery`."
+start = "Connection, SQL, Params, ParamCheck, DataSource, Active, RecsMax, RecsSkip"
+events = "AfterOpen, AfterScroll, OnCalcFields"
+usage = "Set Connection, type the statement in SQL, fill in any Params and set Active to True. Bind a `DataSource` to show the result in a `DBGrid`."
+
+[DuckDBConnection]
+use = "A connection to a DuckDB database, either a file or one in memory, shared by the DuckDB datasets that use it. DuckDB is an analytical engine that can also query files directly. It has the same connection properties as `SQLiteConnection`."
+avoid = "Not for transactional multi-user server work; use `PostgreSQLConnection` there. DuckDB has no savepoints, so nested transactions fail on it."
+start = "DatabaseName, DatabaseLocation, LocationPrompt, Connected, AutoCommit, TxIsolation"
+events = "BeforeConnect, AfterConnect, AfterDisconnect"
+usage = "Set DatabaseName and set Connected to True, then point the Connection of a `DuckDBTable` or `DuckDBQuery` at it."
+
+[DuckDBTable]
+use = "The rows of a table in a DuckDB database, with changes written back by rowid. It works like `SQLiteTable` but on a `DuckDBConnection`. Use it to browse and edit analytical tables."
+avoid = "For aggregates, joins or files use `DuckDBQuery`. For SQLite data use `SQLiteTable`."
+start = "Connection, TableName, Active, ReadOnly, IndexFieldNames, CachedUpdates"
+events = "BeforePost, AfterPost, OnNewRecord"
+usage = "Set Connection to a `DuckDBConnection`, enter TableName and set Active to True."
+
+[DuckDBQuery]
+use = "The result of a query on DuckDB, including queries over files such as select * from 'sales.parquet'. The result is read-only. Use it for analytical queries, aggregates and reading Parquet or CSV files without loading them first."
+avoid = "To edit rows use `DuckDBTable`. For a single Parquet file you need to edit directly use `ParquetDataSet`."
+start = "Connection, SQL, Params, ParamCheck, Active, RecsMax, RecsSkip"
+events = "AfterOpen, AfterScroll"
+usage = "Set Connection to a `DuckDBConnection`, type the SQL, set Active to True and bind a `DataSource` to display the result."
+
+[PostgreSQLConnection]
+use = "A connection to a PostgreSQL server, configured with HostName, Port, DatabaseName, UserName, Password (or PasswordEnv) and SslMode. It is shared by the PostgreSQL table and query components and by `SQLTransaction` and `SQLScript`. Use it for multi-user server databases."
+avoid = "Not for a local file database; use `SQLiteConnection`. For MySQL or MariaDB use `MySQLConnection`, and for other databases with a driver use `ODBCConnection`."
+start = "HostName, Port, DatabaseName, UserName, Password, PasswordEnv, SslMode, Connected, ConnectTimeout"
+events = "BeforeConnect, AfterConnect, AfterDisconnect"
+usage = "Fill in the server settings, preferably keeping the password in an environment variable named in PasswordEnv, then set Connected to True. smRequire needs the TLS build feature."
+
+[PostgreSQLTable]
+use = "A table of a PostgreSQL database, editable by primary key. It behaves like `SQLiteTable` but runs on a `PostgreSQLConnection`. Use it for editing server tables from a grid."
+avoid = "For joins or computed results use `PostgreSQLQuery`. A table without a primary key cannot be edited reliably."
+start = "Connection, TableName, KeyFields, Active, ReadOnly, CachedUpdates, UpdateTransaction"
+events = "BeforePost, AfterPost, OnPostError"
+usage = "Set Connection to a `PostgreSQLConnection`, enter TableName and set Active to True."
+
+[PostgreSQLQuery]
+use = "The result of an SQL query on PostgreSQL, with :name parameters. It works like `SQLiteQuery` but on a `PostgreSQLConnection`. Use it for joins, reports and filtered lists from a server."
+avoid = "For direct editing of one table use `PostgreSQLTable`. For other engines use their own Query class."
+start = "Connection, SQL, Params, ParamCheck, DataSource, Active, RecsMax"
+events = "AfterOpen, AfterScroll, OnCalcFields"
+usage = "Set Connection, type the statement in SQL, fill in Params and set Active to True."
+
+[MySQLConnection]
+use = "A connection to a MySQL or MariaDB server, with the same server settings as `PostgreSQLConnection` (HostName, Port, DatabaseName, UserName, Password or PasswordEnv, SslMode). Port 0 uses the usual port of the engine. Use it for MySQL-family server databases."
+avoid = "Not for PostgreSQL (use `PostgreSQLConnection`) or a local file database (use `SQLiteConnection`)."
+start = "HostName, Port, DatabaseName, UserName, Password, PasswordEnv, SslMode, Connected"
+events = "BeforeConnect, AfterConnect, AfterDisconnect"
+usage = "Fill in the server settings and set Connected to True. smRequire needs the MySQL TLS build feature."
+
+[MySQLTable]
+use = "A table of a MySQL or MariaDB database, editable by primary key. It behaves like `SQLiteTable` on a `MySQLConnection`. Use it for editing server tables from a grid."
+avoid = "For joins or computed results use `MySQLQuery`."
+start = "Connection, TableName, KeyFields, Active, ReadOnly, CachedUpdates"
+events = "BeforePost, AfterPost, OnPostError"
+usage = "Set Connection to a `MySQLConnection`, enter TableName and set Active to True."
+
+[MySQLQuery]
+use = "The result of an SQL query on MySQL or MariaDB, with :name parameters. It works like `SQLiteQuery` on a `MySQLConnection`. Use it for joins, reports and filtered lists."
+avoid = "For plain table editing use `MySQLTable`."
+start = "Connection, SQL, Params, ParamCheck, DataSource, Active, RecsMax"
+events = "AfterOpen, AfterScroll, OnCalcFields"
+usage = "Set Connection, type the statement in SQL, fill in Params and set Active to True."
+
+[ODBCConnection]
+use = "A connection to any database that has an ODBC driver, given either as a data source name (DataSourceName) or as a ConnectionString such as Driver={...};Server=...;Database=.... Use it for databases the library has no native connection for."
+avoid = "Prefer the native connections when one exists (`SQLiteConnection`, `PostgreSQLConnection`, `MySQLConnection`, `DuckDBConnection`), which need no driver setup."
+start = "DataSourceName, ConnectionString, UserName, Password, PasswordEnv, Connected, LoginPrompt"
+events = "BeforeConnect, AfterConnect, AfterDisconnect"
+usage = "Set either DataSourceName (a DSN from the ODBC administrator) or ConnectionString, supply credentials, then set Connected to True."
+
+[ODBCTable]
+use = "A table reached through ODBC, editable by primary key. It behaves like `SQLiteTable` on an `ODBCConnection`."
+avoid = "For joins or computed results use `ODBCQuery`."
+start = "Connection, TableName, KeyFields, Active, ReadOnly, CachedUpdates"
+events = "BeforePost, AfterPost, OnPostError"
+usage = "Set Connection to an `ODBCConnection`, enter TableName and set Active to True."
+
+[ODBCQuery]
+use = "The result of an SQL query through ODBC, with :name parameters. It works like `SQLiteQuery` on an `ODBCConnection`."
+avoid = "For plain table editing use `ODBCTable`."
+start = "Connection, SQL, Params, ParamCheck, DataSource, Active"
+events = "AfterOpen, AfterScroll"
+usage = "Set Connection, type the statement in SQL, fill in Params and set Active to True."
+
+[SQLTransaction]
+use = "A transaction object over a connection: group several changes and commit or roll them back together. Assign it to a dataset's UpdateTransaction so that its writes happen inside it. Action decides what closing an active transaction does."
+avoid = "For simple edits the connection's own AutoCommit is enough. To apply several datasets' cached updates in one unit, use `SchemaAdapter`."
+start = "DataBase, Action, Active"
+events = ""
+usage = "Set DataBase to the connection, and set Action to caCommit or caRollback (the default is caRollback). Set Active to True to start the transaction."
+
+[SQLScript]
+use = "Runs a list of SQL statements one after another on a connection, split by Terminator. Set UseTransaction to make the whole script all-or-nothing. Use it for creating schemas, seeding data or applying upgrade scripts."
+avoid = "Not for statements whose results you want to display; use a Query class such as `SQLiteQuery`."
+start = "DataBase, Script, Terminator, UseTransaction"
+events = "OnException"
+usage = "Set DataBase to the connection and write the statements in Script. Run it from code or a handler; OnException reports a failed statement with its message."
+
+[SchemaAdapter]
+use = "Applies the cached updates of a master dataset and its detail datasets together, in an order foreign keys accept: deletes detail first, then changes and inserts master first, as one unit of work. Use it for order-and-lines style screens edited with CachedUpdates."
+avoid = "Not needed when the datasets save immediately; for a single dataset use that dataset's own cached updates."
+start = "DataSets"
+events = ""
+usage = "List the dataset names in DataSets, master first, separated by semicolons (for example Orders;OrderLines). The datasets should share one connection so the whole is a single transaction."
+
+[DataSetExporter]
+use = "Writes the records a dataset shows to a file as CSV, JSON, HTML or XML. The columns are the dataset's visible persistent fields, or every field. Use it for export buttons and report dumps."
+avoid = "Not for importing data; load files with `CSVDataSet` or `MemDataSet`."
+start = "DataSet, FileName, ExportFormat, HeaderRow, Delimiter, UseDisplayText"
+events = ""
+usage = "Set DataSet, FileName and ExportFormat in the Object Inspector, then run the export from code, typically in a button handler."
+
+[DBGrid]
+use = "A grid that shows a dataset's records and lets the user edit cells, insert and delete records. Columns can be customized, or left empty to show every field. Use it for the main browse-and-edit view of a table or query."
+avoid = "For one record at a time use data-aware edit controls instead. For static, non-database tabular data use a plain grid component."
+start = "DataSource, Columns, Options, SortOnTitleClick, AlternateColor, DefaultRowHeight"
+events = "OnCellClick, OnTitleClick, OnDrawColumnCell"
+usage = "Set DataSource to a `DataSource` bound to a dataset. Turn dgEditing off in Options for a read-only view, and SortOnTitleClick on to order by a clicked header."
+
+[DBNavigator]
+use = "A row of buttons to move through a dataset and edit it: First, Prior, Next, Last, Insert, Delete, Edit, Post, Cancel, Refresh. Use it next to a `DBGrid` or a form of data-aware controls."
+avoid = "If you want a custom toolbar, use ordinary buttons or actions that call the dataset directly."
+start = "DataSource, VisibleButtons, ConfirmDelete, Direction, Flat"
+events = "BeforeAction, OnNavigate"
+usage = "Set DataSource and remove from VisibleButtons the buttons you do not want. Handle BeforeAction to veto or customize a button's action."
+
+[DBLookupComboBox]
+use = "A drop-down that sets a field's value by picking from the records of another dataset, for example choosing a customer for an order. DataField on the form's dataset receives the KeyField value, and ListField is what the list shows."
+avoid = "For a short fixed list of choices use a normal combo box; for always-visible choices use `DBLookupListBox` or `DBRadioGroup`."
+start = "DataSource, DataField, ListSource, KeyField, ListField, DropDownRows"
+events = "OnChange, OnDropDown, OnCloseUp"
+usage = "Set DataSource and DataField for the field being edited, then ListSource, KeyField and ListField for the lookup dataset. Use NullValueKey to let the user clear the field."
+
+[DBLookupListBox]
+use = "A list box that sets a field's value by picking from the records of another dataset. It is configured like `DBLookupComboBox` but the list is always visible."
+avoid = "When space is tight use `DBLookupComboBox`."
+start = "DataSource, DataField, ListSource, KeyField, ListField, NullValueKey"
+events = "OnChange"
+usage = "Set DataSource and DataField for the edited field, then ListSource, KeyField and ListField for the lookup dataset."
+
+[DBRadioGroup]
+use = "A group of radio buttons that set a field's value, for a field with a few mutually exclusive choices. Items are the captions shown, and Values are what each entry writes into the field."
+avoid = "For many choices or choices from another dataset use `DBLookupComboBox`."
+start = "DataSource, DataField, Items, Values, Columns"
+events = "OnChange"
+usage = "Set DataSource and DataField, list the captions in Items and the stored values in Values (one for each item). Use Columns to lay the buttons out in several columns."
+
+[AppStorage]
+use = "A store of path-addressed application settings kept in memory or through a back end. `FormStorage` and your own code use it to save and read values. Root is prepended to every relative path, and AutoFlush writes to the back end after each write."
+avoid = "To keep settings in a file, use a file-backed class such as `IniFileStorage`, `XMLStorage` or `JSONStorage`."
+start = "Root, AutoFlush, ReadOnly"
+events = "OnError"
+usage = "Drop it on a form or data module and point a `FormStorage` at it. Set ReadOnly to ignore all writes."
+
+[IniFileStorage]
+use = "Stores settings in an INI file. FileName with Location chooses where the file is kept: a full path, the user's settings folder, or the program's folder. Use it for per-user preferences and window placement."
+avoid = "For nested or structured data prefer `JSONStorage` or `XMLStorage`."
+start = "FileName, Location, Root, AutoFlush, ReadOnly"
+events = "OnError"
+usage = "Set FileName, pick Location (flUserFolder for per-user settings), turn on AutoFlush if settings should be written on every change, and assign the component to a `FormStorage`."
+
+[XMLStorage]
+use = "Stores settings in an XML file. It has the same properties as `IniFileStorage` and differs only in the file format."
+avoid = "For a simple flat settings file `IniFileStorage` is easier to read and edit by hand."
+start = "FileName, Location, Root, AutoFlush, ReadOnly"
+events = "OnError"
+usage = "Set FileName and Location, then assign the component to a `FormStorage`."
+
+[JSONStorage]
+use = "Stores settings in a JSON file. It has the same properties as `IniFileStorage` and differs only in the file format. Use it when other tools need to read the settings."
+avoid = "For a simple flat settings file `IniFileStorage` is enough."
+start = "FileName, Location, Root, AutoFlush, ReadOnly"
+events = "OnError"
+usage = "Set FileName and Location, then assign the component to a `FormStorage`."
+
+[FormStorage]
+use = "Saves and restores its owner form's position and size, plus any properties you list, through an app storage. It saves when the form closes and restores when it is shown. Use it so windows reopen as the user left them."
+avoid = "It does nothing without a storage; assign an `IniFileStorage`, `XMLStorage` or `JSONStorage` (or `AppStorage`) to AppStorage."
+start = "AppStorage, AppStoragePath, Options, StoredProps, Active, Version"
+events = "OnSavePlacement, OnRestorePlacement"
+usage = "Set AppStorage to a storage component. Choose in Options which of state, size, location and active control are stored, and list extra Component.Property paths in StoredProps. Change Version to discard placements saved by an older layout."
+
+[Validators]
+use = "Holds a form's validator components and checks all of the form's input in one call. It can feed a `ValidationSummary` with the failure messages and mark failed controls through an `ErrorIndicator`. Use it for data-entry forms with several rules."
+avoid = "For a single rule enforced as the user types, a field's own validation (such as the dataset's OnFieldValidate) may be simpler."
+start = "ValidationSummary, ErrorIndicator"
+events = "OnValidateFailed"
+usage = "Place it on the form with the validators, and set ValidationSummary and ErrorIndicator if you want a message list and error icons. Run the check from code, for example in the OK button handler, before saving."
+
+[RequiredFieldValidator]
+use = "Checks that a control's value is not empty. ControlToValidate names the control and PropertyToValidate the property read (Text by default). Use it for mandatory fields."
+avoid = "For a numeric or text range use `RangeValidator`; for a pattern use `RegularExpressionValidator`."
+start = "ControlToValidate, ErrorMessage, PropertyToValidate, AllowBlank, ErrorControl, GroupName"
+events = "OnValidateFailed"
+usage = "Set ControlToValidate and ErrorMessage. AllowBlank makes whitespace-only text count as filled in. Read Valid for the result of the last check."
+
+[RangeValidator]
+use = "Checks that a control's value lies between MinimumValue and MaximumValue. Use it for ages, quantities, dates and other bounded input."
+avoid = "To compare against one fixed value or another control use `CompareValidator` or `ControlsCompareValidator`."
+start = "ControlToValidate, MinimumValue, MaximumValue, ErrorMessage, PropertyToValidate"
+events = "OnValidateFailed"
+usage = "Set ControlToValidate, enter the bounds as text in MinimumValue and MaximumValue (leave one empty for no bound) and set ErrorMessage."
+
+[CompareValidator]
+use = "Checks a control's value against a fixed value using the comparison in Operator (less than, equal, greater or equal and so on). Use it for rules such as the value must be at least 18."
+avoid = "To compare against another control, such as a password confirmation, use `ControlsCompareValidator`."
+start = "ControlToValidate, ValueToCompare, Operator, ErrorMessage, PropertyToValidate"
+events = "OnValidateFailed"
+usage = "Set ControlToValidate, ValueToCompare and Operator, plus ErrorMessage for the text shown when the comparison fails."
+
+[ControlsCompareValidator]
+use = "Compares the values of two controls, for example a password and its confirmation. Operator chooses the comparison, and AllowNull makes the check pass when either value is empty."
+avoid = "To compare against a constant use `CompareValidator`."
+start = "ControlToValidate, CompareToControl, Operator, ErrorMessage, CompareToProperty, AllowNull"
+events = "OnValidateFailed"
+usage = "Set ControlToValidate and CompareToControl to the two controls, leave Operator at vcoEqual for a match check, and set ErrorMessage."
+
+[RegularExpressionValidator]
+use = "Checks that a control's value matches a pattern. ValidationExpression is a mask using * and ? wildcards and [a-z] ranges. Use it for formats such as codes or identifiers."
+avoid = "For a numeric range use `RangeValidator`; for logic a mask cannot express use `CustomValidator`."
+start = "ControlToValidate, ValidationExpression, ErrorMessage, PropertyToValidate"
+events = "OnValidateFailed"
+usage = "Set ControlToValidate, enter the mask in ValidationExpression and set ErrorMessage."
+
+[CustomValidator]
+use = "Checks a control's value with your own OnValidate handler, which says whether the value is valid. Use it for rules the other validators cannot express, such as a lookup in the database."
+avoid = "If a built-in validator fits (`RequiredFieldValidator`, `RangeValidator`, `RegularExpressionValidator`) use that instead."
+start = "ControlToValidate, ErrorMessage, PropertyToValidate, ErrorControl"
+events = "OnValidate, OnValidateFailed"
+usage = "Set ControlToValidate and ErrorMessage, then write the OnValidate handler to report whether the value is valid."
+
+[ValidationSummary]
+use = "Collects the error messages of the validators of a form. Connect it to the ValidationSummary property of `Validators` so failed checks are gathered in one place. Use it to show all problems at once instead of one at a time."
+avoid = "To mark the individual controls that failed use `ErrorIndicator`."
+start = "OnChange"
+events = "OnChange"
+usage = "Assign it to the ValidationSummary property of a `Validators` component. It has no settings of its own; handle OnChange to react when the collected messages change."
+
+[ErrorIndicator]
+use = "Shows a blinking icon next to each control whose value is invalid. ImageAlignment and ImagePadding place the icon, and BlinkStyle and BlinkRate control the blinking. Use it to point at the exact fields that failed validation."
+avoid = "To list all messages in one place use `ValidationSummary`."
+start = "ImageAlignment, ImagePadding, BlinkStyle, BlinkRate"
+events = ""
+usage = "Assign it to the ErrorIndicator property of a `Validators` component; failed controls then get an icon next to them."

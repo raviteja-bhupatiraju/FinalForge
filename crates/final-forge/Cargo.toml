@@ -1,0 +1,94 @@
+[package]
+name = "final-forge"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+authors = ["Ravi Teja Bhupatiraju"]
+description = "Final Forge: a Lazarus/Delphi-style IDE for CCL applications"
+license = "MIT"
+publish = false
+build = "build.rs"
+
+[dependencies]
+# The IDE's library (re-exported by this crate's lib.rs: `final_forge::designer::ide::Ide` and the other paths are unchanged).
+forge-core = { path = "../forge-core" }
+forge-shell = { path = "../forge-shell" }
+forge-feat-db = { path = "../forge-feat-db" }
+forge-feat-tools = { path = "../forge-feat-tools" }
+forge-lang-cpp = { path = "../forge-lang-cpp" }
+forge-lang-craw = { path = "../forge-lang-craw" }
+forge-lang-go = { path = "../forge-lang-go" }
+forge-lang-haskell = { path = "../forge-lang-haskell" }
+forge-lang-nim = { path = "../forge-lang-nim" }
+forge-lang-ocaml = { path = "../forge-lang-ocaml" }
+forge-lang-python = { path = "../forge-lang-python" }
+forge-lang-rust = { path = "../forge-lang-rust" }
+forge-lang-web = { path = "../forge-lang-web" }
+forge-lang-zig = { path = "../forge-lang-zig" }
+# The component library the IDE is built from (and designs with): the GUI
+# core, the code editor and the data components without their storage
+# engines (those are the data package, a library the IDE loads).
+ccl = { path = "../ccl", default-features = false, features = ["code-editor", "code-editor-nim", "db", "db-classes", "db-batchmove", "db-localsql-component", "db-macros", "db-storedproc", "db-array-dml", "db-metainfo", "db-events", "db-updatesql", "db-delta", "db-trace", "db-reconnect", "db-login", "db-async", "db-fetch", "db-pool", "db-decimal", "db-datetime", "gtk", "ext-all", "images", "image-svg", "terminal", "validation", "accessibility", "prop-meta", "binding", "property-grid", "commands", "undo", "native-notifications", "settings", "app-lifecycle", "log-view", "viewbox", "uniform-grid", "graph-view", "grid-extras", "domainupdown", "animation", "help-provider", "i18n", "print-document", "styles-bundled", "image-webp", "lottie", "media-player", "material"] }
+# The rust-analyzer client.
+lsp-types = { workspace = true }
+lsp-server = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+# Build configurations: the project's Cargo.toml edited in place.
+toml_edit = { workspace = true }
+# Version ordering and requirements (crates, npm, Go) for the package registries.
+semver = { workspace = true }
+# Component packages: their design-time libraries, loaded at run time.
+png = { workspace = true }
+zip = { workspace = true }
+tar = { workspace = true }
+flate2 = { workspace = true }
+rpm = { workspace = true }
+# Deployment: extra files by glob, the Alpine package's data hash.
+sha2 = { workspace = true }
+# Project files (honoring .gitignore) for the explorer, quick open and
+# find in files.
+ignore = { workspace = true }
+regex = { workspace = true }
+# Text files in the encodings people still have: UTF-16 and the code pages.
+encoding_rs = { workspace = true }
+
+[dev-dependencies]
+# The tests open real databases: SQLite always, PostgreSQL and MySQL when
+# their test servers are named (the IDE itself takes the engines from the
+# data package, never from its own build).
+ccl = { path = "../ccl", default-features = false, features = ["db-sqlite", "db-postgres", "db-mysql"] }
+
+# The suite's timing checks read the thread's CPU time.
+[target.'cfg(unix)'.dev-dependencies]
+libc = "0.2"
+
+[build-dependencies]
+# Final Forge's icon in its executable (Windows).
+embed-resource = "3"
+
+[features]
+# Honor FINAL_FORGE_FAKE_DEBUGGER (the scripted debug adapter) in a release build too, for screenshot builds.
+# Debug builds always honor it; a shipped release does not.
+fake-debugger = []
+# GTK on Windows too (instead of Win32).
+prefer-gtk = ["ccl/prefer-gtk", "forge-core/prefer-gtk", "forge-shell/prefer-gtk", "forge-feat-db/prefer-gtk", "forge-feat-tools/prefer-gtk", "forge-lang-cpp/prefer-gtk", "forge-lang-craw/prefer-gtk", "forge-lang-go/prefer-gtk", "forge-lang-haskell/prefer-gtk", "forge-lang-nim/prefer-gtk", "forge-lang-ocaml/prefer-gtk", "forge-lang-python/prefer-gtk", "forge-lang-rust/prefer-gtk", "forge-lang-web/prefer-gtk", "forge-lang-zig/prefer-gtk"]
+# The Qt 6 widgetset too (choose it with --widgetset=qt or CCL_WIDGETSET=qt).
+qt = ["ccl/qt", "forge-core/qt", "forge-shell/qt", "forge-feat-db/qt", "forge-feat-tools/qt", "forge-lang-cpp/qt", "forge-lang-craw/qt", "forge-lang-go/qt", "forge-lang-haskell/qt", "forge-lang-nim/qt", "forge-lang-ocaml/qt", "forge-lang-python/qt", "forge-lang-rust/qt", "forge-lang-web/qt", "forge-lang-zig/qt"]
+# The terminal widgetset (choose it with --widgetset=tui or CCL_WIDGETSET=tui).
+tui = ["ccl/tui"]
+# Qt first.
+prefer-qt = ["ccl/prefer-qt", "forge-core/prefer-qt", "forge-shell/prefer-qt", "forge-feat-db/prefer-qt", "forge-feat-tools/prefer-qt", "forge-lang-cpp/prefer-qt", "forge-lang-craw/prefer-qt", "forge-lang-go/prefer-qt", "forge-lang-haskell/prefer-qt", "forge-lang-nim/prefer-qt", "forge-lang-ocaml/prefer-qt", "forge-lang-python/prefer-qt", "forge-lang-rust/prefer-qt", "forge-lang-web/prefer-qt", "forge-lang-zig/prefer-qt"]
+# `WebView` with a real browser engine (WebView2 on Windows, through wry).
+webview = ["ccl/webview", "forge-core/webview", "forge-shell/webview", "forge-feat-db/webview", "forge-feat-tools/webview", "forge-lang-cpp/webview", "forge-lang-craw/webview", "forge-lang-go/webview", "forge-lang-haskell/webview", "forge-lang-nim/webview", "forge-lang-ocaml/webview", "forge-lang-python/webview", "forge-lang-rust/webview", "forge-lang-web/webview", "forge-lang-zig/webview"]
+
+[lib]
+name = "final_forge"
+path = "src/lib.rs"
+
+# Final Forge: `cargo run` (from the repository root too).
+[[bin]]
+name = "final-forge"
+path = "src/main.rs"
+# Its tests are the library's: no empty test binary to link.
+test = false

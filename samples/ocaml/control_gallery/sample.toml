@@ -1,0 +1,3 @@
+title = "Control Gallery"
+pitch = "Every kind of CCL control on one form, page by page: buttons, edits and pickers, lists, trees, grids, tabs, layout panels, menus, tool bar, dialogs, a paint box, gauges and bindings. Handlers in unit1.ml."
+open = "bin/unit1.ml"

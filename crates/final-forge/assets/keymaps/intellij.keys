@@ -1,0 +1,127 @@
+# IntelliJ IDEA (2024, Windows): the Windows keymap, as Final Forge's
+# commands have them.
+#
+# One `Command = Key` per line; `Command =` means no key.  A command not
+# named keeps Final Forge's own key.  IntelliJ saves everything with Ctrl+S
+# (there is no Save of one file); Search Everywhere (Shift twice) stays on
+# Ctrl+Q.
+@name = IntelliJ IDEA
+
+[ide]
+NewItems = Alt+Ins
+Scratch.New = Shift+Ctrl+Alt+Ins
+Save =
+SaveAll = Ctrl+S
+CloseTab = Ctrl+F4
+NextTab = Alt+Right
+PreviousTab = Alt+Left
+Options = Ctrl+Alt+S
+CommandPalette = Shift+Ctrl+A
+Bar.Files =
+FocusProjects = Alt+1
+FocusOutput = Alt+4
+Problems.Show = Alt+6
+Nav.ShowOutline = Alt+7
+Git.ShowChanges = Alt+9
+Git.Commit = Ctrl+K
+Git.Push = Shift+Ctrl+K
+Git.Pull = Ctrl+T
+Git.NextChange = Ctrl+Alt+Shift+Down
+Git.PreviousChange = Ctrl+Alt+Shift+Up
+Terminal.Toggle = Alt+F12
+# DataGrip: Ctrl+Enter runs the statement (Ctrl+Alt+Enter is Insert Line Above here).
+SqlEditor.Run = Ctrl+Enter
+SqlEditor.RunScript = Shift+Ctrl+Alt+Enter
+ToggleView =
+ClassDiagram = Ctrl+Alt+Shift+U
+RunApp = Shift+F10
+Debug.Start = Shift+F9
+Compile = Ctrl+F9
+ProgramReset = Ctrl+F2
+Run.SelectConfiguration = Shift+Alt+F10
+Test.RunAtCursor = Shift+Ctrl+F10
+Debug.StepOver = F8
+Debug.StepInto = F7
+Debug.StepOut = Shift+F8
+Debug.RunToCursor = Alt+F9
+Debug.Continue = F9
+Debug.ToggleBreakpoint = Ctrl+F8
+Debug.ShowBreakpoints = Shift+Ctrl+F8
+Debug.Evaluate = Alt+F8
+Debug.Restart = Ctrl+F5
+Debug.AddWatch =
+Run.Profile =
+
+# Final Forge's own: the project, or the file at the caret, in VS Code.
+OpenProjectInVsCode = Shift+Ctrl+Alt+V
+OpenInVsCode = Shift+Alt+V
+
+[editor]
+Editor.DeleteLine = Ctrl+Y
+Editor.DuplicateLineDown =
+Editor.DuplicateSelection = Ctrl+D
+Editor.DuplicateLineUp =
+Editor.MoveLineUp = Shift+Alt+Up
+Editor.MoveLineDown = Shift+Alt+Down
+Editor.ToggleComment = Ctrl+/
+Editor.ToggleBlockComment = Shift+Ctrl+/
+Editor.InsertLineBelow = Shift+Enter
+Editor.InsertLineAbove = Ctrl+Alt+Enter
+Editor.GoToBracket = Shift+Ctrl+M
+Editor.TriggerCompletion = Ctrl+Space
+Editor.ParameterHints = Ctrl+P
+Editor.InsertSnippet = Ctrl+J
+Editor.NextOccurrence = Alt+J
+Editor.AllOccurrences = Shift+Ctrl+Alt+J
+Editor.CursorsLineEnds = Shift+Alt+G
+Editor.Fold = Ctrl+-
+Editor.Unfold = Ctrl+=
+Editor.FoldAll = Shift+Ctrl+-
+Editor.UnfoldAll = Shift+Ctrl+=
+Editor.ZoomIn =
+Editor.ZoomOut =
+Editor.ExpandSelection = Ctrl+W
+Editor.ShrinkSelection = Shift+Ctrl+W
+Editor.JoinLines = Shift+Ctrl+J
+Editor.ToggleCase = Shift+Ctrl+U
+Editor.AutoIndent = Ctrl+Alt+I
+Editor.CycleExpandWord = Alt+/
+Editor.CycleExpandWordBack = Shift+Alt+/
+FormatDocument = Ctrl+Alt+L
+QuickFix = Alt+Enter
+RenameSymbol = Shift+F6
+Refactor.OrganizeImports = Ctrl+Alt+O
+Refactor.ExtractVariable = Ctrl+Alt+V
+Refactor.ExtractFunction = Ctrl+Alt+M
+Refactor.ExtractConstant = Ctrl+Alt+C
+Refactor.InlineVariable = Ctrl+Alt+N
+Editor.SurroundStatement = Ctrl+Alt+T
+Editor.CompleteStatement = Shift+Ctrl+Enter
+Nav.GotoDefinition = Ctrl+B
+Nav.GotoTypeDefinition = Shift+Ctrl+B
+GotoImplementation = Ctrl+Alt+B
+Nav.PeekDefinition = Shift+Ctrl+I
+FindReferences = Alt+F7
+CallHierarchy = Ctrl+Alt+H
+Nav.RecentFiles = Ctrl+E
+Nav.LastEditLocation = Shift+Ctrl+Backspace
+Nav.NextMember = Alt+Down
+Nav.PreviousMember = Alt+Up
+# Ctrl+Q (Quick Documentation) is Search Everywhere here: no key.
+Nav.QuickDocumentation =
+Nav.TypeHierarchy = Ctrl+H
+Nav.SelectInProjects = Alt+F1
+QuickOpen = Shift+Ctrl+N
+WorkspaceSymbol = Ctrl+Alt+Shift+N
+GotoSymbol = Ctrl+F12
+GotoLine = Ctrl+G
+Find = Ctrl+F
+Replace = Ctrl+R
+FindNext = F3
+FindPrevious = Shift+F3
+FindInFiles = Shift+Ctrl+F
+NavigateBack = Ctrl+Alt+Left
+NavigateForward = Ctrl+Alt+Right
+Problems.Next = F2
+Problems.Previous = Shift+F2
+Docs.Symbol = Shift+F1

@@ -1,0 +1,3 @@
+key = "dp_memo"
+title = "Dynamic Programming with Lazy Arrays"
+pitch = "Dynamic programming without loops or mutation: write the recurrence, put it in a lazy array that refers to itself, and memoization happens by itself. Edit distance, LCS, knapsack, coin change."

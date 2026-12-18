@@ -1,0 +1,3 @@
+key = "transformer_stack"
+title = "Transformer Stack Interpreter"
+pitch = "An interpreter for a small imperative language written once against mtl classes, then run on three stacks of ReaderT, StateT, ExceptT and WriterT to see how the order decides what survives an error."

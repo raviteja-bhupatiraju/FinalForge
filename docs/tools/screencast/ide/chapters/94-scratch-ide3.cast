@@ -1,0 +1,27 @@
+title: Scratch ide3
+goal: scratch
+project: none
+settings: analyzer_start=auto
+covers: editor
+theme: light
+
+shell: $HERE/ide/batch3/mkbroken.sh checks
+cmd: root /tmp/Projects/ledger
+wait-idle: 2 10
+cmd: edit src/checks.rs 1
+wait-idle: 2 10
+fast: 8
+wait-text: "analyzer: ready" 120
+pause: 30
+fast: off
+key: ctrl+shift+m
+pause: 2
+click: 500 757
+pause: 1
+snap: s1
+cmd: exec Problems: Ignore This Line
+pause: 3
+snap: s2
+rightclick: 500 757
+pause: 1.5
+snap: s3

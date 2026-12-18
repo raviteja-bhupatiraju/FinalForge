@@ -1,0 +1,141 @@
+# Craw chapter 24: destructuring.  Slide-only; every output is produced by the real craw at render time.
+# Features: destr.tuple, destr.swap, destr.list-star, destr.for-target, destr.parameters, destr.dict-items, destr.record-limit.
+title: Destructuring
+goal: Take tuples and lists apart into names in assignments, loop headers and parameter lists.
+mode: slides
+covers: destructuring, tuple, swap, list, star, tail, for loop, target, parameter, dict, items, record, pattern, index, name, bracket
+
+say: After this chapter you will be able to take a tuple or a list apart into names, in an assignment, a for loop or a parameter list.
+slide: code
+  title: The problem: indexes with no meaning
+  lang: craw
+  run: yes
+  stages: 1, 2-3, 4, output
+  > point = (3, 4)
+  > x = point[0]
+  > y = point[1]
+  > print(x, y)
+say: A function often returns several values at once, and the usual container for them is a tuple. A tuple is a short, fixed group of values.
+next:
+say: To use the values separately, the program reads them by position. The index 0 and the index 1 say nothing about what the values are.
+next:
+say: The line that prints them is correct, but two extra lines were needed only to give the values names.
+next:
+say: The output is 3 and 4. A long tuple makes the index numbers harder to track and easier to mix up.
+slide: diagram for 10
+  title: The idea: a pattern on the left of the equals sign
+  flow: Names in a pattern -[take the shape of]-> A value -[bind each part]-> One name per part
+say: Destructuring uses the same patterns as match, but in an assignment. You write the shape of the value on the left.
+say: Craw checks the value against that shape and binds one name to each part. The next slides show the places where this works.
+slide: code
+  title: Tuples
+  lang: craw
+  run: yes
+  stages: 1, 2, output
+  > (a, b, c) = (1, 2, 3)
+  > print(a, b, c)
+say: A tuple pattern on the left of an assignment names every item of the tuple on the right. This line creates the three names a, b and c in one step.
+next:
+say: The second line prints the three names.
+next:
+say: The output is 1, 2 and 3, one for each name, in order.
+feature: destr.tuple
+slide: code
+  title: Swapping two values
+  lang: craw
+  run: yes
+  stages: 1-2, 3, 4, output
+  > a = 1
+  > b = 2
+  > (a, b) = (b, a)
+  > print(a, b)
+say: Two names hold the values 1 and 2.
+next:
+say: The right side is built first, as a tuple of the current values of b and a. The left side then binds the names again. No third variable is needed.
+next:
+say: The last line prints the names a and b.
+next:
+say: The output is 2 and 1. The swap exchanged the two names.
+feature: destr.swap
+slide: code
+  title: Lists and the star
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, output
+  > [head, *tail] = [1, 2, 3, 4, 5]
+  > print(head, tail)
+  > [px, py] = [10.5, 20.5]
+  > print(px, py)
+say: A list pattern uses square brackets. The star before the last name collects all of the remaining items into a new list.
+next:
+say: A list pattern without a star needs exactly as many names as the list has items. This one binds two floating point numbers to px and py.
+next:
+say: The first line gives head the value 1, and tail holds the other four items. The second line prints the two coordinates.
+feature: destr.list-star
+slide: code
+  title: Destructuring in a for loop
+  lang: craw
+  run: yes
+  stages: 1, 2-3, output
+  > points = [(1, 2), (3, 4)]
+  > for (x, y) in points:
+  >     print(x + y)
+say: The target of a for loop is a pattern too. This list holds two tuples.
+next:
+say: Each round of the loop takes one tuple apart. The names x and y are bound in the loop header, so the body uses them directly.
+next:
+say: The loop prints the sum of each tuple, 3 and then 7.
+feature: destr.for-target
+slide: code
+  title: Destructuring in a parameter list
+  lang: craw
+  run: yes
+  stages: 1, 2, output
+  > def dist((x, y)) = sqrt(x * x + y * y)
+  > print(dist((3, 4)))
+say: A parameter can be a pattern as well. The function dist takes one argument, and the double brackets say that it is a tuple of two numbers.
+next:
+say: The call passes one tuple. The function receives x and y already separated, so the body needs no indexing.
+next:
+say: The output is 5.0, the length of the diagonal. The parameter pattern did the destructuring.
+feature: destr.parameters
+slide: code
+  title: Dictionary items are lists
+  lang: craw
+  run: yes
+  caption: items() yields two-element lists, so use square brackets for the pair
+  > d = {"a": 1}
+  > for [k, v] in d.items():
+  >     print(k, v)
+say: The items method of a dictionary yields pairs, and each pair is a list, not a tuple. The loop header therefore uses square brackets.
+say: The names k and v receive the key and the value, and the output shows a and 1.
+feature: destr.dict-items
+slide: code
+  title: Round brackets do not match a list
+  lang: craw
+  run: yes
+  expect: error "MatchError"
+  > d = {"a": 1}
+  > for (k, v) in d.items():
+  >     print(k, v)
+say: A tuple pattern does not match a list. With round brackets in the loop header, the program stops with a MatchError.
+say: The message says that the loop item did not match the pattern. Use square brackets for the pairs of items.
+slide: code
+  title: The limit: no record destructuring
+  lang: craw
+  run: yes
+  expect: error "error"
+  caption: Not implemented: a record can be matched with a constructor pattern, but not destructured by field names
+  > data P(name, age)
+  > p = P("a", 1)
+  > {name, age} = p
+say: Craw does not destructure records by field name. Braces on the left of an assignment are a parse error.
+say: Use a constructor pattern in a match statement, or read the fields with a dot. This limit is stated in the documentation as not implemented.
+feature: destr.record-limit
+slide: bullets
+  title: What to keep
+  - (a, b) = ... takes a tuple apart, and swaps two names
+  - [head, *tail] = ... takes a list apart; the star collects the rest
+  - The same patterns work in for targets and parameters
+  - dict items are lists: use square brackets; records are not destructured
+say: In summary, a pattern in an assignment, a loop header or a parameter list binds one name to each part of a tuple or list.

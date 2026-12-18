@@ -1,0 +1,86 @@
+# Craw chapter 60: the VS Code extension and the dev scripts, slide-only (VS Code cannot run on dn1).  Real output for the samples listing.
+# Craw build: settings.toml [craw] bin.  Features: vscode.extension, scripts.build-extension, scripts.run-samples, scripts.test.
+title: Scripts and VS Code
+goal: An extension brings the Craw language server to VS Code, and three scripts build it, run the samples and test the compiler.
+mode: slides
+covers: VS Code, extension, language server, script, build, sample, test, craw dot vsix, install, release
+
+say: After this chapter you will be able to install the Craw extension for VS Code, and use the three scripts that build, run and test the project.
+slide: diagram
+  title: The problem: tooling tied to one editor
+  flow: Language server -> Final Forge
+  flow: Language server -> VS Code
+say: Craw tooling began in Final Forge, but many people write code in VS Code. If the editor support worked in only one program, everyone else would go without.
+next:
+next:
+say: The language server speaks an open protocol, so it is not tied to one editor. VS Code can use the same server that Final Forge uses.
+next:
+slide: bullets
+  title: The VS Code extension
+  - Syntax highlighting generated from the lexer
+  - Semantic highlighting: names colored by what they resolve to
+  - Diagnostics with the same codes, and quick fixes
+  - Completion, signature help and hover
+  - Go to definition, find references, rename
+  - Run, Build and Show Rust code lenses, and a REPL terminal
+say: The extension lives in the editors folder of the Craw repository. It bundles the craw program and starts it as the language server.
+feature: vscode.extension
+next:
+say: The extension gives syntax highlighting made from the lexer, and semantic highlighting that colors a name by what it resolves to.
+next:
+say: It shows the same diagnostics and quick fixes as Final Forge, because both ask the same server.
+next:
+say: In VS Code, completion, signature help and hover work as you type, and the navigation commands include definition, references and rename.
+next:
+say: Code lenses above a file add Run, Build and Show Rust, and a terminal tab opens the REPL.
+next:
+say: VS Code cannot run on the build server where this video is made, so this chapter shows the extension as a list and not on screen.
+slide: diagram
+  title: scripts/build_extension.sh
+  flow: build craw -> copy it in -> package -> craw.vsix -> install
+say: The build script has a shell version and a PowerShell version. It builds the craw program in release mode, copies it into the extension folder, and packages craw dot vsix.
+feature: scripts.build-extension
+next:
+say: With the install flag, the build script also runs the code command to install that package into your VS Code.
+next:
+say: The extension package holds the craw program built for the machine that built it, so a target for another platform is refused.
+next:
+next:
+say: A packaged extension for Windows must therefore be built on Windows.
+slide: code
+  title: scripts/run_samples: the samples folder
+  lang: sh
+  run: yes
+  via: shell
+  > cd ~/code/Craw
+  > ls samples | head -5
+say: The run samples script runs one sample, the showcase, with craw run, and prints success or fail. The samples folder holds the larger programs that the script and the tests use.
+feature: scripts.run-samples
+slide: code
+  title: A sample in the interpreter
+  lang: sh
+  run: yes
+  via: shell
+  > cd ~/code/Craw
+  > craw repl samples/showcase.craw > out.txt
+  > head -n 1 out.txt
+say: Run in the interpreter, the showcase prints its title line at once. The script compiles it with craw run instead, which takes longer and checks the whole path to a native program.
+slide: bullets
+  title: scripts/test
+  - Builds the compiler in release mode
+  - Runs tests/feature_test.craw
+  - Runs samples/master_showcase.craw
+  - Prints Everything verified! when both pass
+say: The test script builds the compiler in release mode, and then runs the feature test, which exercises the language, and the master showcase. Each step stops the script if it fails.
+feature: scripts.test
+next:
+next:
+next:
+say: When both programs run to the end, the script prints that everything is verified. It is a smoke test of the whole path, and not a replacement for the unit tests.
+slide: bullets
+  title: What to keep
+  - The extension bundles craw and starts it as the language server
+  - build_extension makes craw.vsix, for the host platform only
+  - run_samples runs the showcase; test runs the feature test and the master showcase
+  - Each script exists as .sh and .ps1
+say: In summary, the VS Code extension runs the same language server as Final Forge, and three scripts build it, run a sample and test the whole path.

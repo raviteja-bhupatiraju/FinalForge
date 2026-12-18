@@ -1,0 +1,152 @@
+c::legacy::mode <<enum>>
+  variant MODE_R
+  variant MODE_W
+  variant MODE_RW
+c::legacy::node <<struct>>
+  + value: int
+  + next: &node
+c::legacy::node_t <<type>> = node
+c::legacy::ops <<struct>>
+  + open: fn
+  + close: fn
+  + head: &node_t
+  + items: Vec<node>
+include::kit::canvas::kit::Canvas <<class>>
+  - shapes_: Vec<Rc<Shape>>
+  - selected_: &Shape
+  - style_: Style
+  - overlays_: Vec<&IDrawable>
+  + add(s: Rc<Shape>)
+  + render(s: Shape, st: &Style)
+  + find(name: std::string): &Shape
+  + make_circle(): Circle
+include::kit::shape::Handle <<struct>>
+  + id: int
+  + owner: &Shape
+include::kit::shape::Kind <<enum class>>
+  variant Circle
+  variant Rect
+  variant Poly
+include::kit::shape::kit::Buffer <<class>> <typename T, int N = 4>
+  + data_: Vec<T>
+  + overflow_: Vec<T>
+  + push(v: T)
+  + at(i: int): T
+include::kit::shape::kit::Circle <<class>> : Shape
+  - r_: double
+  + Circle(r: double)
+  + area(): double
+  + draw(canvas: Canvas)
+  + toJson(): std::string
+  + radius(): double
+include::kit::shape::kit::Diamond <<class>> : Diamond1, Diamond2, Buffer
+include::kit::shape::kit::Diamond1 <<class>> : Shape
+include::kit::shape::kit::Diamond2 <<class>> : Shape
+include::kit::shape::kit::IDrawable <<interface>> abstract
+  + ~IDrawable()
+  + draw(canvas: Canvas) abstract
+include::kit::shape::kit::ISerializable <<interface>> abstract
+  + toJson(): std::string abstract
+  + ~ISerializable()
+include::kit::shape::kit::Legacy <<struct>>
+  + a: int
+  + callback: fn
+  + name: Vec<char>
+include::kit::shape::kit::Legacy_t <<type>> = Legacy
+include::kit::shape::kit::Point <<struct>>
+  + x: double
+  + y: double
+include::kit::shape::kit::Shape <<abstract class>> abstract : IDrawable, ISerializable
+  + kMax: int
+  # name_: std::string
+  # origin_: Point
+  # style_: &Style
+  # points_: Vec<&Point>
+  # handle_: unique_ptr<Handle>
+  # canvas_: Rc<Canvas>
+  # children_: HashMap<std::string, &Shape>
+  # parent_: Weak<Shape>
+  - counter_: int
+  - cache_: double
+  - kind_: Kind
+  + Shape(name: std::string, origin: Point)
+  + ~Shape()
+  + area(): double abstract
+  + perimeter(): double
+  + count(): int static
+  + operator=(other: Shape): Shape
+  + operator==(other: Shape): bool
+  impl kit::IDrawable
+  impl kit::ISerializable
+include::kit::shape::kit::ShapeList <<type>> = Vec<ShapePtr>
+include::kit::shape::kit::ShapePtr <<type>> = Rc<Shape>
+include::kit::shape::kit::Tuple <<class>> <typename... Ts> : Buffer, IDrawable
+  impl kit::IDrawable
+include::kit::shape::kit::Value <<union>>
+  + i: int
+  + f: float
+  + p: &Point
+include::kit::style::kit::Align <<enum>>
+  variant Left
+  variant Center
+  variant Right
+include::kit::style::kit::Hidden <<struct>>
+  + x: int
+include::kit::style::kit::Style <<class>>
+  + fg: Color
+  + palette: &Palette
+  + align: Align
+  + font: std::string
+  + Style()
+include::kit::style::kit::detail::Color <<struct>>
+  + r: unsigned char
+  + g: unsigned char
+  + b: unsigned char
+include::kit::style::kit::detail::v2::Palette <<class>>
+  + base: Color
+  + accent: Color
+--
+c::legacy::node -Association-> c::legacy::node .next [1]
+c::legacy::node_t -Dependency-> c::legacy::node
+c::legacy::ops -Association-> c::legacy::node .head [1]
+c::legacy::ops -Composition-> c::legacy::node .items [*]
+include::kit::canvas::kit::Canvas -Aggregation-> include::kit::shape::kit::Shape .shapes_ [*]
+include::kit::canvas::kit::Canvas -Association-> include::kit::shape::kit::IDrawable .overlays_ [*]
+include::kit::canvas::kit::Canvas -Association-> include::kit::shape::kit::Shape .selected_ [1]
+include::kit::canvas::kit::Canvas -Composition-> include::kit::style::kit::Style .style_ [1]
+include::kit::canvas::kit::Canvas -Dependency-> include::kit::shape::kit::Circle
+include::kit::shape::Handle -Association-> include::kit::shape::kit::Shape .owner [1]
+include::kit::shape::kit::Circle -Dependency-> include::kit::canvas::kit::Canvas
+include::kit::shape::kit::Circle -Generalization-> include::kit::shape::kit::Shape
+include::kit::shape::kit::Diamond -Generalization-> include::kit::shape::kit::Buffer .private
+include::kit::shape::kit::Diamond -Generalization-> include::kit::shape::kit::Diamond1
+include::kit::shape::kit::Diamond -Generalization-> include::kit::shape::kit::Diamond2
+include::kit::shape::kit::Diamond1 -Generalization-> include::kit::shape::kit::Shape
+include::kit::shape::kit::Diamond2 -Generalization-> include::kit::shape::kit::Shape
+include::kit::shape::kit::IDrawable -Dependency-> include::kit::canvas::kit::Canvas
+include::kit::shape::kit::Legacy_t -Dependency-> include::kit::shape::kit::Legacy
+include::kit::shape::kit::Shape -Aggregation-> include::kit::canvas::kit::Canvas .canvas_ [1]
+include::kit::shape::kit::Shape -Association-> include::kit::shape::kit::Point .points_ [*]
+include::kit::shape::kit::Shape -Association-> include::kit::shape::kit::Shape .children_ [*]
+include::kit::shape::kit::Shape -Association-> include::kit::shape::kit::Shape .parent_ [0..1]
+include::kit::shape::kit::Shape -Association-> include::kit::style::kit::Style .style_ [1]
+include::kit::shape::kit::Shape -Composition-> include::kit::shape::Handle .handle_ [1]
+include::kit::shape::kit::Shape -Composition-> include::kit::shape::Kind .kind_ [1]
+include::kit::shape::kit::Shape -Composition-> include::kit::shape::kit::Point .origin_ [1]
+include::kit::shape::kit::Shape -Realization-> include::kit::shape::kit::IDrawable
+include::kit::shape::kit::Shape -Realization-> include::kit::shape::kit::ISerializable .protected
+include::kit::shape::kit::ShapeList -Dependency-> include::kit::shape::kit::ShapePtr
+include::kit::shape::kit::ShapePtr -Dependency-> include::kit::shape::kit::Shape
+include::kit::shape::kit::Tuple -Generalization-> include::kit::shape::kit::Buffer
+include::kit::shape::kit::Tuple -Realization-> include::kit::shape::kit::IDrawable
+include::kit::shape::kit::Value -Association-> include::kit::shape::kit::Point .p [1]
+include::kit::style::kit::Style -Association-> include::kit::style::kit::detail::v2::Palette .palette [1]
+include::kit::style::kit::Style -Composition-> include::kit::style::kit::Align .align [1]
+include::kit::style::kit::Style -Composition-> include::kit::style::kit::detail::Color .fg [1]
+include::kit::style::kit::detail::v2::Palette -Composition-> include::kit::style::kit::detail::Color .accent [1]
+include::kit::style::kit::detail::v2::Palette -Composition-> include::kit::style::kit::detail::Color .base [1]
+--
+include::kit::canvas => include::kit::shape
+include::kit::shape => include::kit::canvas
+include::kit::shape => include::kit::export
+include::kit::shape => include::kit::style

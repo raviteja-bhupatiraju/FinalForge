@@ -1,0 +1,36 @@
+cabal-version:      2.4
+name:               control-gallery
+version:            0.1.0.0
+synopsis:           A control gallery: one window with the CCL controls page by page, driven from Haskell
+build-type:         Simple
+
+common shared
+    default-language: Haskell2010
+    ghc-options:      -Wall
+
+-- The pure helpers (ring geometry, the multiplication table, text search): nothing but base, tested without a window.
+library
+    import:           shared
+    exposed-modules:  Gallery
+    hs-source-dirs:   lib
+    build-depends:    base >=4.14 && <5
+
+-- The window: src/Main.hs lists the forms, Unit1.hs holds the handlers.
+executable control-gallery
+    import:           shared
+    main-is:          Main.hs
+    hs-source-dirs:   src
+    -- rust-studio: modules (the units; kept in step with Main.hs)
+    -- rust-studio: end of modules
+    build-depends:    base >=4.14 && <5, ccl-ffi, control-gallery
+    ghc-options:      -threaded -rtsopts
+    -- Windows: a window program, not a console one (no console window beside the form).
+    if os(windows)
+        ghc-options:  -optl-mwindows
+
+test-suite control-gallery-test
+    import:           shared
+    type:             exitcode-stdio-1.0
+    main-is:          Spec.hs
+    hs-source-dirs:   test
+    build-depends:    base >=4.14 && <5, control-gallery

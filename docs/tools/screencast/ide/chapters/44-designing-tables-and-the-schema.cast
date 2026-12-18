@@ -1,0 +1,163 @@
+# Chapter 44: the table designer, the schema designer and the table commands of the Database Explorer.
+title: Designing tables and the schema
+goal: A table designer and a schema designer produce the script, so you review a migration instead of typing it.
+project: samples/todo
+covers: table designer, Design Table, Duplicate Table, Delete All Rows, New Schema Diagram, Save Snapshot, Review and Apply, Compare DDL, Copy DDL, SELECT, DDL, schema, script, Harbor Foods, Column Statistics, Generate SQL, Maintenance, schema diagram, dialect, customers
+setup: exec Add Sample Database
+theme: light
+
+say: After this chapter you will be able to design a table, read the script it produces, and sketch a new schema in the schema designer.
+cmd: exec Database Explorer
+wait-idle: 1.2 20
+click: 82 114
+key: Right
+wait-idle: 1.2 8
+sync:
+say: Changing a schema by hand means writing ALTER statements, and every engine spells them a little differently. A mistake can break views and programs. The table designer shows the table as a grid and writes the script for you.
+slide: compare for 12
+  title: Changing a table
+  left: By hand | Write ALTER statements | Spelling differs per engine | No preview
+  right: Table designer | Edit a grid | The DDL is shown | Review before Apply
+sync:
+say: Select customers and choose Design Table. The grid lists every column with its type, key and constraint flags, and the other tabs hold indexes, foreign keys and checks.
+click: 110 191
+lower: "Database: Design the Selected Table..." "also F4 for the properties" for 4
+cmd: exec Database: Design the Selected Table
+wait-window: "Design Table" 10
+feature: cmd.database.design-the-selected-table
+pause: 1.5
+click: text "Indexes" in 330 160 900 110
+pause: 1.2
+click: text "Foreign Keys" in 330 160 900 110
+pause: 1.2
+click: text "Columns" in 330 160 900 110
+sync:
+say: Rename the city column to town. The status line counts one statement to run, and Review and Apply shows it with a warning that the old name breaks views and programs.
+click: text "city" in 330 290 200 110
+type: town
+key: Return
+wait-idle: 0.8 5
+click: text "Review and Apply" in 330 680 940 110
+wait-window: "Apply to" 8
+pause: 3
+zoom: 500 160 600 300 for 4
+sync:
+say: Nothing runs until you click Apply. Cancel leaves the table as it was, and the DDL tab shows the CREATE statement of the table.
+zoom: out
+key: Escape
+wait-idle: 0.8 5
+click: text "DDL" in 330 160 900 110
+pause: 2
+click: text "Revert" in 330 680 940 110
+pause: 0.8
+key: Escape
+wait-idle: 1 5
+sync:
+say: Duplicate Table asks for a new name, then shows the script: a CREATE TABLE, its indexes, and an INSERT that copies the rows. Sequences and triggers are not copied.
+click: 110 191
+lower: "Database: Duplicate the Selected Table..." for 4
+cmd: exec Database: Duplicate the Selected Table
+wait-window: "Duplicate table" 8
+type: customers_copy
+key: Return
+wait-window: "Duplicate customers" 8
+pause: 3
+feature: cmd.database.duplicate-the-selected-table
+key: Escape
+sync:
+say: Generate SQL offers a select, an insert, an update, a delete, an upsert, the DDL, a drop and a truncate. The choice opens in a script.
+click: 110 191
+cmd: exec Database: Generate SQL for the Selected Table
+wait-window: "Generate SQL" 8
+pause: 1.5
+key: Down
+key: Down
+key: Down
+pause: 0.8
+key: Return
+wait-idle: 1.5 8
+feature: cmd.database.generate-sql-for-the-selected-table
+pause: 1.5
+sync:
+say: Copy DDL puts the CREATE statement on the clipboard. Compare DDL shows the statements of two selected tables side by side.
+click: 110 191
+cmd: exec Database: Copy the Selected Table's DDL
+pause: 1
+highlight: 0 868 700 26 2
+feature: cmd.database.copy-the-selected-table-s-ddl
+click: 110 191
+shell: xdotool keydown ctrl mousemove 220 420 click 1 keyup ctrl
+wait-idle: 0.8 5
+cmd: exec Database: Compare the Selected Tables' DDL
+wait-idle: 2 10
+feature: cmd.database.compare-the-selected-tables-ddl
+pause: 2
+key: Escape
+sync:
+say: SELECT the First Rows opens a script with the query already run. Column Statistics counts the rows, the nulls and the distinct values of each column.
+click: 110 191
+cmd: exec Database: SELECT the First Rows
+wait-idle: 2.5 15
+feature: cmd.database.select-the-first-rows-of-the-selected-table
+pause: 1
+click: 110 191
+cmd: exec Database: Column Statistics
+wait-window: "Statistics of" 10
+pause: 3
+feature: cmd.database.column-statistics-of-the-selected-table
+key: Escape
+sync:
+say: Delete All Rows shows its DELETE and the risk first. Maintenance offers the clean-ups of the engine: for SQLite, Analyze, Reindex, Vacuum and an integrity check.
+click: 110 191
+cmd: exec Database: Delete All Rows of the Selected Table
+wait-window: "Delete all rows" 8
+pause: 3
+feature: cmd.database.delete-all-rows-of-the-selected-table
+key: Escape
+wait-idle: 0.8 5
+click: 110 191
+cmd: exec Database: Maintenance of the Selected Object
+wait-window: "Maintenance" 8
+pause: 2
+feature: cmd.database.maintenance-of-the-selected-object
+key: Escape
+sync:
+say: New Schema Diagram is the designer for a whole schema. Add a table, add its columns, and choose the dialect the script is written for.
+wait-idle: 0.8 5
+cmd: exec Database: New Schema Diagram
+wait-window: "Schema Diagram" 10
+click: 235 91
+wait-window: "Add Table" 5
+type: shipments
+key: Return
+wait-idle: 1.2 5
+click: 320 170
+click: 254 85
+wait-window: "Add" 5
+type: carrier text
+key: Return
+wait-idle: 1.2 5
+sync:
+say: The Script button prepares migration files for the chosen dialect, here PostgreSQL. It lists the statements up and down, and warns that undoing the change drops the table. Final Forge never runs them on a server by itself.
+click: 650 85
+wait-idle: 2 10
+pause: 3
+feature: cmd.database.new-schema-diagram-design-a-schema-get-its-script
+key: Escape
+wait-idle: 0.8 5
+click: 1327 789
+wait-idle: 1 5
+sync:
+say: Save Snapshot stores the schema of a connection in a file, so you can compare it with the database later.
+click: 82 114
+cmd: exec Database: Save a Snapshot
+wait-window: "Save Schema Snapshot" 8
+pause: 2
+key: Return
+wait-idle: 1.5 8
+feature: cmd.database.save-a-snapshot-of-the-selected-connection-s-schema
+sync:
+say: The script is written for one dialect. Types and features still differ between engines, so read the script before you run it on a server.
+sync:
+say: In summary, the table designer and the schema designer turn edits into a script that you read before it runs.
+sync:

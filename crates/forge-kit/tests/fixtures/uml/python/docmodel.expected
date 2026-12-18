@@ -1,0 +1,182 @@
+docmodel::io::markdown::MarkdownParser <<class>>
+  + strict: bool
+  + __init__(strict: bool)
+  + parse(source: str): Document
+  impl Parser
+docmodel::io::markdown::MarkdownWriter <<class>>
+  + write(doc: Document, out: TextIO)
+  + flush()
+  impl Writer
+docmodel::io::markdown::Parser <<protocol>>
+  + parse(source: str): Document
+docmodel::io::markdown::PartialWriter <<class>>
+  + write(doc: Document, out: TextIO)
+docmodel::io::markdown::Writer <<protocol>>
+  + write(doc: Document, out: TextIO)
+  + flush()
+docmodel::nodes::base::Block <<class>> : Node
+docmodel::nodes::base::Inline <<class>> : Node
+  + append(child: Node)
+docmodel::nodes::base::Node <<abstract class>> abstract
+  + parent: Option<&Node>
+  + span: Option<&Span>
+  # _children: Vec<Node>
+  + children: Vec<Node>
+  + __init__(children: Node)
+  + accept(visitor: Visitor<R>): R abstract
+  + append(child: Node)
+  + __getitem__(i)
+  + walk(): Vec<Node>
+  + __iter__(): Vec<Node>
+docmodel::nodes::base::Span <<class>>
+  + __init__(start: int, end: int)
+docmodel::nodes::blocks::Align <<enum>>
+  variant LEFT
+  variant CENTER
+  variant RIGHT
+docmodel::nodes::blocks::CodeBlock <<dataclass>> : Block
+  + code: str
+  + language: Option<str>
+  + span: Option<&Span>
+  + accept(visitor)
+docmodel::nodes::blocks::Document <<class>> : Block
+  + title: str
+  + meta: HashMap<str, str>
+  + __init__(title: str, children: Block)
+  + accept(visitor)
+docmodel::nodes::blocks::Heading <<class>> : Block
+  + level: Literal
+  + __init__(level: Literal, inlines: Inline)
+  + accept(visitor)
+docmodel::nodes::blocks::ListBlock <<class>> : Block
+  + ordered: bool
+  + accept(visitor)
+docmodel::nodes::blocks::ListItem <<class>> : Block
+  + checked: Option<bool>
+  + accept(visitor)
+docmodel::nodes::blocks::Paragraph <<class>> : Block
+  + accept(visitor)
+docmodel::nodes::blocks::Table <<class>> : Block
+  + header: Vec<Vec<Inline>>
+  + rows: Vec<Vec<Vec<Inline>>>
+  + aligns: Vec<Align>
+  + __init__(header: Vec<Vec<Inline>>, rows: Vec<Vec<Vec<Inline>>>, aligns: Vec<Align>)
+  + accept(visitor)
+docmodel::nodes::inlines::Emphasis <<class>> : Inline
+  + strong: bool
+  + accept(visitor)
+docmodel::nodes::inlines::Image <<class>> : Link
+  + alt: str
+  + accept(visitor)
+docmodel::nodes::inlines::Link <<class>> : Inline
+  + url: str
+  + title: Option<str>
+  + __init__(url: str, title: Option<str>, content: Inline)
+  + accept(visitor)
+docmodel::nodes::inlines::Text <<class>> : Inline
+  + value: str
+  + __init__(value: str)
+  + accept(visitor)
+docmodel::visitors::base::Visitor <<abstract class>> abstract <R>
+  + visit_document(n: Document): R abstract
+  + visit_paragraph(n: Paragraph): R abstract
+  + visit_heading(n: Heading): R abstract
+  + visit_code_block(n: CodeBlock): R abstract
+  + visit_list(n: ListBlock): R abstract
+  + visit_list_item(n: ListItem): R abstract
+  + visit_table(n: Table): R abstract
+  + visit_text(n: Text): R abstract
+  + visit_emphasis(n: Emphasis): R abstract
+  + visit_link(n: Link): R abstract
+  + visit_image(n: Image): R abstract
+docmodel::visitors::base::WalkingVisitor <<class>> : Visitor
+  + generic(n: Node)
+  + visit_document(n)
+  + visit_paragraph(n)
+  + visit_heading(n)
+  + visit_code_block(n)
+  + visit_list(n)
+  + visit_list_item(n)
+  + visit_table(n)
+  + visit_text(n)
+  + visit_emphasis(n)
+  + visit_link(n)
+  + visit_image(n)
+docmodel::visitors::html::Entry <<class>>
+  + level: int
+  + title: str
+docmodel::visitors::html::HtmlRenderer <<class>> : Visitor
+  + pretty: bool
+  # _out: StringIO
+  # _depth: int
+  + __init__(pretty: bool)
+  + render(doc: Document): str
+  + visit_document(n: Document): str
+  + visit_text(n: Text): str
+  + __getattr__(name: str)
+docmodel::visitors::html::OutlineBuilder <<class>> : Visitor
+  + entries: Vec<Entry>
+  + __init__()
+--
+docmodel::io::markdown::MarkdownParser -Dependency-> docmodel::nodes::blocks::Document
+docmodel::io::markdown::MarkdownParser -Realization-> docmodel::io::markdown::Parser
+docmodel::io::markdown::MarkdownWriter -Dependency-> docmodel::nodes::blocks::Document
+docmodel::io::markdown::MarkdownWriter -Realization-> docmodel::io::markdown::Writer
+docmodel::io::markdown::Parser -Dependency-> docmodel::nodes::blocks::Document
+docmodel::io::markdown::PartialWriter -Dependency-> docmodel::nodes::blocks::Document
+docmodel::io::markdown::Writer -Dependency-> docmodel::nodes::blocks::Document
+docmodel::nodes::base::Block -Generalization-> docmodel::nodes::base::Node
+docmodel::nodes::base::Inline -Generalization-> docmodel::nodes::base::Node
+docmodel::nodes::base::Node -Association-> docmodel::nodes::base::Node .parent [0..1]
+docmodel::nodes::base::Node -Association-> docmodel::nodes::base::Span .span [0..1]
+docmodel::nodes::base::Node -Composition-> docmodel::nodes::base::Node ._children [*]
+docmodel::nodes::base::Node -Composition-> docmodel::nodes::base::Node .children [*]
+docmodel::nodes::base::Node -Dependency-> docmodel::visitors::base::Visitor
+docmodel::nodes::blocks::CodeBlock -Association-> docmodel::nodes::base::Span .span [0..1]
+docmodel::nodes::blocks::CodeBlock -Generalization-> docmodel::nodes::base::Block
+docmodel::nodes::blocks::Document -Generalization-> docmodel::nodes::base::Block
+docmodel::nodes::blocks::Heading -Dependency-> docmodel::nodes::base::Inline
+docmodel::nodes::blocks::Heading -Generalization-> docmodel::nodes::base::Block
+docmodel::nodes::blocks::ListBlock -Generalization-> docmodel::nodes::base::Block
+docmodel::nodes::blocks::ListItem -Generalization-> docmodel::nodes::base::Block
+docmodel::nodes::blocks::Paragraph -Generalization-> docmodel::nodes::base::Block
+docmodel::nodes::blocks::Table -Composition-> docmodel::nodes::base::Inline .header [*]
+docmodel::nodes::blocks::Table -Composition-> docmodel::nodes::base::Inline .rows [*]
+docmodel::nodes::blocks::Table -Composition-> docmodel::nodes::blocks::Align .aligns [*]
+docmodel::nodes::blocks::Table -Generalization-> docmodel::nodes::base::Block
+docmodel::nodes::inlines::Emphasis -Generalization-> docmodel::nodes::base::Inline
+docmodel::nodes::inlines::Image -Generalization-> docmodel::nodes::inlines::Link
+docmodel::nodes::inlines::Link -Generalization-> docmodel::nodes::base::Inline
+docmodel::nodes::inlines::Text -Generalization-> docmodel::nodes::base::Inline
+docmodel::visitors::base::Visitor -Dependency-> docmodel::nodes::blocks::CodeBlock
+docmodel::visitors::base::Visitor -Dependency-> docmodel::nodes::blocks::Document
+docmodel::visitors::base::Visitor -Dependency-> docmodel::nodes::blocks::Heading
+docmodel::visitors::base::Visitor -Dependency-> docmodel::nodes::blocks::ListBlock
+docmodel::visitors::base::Visitor -Dependency-> docmodel::nodes::blocks::ListItem
+docmodel::visitors::base::Visitor -Dependency-> docmodel::nodes::blocks::Paragraph
+docmodel::visitors::base::Visitor -Dependency-> docmodel::nodes::blocks::Table
+docmodel::visitors::base::Visitor -Dependency-> docmodel::nodes::inlines::Emphasis
+docmodel::visitors::base::Visitor -Dependency-> docmodel::nodes::inlines::Image
+docmodel::visitors::base::Visitor -Dependency-> docmodel::nodes::inlines::Link
+docmodel::visitors::base::Visitor -Dependency-> docmodel::nodes::inlines::Text
+docmodel::visitors::base::WalkingVisitor -Dependency-> docmodel::nodes::base::Node
+docmodel::visitors::base::WalkingVisitor -Generalization-> docmodel::visitors::base::Visitor
+docmodel::visitors::html::HtmlRenderer -Dependency-> docmodel::nodes::blocks::Document
+docmodel::visitors::html::HtmlRenderer -Dependency-> docmodel::nodes::inlines::Text
+docmodel::visitors::html::HtmlRenderer -Generalization-> docmodel::visitors::base::Visitor
+docmodel::visitors::html::OutlineBuilder -Composition-> docmodel::visitors::html::Entry .entries [*]
+docmodel::visitors::html::OutlineBuilder -Generalization-> docmodel::visitors::base::Visitor
+--
+docmodel => docmodel::nodes
+docmodel => docmodel::nodes::base
+docmodel::io::markdown => docmodel::nodes
+docmodel::nodes => docmodel::nodes::base
+docmodel::nodes => docmodel::nodes::blocks
+docmodel::nodes => docmodel::nodes::inlines
+docmodel::nodes::base => docmodel::visitors::base
+docmodel::nodes::blocks => docmodel::nodes::base
+docmodel::nodes::blocks => docmodel::nodes::inlines
+docmodel::nodes::inlines => docmodel::nodes::base
+docmodel::visitors::base => docmodel::nodes
+docmodel::visitors::html => docmodel::nodes
+docmodel::visitors::html => docmodel::visitors::base

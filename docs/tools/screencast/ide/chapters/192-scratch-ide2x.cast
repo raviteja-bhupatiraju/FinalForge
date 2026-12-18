@@ -1,0 +1,24 @@
+title: Scratch ide two x b
+goal: Exploring.
+project: ide/batch2/forms
+covers: form
+say: After this chapter you will be able to see the form.
+wait-idle: 2 10
+click: 1452 393
+click: 800 330
+wait-idle: 1 8
+click: 500 440
+wait-idle: 1 6
+click: 170 343
+type: Menu
+wait-idle: 1 6
+snap: f0
+click: 40 411
+pause: 0.5
+click: 300 411
+wait-idle: 1 6
+snap: f1
+click: 300 411
+wait-idle: 1 6
+snap: f2
+sync:

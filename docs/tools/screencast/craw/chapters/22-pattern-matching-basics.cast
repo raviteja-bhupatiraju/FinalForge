@@ -1,0 +1,120 @@
+# Craw chapter 22 (expert voice, pilot), slide-only: Craw's match next to Python 3.10 match and Rust match.
+# Every output is produced by the real craw at render time.  Claims about Python and Rust were checked with python3 3.13 and rustc.
+# Features: match.literal, match.constructor, match.tuple-list, match.guard, match.statement-limit.
+title: Pattern matching
+goal: Craw's match next to Python's and Rust's.
+style: expert
+mode: slides
+covers: match, case, pattern, literal, constructor, tuple, list, guard, wildcard, statement, Python, Rust, exhaustive
+
+say: If you've written Python 3.10 match, you can read this. The constructor pattern is positional, the underscore is the default, and a name binds whatever it meets.
+slide: code
+  title: A constructor pattern
+  lang: craw
+  run: yes
+  > data Point(x, y)
+  > def locate(p):
+  >     match p:
+  >         case Point(0, y):
+  >             return "on the Y axis at " + str(y)
+  >         case Point(x, 0):
+  >             return "on the X axis at " + str(x)
+  >         case _:
+  >             return "elsewhere"
+  > print(locate(Point(0, 5)), locate(Point(3, 0)), locate(Point(1, 1)))
+feature: match.constructor
+sync:
+say: Positional only. Python also accepts Point with x equals 3, and Craw rejects that at parse time. It's the one thing from Python I'd miss here.
+slide: code
+  title: Keyword patterns do not parse
+  lang: craw
+  run: yes
+  expect: error "expected expression"
+  > data Point(x, y)
+  > match Point(3, 4):
+  >     case Point(x=3, y=b):
+  >         print(b)
+sync:
+say: Literals match by value, with one difference from Python. In Python, case zero matches False, because False equals zero. Here False falls through to the default, and 0.0 still matches.
+slide: code
+  title: Literal patterns
+  lang: craw
+  run: yes
+  > def kind(v):
+  >     match v:
+  >         case 0:
+  >             return "zero"
+  >         case "hi":
+  >             return "greeting"
+  >         case None:
+  >             return "nothing"
+  >         case _:
+  >             return "other"
+  > print(kind(0), kind("hi"), kind(None), kind(7), kind(False), kind(0.0))
+feature: match.literal
+sync:
+say: Tuples and lists are different patterns. Python treats round and square brackets as the same sequence pattern, and Craw doesn't. A list never matches a tuple pattern, and a tuple never matches a list pattern.
+slide: code
+  title: Tuple and list patterns
+  lang: craw
+  run: yes
+  > def shape(v):
+  >     match v:
+  >         case (1, x, _):
+  >             return "tuple starts with 1"
+  >         case [a, b]:
+  >             return "two-element list"
+  >         case _:
+  >             return "other"
+  > print(shape((1, 2, 3)), shape([1, 2, 3]), shape([4, 5]), shape((4, 5)))
+feature: match.tuple-list
+sync:
+say: Guards work as they do in Python. The part to watch is what's missing. Rust refuses to compile a match that doesn't cover every case, and it can't count guards as coverage. Craw has no such check, so zero here quietly returns None.
+slide: code
+  title: Guards, and no exhaustiveness check
+  lang: craw
+  run: yes
+  > def sign(v):
+  >     match v:
+  >         case n if n > 0:
+  >             return "positive"
+  >         case n if n < 0:
+  >             return "negative"
+  > print(sign(5), sign(-5), sign(0))
+feature: match.guard
+sync:
+say: The transpiler emits an if chain that compares tagged values. It's not a Rust match, so don't expect the compiler to reason about it.
+slide: rust
+  title: What a match becomes
+  > def kind(v):
+  >     match v:
+  >         case 0:
+  >             return "zero"
+  >         case _:
+  >             return "other"
+  > print(kind(0))
+next:
+say: The emitted Rust is a comparison against a value, then an else if true for the wildcard.
+sync:
+say: Last, match is a statement. You can't assign it to a variable, which Rust programmers will trip over once, and each case body goes on its own lines.
+slide: code
+  title: match is a statement
+  lang: craw
+  run: yes
+  expect: error "error"
+  caption: r = match x is a parse error
+  > x = 1
+  > r = match x:
+  >     case 1:
+  >         "one"
+feature: match.statement-limit
+sync:
+say: A body on the same line as the case fails to parse too.
+slide: code
+  title: One line per case body
+  lang: craw
+  run: yes
+  expect: error "error"
+  > x = 1
+  > match x:
+  >     case 1: print("one")

@@ -1,0 +1,14 @@
+[package]
+name = "python-lab"
+version = "0.1.0"
+edition = "2024"
+description = "Python Lab: every Python4Rust component at work (needs a Python 3.10+ on the machine; none is bundled)."
+
+[dependencies]
+ccl = { path = "../../crates/ccl", default-features = false }
+python4rust = { path = "../../packages/python" }
+
+[workspace]
+
+[target."cfg(not(windows))".dependencies]
+ccl = { path = "../../crates/ccl", default-features = false, features = ["gtk"] }

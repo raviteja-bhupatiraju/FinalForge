@@ -1,0 +1,182 @@
+# Craw chapter 52: the controls.  Slide-only.  Every class is created for real with the nogui widgetset.
+# The choice slide sets a combo box's `items` list and fills a list box with add_item (works since 2026-12-16).
+# Features: ui.controls-standard, ui.controls-grid, ui.controls-status-tool, ui.palette-extended-edits, ui.palette-layout, ui.palette-dashboard-modern.
+title: The controls
+goal: Find the right control by palette page and create it in code.
+mode: slides
+covers: controls standard, controls choice, controls grid, controls status tool, palette extended edits, palette layout, palette dashboard modern, control, controls, palette, class, classes, label, edit, memo, grid, panel, page, pages, items, status bar, tool bar, layout, dashboard, modern
+
+say: After this chapter you will be able to find the right control on the palette pages and create it in code.
+slide: bullets
+  title: The problem: more than two hundred classes
+  - Labels, edits and buttons are only the start
+  - Grids, gauges, pickers and dialogs follow
+  - A flat list would be slow to search
+say: The ui library has more than two hundred classes. Finding the one you need in a list that long would be slow.
+slide: image
+  file: craw/images/ide-craw-form-running.png
+say: The Tool Palette in Final Forge groups the classes into pages. Standard and Additional come first, and the page names continue below them.
+say: The groups are the same in code. Each class is a component with published properties and events, like the button and the edit in the earlier chapters.
+slide: code
+  title: The standard controls
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, 5-9, output
+  > import ui
+  > f = ui.Form()
+  > inputs = [ui.Label, ui.Edit, ui.Memo, ui.CheckBox, ui.RadioButton]
+  > others = [ui.Panel, ui.GroupBox, ui.Image, ui.ProgressBar, ui.TrackBar]
+  > for cls in inputs:
+  >     f.add_child(cls())
+  > for cls in others:
+  >     f.add_child(cls())
+  > print(len(f.children))
+say: A class is a value in Craw, so a list of classes can be a list of controls to create. This form starts empty.
+next:
+say: The first list holds a label, an edit, a memo, a check box and a radio button. The second holds containers and indicators.
+next:
+say: Each loop calls a class to make a control and adds it to the form.
+next:
+say: The form has ten children, one for each class.
+feature: ui.controls-standard
+slide: table
+  title: What the standard controls do
+  reveal: rows
+  cols: Controls | Used for | Main properties
+  row: Label, Edit, Memo | showing and typing text | caption, text, lines
+  row: CheckBox, RadioButton | choosing yes or no | checked
+  row: Panel, GroupBox | grouping other controls | caption
+  row: ProgressBar, TrackBar | showing and setting a number | min, max, position
+say: A label shows text, an edit takes one line, and a memo takes many lines.
+next:
+say: A check box and a radio button are controls with a checked property.
+next:
+say: A panel and a group box hold other controls, and the group box draws a caption around them.
+next:
+say: A progress bar and a track bar are controls with a minimum, a maximum and a position.
+slide: code
+  title: Choosing from a list
+  lang: craw
+  run: yes
+  stages: 1-5, 6-8, 9-12, output
+  > import ui
+  > f = ui.Form()
+  > colors = ui.ComboBox()
+  > colors.items = ["red", "green", "blue"]
+  > colors.item_index = 1
+  > sizes = ui.ListBox()
+  > sizes.add_item("small")
+  > sizes.add_item("large")
+  > f.add_child(colors)
+  > f.add_child(sizes)
+  > f.show()
+  > print(colors.item_index, colors.text, len(sizes.items))
+say: A combo box, a list box and a radio group all offer choices from a list of items. You can assign the items as a list and set the selected index.
+feature: ui.controls-choice
+next:
+say: Or add the items one at a time. Add item appends one entry to the list box.
+next:
+say: After the form is shown, the controls report their state.
+next:
+say: Item index 1 is the second item, so the text is green, and the list box holds two items.
+slide: code
+  title: A grid of cells
+  lang: craw
+  run: yes
+  stages: 1-6, 7-9, output
+  > import ui
+  > f = ui.Form()
+  > g = ui.StringGrid()
+  > g.col_count = 3
+  > g.row_count = 2
+  > f.add_child(g)
+  > f.show()
+  > g.set_cell(0, 0, "a")
+  > print(g.cell(0, 0), g.col_count)
+say: A string grid has a column count and a row count. The grid is added to the form, and the form is shown.
+next:
+next:
+say: The set cell method writes the text of one cell of the grid, and the cell method reads it back.
+feature: ui.controls-grid
+slide: code
+  title: A status bar and a tool bar
+  lang: craw
+  run: yes
+  > import ui
+  > s = ui.StatusBar()
+  > s.text = "ready"
+  > tb = ui.ToolBar()
+  > print(s.text)
+say: A status bar sits at the bottom of the form and shows one line of text. A tool bar holds buttons above the work area.
+feature: ui.controls-status-tool
+slide: table
+  title: Palette pages beyond the standard ones
+  reveal: rows
+  cols: Page | Classes
+  row: Extended Edits | SpinEdit, FloatSpinEdit, DateEdit, TimeEdit
+  row: Layout | StackPanel, SplitView, CardPanel, Notebook
+  row: Dashboard | KpiCard, Sparkline, RadialGauge, HeatMap
+  row: Modern | Chip, Badge, Avatar, Rating, Stepper
+  row: Dialogs | ColorDialog, FontDialog, TaskDialog
+say: The remaining pages follow the same pattern. The extended edits are edits with a purpose, such as numbers, dates and times.
+next:
+say: The layout page has panels that arrange their children, a split view, a stack of cards and a notebook.
+next:
+say: The dashboard page has cards, a sparkline, a gauge and a heat map for showing numbers.
+next:
+say: The modern page has chips, badges, avatars and a rating control.
+next:
+say: The dialogs page holds components for dialogs. The next chapter covers it.
+slide: code
+  title: Extended edits
+  lang: craw
+  run: yes
+  > import ui
+  > for cls in [ui.SpinEdit, ui.FloatSpinEdit, ui.DateEdit, ui.TimeEdit]:
+  >     cls()
+  > print("extended edits")
+say: Each class of the extended edits page is created in the same way, with no setup.
+feature: ui.palette-extended-edits
+slide: code
+  title: Layout controls
+  lang: craw
+  run: yes
+  > import ui
+  > for cls in [ui.StackPanel, ui.SplitView, ui.CardPanel, ui.Notebook]:
+  >     cls()
+  > print("layout")
+say: The same loop creates the layout page controls. They arrange their children, so you do not set every left and top yourself.
+feature: ui.palette-layout
+slide: code
+  title: Dashboard and modern controls
+  lang: craw
+  run: yes
+  > import ui
+  > for cls in [ui.KpiCard, ui.Sparkline, ui.RadialGauge, ui.Chip, ui.Badge, ui.Rating]:
+  >     cls()
+  > print("dashboard and modern")
+say: The dashboard and modern pages follow. Six classes are created, and none of them needs a window to exist.
+feature: ui.palette-dashboard-modern
+slide: code
+  title: The limit: not every CCL method is wrapped
+  lang: craw
+  run: yes
+  expect: error "UIError"
+  > import ui
+  > f = ui.Form()
+  > tree = ui.TreeView()
+  > f.add_child(tree)
+  > f.show()
+  > tree.call("NoSuchMethod")
+say: Properties and events work for all of these classes, but the helper methods are fewer. The call method reaches a method of the CCL component by name.
+say: When the component has no such method, the program stops with an error, as here. The ui library documentation lists which classes have method tables today.
+slide: bullets
+  title: What to keep
+  - Controls are grouped by palette page, in the designer and in code
+  - Some classes are Craw-side: the timer has no native part
+  - Properties and events work; many helper methods are missing
+say: The controls are grouped by palette page, in the designer and in code.
+next:
+say: Some classes are written in Craw alone. The timer is one of them, so it has no native part and no place on the screen.
+next:
+say: In summary, find a control by its palette page, create it by calling its class, and set its properties and events as in the designer.

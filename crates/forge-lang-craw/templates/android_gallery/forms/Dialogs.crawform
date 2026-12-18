@@ -1,0 +1,191 @@
+object DialogsPage: Form
+    width = 360
+    height = 720
+    caption = "Dialogs"
+    width = 360
+    height = 720
+    object DialogsSection1: Panel
+        width = 360
+        height = 260
+        tab_order = 0
+        bevel_outer = "none"
+        object DialogsMdText1001: MdText
+            left = 16
+            top = 4
+            width = 328
+            anchors = "top,left,right"
+            tab_order = 0
+            caption = "Dialogs"
+            role = "label"
+            secondary = True
+        object DialogsMdText1002: MdText
+            left = 16
+            top = 36
+            width = 328
+            height = 48
+            anchors = "top,left,right"
+            tab_order = 1
+            caption = "Drawn by the widgetset, touch-sized; the Back button closes them."
+            secondary = True
+        object DialogsDlgInfo: MdButton
+            left = 16
+            top = 92
+            width = 328
+            anchors = "top,left,right"
+            tab_order = 2
+            on Click = DlgInfoClick
+            caption = "Information"
+            icon_name = "info"
+        object DialogsDlgAsk: MdButton
+            left = 16
+            top = 148
+            width = 328
+            anchors = "top,left,right"
+            tab_order = 3
+            on Click = DlgAskClick
+            caption = "Confirmation"
+            kind = "tonal"
+            icon_name = "circle-help"
+        object DialogsDlgWarn: MdButton
+            left = 16
+            top = 204
+            width = 328
+            anchors = "top,left,right"
+            tab_order = 4
+            on Click = DlgWarnClick
+            caption = "Warning"
+            kind = "outlined"
+            icon_name = "triangle-alert"
+    object DialogsSection2: Panel
+        top = 272
+        width = 360
+        height = 152
+        tab_order = 1
+        bevel_outer = "none"
+        object DialogsMdText2001: MdText
+            left = 16
+            top = 4
+            width = 328
+            anchors = "top,left,right"
+            tab_order = 0
+            caption = "Result"
+            role = "label"
+            secondary = True
+        object DialogsDlgResult: MdText
+            left = 16
+            top = 36
+            width = 328
+            height = 28
+            anchors = "top,left,right"
+            tab_order = 1
+            caption = "Nothing chosen yet"
+            role = "title"
+        object DialogsMdText2002: MdText
+            left = 16
+            top = 72
+            width = 328
+            anchors = "top,left,right"
+            tab_order = 2
+            caption = "Snackbar with an action"
+            role = "label"
+            secondary = True
+        object DialogsDlgSnack: MdButton
+            left = 16
+            top = 104
+            width = 328
+            anchors = "top,left,right"
+            tab_order = 3
+            on Click = DlgSnackClick
+            caption = "Show a snackbar"
+            icon_name = "message-square"
+            kind = "text"
+    object DialogsSection3: Panel
+        top = 436
+        width = 360
+        height = 320
+        tab_order = 2
+        bevel_outer = "none"
+        object DialogsMdText3001: MdText
+            left = 16
+            top = 4
+            width = 328
+            anchors = "top,left,right"
+            tab_order = 0
+            caption = "Sheets and pickers"
+            role = "label"
+            secondary = True
+        object DialogsDlgSheet: MdButton
+            left = 16
+            top = 36
+            width = 328
+            anchors = "top,left,right"
+            tab_order = 1
+            on Click = DlgSheetClick
+            caption = "Bottom sheet"
+            icon_name = "layers"
+            kind = "filled"
+        object DialogsDlgDate: MdButton
+            left = 16
+            top = 92
+            width = 328
+            anchors = "top,left,right"
+            tab_order = 2
+            on Click = DlgDateClick
+            caption = "Date picker"
+            icon_name = "calendar"
+            kind = "outlined"
+        object DialogsDlgTime: MdButton
+            left = 16
+            top = 148
+            width = 328
+            anchors = "top,left,right"
+            tab_order = 3
+            on Click = DlgTimeClick
+            caption = "Time picker"
+            icon_name = "clock"
+            kind = "outlined"
+        object DialogsDlgColor: MdButton
+            left = 16
+            top = 204
+            width = 328
+            anchors = "top,left,right"
+            tab_order = 4
+            on Click = DlgColorClick
+            caption = "Color"
+            icon_name = "palette"
+            kind = "outlined"
+        object DialogsDlgMenu: MdButton
+            left = 16
+            top = 260
+            width = 328
+            anchors = "top,left,right"
+            tab_order = 5
+            on Click = DlgMenuClick
+            caption = "Popup menu"
+            icon_name = "menu"
+            kind = "outlined"
+    object DialogsSection4: Panel
+        top = 768
+        width = 360
+        height = 96
+        tab_order = 3
+        bevel_outer = "none"
+        object DialogsMdText4001: MdText
+            left = 16
+            top = 4
+            width = 328
+            anchors = "top,left,right"
+            tab_order = 0
+            caption = "Files"
+            role = "label"
+            secondary = True
+        object DialogsDlgOpen: MdButton
+            left = 16
+            top = 36
+            width = 328
+            anchors = "top,left,right"
+            tab_order = 3
+            on Click = DlgOpenClick
+            caption = "Open a file"
+            icon_name = "folder-open"
+            kind = "outlined"

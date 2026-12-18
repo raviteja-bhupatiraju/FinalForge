@@ -1,0 +1,3 @@
+title = "Word Lab: Frequencies and Markov Text"
+pitch = "Text processing with Map and Hashtbl: word frequencies, bigrams, anagram groups and a Markov chain that writes new sentences in the style of its input."
+open = "lib/text.ml"

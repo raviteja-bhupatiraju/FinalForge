@@ -1,0 +1,59 @@
+title: shots 90-shots56
+goal: x
+project: craw/samples/tooling
+covers: x
+setup: edit main.craw 1
+
+say: After this chapter you will be able to x.
+pause: 2
+move: 437 495
+pause: 3.5
+snap: hover
+click: 700 600
+key: ctrl+End
+type: c.
+pause: 3
+snap: complete
+key: Escape
+key: BackSpace BackSpace
+click: 437 495
+key: F12
+pause: 2
+snap: definition
+click: 463 415
+key: shift+ctrl+g
+pause: 3
+snap: refs
+click: 487 315
+snap: before
+click: 212 20
+pause: 0.7
+click: 304 68
+pause: 2
+snap: renamedlg
+type: plus
+key: Return
+pause: 3
+snap: preview
+click: 383 716
+pause: 3
+snap: after
+click: 266 20
+pause: 0.7
+click: 375 252
+pause: 8
+snap: runerr
+click: 540 335
+key: F5
+pause: 1
+click: 315 20
+pause: 0.7
+click: 370 44
+pause: 14
+snap: debug1
+click: 315 20
+pause: 0.7
+click: 349 207
+pause: 4
+snap: debug2
+key: shift+F5

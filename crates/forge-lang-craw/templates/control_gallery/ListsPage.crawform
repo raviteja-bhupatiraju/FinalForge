@@ -1,0 +1,202 @@
+object lists_page: Form
+    caption = "Lists"
+    width = 1150
+    height = 690
+    object lists_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 90
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object lists_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "Lists"
+            anchors = "left,top,right"
+        object lists_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 16
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "Lists that check, show colors and glyphs, and lists you filter by typing in the edit above them."
+            anchors = "left,top,right"
+        object lists_page_classes: Label
+            left = 16
+            top = 53
+            width = 1118
+            height = 14
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            caption = "CheckListBox, ColorBox, Shape, ColorListBox, ImageListBox, ListFilterEdit, ListBox, ListViewFilterEdit, ListView, TreeFilterEdit, TreeView"
+            anchors = "left,top,right"
+    object lists_top_row: Panel
+        left = 0
+        top = 90
+        width = 1150
+        height = 202
+        tab_order = 1
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object check_list_group: GroupBox
+            left = 16
+            top = 0
+            width = 272
+            height = 186
+            tab_order = 0
+            caption = "Check list box"
+            anchors = "left,top,bottom"
+            object check_list_box1: CheckListBox
+                left = 8
+                top = 6
+                width = 252
+                height = 152
+                tab_order = 0
+                items = ["Milk", "Bread", "Eggs", "Coffee", "Apples", "Cheese"]
+                on ClickCheck = check_list_box1_click_check
+                anchors = "left,top,right,bottom"
+        object color_list_group: GroupBox
+            left = 304
+            top = 0
+            width = 272
+            height = 186
+            tab_order = 1
+            caption = "Color box and color list"
+            anchors = "left,top,bottom"
+            object color_box1: ColorBox
+                left = 8
+                top = 6
+                width = 252
+                height = 23
+                tab_order = 0
+                selected = "yellow"
+                on Change = color_box1_change
+                anchors = "left,top,right"
+            object color_preview: Shape
+                left = 212
+                top = 37
+                width = 48
+                height = 121
+                tab_order = 1
+                shape = "round_rect"
+                brush_color = "yellow"
+                anchors = "top,right,bottom"
+            object color_list_box1: ColorListBox
+                left = 8
+                top = 35
+                width = 196
+                height = 123
+                tab_order = 2
+                on Change = color_list_box1_change
+                anchors = "left,top,right,bottom"
+        object image_list_group: GroupBox
+            left = 592
+            top = 0
+            width = 542
+            height = 186
+            tab_order = 2
+            caption = "Image list box"
+            anchors = "left,top,right,bottom"
+            object image_list_box1: ImageListBox
+                left = 8
+                top = 6
+                width = 522
+                height = 152
+                tab_order = 0
+                items = ["Open a file", "Save it", "Pick a font", "Pick a color", "Print", "Find text"]
+                item_index = 0
+                anchors = "left,top,right,bottom"
+    object lists_bottom_row: Panel
+        left = 0
+        top = 292
+        width = 1150
+        height = 398
+        tab_order = 2
+        bevel_outer = "none"
+        anchors = "left,top,right,bottom"
+        object filter_list_group: GroupBox
+            left = 16
+            top = 0
+            width = 272
+            height = 382
+            tab_order = 0
+            caption = "Filter a list box"
+            anchors = "left,top,bottom"
+            object list_filter_edit1: ListFilterEdit
+                left = 8
+                top = 6
+                width = 252
+                height = 23
+                tab_order = 0
+                filtered_listbox = "filtered_list"
+                text_hint = "Type to filter the names"
+                anchors = "left,top,right"
+            object filtered_list: ListBox
+                left = 8
+                top = 35
+                width = 252
+                height = 319
+                tab_order = 1
+                items = ["Ada", "Alan", "Anders", "Barbara", "Dennis", "Edsger", "Grace", "Ken", "Linus", "Niklaus"]
+                anchors = "left,top,right,bottom"
+        object filter_view_group: GroupBox
+            left = 304
+            top = 0
+            width = 272
+            height = 382
+            tab_order = 1
+            caption = "Filter a list view"
+            anchors = "left,top,bottom"
+            object list_view_filter_edit1: ListViewFilterEdit
+                left = 8
+                top = 6
+                width = 252
+                height = 23
+                tab_order = 0
+                filtered_listview = "filtered_list_view"
+                text_hint = "Type to filter the languages"
+                anchors = "left,top,right"
+            object filtered_list_view: ListView
+                left = 8
+                top = 35
+                width = 252
+                height = 319
+                tab_order = 1
+                items = ["Pascal\t1970", "C\t1972", "Python\t1991", "Delphi\t1995", "Nim\t2008", "Rust\t2015", "Zig\t2016"]
+                row_select = True
+                anchors = "left,top,right,bottom"
+        object filter_tree_group: GroupBox
+            left = 592
+            top = 0
+            width = 542
+            height = 382
+            tab_order = 2
+            caption = "Filter a tree view"
+            anchors = "left,top,right,bottom"
+            object tree_filter_edit1: TreeFilterEdit
+                left = 8
+                top = 6
+                width = 522
+                height = 23
+                tab_order = 0
+                filtered_treeview = "filtered_tree"
+                text_hint = "Type to filter the tree"
+                anchors = "left,top,right"
+            object filtered_tree: TreeView
+                left = 8
+                top = 35
+                width = 522
+                height = 319
+                tab_order = 1
+                items = ["Fruit", "\tApple", "\tPear", "\tCherry", "Vegetables", "\tCarrot", "\tLeek", "\tPea"]
+                anchors = "left,top,right,bottom"

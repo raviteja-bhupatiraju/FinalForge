@@ -1,0 +1,37 @@
+# The terminal widgetset's examples (examples/tui_demo.rs, examples/tui_gallery.rs) as small binaries: CCL with the
+# `tui` feature and the extended controls, none of the databases, grammars or other widgetsets the ccl crate's own
+# examples drag in through its dev-dependencies.
+#
+#   cargo build --release --manifest-path samples/tui/Cargo.toml
+[package]
+name = "ccl-tui-samples"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "tui_demo"
+path = "../../crates/ccl/examples/tui_demo.rs"
+
+[[bin]]
+name = "tui_gallery"
+path = "../../crates/ccl/examples/tui_gallery.rs"
+
+[[bin]]
+name = "tui_snapshot"
+path = "../../crates/ccl/examples/tui_snapshot.rs"
+
+[features]
+default = ["material"]
+material = []
+
+[dependencies]
+ccl = { path = "../../crates/ccl", default-features = false, features = ["layout-core", "tui", "material", "ext-all", "code-editor-core"] }
+
+[workspace]
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = true

@@ -1,0 +1,14 @@
+# Five notices, one for each warning code.
+from std.collections import HashMap
+from helpers import double
+
+# @deprecated use ratio instead
+def share(a, b):
+    return a / b
+
+def scale(n):
+    unused = n
+    return n * 2
+    print("never reached")
+
+print(share(1, 2))

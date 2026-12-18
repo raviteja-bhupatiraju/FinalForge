@@ -1,0 +1,6 @@
+# A Final Forge package (Delphi's .dpk).  Final Forge loads this one by
+# default (Component > Uninstall Package removes it): the storage engines
+# the Data Access components open their datasets with.
+description = "The data components' storage engines: SQLite, Parquet, CSV, and the PostgreSQL, MySQL/MariaDB and ODBC servers."
+palette = "Data Access"
+kind = "data-engines"

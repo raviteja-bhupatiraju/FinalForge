@@ -1,0 +1,200 @@
+object MainForm: Form
+  Left = 200
+  Top = 100
+  Width = 980
+  Height = 680
+  Caption = 'Python Lab'
+  ClientWidth = 980
+  ClientHeight = 680
+  Position = poScreenCenter
+  OnCreate = form_create
+  object ExamplesList: ListBox
+    Width = 230
+    Align = alLeft
+    TabOrder = 0
+    OnClick = examples_list_click
+  end
+  object ExamplesSplitter: Splitter
+    Left = 230
+    Width = 5
+    Align = alLeft
+  end
+  object StatusBar1: StatusBar
+    TabOrder = 1
+    SimplePanel = True
+  end
+  object ToolPanel: Panel
+    Height = 40
+    Align = alTop
+    TabOrder = 2
+    BevelOuter = bvNone
+    object RunButton: Button
+      Left = 8
+      Top = 7
+      Width = 96
+      TabOrder = 0
+      OnClick = run_button_click
+      Caption = '&Run (F9)'
+      Default = True
+    end
+    object ClearButton: Button
+      Left = 112
+      Top = 7
+      Width = 96
+      TabOrder = 1
+      OnClick = clear_button_click
+      Caption = '&Clear output'
+    end
+    object EvalEdit: Edit
+      Left = 232
+      Top = 8
+      Width = 260
+      TabOrder = 2
+      TextHint = 'A Python expression: sum(range(10)), lab.slider.Value'
+      OnKeyPress = eval_edit_key_press
+    end
+    object EvalButton: Button
+      Left = 500
+      Top = 7
+      Width = 80
+      TabOrder = 3
+      OnClick = eval_button_click
+      Caption = '&Evaluate'
+    end
+    object ResultLabel: Label
+      Left = 592
+      Top = 12
+      Caption = ''
+    end
+  end
+  object ScriptMemo: Memo
+    Height = 260
+    Align = alTop
+    TabOrder = 3
+    ScrollBars = ssBoth
+    WordWrap = False
+    Font.Name = 'Consolas'
+    Font.Size = 10
+  end
+  object ScriptSplitter: Splitter
+    Top = 300
+    Height = 5
+    Align = alTop
+  end
+  object PlayPanel: Panel
+    Height = 96
+    Align = alBottom
+    TabOrder = 4
+    Caption = ''
+    object SliderLabel: Label
+      Left = 8
+      Top = 10
+      Caption = 'lab.slider:'
+    end
+    object TrackBar1: TrackBar
+      Left = 80
+      Top = 4
+      Width = 260
+      Max = 100
+      Position = 25
+      TabOrder = 0
+      OnChange = track_bar1_change
+    end
+    object ProgressBar1: ProgressBar
+      Left = 360
+      Top = 10
+      Width = 260
+      Max = 100
+    end
+    object PlayArea: Panel
+      Left = 8
+      Top = 40
+      Width = 940
+      Height = 48
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Caption = 'lab.form.PlayArea: Python makes controls here'
+    end
+  end
+  object OutputMemo: Memo
+    Align = alClient
+    TabOrder = 5
+    ScrollBars = ssBoth
+    ReadOnly = True
+    WordWrap = False
+    Font.Name = 'Consolas'
+    Font.Size = 10
+  end
+  object PythonEngine1: PythonEngine
+    IO = PythonIO
+    InitScript.Strings = (
+      'import sys, lab'
+      'print("Python", sys.version.split()[0], "is ready; lab is", lab.__doc__)'
+    )
+    OnAfterInit = python_engine1_after_init
+  end
+  object PythonIO: PythonGUIInputOutput
+    Output = OutputMemo
+    MaxLines = 2000
+  end
+  object LabModule: PythonModule
+    ModuleName = 'lab'
+    DocString.Strings = (
+      'the program: status(), progress(), message(), refresh(), slider and form'
+    )
+  end
+  object StatusFunction: PythonFunction
+    Module = LabModule
+    FunctionName = 'status'
+    DocString.Strings = (
+      'status(text): shows text in the status bar.'
+    )
+    OnExecute = status_function_execute
+  end
+  object ProgressFunction: PythonFunction
+    Module = LabModule
+    FunctionName = 'progress'
+    DocString.Strings = (
+      'progress(percent): the progress bar; returns the old value.'
+    )
+    OnExecute = progress_function_execute
+  end
+  object MessageFunction: PythonFunction
+    Module = LabModule
+    FunctionName = 'message'
+    DocString.Strings = (
+      'message(text, title="Python Lab"): a message box.'
+    )
+    OnExecute = message_function_execute
+  end
+  object RefreshFunction: PythonFunction
+    Module = LabModule
+    FunctionName = 'refresh'
+    DocString.Strings = (
+      'refresh(): repaints the form now (in a long loop).'
+    )
+    OnExecute = refresh_function_execute
+  end
+  object SliderVar: PythonRustVar
+    Module = LabModule
+    VarName = 'slider'
+    OnGetData = slider_var_get_data
+    OnSetData = slider_var_set_data
+  end
+  object FormWrapper: PyRustWrapper
+    Module = LabModule
+    VarName = 'form'
+  end
+  object HelpersScript: PythonScript
+    RunOnLoad = True
+    Script.Strings = (
+      'import lab'
+      'def clear():'
+      '    """Empties the output."""'
+      '    lab.form.OutputMemo.Lines = []'
+      'def components(of=None):'
+      '    """The names and classes of the form''s components."""'
+      '    return [(c.Name, c.ClassName) for c in (of or lab.form)]'
+    )
+  end
+end

@@ -1,0 +1,36 @@
+cabal-version:      2.4
+name:               form-counter
+version:            0.1.0.0
+synopsis:           An Elm-style counter: an immutable model, an update function and a view that drives CCL controls
+build-type:         Simple
+
+common shared
+    default-language: Haskell2010
+    ghc-options:      -Wall
+
+-- The pure part: nothing but base, tested without a window.
+library
+    import:           shared
+    exposed-modules:  Counter
+    hs-source-dirs:   lib
+    build-depends:    base >=4.14 && <5
+
+-- The window: src/Main.hs lists the forms, Unit1.hs holds the handlers (the effectful shell around the pure part).
+executable form-counter
+    import:           shared
+    main-is:          Main.hs
+    hs-source-dirs:   src
+    -- rust-studio: modules (the units; kept in step with Main.hs)
+    -- rust-studio: end of modules
+    build-depends:    base >=4.14 && <5, ccl-ffi, form-counter
+    ghc-options:      -threaded -rtsopts
+    -- Windows: a window program, not a console one (no console window beside the form).
+    if os(windows)
+        ghc-options:  -optl-mwindows
+
+test-suite form-counter-test
+    import:           shared
+    type:             exitcode-stdio-1.0
+    main-is:          Spec.hs
+    hs-source-dirs:   test
+    build-depends:    base >=4.14 && <5, form-counter

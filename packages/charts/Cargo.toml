@@ -1,0 +1,28 @@
+[package]
+name = "ccl-charts"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+authors = ["Ravi Teja Bhupatiraju"]
+license = "MIT"
+description = "Final Forge's Charts package: scientific, finance and business charts for CCL programs."
+publish = false
+
+[features]
+default = ["db", "reflect-methods"]
+# Series bound to a dataset (`DataSource`, `XField`, `YField`).
+db = ["ccl/db"]
+# Methods by name (`ccl_call` of the C ABI: AddSeries, SetXY, AppendPoint, SavePng ...).
+reflect-methods = ["ccl/reflect-methods"]
+# Number and date formats in the locale's separators.
+i18n = ["ccl/i18n"]
+
+[dependencies]
+ccl = { path = "../../crates/ccl", default-features = false }
+
+[dev-dependencies]
+ccl = { path = "../../crates/ccl", default-features = false, features = ["print-preview", "print-document", "db-csv", "db-classes", "accessibility", "prop-meta", "reflect-methods"] }
+
+[workspace]
+# A Final Forge package (Delphi's .dpk).  Component > Install Package
+# builds it into the IDE; programs use the crate beside it.

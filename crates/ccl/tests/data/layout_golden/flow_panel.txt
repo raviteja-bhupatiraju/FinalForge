@@ -1,0 +1,437 @@
+== form 400x300 client 400x300 ==
+Fl0 0 0 200 54
+  Fl0C0 0 0 40 14
+  Fl0C1 41 1 48 22
+  Fl0C2 92 2 56 14
+  Fl0C3 0 24 64 22
+  Fl0C4 65 25 72 14
+Fl1 0 58 200 54
+  Fl1C0 160 0 40 14
+  Fl1C1 111 1 48 22
+  Fl1C2 52 2 56 14
+  Fl1C3 136 24 64 22
+  Fl1C4 63 25 72 14
+Fl2 0 116 200 54
+  Fl2C0 0 40 40 14
+  Fl2C1 41 31 48 22
+  Fl2C2 92 38 56 14
+  Fl2C3 0 8 64 22
+  Fl2C4 65 15 72 14
+Fl3 0 174 200 54
+  Fl3C0 0 0 40 14
+  Fl3C1 1 15 48 22
+  Fl3C2 52 2 56 14
+  Fl3C3 110 0 64 22
+  Fl3C4 111 23 72 14
+Fl4 0 232 200 54
+  Fl4C0 160 40 40 14
+  Fl4C1 151 17 48 22
+  Fl4C2 92 38 56 14
+  Fl4C3 26 32 64 22
+  Fl4C4 17 17 72 14
+== form 640x480 client 640x480 ==
+Fl0 0 0 200 54
+  Fl0C0 0 0 40 14
+  Fl0C1 41 1 48 22
+  Fl0C2 92 2 56 14
+  Fl0C3 0 24 64 22
+  Fl0C4 65 25 72 14
+Fl1 0 58 200 54
+  Fl1C0 160 0 40 14
+  Fl1C1 111 1 48 22
+  Fl1C2 52 2 56 14
+  Fl1C3 136 24 64 22
+  Fl1C4 63 25 72 14
+Fl2 0 116 200 54
+  Fl2C0 0 40 40 14
+  Fl2C1 41 31 48 22
+  Fl2C2 92 38 56 14
+  Fl2C3 0 8 64 22
+  Fl2C4 65 15 72 14
+Fl3 0 174 200 54
+  Fl3C0 0 0 40 14
+  Fl3C1 1 15 48 22
+  Fl3C2 52 2 56 14
+  Fl3C3 110 0 64 22
+  Fl3C4 111 23 72 14
+Fl4 0 232 200 54
+  Fl4C0 160 40 40 14
+  Fl4C1 151 17 48 22
+  Fl4C2 92 38 56 14
+  Fl4C3 26 32 64 22
+  Fl4C4 17 17 72 14
+== form 320x240 client 320x240 ==
+Fl0 0 0 200 54
+  Fl0C0 0 0 40 14
+  Fl0C1 41 1 48 22
+  Fl0C2 92 2 56 14
+  Fl0C3 0 24 64 22
+  Fl0C4 65 25 72 14
+Fl1 0 58 200 54
+  Fl1C0 160 0 40 14
+  Fl1C1 111 1 48 22
+  Fl1C2 52 2 56 14
+  Fl1C3 136 24 64 22
+  Fl1C4 63 25 72 14
+Fl2 0 116 200 54
+  Fl2C0 0 40 40 14
+  Fl2C1 41 31 48 22
+  Fl2C2 92 38 56 14
+  Fl2C3 0 8 64 22
+  Fl2C4 65 15 72 14
+Fl3 0 174 200 54
+  Fl3C0 0 0 40 14
+  Fl3C1 1 15 48 22
+  Fl3C2 52 2 56 14
+  Fl3C3 110 0 64 22
+  Fl3C4 111 23 72 14
+Fl4 0 232 200 54
+  Fl4C0 160 40 40 14
+  Fl4C1 151 17 48 22
+  Fl4C2 92 38 56 14
+  Fl4C3 26 32 64 22
+  Fl4C4 17 17 72 14
+== form 1024x768 client 1024x768 ==
+Fl0 0 0 200 54
+  Fl0C0 0 0 40 14
+  Fl0C1 41 1 48 22
+  Fl0C2 92 2 56 14
+  Fl0C3 0 24 64 22
+  Fl0C4 65 25 72 14
+Fl1 0 58 200 54
+  Fl1C0 160 0 40 14
+  Fl1C1 111 1 48 22
+  Fl1C2 52 2 56 14
+  Fl1C3 136 24 64 22
+  Fl1C4 63 25 72 14
+Fl2 0 116 200 54
+  Fl2C0 0 40 40 14
+  Fl2C1 41 31 48 22
+  Fl2C2 92 38 56 14
+  Fl2C3 0 8 64 22
+  Fl2C4 65 15 72 14
+Fl3 0 174 200 54
+  Fl3C0 0 0 40 14
+  Fl3C1 1 15 48 22
+  Fl3C2 52 2 56 14
+  Fl3C3 110 0 64 22
+  Fl3C4 111 23 72 14
+Fl4 0 232 200 54
+  Fl4C0 160 40 40 14
+  Fl4C1 151 17 48 22
+  Fl4C2 92 38 56 14
+  Fl4C3 26 32 64 22
+  Fl4C4 17 17 72 14
+== form 640x480 client 640x480 ==
+Fl0 0 0 200 54
+  Fl0C0 0 0 40 14
+  Fl0C1 41 1 48 22
+  Fl0C2 92 2 56 14
+  Fl0C3 0 24 64 22
+  Fl0C4 65 25 72 14
+Fl1 0 58 200 54
+  Fl1C0 160 0 40 14
+  Fl1C1 111 1 48 22
+  Fl1C2 52 2 56 14
+  Fl1C3 136 24 64 22
+  Fl1C4 63 25 72 14
+Fl2 0 116 200 54
+  Fl2C0 0 40 40 14
+  Fl2C1 41 31 48 22
+  Fl2C2 92 38 56 14
+  Fl2C3 0 8 64 22
+  Fl2C4 65 15 72 14
+Fl3 0 174 200 54
+  Fl3C0 0 0 40 14
+  Fl3C1 1 15 48 22
+  Fl3C2 52 2 56 14
+  Fl3C3 110 0 64 22
+  Fl3C4 111 23 72 14
+Fl4 0 232 200 54
+  Fl4C0 160 40 40 14
+  Fl4C1 151 17 48 22
+  Fl4C2 92 38 56 14
+  Fl4C3 26 32 64 22
+  Fl4C4 17 17 72 14
+== stream ==
+object F: Form
+  Width = 640
+  Height = 480
+  Visible = True
+  ClientWidth = 640
+  ClientHeight = 480
+  object Fl0: FlowPanel
+    Width = 200
+    Height = 54
+    TabOrder = 0
+    BevelOuter = bvNone
+    ControlCollection = <
+      item
+        Control = Fl0C2
+        WrapAfter = True
+      end
+    >
+    object Fl0C0: Panel
+      Width = 40
+      Height = 14
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object Fl0C1: Panel
+      Left = 41
+      Top = 1
+      Width = 48
+      Height = 22
+      BorderSpacing.Around = 1
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object Fl0C2: Panel
+      Left = 92
+      Top = 2
+      Width = 56
+      Height = 14
+      BorderSpacing.Around = 2
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+    object Fl0C3: Panel
+      Top = 24
+      Width = 64
+      Height = 22
+      TabOrder = 3
+      BevelOuter = bvNone
+    end
+    object Fl0C4: Panel
+      Left = 65
+      Top = 25
+      Width = 72
+      Height = 14
+      BorderSpacing.Around = 1
+      TabOrder = 4
+      BevelOuter = bvNone
+    end
+  end
+  object Fl1: FlowPanel
+    Top = 58
+    Width = 200
+    Height = 54
+    TabOrder = 1
+    BevelOuter = bvNone
+    FlowStyle = fsRightLeftTopBottom
+    ControlCollection = <
+      item
+        Control = Fl1C2
+        WrapAfter = True
+      end
+    >
+    object Fl1C0: Panel
+      Left = 160
+      Width = 40
+      Height = 14
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object Fl1C1: Panel
+      Left = 111
+      Top = 1
+      Width = 48
+      Height = 22
+      BorderSpacing.Around = 1
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object Fl1C2: Panel
+      Left = 52
+      Top = 2
+      Width = 56
+      Height = 14
+      BorderSpacing.Around = 2
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+    object Fl1C3: Panel
+      Left = 136
+      Top = 24
+      Width = 64
+      Height = 22
+      TabOrder = 3
+      BevelOuter = bvNone
+    end
+    object Fl1C4: Panel
+      Left = 63
+      Top = 25
+      Width = 72
+      Height = 14
+      BorderSpacing.Around = 1
+      TabOrder = 4
+      BevelOuter = bvNone
+    end
+  end
+  object Fl2: FlowPanel
+    Top = 116
+    Width = 200
+    Height = 54
+    TabOrder = 2
+    BevelOuter = bvNone
+    FlowStyle = fsLeftRightBottomTop
+    ControlCollection = <
+      item
+        Control = Fl2C2
+        WrapAfter = True
+      end
+    >
+    object Fl2C0: Panel
+      Top = 40
+      Width = 40
+      Height = 14
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object Fl2C1: Panel
+      Left = 41
+      Top = 31
+      Width = 48
+      Height = 22
+      BorderSpacing.Around = 1
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object Fl2C2: Panel
+      Left = 92
+      Top = 38
+      Width = 56
+      Height = 14
+      BorderSpacing.Around = 2
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+    object Fl2C3: Panel
+      Top = 8
+      Width = 64
+      Height = 22
+      TabOrder = 3
+      BevelOuter = bvNone
+    end
+    object Fl2C4: Panel
+      Left = 65
+      Top = 15
+      Width = 72
+      Height = 14
+      BorderSpacing.Around = 1
+      TabOrder = 4
+      BevelOuter = bvNone
+    end
+  end
+  object Fl3: FlowPanel
+    Top = 174
+    Width = 200
+    Height = 54
+    TabOrder = 3
+    BevelOuter = bvNone
+    FlowStyle = fsTopBottomLeftRight
+    ControlCollection = <
+      item
+        Control = Fl3C2
+        WrapAfter = True
+      end
+    >
+    object Fl3C0: Panel
+      Width = 40
+      Height = 14
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object Fl3C1: Panel
+      Left = 1
+      Top = 15
+      Width = 48
+      Height = 22
+      BorderSpacing.Around = 1
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object Fl3C2: Panel
+      Left = 52
+      Top = 2
+      Width = 56
+      Height = 14
+      BorderSpacing.Around = 2
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+    object Fl3C3: Panel
+      Left = 110
+      Width = 64
+      Height = 22
+      TabOrder = 3
+      BevelOuter = bvNone
+    end
+    object Fl3C4: Panel
+      Left = 111
+      Top = 23
+      Width = 72
+      Height = 14
+      BorderSpacing.Around = 1
+      TabOrder = 4
+      BevelOuter = bvNone
+    end
+  end
+  object Fl4: FlowPanel
+    Top = 232
+    Width = 200
+    Height = 54
+    TabOrder = 4
+    BevelOuter = bvNone
+    FlowStyle = fsBottomTopRightLeft
+    ControlCollection = <
+      item
+        Control = Fl4C2
+        WrapAfter = True
+      end
+    >
+    object Fl4C0: Panel
+      Left = 160
+      Top = 40
+      Width = 40
+      Height = 14
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object Fl4C1: Panel
+      Left = 151
+      Top = 17
+      Width = 48
+      Height = 22
+      BorderSpacing.Around = 1
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object Fl4C2: Panel
+      Left = 92
+      Top = 38
+      Width = 56
+      Height = 14
+      BorderSpacing.Around = 2
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+    object Fl4C3: Panel
+      Left = 26
+      Top = 32
+      Width = 64
+      Height = 22
+      TabOrder = 3
+      BevelOuter = bvNone
+    end
+    object Fl4C4: Panel
+      Left = 17
+      Top = 17
+      Width = 72
+      Height = 14
+      BorderSpacing.Around = 1
+      TabOrder = 4
+      BevelOuter = bvNone
+    end
+  end
+end

@@ -1,0 +1,3 @@
+key = "json_pretty"
+title = "JSON Pretty Printer"
+pitch = "One data type describes all of JSON; pattern matching prints, queries and parses it. A hand-written parser and a pretty printer for Harbor Foods order data, no libraries."

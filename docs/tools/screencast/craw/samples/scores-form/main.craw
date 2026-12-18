@@ -1,0 +1,11 @@
+# The same idea with a window: main.crawform is the form, the function here is its Click handler.
+import ui
+
+scores = [72, 95, 58, 88, 41, 67]
+
+def total_click(sender):
+    passed = scores |> filter((_ >= 60)) |> map((_ + 5))
+    sender.form().find("ResultLabel").caption = "Passed: " + str(passed) + ", total " + str(sum(passed))
+
+form = ui.load_form("main.crawform")
+ui.run(form)

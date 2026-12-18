@@ -1,0 +1,31 @@
+== literals, guards, wildcard ==
+zero greeting nothing big number something else
+== sequences ==
+empty list | one: 7 | two: 1 and 2 | first 1, then 3 more
+origin | x is one, y is 9 | other
+== data classes ==
+origin
+on the Y axis at 5
+on the diagonal
+circle of radius 2
+somewhere
+== view and string patterns ==
+empty singleton many
+api call to users | page home | unknown
+[OK] literal
+[OK] guard
+[OK] head and tail
+[OK] data pattern
+[OK] string prefix
+
+[OK] exercise: sign +
+[OK] exercise: sign -
+[OK] exercise: sign 0
+[OK] exercise: first_or_default
+[OK] exercise: first_or_default empty
+[OK] exercise: area of a rect
+[OK] exercise: area of a square
+[OK] exercise: command say
+[OK] exercise: command quit
+[OK] exercise: command other
+lesson07: 15 passed, 0 failed, 0 skipped

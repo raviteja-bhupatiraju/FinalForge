@@ -1,0 +1,17 @@
+# geom/measure.craw: functions that work on many shapes.
+# A RELATIVE import starts from this file's own package: `.shapes` is the
+# sibling geom/shapes.craw, `..x` would be the parent package.
+from .shapes import Rect, Square, area
+
+def total_area(shapes):
+    total = 0
+    for s in shapes:
+        total += area(s)
+    return total
+
+def biggest(shapes):
+    best = shapes[0]
+    for s in shapes:
+        if area(s) > area(best):
+            best = s
+    return best

@@ -1,0 +1,38 @@
+[package]
+name = "ccl-net"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+authors = ["Ravi Teja Bhupatiraju"]
+license = "MIT"
+description = "Final Forge's Net package: REST client and other service components for CCL programs."
+publish = false
+
+[features]
+default = ["rest", "scheduler", "mail", "sockets", "websocket", "queue"]
+# RestClient: HTTP over ureq (blocking, on a worker thread); with `ccl/db` it
+# can fill a MemDataSet from the answer.
+rest = ["dep:ureq", "ccl/db", "ccl/db-delta"]
+
+# Scheduler: jobs on an interval or a cron line (std only).
+scheduler = []
+
+# MailSender: SMTP over lettre.
+mail = ["dep:lettre"]
+
+# SocketClient and SocketServer: TCP (std only).
+sockets = []
+
+# WebSocketClient: ws:// and wss:// over tungstenite.
+websocket = ["dep:tungstenite"]
+
+# MessageQueue: publish and subscribe inside the program (std only).
+queue = []
+
+[dependencies]
+ccl = { path = "../../crates/ccl", default-features = false }
+ureq = { version = "2.12", default-features = false, features = ["tls"], optional = true }
+lettre = { version = "0.11", default-features = false, features = ["smtp-transport", "builder", "rustls-tls"], optional = true }
+tungstenite = { version = "0.24", default-features = false, features = ["handshake", "rustls-tls-webpki-roots"], optional = true }
+
+[workspace]

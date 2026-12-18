@@ -1,0 +1,17 @@
+== basics ==
+10 10 true
+20
+after incrementValue: 20
+after incrementPtr: 21
+== new and escaping ==
+5
+3
+== nil ==
+true
+== a linked list ==
+1 2 3 
+== exercises ==
+Swap: 2 1
+DoubleAll: [2 4 6]
+List: 1 -> 2 -> 3 length 3
+Reverse: 3 -> 2 -> 1

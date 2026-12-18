@@ -1,0 +1,141 @@
+[package]
+name = "rust-tour"
+version = "0.1.0"
+edition = "2024"
+description = "A tour of the Rust language in runnable lessons"
+autobins = false
+publish = false
+
+# Every file in lessons/ is a lesson and a program of its own, declared below:
+#   cargo run --bin lesson01_hello
+#   cargo test --bin lesson01_hello -- --include-ignored
+# src/lib.rs is a small library the later lessons use (modules, doc tests).
+
+[[bin]]
+name = "lesson01_hello"
+path = "lessons/lesson01_hello.rs"
+
+[[bin]]
+name = "lesson02_variables"
+path = "lessons/lesson02_variables.rs"
+
+[[bin]]
+name = "lesson03_types"
+path = "lessons/lesson03_types.rs"
+
+[[bin]]
+name = "lesson04_functions"
+path = "lessons/lesson04_functions.rs"
+
+[[bin]]
+name = "lesson05_control_flow"
+path = "lessons/lesson05_control_flow.rs"
+
+[[bin]]
+name = "lesson06_ownership"
+path = "lessons/lesson06_ownership.rs"
+
+[[bin]]
+name = "lesson07_borrowing"
+path = "lessons/lesson07_borrowing.rs"
+
+[[bin]]
+name = "lesson08_slices"
+path = "lessons/lesson08_slices.rs"
+
+[[bin]]
+name = "lesson09_strings"
+path = "lessons/lesson09_strings.rs"
+
+[[bin]]
+name = "lesson10_structs"
+path = "lessons/lesson10_structs.rs"
+
+[[bin]]
+name = "lesson11_enums"
+path = "lessons/lesson11_enums.rs"
+
+[[bin]]
+name = "lesson12_patterns"
+path = "lessons/lesson12_patterns.rs"
+
+[[bin]]
+name = "lesson13_option_result"
+path = "lessons/lesson13_option_result.rs"
+
+[[bin]]
+name = "lesson14_errors"
+path = "lessons/lesson14_errors.rs"
+
+[[bin]]
+name = "lesson15_modules"
+path = "lessons/lesson15_modules.rs"
+
+[[bin]]
+name = "lesson16_collections"
+path = "lessons/lesson16_collections.rs"
+
+[[bin]]
+name = "lesson17_closures"
+path = "lessons/lesson17_closures.rs"
+
+[[bin]]
+name = "lesson18_iterators"
+path = "lessons/lesson18_iterators.rs"
+
+[[bin]]
+name = "lesson19_traits"
+path = "lessons/lesson19_traits.rs"
+
+[[bin]]
+name = "lesson20_operators"
+path = "lessons/lesson20_operators.rs"
+
+[[bin]]
+name = "lesson21_generics"
+path = "lessons/lesson21_generics.rs"
+
+[[bin]]
+name = "lesson22_lifetimes"
+path = "lessons/lesson22_lifetimes.rs"
+
+[[bin]]
+name = "lesson23_smart_pointers"
+path = "lessons/lesson23_smart_pointers.rs"
+
+[[bin]]
+name = "lesson24_concurrency"
+path = "lessons/lesson24_concurrency.rs"
+
+[[bin]]
+name = "lesson25_async"
+path = "lessons/lesson25_async.rs"
+
+[[bin]]
+name = "lesson26_macros"
+path = "lessons/lesson26_macros.rs"
+
+[[bin]]
+name = "lesson27_unsafe_ffi"
+path = "lessons/lesson27_unsafe_ffi.rs"
+
+[[bin]]
+name = "lesson28_testing"
+path = "lessons/lesson28_testing.rs"
+
+[[bin]]
+name = "lesson29_cargo_editions"
+path = "lessons/lesson29_cargo_editions.rs"
+
+[[bin]]
+name = "lesson30_capstone"
+path = "lessons/lesson30_capstone.rs"
+
+[features]
+default = []
+# Lesson 29 shows conditional compilation with this feature:
+#   cargo run --bin lesson29_cargo_editions --features shout
+shout = []
+
+# The tour is a workspace of its own, wherever it is copied.
+[workspace]

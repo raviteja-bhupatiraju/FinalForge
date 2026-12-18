@@ -1,0 +1,258 @@
+# Chapter 43: connections and the Database Explorer on the Harbor Foods demo database.
+title: Connecting: the Database Explorer
+goal: One explorer lists every connection, its schemas and its objects, and the Harbor Foods demo needs no server.
+project: samples/todo
+covers: Database Explorer, connection, Harbor Foods, SQLite, favorite, Credential Store, connections.toml, SSH tunnel, schema, table, script, Data Module, ER model
+theme: light
+
+say: After this chapter you will be able to add a connection, browse a database in the Database Explorer, and manage your connections.
+sync:
+say: Data lives behind connections: a SQLite file, a PostgreSQL server, a MySQL server or an ODBC source. Most tools keep a separate connection list. Final Forge keeps one Database Explorer for all of them, and none of its drivers becomes part of the program you build.
+slide: diagram for 11
+  title: One explorer for every database
+  flow: SQLite file -> Database Explorer
+  flow: PostgreSQL server -> Database Explorer
+  flow: MySQL and ODBC -> Database Explorer
+sync:
+say: To try it without a server, run Add Sample Database. It creates Harbor Foods, a small food wholesaler stored as a SQLite file, and adds a connection to the Database Explorer.
+lower: "Database: Add Sample Database (Harbor Foods)..." "Command palette" for 5
+cmd: exec Database Explorer
+wait-idle: 1.2 20
+cmd: exec Add Sample Database
+wait-idle: 1.5 20
+highlight: 0 58 340 225 4
+feature: guide.sql-database.try-it-on-harbor-foods cmd.database.add-sample-database-harbor-foods
+sync:
+say: Expand Harbor Foods. The tree lists 13 tables with their columns and the three views, and the filter box narrows it by text.
+click: 82 114
+key: Right
+wait-idle: 1.2 8
+zoom: 0 58 340 225 for 6
+click: 100 94
+type: cust @slow
+pause: 1.5
+key: ctrl+a
+key: BackSpace
+pause: 0.8
+feature: guide.sql-database.the-database-explorer
+sync:
+say: Press F4 on a table to see its properties: columns, constraints, indexes, foreign keys, the tables that reference it, triggers and the DDL.
+zoom: out
+click: 110 191
+key: F4
+wait-window: "properties" 8
+click: text "Foreign Keys" in 370 110 800 110
+pause: 1.5
+click: text "DDL" in 370 110 800 110
+pause: 1.5
+key: Escape
+sync:
+say: New Connection opens a wizard. It asks for the engine first, then the file or the server, and last a name.
+lower: "Database: New Connection..." "also File > Database > New Connection" for 4
+cmd: exec Database: New Connection
+wait-window: "Connect to Database" 8
+pause: 2
+feature: cmd.database.new-connection
+sync:
+say: Edit Connection opens the same wizard for an existing definition.
+key: Escape
+wait-idle: 0.8 5
+click: 82 114
+cmd: exec Database: Edit the Selected Connection
+wait-window: "Connect to Database" 8
+pause: 1.5
+feature: cmd.database.edit-the-selected-connection
+key: Escape
+sync:
+say: Connection Settings holds what is not about reaching the server: a folder, the type Development, Test or Production, read-only and confirmation flags, initial SQL and an SSH tunnel.
+wait-idle: 0.8 5
+click: 82 114
+cmd: exec Database: Connection Settings
+wait-window: "Connection settings" 8
+pause: 1.5
+zoom: 960 560 1280 240 for 3
+feature: cmd.database.connection-settings-folder-type-flags-ssh
+zoom: out
+key: Escape
+sync:
+say: Duplicate Connection copies a definition. The copy is useful for trying a change, and Delete Connection removes it again.
+wait-idle: 0.8 5
+click: 82 114
+key: Left
+cmd: exec Database: Duplicate the Selected Connection
+wait-idle: 1.5 8
+highlight: 0 58 340 100 3
+feature: cmd.database.duplicate-the-selected-connection
+sync:
+say: A table is copied between connections with Copy Table to Another Connection, which can move the structure and the rows into the copy.
+click: 82 114
+key: Right
+wait-idle: 1 5
+click: 110 191
+cmd: exec Database: Copy the Selected Table to Another Connection
+wait-window: "Copy Table" 8
+pause: 2
+feature: cmd.database.copy-the-selected-table-to-another-connection
+key: Escape
+sync:
+say: Right-click an object for its commands. Copy Name and Copy Qualified Name put the name on the clipboard, and Favorite keeps the object where you can find it.
+wait-idle: 0.8 5
+rightclick: 110 191
+wait-idle: 1 5
+key: Escape
+click: 110 191
+cmd: exec Database: Copy the Selected Object's Name
+pause: 0.8
+highlight: 0 868 700 26 2
+feature: cmd.database.copy-the-selected-object-s-name
+cmd: exec Database: Copy the Selected Object's Qualified Name
+pause: 0.8
+feature: cmd.database.copy-the-selected-object-s-qualified-name
+cmd: exec Database: Add or Remove the Selected Object as a Favorite
+pause: 1
+feature: cmd.database.add-or-remove-the-selected-object-as-a-favorite
+highlight: 0 58 340 100 3
+pause: 2.5
+click: 100 133
+cmd: exec Database: Add or Remove the Selected Object as a Favorite
+wait-idle: 1 5
+sync:
+say: Passwords never belong in a connection file. The Credential Store keeps them in an encrypted file under a master password, and it stays locked until you give that password.
+lower: "Database: Credential Store" for 4
+cmd: exec Database: Credential Store
+wait-window: "Credential Store" 8
+pause: 2.5
+feature: cmd.database.credential-store-where-passwords-are-kept-unlock
+key: Escape
+wait-idle: 1 5
+key: Return
+sync:
+say: Move Plain-Text Passwords moves any password it finds in connection files into that store. Here it finds none.
+wait-idle: 0.8 5
+cmd: exec Database: Move Plain-Text Passwords
+wait-text: "plain-text" 8
+pause: 2
+feature: cmd.database.move-plain-text-passwords-of-connection-files-into-the-encrypted-store
+click: 800 482
+wait-idle: 1 5
+sync:
+say: Export Connections writes your definitions to a connections.toml file without passwords, so a team can share them.
+wait-idle: 0.8 5
+click: 82 114
+cmd: exec Database: Export Connections
+wait-window: "Export Connections" 8
+pause: 2
+feature: cmd.database.export-connections
+key: Escape
+sync:
+say: Import Connections reads such a file, and Import from DBeaver reads a DBeaver data-sources.json.
+wait-idle: 0.8 5
+cmd: exec Database: Import Connections (connections.toml)
+wait-window: "Import Connections" 8
+pause: 1.5
+feature: cmd.database.import-connections-connections-toml
+key: Escape
+wait-idle: 0.8 5
+cmd: exec Database: Import Connections from DBeaver
+wait-window: "Import from DBeaver" 8
+pause: 1.5
+feature: cmd.database.import-connections-from-dbeaver-data-sources-json
+key: Escape
+sync:
+say: Find in Database searches names, columns and types across the whole schema. A name starting with a type searches the column types.
+wait-idle: 0.8 5
+click: 82 114
+cmd: exec Database: Find in Database
+wait-window: "Find in database" 8
+type: *phone*
+pause: 0.8
+key: Return
+wait-idle: 1.5 8
+pause: 1
+feature: cmd.database.find-in-database-names-columns-types
+sync:
+say: Create Script writes the whole database as SQL for any dialect, and Document the Schema writes a Markdown file with its diagram.
+wait-idle: 0.8 5
+key: Escape
+click: 82 114
+cmd: exec Database: Create Script of the Selected Connection
+wait-window: "Create Script" 8
+pause: 2
+feature: cmd.database.create-script-of-the-selected-connection-s-database-for-any-dialect
+key: Escape
+wait-idle: 0.8 5
+click: 82 114
+cmd: exec Database: Document the Schema
+wait-idle: 2.5 15
+feature: cmd.database.document-the-schema-of-the-selected-connection-markdown
+sync:
+say: Create a Data Module builds a connection and a dataset for every table, and Edit Schema Diagram draws the schema so you can change it.
+click: 82 114
+cmd: exec Database: Create a Data Module from the Selected
+wait-idle: 3 20
+feature: cmd.database.create-a-data-module-from-the-selected-connection
+key: ctrl+s
+wait-idle: 1.5 8
+wait-idle: 1 5
+click: 82 114
+cmd: exec Database: Edit the Schema Diagram of the Selected Connection
+wait-window: "Schema Diagram" 10
+pause: 2.5
+feature: cmd.database.edit-the-schema-diagram-of-the-selected-connection
+key: Escape
+sync:
+say: Export Data writes a table or a whole connection to a file, and New Table opens the table designer on an empty table.
+wait-idle: 0.8 5
+click: 110 191
+cmd: exec Database: Export Data of the Selected
+wait-window: "Export" 8
+pause: 2
+feature: cmd.database.export-data-of-the-selected-table-or-connection
+key: Escape
+wait-idle: 0.8 5
+click: 82 114
+cmd: exec Database: New Table in the Selected Connection
+wait-window: "New Table" 8
+pause: 2
+feature: cmd.database.new-table-in-the-selected-connection
+key: Escape
+sync:
+say: Drop shows its script and its risks first and runs only after you apply it. Compare with an ER Model File checks a connection against a saved model.
+wait-idle: 0.8 5
+click: 110 191
+cmd: exec Database: Drop the Selected Object
+wait-window: "Drop" 8
+pause: 2
+feature: cmd.database.drop-the-selected-object
+key: Escape
+wait-idle: 0.8 5
+click: 82 114
+cmd: exec Database: Compare the Selected Connection with an ER Model
+wait-window: "Open ER Model" 8
+pause: 2
+feature: cmd.database.compare-the-selected-connection-with-an-er-model-file-migration
+key: Escape
+sync:
+say: Open SQL Editor on the Selected Item opens a new script, and the SQL page offers the connection to run it on. Collapse folds the tree again.
+wait-idle: 0.8 5
+click: 82 114
+cmd: exec Database: Open SQL Editor on the Selected Item
+wait-idle: 2.5 15
+feature: cmd.database.open-sql-editor-on-the-selected-item
+click: 82 114
+cmd: exec Database: Collapse the Database Explorer
+wait-idle: 1 5
+feature: cmd.database.collapse-the-database-explorer
+sync:
+say: Delete Connection removes the copy we made, and the original stays.
+click: 95 133
+cmd: exec Database: Delete the Selected Connection
+wait-idle: 1.2 8
+click: 665 500
+wait-idle: 1 5
+feature: cmd.database.delete-the-selected-connection
+sync:
+say: PostgreSQL and MySQL connections need a running server, and ODBC needs a driver on the machine. The demo uses SQLite, so this recording shows no server.
+sync:
+say: In summary, the Database Explorer holds every connection and its objects, and the Harbor Foods demo allows you to try all of it without a server.
+sync:

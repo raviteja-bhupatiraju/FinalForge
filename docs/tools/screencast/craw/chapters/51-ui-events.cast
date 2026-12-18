@@ -1,0 +1,183 @@
+# Craw chapter 51: UI events.  Slide-only.  Click, change and timer events run for real with the nogui widgetset; key and mouse events can only be
+# subscribed there (they need a real keyboard and pointer), and the narration says so.  Features: ui.event-click, ui.event-change, ui.event-keys-mouse, ui.event-timer.
+title: UI events
+goal: React to a click, a change, the keyboard, the mouse and a timer with handlers.
+mode: slides
+covers: event click, event change, event keys mouse, event timer, event, events, handler, handlers, click, change, key, keyboard, mouse, timer, sender, subscribe
+
+say: After this chapter you will be able to react to a click, a change, the keyboard, the mouse and a timer by writing handlers.
+slide: bullets
+  title: The problem: a window waits
+  - The user clicks, types and moves the mouse at any time
+  - The program cannot know when
+  - Polling every control wastes work and code
+say: A window spends most of its life waiting. The user clicks, types and moves the mouse when they choose, and your program cannot know when.
+next:
+next:
+say: Asking every control in a loop whether something happened wastes work and fills the program with bookkeeping. A handler answers the event instead.
+slide: diagram
+  title: The idea: an event calls your handler
+  flow: User clicks the button -> Click event -> Your handler runs
+next:
+say: The design answers with events. A control raises an event when something happens, and the handlers that you subscribed run.
+next:
+slide: code
+  title: A click handler
+  lang: craw
+  run: yes
+  stages: 1-4, 5-6, 7-9, output
+  > import ui
+  > b = ui.Button()
+  > def on_click(sender):
+  >     print("click")
+  > b.Click += on_click
+  > f = ui.Form()
+  > f.add_child(b)
+  > f.show()
+  > b.click()
+say: A handler is an ordinary function. It receives the sender, the control that raised the event, as its first argument.
+next:
+say: The plus equals operator subscribes the handler to the click event of the button.
+next:
+say: The click method does what the user does, so the program can test its own handlers. It needs the form to be shown first.
+next:
+say: The handler runs and prints its text.
+feature: ui.event-click
+slide: code
+  title: An event is multicast
+  lang: craw
+  run: yes
+  stages: 1-6, 7-9, 10-14, output
+  > import ui
+  > b = ui.Button()
+  > def first(sender):
+  >     print("first")
+  > def second(sender):
+  >     print("second")
+  > b.Click += first
+  > b.Click += second
+  > f = ui.Form()
+  > f.add_child(b)
+  > f.show()
+  > b.click()
+  > b.Click -= first
+  > b.click()
+say: An event can have any number of handlers. Each plus equals adds one, and they run in the order of subscription.
+next:
+say: Minus equals removes a handler, and a plain equals replaces all of them.
+next:
+next:
+say: The first click runs both handlers. After the removal, the second click runs only one.
+slide: code
+  title: The change event of an edit
+  lang: craw
+  run: yes
+  stages: 1-6, 7-10, output
+  > import ui
+  > e = ui.Edit()
+  > f = ui.Form()
+  > f.add_child(e)
+  > def changed(sender):
+  >     print("changed", sender.text)
+  > e.Change += changed
+  > f.show()
+  > e.text = "abc"
+  > ui.process_messages()
+say: An edit raises a change event whenever its text changes, and the handler reads the new text from the sender.
+next:
+next:
+say: The window delivers the event when it processes messages. The last line gives it the chance, and the handler prints the text of the edit.
+feature: ui.event-change
+slide: table
+  title: Keyboard and mouse events
+  reveal: rows
+  cols: Event | Handler arguments | Raised when
+  row: Enter, Exit | sender | the control gets or loses the focus
+  row: KeyDown, KeyUp | sender, key, shift | a key goes down or up
+  row: KeyPress | sender, ch | a character is typed
+  row: MouseDown, MouseUp | sender, button, shift, x, y | a mouse button goes down or up
+  row: MouseMove | sender, shift, x, y | the pointer moves over the control
+next:
+say: Every control has the keyboard and mouse events in this table. The handler always gets the sender first, then the arguments of the event.
+next:
+next:
+next:
+slide: code
+  title: Keys and the mouse
+  lang: craw
+  run: yes
+  stages: 1-5, 6-8, 9-11, output
+  > import ui
+  > b = ui.Button()
+  > def key_down(sender, key, shift):
+  >     if key == ui.KEY_ENTER:
+  >         sender.key = 0
+  >     print("key", key)
+  > def mouse_down(sender, button, shift, x, y):
+  >     print("mouse at", x, y)
+  > b.KeyDown += key_down
+  > b.MouseDown += mouse_down
+  > print("subscribed")
+say: A key handler can answer the event. Setting the key field of the sender to zero swallows the key before the control sees it.
+next:
+say: A mouse handler receives the button, the shift state and the position of the pointer.
+next:
+say: Both are subscribed in the same way as a click handler.
+next:
+say: This program only subscribes them. The video does not fire them, because a keystroke and a pointer need a real window, and a window on a real screen.
+feature: ui.event-keys-mouse
+slide: code
+  title: A timer
+  lang: craw
+  run: yes
+  stages: 1-3, 4-8, 9-14, output
+  > import ui
+  > t = ui.Timer()
+  > t.interval = 100
+  > count = [0]
+  > def tick(sender):
+  >     count[0] = count[0] + 1
+  >     print("tick", count[0])
+  >     if count[0] == 3:
+  >         ui.quit()
+  > t.Timer += tick
+  > form = ui.Form()
+  > form.add_child(t)
+  > ui.run(form)
+  > print("done")
+say: A timer is a component with no window of its own. Its interval is a number of milliseconds.
+next:
+say: The timer event has a handler like any other. This one counts the ticks and ends the program after the third.
+next:
+say: The timer is a child of the form, and it starts when the form is shown. The run call shows the form and returns after the quit call.
+next:
+say: Three ticks arrive, and the program continues after the run call and prints its last line, which ends the timer demonstration.
+feature: ui.event-timer
+slide: code
+  title: An error in a handler
+  lang: craw
+  run: yes
+  expect: error "ZeroDivisionError"
+  stages: 1-6, 7-10, output
+  > import ui
+  > b = ui.Button()
+  > f = ui.Form()
+  > f.add_child(b)
+  > def broken(sender):
+  >     print(1 / 0)
+  > b.Click += broken
+  > f.show()
+  > b.click()
+  > print("the program goes on")
+say: Handlers run on the user interface thread, one at a time. An error inside a handler is printed with its call stack, like any runtime error.
+next:
+say: The application does not stop. The last line of the click program still runs.
+next:
+say: Handlers cannot run on another thread. A handler that runs for a long time freezes the window, unless it calls the process messages function now and then.
+slide: bullets
+  title: What to keep
+  - A handler takes the sender, then the arguments of the event
+  - Plus equals subscribes, minus equals removes, equals replaces
+  - Key and mouse events need a real window
+  - Handlers run one at a time on the UI thread
+say: In summary, an event calls every handler subscribed to it with the sender first, and handlers run one at a time on the user interface thread.

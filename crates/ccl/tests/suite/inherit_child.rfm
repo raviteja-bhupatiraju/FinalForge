@@ -1,0 +1,10 @@
+inherited InhChild: InhBase
+  Caption = 'Child'
+  inherited Button1: Button
+    Caption = 'Next'
+  end
+  object Edit1: Edit
+    Left = 8
+    Top = 40
+  end
+end

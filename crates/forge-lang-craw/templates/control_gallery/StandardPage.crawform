@@ -1,0 +1,272 @@
+object standard_page: Form
+    caption = "Standard"
+    width = 1150
+    height = 690
+    object standard_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 105
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object standard_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "Standard"
+            anchors = "left,top,right"
+        object standard_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 16
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "The everyday controls: labels, edits, buttons, choices and lists. The menu bar is a MainMenu, the memo's right-click menu a PopupMenu."
+            anchors = "left,top,right"
+        object standard_page_classes: Label
+            left = 16
+            top = 53
+            width = 1118
+            height = 14
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            caption = "Panel, Label, GroupBox, ToggleBox, CheckBox, RadioButton, RadioGroup, CheckGroup, Button, Edit, Memo, ComboBox, ScrollBar, ListBox, TabSheet"
+            anchors = "left,top,right"
+    object standard_left: Panel
+        left = 0
+        top = 105
+        width = 432
+        height = 585
+        tab_order = 1
+        bevel_outer = "none"
+        anchors = "left,top,bottom"
+        object choice_group: GroupBox
+            left = 16
+            top = 363
+            width = 416
+            height = 206
+            tab_order = 0
+            caption = "Choices"
+            anchors = "left,right,bottom"
+            object toggle_box1: ToggleBox
+                left = 10
+                top = 6
+                width = 120
+                height = 25
+                tab_order = 0
+                on Click = toggle_box1_click
+                caption = "&Toggle me"
+            object check_box1: CheckBox
+                left = 146
+                top = 9
+                width = 213
+                height = 16
+                tab_order = 1
+                on Click = check_box1_click
+                caption = "&Check box: wrap the memo's lines"
+                checked = True
+            object radio_button1: RadioButton
+                left = 10
+                top = 42
+                width = 86
+                height = 16
+                tab_order = 2
+                on Click = radio_button_click
+                caption = "Radio &one"
+                checked = True
+            object radio_button2: RadioButton
+                left = 146
+                top = 42
+                width = 85
+                height = 16
+                tab_order = 3
+                on Click = radio_button_click
+                caption = "Radio t&wo"
+            object radio_group1: RadioGroup
+                left = 10
+                top = 72
+                width = 192
+                height = 104
+                tab_order = 4
+                caption = "Radio group"
+                items = ["Red", "Green", "Blue"]
+                item_index = 2
+                on SelectionChanged = radio_group1_selection_changed
+            object check_group1: CheckGroup
+                left = 210
+                top = 72
+                width = 192
+                height = 104
+                tab_order = 5
+                caption = "Check group"
+                items = ["Bold", "Italic", "Underline"]
+                on ItemClick = check_group1_item_click
+        object text_group: GroupBox
+            left = 16
+            top = 0
+            width = 416
+            height = 347
+            tab_order = 1
+            caption = "Text and an action"
+            anchors = "left,top,right,bottom"
+            object name_row: Panel
+                left = 8
+                top = 6
+                width = 396
+                height = 25
+                tab_order = 0
+                bevel_outer = "none"
+                anchors = "left,top,right"
+                object name_label: Label
+                    left = 0
+                    top = 5
+                    width = 45
+                    height = 16
+                    tab_order = 0
+                    caption = "&Name:"
+                object greet_button: Button
+                    left = 300
+                    top = 0
+                    width = 96
+                    height = 25
+                    tab_order = 1
+                    anchors = "top,right,bottom"
+                    caption = "&Greet"
+                    hint = "Greets the name in the edit"
+                    on Click = greet_action_execute
+                object name_edit: Edit
+                    left = 78
+                    top = 1
+                    width = 214
+                    height = 23
+                    tab_order = 2
+                    text = "Ada"
+                    text_hint = "Your name"
+                    on Change = name_edit_change
+                    anchors = "left,top,right,bottom"
+            object memo1: Memo
+                left = 8
+                top = 39
+                width = 396
+                height = 280
+                tab_order = 1
+                lines = ["A memo holds several lines of plain text.", "Right-click it for its popup menu. The check box below turns word wrapping on and off: a long line like this one then wraps at the edge of the memo, or runs on past it."]
+                scroll_bars = "vertical"
+                anchors = "left,top,right,bottom"
+    object standard_right: Panel
+        left = 432
+        top = 105
+        width = 718
+        height = 585
+        tab_order = 2
+        bevel_outer = "none"
+        anchors = "left,top,right,bottom"
+        object panel_group: GroupBox
+            left = 16
+            top = 469
+            width = 686
+            height = 100
+            tab_order = 0
+            caption = "Panels"
+            anchors = "left,right,bottom"
+            object panel1: Panel
+                left = 8
+                top = 6
+                width = 192
+                height = 66
+                tab_order = 0
+                caption = "A raised panel"
+                anchors = "left,top,bottom"
+            object panel2: Panel
+                left = 208
+                top = 6
+                width = 466
+                height = 66
+                color = "window"
+                tab_order = 1
+                caption = "A lowered panel"
+                bevel_outer = "lowered"
+                anchors = "left,top,right,bottom"
+        object list_group: GroupBox
+            left = 16
+            top = 0
+            width = 686
+            height = 453
+            tab_order = 1
+            caption = "Lists"
+            anchors = "left,top,right,bottom"
+            object list_side: Panel
+                left = 482
+                top = 6
+                width = 192
+                height = 427
+                tab_order = 0
+                bevel_outer = "none"
+                anchors = "top,right,bottom"
+                object combo_label: Label
+                    left = 0
+                    top = 0
+                    width = 79
+                    height = 16
+                    tab_order = 0
+                    caption = "Co&mbo box:"
+                object combo_box1: ComboBox
+                    left = 0
+                    top = 20
+                    width = 192
+                    height = 23
+                    tab_order = 1
+                    style = "drop_down_list"
+                    items = ["Small", "Medium", "Large"]
+                    item_index = 1
+                    text = "Medium"
+                    on Select = combo_box1_select
+                object scroll_label: Label
+                    left = 0
+                    top = 55
+                    width = 184
+                    height = 16
+                    tab_order = 2
+                    caption = "Scroll bar: 30"
+                object scroll_bar1: ScrollBar
+                    left = 0
+                    top = 75
+                    width = 192
+                    height = 17
+                    tab_order = 3
+                    position = 30
+                    on Change = scroll_bar1_change
+            object list_main: Panel
+                left = 0
+                top = 0
+                width = 482
+                height = 433
+                tab_order = 1
+                bevel_outer = "none"
+                anchors = "left,top,right,bottom"
+                object list_label: Label
+                    left = 8
+                    top = 6
+                    width = 466
+                    height = 16
+                    tab_order = 0
+                    caption = "&List box:"
+                    anchors = "left,top,right"
+                object list_box1: ListBox
+                    left = 8
+                    top = 25
+                    width = 466
+                    height = 400
+                    tab_order = 1
+                    on Click = list_box1_click
+                    items = ["Delphi", "Lazarus", "Visual Basic", "WinForms", "WPF", "CCL"]
+                    item_index = 5
+                    anchors = "left,top,right,bottom"

@@ -1,0 +1,3 @@
+title = "Property-Based Testing with QCheck"
+pitch = "Instead of writing examples, state laws and let QCheck try hundreds of random inputs, then shrink a failure to the smallest case that still breaks."
+open = "lib/props.ml"

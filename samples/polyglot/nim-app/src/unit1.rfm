@@ -1,0 +1,70 @@
+object Form1: Form
+  Left = 200
+  Top = 120
+  Width = 820
+  Height = 540
+  Caption = 'Nim + Rust: rustkit'
+  OnCreate = formCreate
+  object TopPanel: Panel
+    Height = 44
+    Align = alTop
+    TabOrder = 0
+    BevelOuter = bvNone
+    Caption = ''
+    object PatternEdit: Edit
+      Left = 8
+      Top = 10
+      Width = 200
+      TabOrder = 0
+      Text = '\b[A-Z][a-z]+'
+      OnKeyDown = patternEditKeyDown
+    end
+    object FindButton: Button
+      Left = 216
+      Top = 9
+      Width = 100
+      TabOrder = 1
+      Caption = '&Find (regex)'
+      OnClick = findButtonClick
+    end
+    object RenderButton: Button
+      Left = 324
+      Top = 9
+      Width = 140
+      TabOrder = 2
+      Caption = '&Markdown to HTML'
+      OnClick = renderButtonClick
+    end
+    object WordsButton: Button
+      Left = 472
+      Top = 9
+      Width = 100
+      TabOrder = 3
+      Caption = '&Top words'
+      OnClick = wordsButtonClick
+    end
+  end
+  object StatusLabel: Label
+    Height = 22
+    Align = alBottom
+    TabOrder = 1
+    Caption = ''
+  end
+  object InputMemo: Memo
+    Width = 380
+    Align = alLeft
+    TabOrder = 2
+    ScrollBars = ssBoth
+  end
+  object Splitter1: Splitter
+    Left = 380
+    Width = 5
+    Align = alLeft
+  end
+  object OutputMemo: Memo
+    Align = alClient
+    TabOrder = 3
+    ReadOnly = True
+    ScrollBars = ssBoth
+  end
+end

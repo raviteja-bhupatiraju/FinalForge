@@ -1,0 +1,30 @@
+title: Scratch one b
+goal: Exploring.
+project: none
+covers: Start page
+say: After this chapter you will be able to see the Start page.
+click: 953 236
+wait-window: "Tour" 10
+click: 651 294
+wait-idle: 1.5 10
+click: 52 274
+wait-idle: 1.5 10
+click: 52 274
+wait-idle: 1.5 10
+click: 52 274
+wait-idle: 1.5 10
+click: 52 274
+wait-idle: 1.5 10
+click: 52 274
+wait-idle: 1.5 10
+click: 52 274
+wait-idle: 1.5 10
+click: 52 274
+wait-idle: 1.5 10
+click: 52 274
+wait-idle: 1.5 10
+click: 52 274
+wait-idle: 1.5 10
+click: 52 274
+wait-idle: 1.5 10
+sync:

@@ -1,0 +1,115 @@
+# Craw chapter 30, slide-only: numeric arrays (Array<Float>, Array<Int>) and matrix literals.  Every output is produced by the real craw (run: yes, or @ in a table).
+# Craw build: settings.toml [craw] bin.  Features: arr.annotated-float, arr.annotated-int, arr.matrix-index.
+title: Numeric arrays and matrices
+goal: Declare typed numeric arrays with an annotation, and index a matrix by row and column.
+mode: slides
+covers: annotated float, annotated int, matrix index, array, list, annotation, float, integer, matrix, row, column, type
+
+say: After this chapter you will be able to declare a typed numeric array, build a matrix with a literal, and index it by row and column.
+slide: code
+  title: The problem: a list accepts anything
+  lang: craw
+  run: yes
+  stages: 1, 2, 3, output
+  > xs = [1, 2, 3]
+  > xs[0] = 7.5
+  > print(xs)
+say: A Craw list holds values of any type, and that is what makes it flexible. This list starts with three integers, and it accepts any value later.
+next:
+say: Assigning a float into the first position is accepted, because nothing in a list checks the type of its items.
+next:
+say: Printing the list shows one float next to two integers. The mixed contents are legal, and every item is a general value.
+next:
+say: For numeric work that flexibility has a price. When Craw passes a list to a Rust function that takes a slice, it first converts the list into an owned Rust buffer.
+slide: code
+  title: The idea: an annotation selects numeric storage
+  lang: craw
+  run: yes
+  stages: 1, 2-3, output
+  > values: Array<Float> = [1.0, 2.0, 3.0]
+  > values[0] = 4.0
+  > print(values)
+say: The design idea is to ask for numeric storage by name. The annotation Array of Float after the variable selects a fixed-length array of floats.
+next:
+say: You still index and assign as you do with a list. Here the first element becomes 4.0.
+next:
+say: The output looks like a list, and the data underneath is a block of floats. Rust functions can borrow an annotated float array as a slice without converting it.
+feature: arr.annotated-float
+slide: code
+  title: The same for integers
+  lang: craw
+  run: yes
+  stages: 1, 2-3, output
+  > counts: Array<Int> = [1, 2, 3]
+  > counts[1] = 20
+  > print(counts)
+say: Array of Int does the same for whole numbers. The annotation declares an array of integers.
+next:
+say: Assigning an integer to the second position works as usual.
+next:
+say: The output shows the changed element, and an annotated int array can be borrowed as a slice of integers.
+feature: arr.annotated-int
+slide: code
+  title: A matrix literal: rows and columns
+  lang: craw
+  run: yes
+  stages: 1, 2-3, output
+  > M = [1, 2; 3, 4]
+  > print(M[0, 1], M[1, 0])
+  > print(M)
+say: A matrix needs no annotation. Inside the brackets, commas separate the columns and a semicolon starts a new row.
+next:
+say: You index a matrix with the row first and the column second. Position zero, one is the first row, second column, and one, zero is the second row, first column.
+next:
+say: The output shows 2 and 3, and printing the whole matrix writes the rows separated by semicolons.
+feature: arr.matrix-index
+slide: table
+  title: Every position of the matrix
+  reveal: rows
+  cols: Expression | Meaning | Result
+  > M = [1, 2; 3, 4]
+  row: M[0, 0] | row 0, column 0 | @
+  row: M[0, 1] | row 0, column 1 | @
+  row: M[1, 0] | row 1, column 0 | @
+  row: M[1, 1] | row 1, column 1 | @
+say: The table lists every matrix index. Counting starts at zero, as with a list, and the first index is the row.
+next:
+say: The second index moves along the row to the next column.
+next:
+say: Going to the next row keeps the column at zero.
+next:
+say: The last position is the second row and the second column.
+slide: code
+  title: The limit: the array enforces its type
+  lang: craw
+  run: yes
+  expect: error "TypeError"
+  stages: 1, 2, output
+  > counts: Array<Int> = [1, 2, 3]
+  > counts[0] = 1.5
+say: The array keeps its promise, because this one was declared with integer elements.
+next:
+say: Assigning the float 1.5 into it is the mistake a list would let through.
+next:
+say: The assignment fails with a type error that says the element has the wrong type. The program stops at the bad line instead of mixing types.
+slide: code
+  title: The limit: the size is fixed
+  lang: craw
+  run: yes
+  expect: error "AttributeError"
+  stages: 1, 2, output
+  > counts: Array<Int> = [1, 2, 3]
+  > counts.append(4)
+say: An array also has a fixed length, and the same array of three integers is declared again.
+next:
+say: A call to append would need a fourth slot, and an array has no append method.
+next:
+say: Craw reports an attribute error, so use a list when the size changes, and an annotated array when the count and the type are fixed.
+slide: bullets
+  title: What to keep
+  - A plain list holds any values and is the default
+  - An annotation selects a fixed-length array of one type
+  - A matrix literal uses a semicolon between rows
+  - A matrix is indexed by row, then column
+say: Annotations are opt-in, since a list literal or a call to range always produces a list, and you write the annotation where you want an array.
+say: In summary, an annotation gives you a typed, fixed-length numeric array, and a matrix literal gives you rows and columns indexed as row, then column.

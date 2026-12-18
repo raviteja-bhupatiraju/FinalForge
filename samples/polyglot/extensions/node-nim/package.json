@@ -1,0 +1,13 @@
+{
+  "name": "node-nim",
+  "version": "0.1.0",
+  "description": "A native Node.js module written in Nim (Node-API)",
+  "main": "index.js",
+  "scripts": {
+    "build": "nimble build -d:release",
+    "test": "nimble test"
+  },
+  "engines": {
+    "node": ">= 12.22"
+  }
+}

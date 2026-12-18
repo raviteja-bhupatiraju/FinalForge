@@ -1,0 +1,111 @@
+# Craw chapter 41 (batch 6): the project commands of the craw executable.  Slide-only; every shell snippet runs the real craw at render time.
+# Features: cli.new, cli.run, cli.run-release, cli.build, cli.transpile.
+title: The command line
+goal: Create a project, run a file, build a program and read the Rust that Craw generates.
+mode: slides
+covers: new, run, release, build, transpile, command, project, executable, Rust, file, folder, native program
+
+say: After this chapter you will be able to create a project, run a file, build a native program, and read the Rust that Craw generates.
+slide: table
+  title: One executable, four project commands
+  reveal: rows
+  cols: Command | The question it answers | What you get
+  row: craw new | Where do I start? | a project folder
+  row: craw run | What does this file do? | the output, now
+  row: craw build | Can I keep the program? | a native program
+  row: craw transpile | What Rust did Craw write? | the Rust source
+say: A language with several ways to start a program makes you remember which one to use. Craw keeps them in one executable, and each command answers one question.
+next:
+say: The command new asks where to start. It creates a project folder.
+next:
+say: The command run asks what a file does, and it shows the output at once.
+next:
+say: The command build keeps the program, and the command transpile shows you the Rust. Each takes the path of a Craw file.
+slide: code
+  title: craw new makes a project folder
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1, 2, output
+  > craw new demo
+  > ls demo
+say: The command new takes a name and writes a folder with that name.
+next:
+say: The listing shows a manifest, a build script, and a source folder.
+next:
+say: The source folder holds main dot craw, the entry file, and the Rust runtime that the program needs. You edit main dot craw and leave the rest alone.
+feature: cli.new
+slide: code
+  title: craw run builds and runs a file
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1, 2, output
+  > echo 'print("from craw run")' > hello.craw
+  > craw run hello.craw
+say: For a single file you do not need a project. This line writes a one line program into a file.
+next:
+say: The command run translates the file to Rust, compiles it, and starts the program.
+next:
+say: The output is the line the program prints. The compile step is part of the command, and you do not call the Rust compiler yourself.
+feature: cli.run
+slide: code
+  title: --release asks for an optimized build
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-2, output
+  highlight: 2
+  > echo 'print("release")' > hello.craw
+  > craw run hello.craw --release
+say: By default the program is built for debugging. Add the flag release, and the Rust compiler optimizes the program for speed.
+next:
+say: The program prints the same line. The release profile changes how the program is built, not what it computes.
+feature: cli.run-release
+slide: code
+  title: craw build keeps the program
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-2, 3, output
+  > echo 'print("built")' > hello.craw
+  > craw build hello.craw
+  > ls .craw
+say: The command run starts the program and leaves no file for you to use. When you want the program itself, you build it.
+next:
+say: The command build prints nothing and does not start the program. Look at the folder named dot craw.
+next:
+say: It holds the generated Rust file and the compiled program, both named after your source file. The command build makes a release program unless you add the flag debug.
+feature: cli.build
+slide: code
+  title: craw transpile writes the Rust
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-2, 3, output
+  > echo 'print("t")' > hello.craw
+  > craw transpile hello.craw
+  > head -n 2 hello.rs
+say: The last command stops before the compiler. It translates the Craw file to Rust and writes a file next to it.
+next:
+say: The command head prints the start of that file.
+next:
+say: The lines show the Rust function that holds your statement, and a comment that names the Craw line it came from.
+feature: cli.transpile
+slide: rust
+  title: Craw next to the Rust it becomes
+  > scores = [72, 95, 58]
+  > print(sum(scores))
+say: Here is a longer example. On the left is the Craw program.
+next:
+say: On the right is the Rust from the command transpile, with the generated bookkeeping removed. Each Craw statement became a call on Craw's runtime values.
+slide: bullets
+  title: The limit: a build needs the Rust compiler
+  - run, build and transpile all start from a .craw file
+  - run and build call the Rust compiler, so it must be installed
+  - The interpreter needs no compiler: the next chapter
+say: The limit is the compiler. The commands run and build call it, so they take longer to start than the interpreter, and a machine without Rust cannot use them.
+next:
+say: The command transpile only translates, so it does not call the compiler.
+next:
+say: In summary, new, run, build and transpile are one executable with four commands, and the Rust compiler does the final step of run and build.

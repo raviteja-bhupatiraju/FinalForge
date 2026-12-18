@@ -1,0 +1,4 @@
+#!/bin/bash
+# OpenSSH takes ~ from the passwd entry, not from $HOME (in the recording's namespace that is root's /root): point it at the IDE's
+# private HOME, its ssh config (the dev-box and build-server aliases) and its known_hosts.
+exec /usr/bin/ssh -F "$HOME/.ssh/config" -o UserKnownHostsFile="$HOME/.ssh/known_hosts" "$@"

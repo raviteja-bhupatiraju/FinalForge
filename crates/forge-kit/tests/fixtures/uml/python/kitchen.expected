@@ -1,0 +1,122 @@
+shapes::base::Canvas <<class>>
+  + width: int
+  + height: int
+  + items: Vec<Drawable>
+  + __init__(width: int, height: int)
+  + add(item: Drawable)
+shapes::base::Drawable <<protocol>>
+  + visible: bool
+  + draw(canvas: Canvas)
+shapes::base::Loggable <<class>>
+  # _log: Vec<str>
+  + log(msg: str)
+shapes::base::Repository <<class>> <T>
+  # _items: HashMap<str, T>
+  + __init__()
+  + get(key: str): Option<T>
+  + all(): Vec<T>
+shapes::base::Serializable <<class>>
+  + to_json(): str
+shapes::base::Shape <<abstract class>> abstract : Serializable, Loggable
+  + sides: int
+  # _registry: HashMap<str, Shape>
+  + name: str
+  + origin: Option<&Point>
+  # _parent: Option<&Shape>
+  - __id: int
+  + label: str
+  + __init__(name: str, origin: Option<Point>)
+  + area(): float abstract
+  + perimeter(): float abstract
+  + create(kind: str): Shape static
+  + unit(): float static
+  + render(canvas: Canvas): bytes async
+  # _helper()
+  - __private()
+shapes::base::Style <<class>>
+  + color: str
+  + width: int
+shapes::shapes2d::Circle <<dataclass>> : Shape, Drawable
+  + radius: float
+  + center: Point
+  + tags: Vec<str>
+  + unit: &Unit
+  + count: int
+  + visible: bool
+  + area(): float
+  + perimeter(): float
+  + draw(canvas: Canvas)
+  impl Drawable
+shapes::shapes2d::Meta <<typeddict>>
+  + title: str
+  + unit: &Unit
+shapes::shapes2d::Priority <<enum>>
+  variant LOW
+  variant HIGH
+shapes::shapes2d::Rect <<dataclass>> : Shape
+  + w: float
+  + h: float
+  + corners: [Point; 2]
+  + meta: Option<&Meta>
+  + colors: HashMap<str, Rgb>
+  + area(): float
+  + perimeter(): float
+  + move(by: Vector): Rect
+shapes::shapes2d::Rgb <<namedtuple>>
+  + r: int
+  + g: int
+  + b: int
+shapes::shapes2d::ShapeRepo <<class>> : Repository
+  + canvas: &Canvas
+  + history: Vec<Union<Circle, Rect>>
+  + last: Option<&Circle>
+  + __init__(canvas: Canvas)
+shapes::shapes2d::Unit <<enum>>
+  variant MM
+  variant CM
+  variant INCH
+util::geometry::Point <<dataclass>>
+  + x: float
+  + y: float
+util::geometry::PointList <<type>> = Vec<Point>
+util::geometry::Stack <<class>> <T>
+  + items: Vec<T>
+  + __init__()
+  + push(item: T)
+util::geometry::Vector <<class>> : Point
+  + length(): float
+  + scale(k: N): Vector
+--
+shapes::base::Canvas -Composition-> shapes::base::Drawable .items [*]
+shapes::base::Drawable -Dependency-> shapes::base::Canvas
+shapes::base::Shape -Association-> shapes::base::Shape ._parent [0..1]
+shapes::base::Shape -Association-> util::geometry::Point .origin [0..1]
+shapes::base::Shape -Composition-> shapes::base::Shape ._registry [*]
+shapes::base::Shape -Dependency-> shapes::base::Canvas
+shapes::base::Shape -Generalization-> shapes::base::Loggable
+shapes::base::Shape -Generalization-> shapes::base::Serializable
+shapes::shapes2d::Circle -Association-> shapes::shapes2d::Unit .unit [1]
+shapes::shapes2d::Circle -Composition-> util::geometry::Point .center [1]
+shapes::shapes2d::Circle -Dependency-> shapes::base::Canvas
+shapes::shapes2d::Circle -Generalization-> shapes::base::Shape
+shapes::shapes2d::Circle -Realization-> shapes::base::Drawable
+shapes::shapes2d::Meta -Association-> shapes::shapes2d::Unit .unit [1]
+shapes::shapes2d::Rect -Association-> shapes::shapes2d::Meta .meta [0..1]
+shapes::shapes2d::Rect -Composition-> shapes::shapes2d::Rgb .colors [*]
+shapes::shapes2d::Rect -Composition-> util::geometry::Point .corners [2]
+shapes::shapes2d::Rect -Dependency-> util::geometry::Vector
+shapes::shapes2d::Rect -Generalization-> shapes::base::Shape
+shapes::shapes2d::ShapeRepo -Association-> shapes::base::Canvas .canvas [1]
+shapes::shapes2d::ShapeRepo -Association-> shapes::shapes2d::Circle .last [0..1]
+shapes::shapes2d::ShapeRepo -Composition-> shapes::shapes2d::Circle .history [*]
+shapes::shapes2d::ShapeRepo -Composition-> shapes::shapes2d::Rect .history [*]
+shapes::shapes2d::ShapeRepo -Generalization-> shapes::base::Repository
+util::geometry::PointList -Dependency-> util::geometry::Point
+util::geometry::Vector -Generalization-> util::geometry::Point
+--
+shapes => shapes::base
+shapes => shapes::shapes2d
+shapes::base => shapes::shapes2d
+shapes::base => util::geometry
+shapes::shapes2d => shapes::base
+shapes::shapes2d => util::geometry

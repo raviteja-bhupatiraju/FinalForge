@@ -1,0 +1,3 @@
+title = "JSON Tree and Pretty Printer"
+pitch = "One variant type models all of JSON; a parser, a pretty printer and a path query are each a few pattern matches over it."
+open = "lib/json.ml"

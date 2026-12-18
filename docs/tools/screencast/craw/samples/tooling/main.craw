@@ -1,0 +1,18 @@
+# A small component with an event, and one function that fails.
+component Counter:
+    event Changed(sender)
+    published property label = "Count"
+    property total = 0
+
+    def add(self, n):
+        self.total += n
+        self.Changed(self)
+
+def third(xs):
+    return xs[5]
+
+c = Counter()
+c.add(2)
+c.add(3)
+print(c.label, c.total)
+print(third([1, 2, 3]))

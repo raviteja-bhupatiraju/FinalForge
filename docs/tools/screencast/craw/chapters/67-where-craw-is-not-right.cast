@@ -1,0 +1,81 @@
+# Craw chapter 67: where Craw is not the right tool.  Slide-only; the demonstrations are real runs of documented limits.
+title: Where Craw is not the right tool
+goal: Decide when Craw fits your work, and when to choose another tool.
+mode: slides
+covers: Craw, experimental, status, rough edges, limit, rustc, SIGSEGV, build, retry, interpreter, compiler, Rust, hand-written, debugger, generator, rename, superclass, builtin, element-wise, array
+
+say: After this chapter you will be able to judge whether Craw suits a project, and to recognize the known limits before they cost you time.
+slide: bullets
+  title: Status: experimental
+  - An experimental project
+  - Expect rough edges
+  - Development is sparse
+  - The documentation shows only syntax verified on the current build
+say: Choosing a tool means knowing how mature it is. The Craw documentation states its status plainly. This is an experimental project, so expect rough edges and sparse development.
+feature: intro.experimental-status
+next:
+say: The language overview shows only syntax that works today, verified against the current build. Features outside that list may fail, as this series shows for a few of them.
+next:
+say: Treat Craw as a good fit for scripts, tools and experiments.
+next:
+say: Craw is not yet the base for a system that must run unattended for years.
+slide: code
+  title: A limit you can run into: missing builtins
+  lang: craw
+  run: yes
+  expect: error "max"
+  > print(max(3, 9))
+say: Some limits are small. The tour lists builtin functions that do not exist yet, such as max, min and sorted, and a call to one reports an error.
+next:
+say: You write each missing builtin with reduce or a loop, as lesson 16 of the tour does. The tour README lists the other missing pieces.
+slide: code
+  title: A limit you can run into: arrays are not lists
+  lang: craw
+  run: yes
+  > print(str([1, 2] .* 3))
+  > print(([1, 2] .* 3) == [3, 6])
+say: The result of an element-wise operator is an array, not a list. It prints like a list, but it does not compare equal to one.
+next:
+say: The comparison prints false for the array, although the text looks the same. Compare the printed text instead, as the tour does.
+slide: bullets
+  title: Known limits of the editor tools
+  - A class extending another ignores arguments given to the superclass
+  - Breakpoints inside generators are not hit
+  - Member rename matches classes by bare name across the project
+  - The debugger cannot serve some requests while the program runs
+say: The integration notes list limits that were found in review and not fixed. A class that extends another ignores arguments given to the superclass, so call the base init yourself.
+feature: ide.known-limits
+next:
+say: Breakpoints inside generators are never hit, because generators run on their own threads.
+next:
+say: A member rename matches classes by bare name across the project, so two unrelated classes with the same name are both renamed.
+next:
+say: The debugger refuses some requests while the program is running, instead of queuing them.
+slide: bullets
+  title: The rustc crash note
+  - cargo build can crash rustc with signal 11, SIGSEGV
+  - It is an upstream compiler issue, not an error in your program
+  - It is nondeterministic: run the build again
+  - A retry has always succeeded so far
+say: Building Craw itself has one more caveat. Cargo can occasionally crash the Rust compiler with a segmentation fault during code generation.
+feature: install.rustc-crash-note
+next:
+say: The cause is upstream in rustc and the code generator, triggered by deeply nested generic types in the parser.
+next:
+say: The project reduced the rustc crash but could not remove it.
+next:
+say: The crash is nondeterministic, so run the build again. A retry has always worked, and a persistent failure is a compiler issue, not a bug in your Craw program.
+slide: compare
+  title: Choosing Craw or Rust
+  left: Craw | Short code and a quick interpreter | Rust libraries stay reachable | Experimental, with rough edges
+  right: Hand-written Rust | Types and ownership checked for every line | Fastest code, mature tools | More code to write
+say: Choose Craw for short programs, scripts and prototypes where writing speed matters. Choose hand-written Rust when you need maximum speed, strict types or mature tooling.
+next:
+say: Craw does not wall you off from Rust. You can write a rust block when one function needs exact control, as lesson 18 showed.
+slide: bullets
+  title: What to keep
+  - Craw is experimental, with rough edges
+  - Known limits are listed, so check them first
+  - Retry a build when rustc crashes with SIGSEGV
+  - Use hand-written Rust where speed and rigor matter most
+say: In summary, Craw is an experimental language for short programs, its limits are documented, and hand-written Rust remains the better tool where speed and strict rigor matter most.

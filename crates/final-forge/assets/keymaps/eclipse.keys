@@ -1,0 +1,125 @@
+# Eclipse IDE (2024, Windows): the Default scheme, as Final Forge's commands
+# have them.  The editor layer's default.
+#
+# One `Command = Key` per line; `Command =` means no key; two strokes are a
+# chord (`Shift+Alt+Q P`).  A command not named keeps Final Forge's own key.
+# Eclipse's F11 debugs and F12 activates the editor, so the Object Inspector
+# and Toggle Form/Unit have no key here.
+@name = Eclipse
+
+[ide]
+Bar.Commands = Shift+Ctrl+P
+NewItems = Ctrl+N
+New =
+Save = Ctrl+S
+SaveAll = Shift+Ctrl+S
+CloseTab = Ctrl+W
+CloseAll = Shift+Ctrl+W
+OpenProject =
+CommandPalette = Ctrl+3
+NextTab = Ctrl+F6
+PreviousTab = Shift+Ctrl+F6
+NextPane = Ctrl+F7
+PreviousPane = Shift+Ctrl+F7
+FocusEditor = F12
+FocusProjects = Shift+Alt+Q P
+FocusOutput = Shift+Alt+Q C
+Problems.Show = Shift+Alt+Q X
+Nav.ShowOutline = Shift+Alt+Q O
+Debug.ShowBreakpoints = Shift+Alt+Q B
+Debug.ShowLocals = Shift+Alt+Q V
+Terminal.New = Ctrl+Alt+Shift+T
+# DBeaver: Ctrl+Enter runs the statement, Alt+X the script.
+SqlEditor.Run = Ctrl+Enter
+SqlEditor.RunScript = Alt+X
+ToggleInspector =
+OpenCode =
+Compile = Ctrl+B
+RunApp = Ctrl+F11
+Debug.Start = F11
+Debug.Continue = F8
+Debug.StepInto = F5
+Debug.StepOver = F6
+Debug.StepOut = F7
+Debug.RunToCursor = Ctrl+R
+Debug.ToggleBreakpoint = Shift+Ctrl+B
+Debug.Evaluate = Shift+Ctrl+I
+ProgramReset = Ctrl+F2
+Run.RunTask =
+ShowAssistant =
+Test.RunAtCursor = Shift+Alt+X T
+Help.Context = F1
+
+# Final Forge's own: the project, or the file at the caret, in VS Code.
+OpenProjectInVsCode = Shift+Ctrl+Alt+V
+OpenInVsCode = Shift+Alt+V
+
+[editor]
+Editor.DeleteLine = Ctrl+D
+Editor.DuplicateLineDown = Ctrl+Alt+Down
+Editor.DuplicateLineUp = Ctrl+Alt+Up
+Editor.MoveLineUp = Alt+Up
+Editor.MoveLineDown = Alt+Down
+Editor.ToggleComment = Ctrl+/
+Editor.ToggleBlockComment = Shift+Ctrl+/
+Editor.InsertLineBelow = Shift+Enter
+Editor.InsertLineAbove = Shift+Ctrl+Enter
+Editor.UpperCase = Shift+Ctrl+X
+Editor.LowerCase = Shift+Ctrl+Y
+Editor.GoToBracket = Shift+Ctrl+\
+Editor.TriggerCompletion = Ctrl+Space
+Editor.ParameterHints = Shift+Ctrl+Space
+Editor.Fold = Ctrl+Num-
+Editor.Unfold = Ctrl+Num+
+Editor.FoldAll = Shift+Ctrl+Num/
+Editor.UnfoldAll = Ctrl+Num*
+Editor.WordWrap = Shift+Alt+Y
+Editor.ZoomIn = Ctrl+=
+Editor.ZoomOut = Ctrl+-
+Editor.SelectLine =
+Editor.NextOccurrence =
+Editor.AllOccurrences =
+Editor.CursorAbove =
+Editor.CursorBelow =
+Editor.ExpandSelection = Shift+Alt+Up
+Editor.ShrinkSelection = Shift+Alt+Down
+Editor.JoinLines = Ctrl+Alt+J
+Editor.DeleteAllRight = Shift+Ctrl+Del
+Editor.AutoIndent = Ctrl+I
+Editor.CycleExpandWord = Alt+/
+FormatDocument = Shift+Ctrl+F
+QuickFix = Ctrl+1
+RenameSymbol = Shift+Alt+R
+# Organize Imports, Extract Local Variable and Extract Method are Eclipse's own keys.
+# Surround (Shift+Alt+Z) and Inline (Shift+Alt+I) are taken here (Zen Mode, Cursors at Line Ends): no key.
+Refactor.OrganizeImports = Shift+Ctrl+O
+Refactor.ExtractVariable = Shift+Alt+L
+Refactor.ExtractFunction = Shift+Alt+M
+Nav.GotoDefinition = F3
+FindReferences = Shift+Ctrl+G
+CallHierarchy = Ctrl+Alt+H
+Nav.RecentFiles = Ctrl+E
+# Eclipse's Ctrl+Q (Last Edit Location) is Search Everywhere here: IntelliJ's key.
+Nav.LastEditLocation = Shift+Ctrl+Backspace
+Nav.NextMember = Shift+Ctrl+Down
+Nav.PreviousMember = Shift+Ctrl+Up
+Nav.QuickDocumentation = F2
+Nav.TypeHierarchy = Ctrl+T
+Nav.SelectInProjects = Shift+Alt+W
+QuickOpen = Shift+Ctrl+R
+WorkspaceSymbol = Shift+Ctrl+T
+GotoSymbol = Ctrl+O
+GotoLine = Ctrl+L
+Find = Ctrl+F
+Replace =
+FindNext = Ctrl+K
+# Ctrl+K finds: Format Selection has no key.
+Editor.FormatSelection =
+FindPrevious = Shift+Ctrl+K
+FindInFiles = Ctrl+H
+NavigateBack = Alt+Left
+NavigateForward = Alt+Right
+Problems.Next = Ctrl+.
+Problems.Previous = Ctrl+,
+Docs.Symbol = Shift+F2
+Help.KeyAssist = Shift+Ctrl+L

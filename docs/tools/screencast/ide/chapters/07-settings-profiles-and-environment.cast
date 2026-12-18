@@ -1,0 +1,177 @@
+# Chapter 7: where the settings live, Tools > Options, profiles, export and import, workspace trust, environment variables.
+title: Settings, profiles and environment
+goal: Find your settings, move them between computers and know which folders may run code.
+project: none
+covers: settings file, Options, profile, export, import, Restricted Mode, workspace trust, environment variable, command palette, key mappings
+theme: light
+
+say: After this chapter you will be able to find every Final Forge setting, move your setup to another computer and decide which folders may run code.
+sync:
+say: Settings scattered across dialogs and hidden files are hard to review and impossible to share. Final Forge keeps all of them in one plain text settings file.
+slide: code for 11
+  title: One settings file, one key and value per line
+  lang: ini
+  stages: 1-2, all
+  > theme.mode=dark
+  > editor.font_size=14
+  > feature.l10n.language=de
+  > feature.help.dir=help
+  output: Windows: settings.txt in the Final Forge folder of AppData | Linux: settings.txt in .config/final-forge
+sync:
+say: Tools, then Options, edits that file through a tree of pages. The palette entry Preferences, Open Keyboard Shortcuts opens the same dialog at the Keyboard page.
+pause: 0.8
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Open Keyboard Shortcuts
+pause: 1
+key: Return
+wait-window: "Options" 10
+wait-idle: 1 8
+feature: guide.settings.tools-options cmd.preferences.open-keyboard-shortcuts
+snap: options
+sync:
+say: Keyboard holds the key profile for the menus and another for the editor. Security holds the switch for workspace trust. Every page writes into the same file when you press OK.
+zoom: 390 190 440 250 for 4
+click: 426 562
+pause: 3
+zoom: out
+sync:
+say: Cancel the dialog and choose Preferences, Open Settings File, and the file opens in an editor tab. Anything the options do not cover, you can edit here.
+key: Escape
+wait-idle: 1 10
+pause: 0.8
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Open Settings File
+pause: 1
+key: Return
+wait-idle: 1.5 10
+feature: cmd.preferences.open-settings-file guide.settings.where-the-settings-are
+snap: settingsfile
+sync:
+click: 522 70
+wait-idle: 1 8
+say: A profile is a named copy of your settings. Switch to the dark theme, then run Settings, Save Profile As, and give it a name.
+menu: View > Theme > Dark
+wait-idle: 1.5 10
+snap: dark
+pause: 0.8
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Save Profile As
+pause: 1
+key: Return
+wait-window: "Save Settings Profile" 10
+type: Dark work
+key: Return
+wait-idle: 1.2 10
+feature: cmd.settings.save-profile-as
+snap: saveprofile
+sync:
+say: Switch back to the light theme and run Settings, Switch Profile. The dialog lists your profiles and marks the active one. Picking Dark work loads its settings, and the window turns dark again.
+cmd: exec View: Theme: Light
+wait-idle: 1.5 10
+pause: 0.8
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Switch Profile
+pause: 1
+key: Return
+wait-window: "Switch Settings Profile" 10
+snap: switch
+pause: 1.5
+key: Return
+wait-idle: 2 10
+feature: cmd.settings.switch-profile
+sync:
+say: Delete Profile removes one you no longer need. The profiles are plain files in a profiles folder beside the settings file.
+pause: 0.8
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Delete Profile
+pause: 1
+key: Return
+wait-window: "Delete Settings Profile" 10
+pause: 1.5
+key: Return
+wait-idle: 1.5 10
+feature: cmd.settings.delete-profile
+sync:
+say: Settings, Export writes one file with your settings, key maps, snippets and themes. Paths of this computer and every secret are left out.
+pause: 0.8
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Settings: Export
+pause: 1
+key: Return
+wait-window: "Export Settings" 10
+snap: export
+pause: 1.5
+key: Return
+wait-idle: 1.5 10
+feature: cmd.settings.export
+sync:
+say: On another computer, Settings, Import reads that file and lists what would change. Nothing is applied until you confirm.
+cmd: exec Appearance: Compact density
+wait-idle: 1.5 10
+pause: 0.8
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Settings: Import
+pause: 1
+key: Return
+wait-window: "Import Settings" 10
+pause: 1.5
+key: Return
+wait-idle: 1.5 10
+feature: cmd.settings.import guide.settings.exporting-importing-and-profiles
+snap: import
+zoom: 420 176 760 200 for 5
+pause: 1
+sync:
+say: Confirm the import, and the density setting you changed returns to what the file holds. A damaged or edited file is refused, and an import never turns off workspace trust.
+zoom: out
+click: 1022 646
+wait-idle: 2 10
+pause: 1
+sync:
+say: A folder can run code when you build it, because of its build script, its tasks or its dev container. For that reason Final Forge opens an unknown folder in Restricted Mode.
+slide: bullets for 11
+  title: Restricted Mode
+  - You can read, edit, search and navigate
+  - Build, run, debug, tests and tasks are off
+  - rust-analyzer runs without build scripts and proc macros
+  - Trust Folder & Continue lifts the limits
+sync:
+say: The command File, then Workspace Trust, lists the folders you trusted and removes any of them. Folders the IDE makes, such as this tutorial's projects, are trusted already.
+pause: 0.8
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Workspace Trust
+pause: 1
+key: Return
+wait-window: "Workspace Trust" 10
+pause: 2
+feature: guide.settings.workspace-trust-and-restricted-mode
+snap: trust
+zoom: 490 256 620 380 for 4
+sync:
+say: Cancel the dialog. Environment variables change one run only, and a development build finds its help in a folder of built pages.
+key: Escape
+wait-idle: 1 10
+zoom: out
+slide: code for 11
+  title: Environment variables for one run
+  lang: ini
+  stages: 1-2, all
+  > FINAL_FORGE_THEME=dark
+  > FINAL_FORGE_NO_BROWSER=1
+  > FINAL_FORGE_NO_INSTALL=1
+  > feature.help.dir=help
+  output: Theme dark, no browser pages, no installers | help.dir names the folder of built help
+feature: guide.settings.environment-variables guide.settings.where-the-help-is
+sync:
+say: Some options take effect only after a restart, and the settings file is for one computer. Export and import move the parts that travel.
+sync:
+say: In summary, one text file holds every setting, and profiles, export and import move it, while workspace trust decides which folders may run code.
+sync:

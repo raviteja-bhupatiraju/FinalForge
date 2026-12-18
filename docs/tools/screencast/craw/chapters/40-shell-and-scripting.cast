@@ -1,0 +1,96 @@
+# Slide-only chapter 40 (batch 5).  Backtick programs run compiled (craw run); the limit runs in the interpreter.  The Rust panel is the real output of craw transpile.
+# Features: shell.backtick, shell.interpreter-limit.
+title: Shell and scripting
+goal: Run a shell command from a Craw program, and know that only compiled programs can do it.
+mode: slides
+covers: shell, backtick, command, output, string, script, subprocess, interpreter, compiled, transpiler, Rust, stdout, strip, split, exit
+
+say: After this chapter you will be able to run a shell command from Craw and use its output. You will also know that only compiled programs can do it.
+slide: compare
+  title: The problem: fragile shell scripts
+  left: Shell script | Every value is text | Quoting rules differ for every command | A failed step is easy to miss | Lists and numbers need workarounds
+  right: Craw with a backtick | The command is an expression | Its output is a String | Everything else is Craw: lists, numbers, functions
+say: A shell script is good at starting programs. It is fragile for everything else, because every value is text, quoting is easy to get wrong, and lists and numbers need workarounds.
+next:
+say: The design idea keeps the shell where it is strong. A command is written in backticks, as an expression, and its output becomes a Craw String.
+slide: code
+  title: A backtick expression runs a command
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1, 2, output
+  > output = `echo hello`
+  > print(output)
+say: The first line runs the shell command echo hello and stores what the command printed in the variable output.
+next:
+say: The second line prints that variable. The compiled program runs the command and prints hello.
+next:
+say: The result is an ordinary String, so everything Craw does with strings applies to it.
+feature: shell.backtick
+slide: code
+  title: The output is a String: strip it, split it, count it
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1-2, 3-4, output
+  > out = `echo hello`
+  > print(len(out), len(out.strip()))
+  > lines = `printf "b\na\nc\n"`.strip().split("\n")
+  > print(lines, len(lines))
+say: A command ends its output with a newline, so the String is one character longer than the word. The strip method removes it.
+next:
+say: A command that prints several lines becomes a list with strip and split. The shell does the starting, and Craw does the processing.
+next:
+say: The first line shows the string lengths 6 and 5, and the second shows a list of three lines and the count 3.
+slide: code
+  title: A script: shell output into a pipeline
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1, 2-3, output
+  > files = `printf "b.txt\na.txt\nc.md\n"`.strip().split("\n")
+  > texts = files |> filter((_.endswith(".txt")))
+  > print(texts, len(texts))
+say: This script lists three file names with the shell command printf, and turns the output into a list of three strings.
+next:
+say: A pipe keeps the names that end in dot txt. The shell supplied the data, and Craw does the filtering.
+next:
+say: The output is the two text files and the count 2, a result a shell script would need extra tools to produce.
+slide: rust
+  title: What a backtick becomes in Rust
+  > output = `echo hello`
+  > print(output)
+say: Here is the same program, ready for the transpiler.
+next:
+say: The real output of craw transpile starts the shell with sh and the option c, then passes the command text. The standard output of the command is captured and converted into a String.
+slide: code
+  title: A failed command does not stop the program
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1, 2-3, output
+  > output = `ls /no-such-folder`
+  > print(len(output))
+  > print("still running")
+say: The Rust keeps only the standard output. The error stream and the exit status are not used. This command lists a folder that does not exist.
+next:
+say: The program checks the length of the output and then prints a second line.
+next:
+say: There is no error and no exit code. The length is 0 and the program carries on, so check the output yourself when a failure matters.
+slide: code
+  title: The limit: the interpreter cannot run a backtick
+  lang: craw
+  run: yes
+  expect: error "does not yet support"
+  > output = `echo hello`
+  > print(output)
+say: The same two lines fail in the interpreter. It reports that it does not yet support the shell expression.
+say: Backtick commands work only in compiled programs, built by the transpiler. Run such a script with craw run, not in the interpreter.
+feature: shell.interpreter-limit
+slide: bullets
+  title: What to keep
+  - A backtick expression runs a shell command and returns its output as a String
+  - Strip and split turn that output into values and lists
+  - A failed command gives an empty String and no error
+  - Only compiled programs run it; the interpreter does not
+say: In summary, a backtick expression runs a shell command and returns its output as a String, and only compiled programs can run it.

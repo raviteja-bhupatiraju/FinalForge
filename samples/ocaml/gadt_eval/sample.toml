@@ -1,0 +1,3 @@
+title = "Typed Expressions with GADTs"
+pitch = "A GADT makes ill-typed expressions impossible to build, so eval needs no runtime type checks; a checker turns untyped input into typed trees."
+open = "lib/typed.ml"

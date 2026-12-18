@@ -1,0 +1,4 @@
+# build output of `craw run` / `craw build` / `craw transpile`
+.craw/
+*.rs
+.rust-studio/

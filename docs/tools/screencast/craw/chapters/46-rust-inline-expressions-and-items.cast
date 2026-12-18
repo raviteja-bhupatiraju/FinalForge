@@ -1,0 +1,128 @@
+# Craw chapter 46 (batch 6): inline Rust expressions (registered sign, gear, crab, line form) and top-level Rust items (use, let, fn).
+# Features: rust.expr-registered, rust.expr-gear-crab, rust.line-form, rust.top-level-items, rust.top-level-fn.
+# Snippets run compiled (craw run).
+title: Rust inside Craw: expressions and items
+goal: Call Rust for a single value, write Rust lines and functions at the top of a file, and avoid the naming collision.
+mode: slides
+covers: Rust, expression, escape, registered sign, gear, crab, line form, item, function, use, let, top level, collision, name
+
+say: After this chapter you will be able to call Rust for a single value, add Rust functions to a Craw file, and avoid the naming collision.
+slide: table
+  title: Smaller ways to write Rust in Craw
+  reveal: rows
+  cols: Form | Where it fits | Example
+  row: ®( ) | one Rust expression, as a value | ®(40i64 + 2)
+  row: ⚙( ) and 🦀( ) | the same, with another sign | 🦀(String::from("hi"))
+  row: 🦀 line | one Rust statement | 🦀 println!("hi");
+  row: top-level item | Rust lines at column 0 | fn twice(x: i64) -> i64 { x * 2 }
+say: A block is the right size for several lines of Rust. For one call it is too much, because the call needs three lines, an indent and a variable.
+next:
+say: Craw has smaller forms. An escape holds one Rust expression inside parentheses, and it gives a value in the middle of a Craw line.
+next:
+say: A line that starts with the crab holds one Rust statement, in the line form.
+next:
+say: Rust items, such as a function or a constant, can stand at the top of the file with no wrapper at all.
+slide: code
+  title: The registered sign: one Rust expression
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1, 2, output
+  > val = ®(40i64 + 2)
+  > print(val)
+say: The registered sign followed by parentheses holds a Rust expression. This one adds two integers in Rust.
+next:
+say: The result of the escape is an ordinary Craw value, and the next line prints it.
+next:
+say: The rules of the block still hold. The escape must give a type that converts, so its literals carry the suffix i64.
+feature: rust.expr-registered
+slide: code
+  title: The gear and the crab: the same escape
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1-2, 3, output
+  > a = ⚙(2.5f64 * 2.0)
+  > b = 🦀(String::from("hi"))
+  > print(a, b)
+say: The gear and the crab are two more signs for the same escape. You can pick the one that you can type or that you find readable.
+next:
+say: The gear escape holds a float calculation, and the crab escape holds a Rust string.
+next:
+say: The program prints a float and a string. All three signs make the same escape.
+feature: rust.expr-gear-crab
+slide: code
+  title: A Craw variable inside an escape
+  lang: craw
+  run: yes
+  via: compiled
+  > word = "craw"
+  > n = ®(word.to_string().chars().count() as i64)
+  > print(n)
+say: An escape can use a Craw variable by its name. Inside the Rust code, the variable is a Craw runtime value, so you convert it first. Here to string makes a Rust string, and the escape counts its characters.
+slide: code
+  title: The line form: one Rust statement
+  lang: craw
+  run: yes
+  via: compiled
+  > 🦀 println!("from rust");
+say: The crab at the start of a line gives the line form. The rest of the line is one Rust statement, and it ends with a semicolon.
+feature: rust.line-form
+slide: code
+  title: Top-level items: use and let
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1-2, 3, output
+  > use std::collections::HashMap;
+  > let LIMIT: i64 = 5;
+  > print(®(LIMIT * 2))
+say: Lines that start with the words use, extern, let or fn at column zero are copied as Rust. A use line imports a Rust type, and a let line creates a Rust constant.
+next:
+say: The Rust constant is visible to every escape of the file. This escape doubles it.
+next:
+say: The program prints ten. The Rust items needed no block and no escape around them.
+feature: rust.top-level-items
+slide: code
+  title: A top-level fn is a Craw function
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1-2, output
+  > fn twice(x: i64) -> i64 { x * 2 }
+  > print(twice(21), [1, 2, 3] |> map(twice))
+say: A function at the top of the file is compiled as Rust, and Craw code can call it by its name. The types in its signature decide how the values convert.
+next:
+say: The call prints forty two. The same name also works as a function value, so it can be an argument to the map builtin in a pipe.
+feature: rust.top-level-fn
+slide: code
+  title: The limit: one name, two meanings
+  lang: sh
+  run: yes
+  via: shell
+  expect: error "E0618"
+  stages: 1-6, output
+  > cat > main.craw <<'EOF'
+  > fn twice(x: i64) -> i64 { x * 2 }
+  > print(®(twice(21i64)))
+  > EOF
+  > craw run main.craw 2>&1 | fold -s -w 44
+say: The limit is a naming collision. The name twice is the Craw side of the function, and inside an escape it is a Craw value, not the Rust function.
+next:
+say: The Rust compiler reports that it expected a function and found a Craw value.
+slide: code
+  title: Inside Rust, use the __craw_rs_ name
+  lang: craw
+  run: yes
+  via: compiled
+  highlight: 2
+  > fn twice(x: i64) -> i64 { x * 2 }
+  > print(®(__craw_rs_twice(21i64)))
+say: Inside Rust code of the same file, the function has a second name. The prefix craw underscore rs underscore gives the Rust function itself.
+slide: bullets
+  title: What to keep
+  - An escape ®( ), ⚙( ) or 🦀( ) gives one Rust value
+  - 🦀 at the start of a line runs one Rust statement
+  - use, let and fn at column 0 are Rust items
+  - Inside an escape, call a top-level fn as __craw_rs_name
+say: In summary, small escapes and top-level items bring Rust into a Craw file, and an escape reaches a top-level function by its prefixed name.

@@ -1,0 +1,71 @@
+# Craw chapter 58: the six error codes.  Slide-only with real captures of the Final Forge editor (the recorded version was not feasible
+# on dn1 under load: see the report); the code slides run the real craw.  Craw build: settings.toml [craw] bin.
+title: Diagnostic codes (part 1 of 2)
+goal: Every diagnostic has a code, a place and often a fix, and the six error codes cover imports, duplicates, calls, misplaced statements, syntax and names.
+mode: slides
+covers: diagnostic, code, squiggle, hover, Problems pane, quick fix, syntax, name, duplicate, call, import, break, related information, editor
+
+say: After this chapter you will be able to read the code of a diagnostic, and say what it means and where to look.
+say: A message that only says something is wrong does not tell you where to look or what to do. Craw gives every diagnostic a code, a place in the file, and often a fix.
+slide: bullets
+  title: What a diagnostic carries
+  - A code: a letter and four digits, linked to a page that explains it
+  - A place: a squiggle under the exact name
+  - Related information: the other place that matters
+  - Often a quick fix
+say: A code is a letter and four digits. The letter E marks an error, and the digits group the codes by kind. Editors link each code to a page that explains it.
+slide: image
+  title: Six mistakes, one list
+  file: craw/images/c58-problems.png
+  caption: The editor and its Problems pane, from a real Final Forge session
+say: This file has six mistakes. The Problems pane lists each one with its code, its line and its message, and the editor puts a squiggle under each place.
+slide: image
+  title: E0106: the import cannot be resolved
+  file: craw/images/c58-e0106.png
+say: The first mistake is on line 2. The import names a module that the project does not have, so the code is E 0 1 0 6. The codes up to E 0 1 1 0 cover import problems of every kind.
+feature: diag.e0106-imports
+slide: image
+  title: E0101: a name defined twice
+  file: craw/images/c58-e0101.png
+say: Line 7 defines the name area a second time. The code is E 0 1 0 1, and the hover shows the first definition as related information, so you can compare the two.
+feature: diag.e0101-duplicate
+slide: image
+  title: E0102: the call does not match the definition
+  file: craw/images/c58-e0102.png
+say: Line 10 calls area with three arguments, and the function takes one. The code is E 0 1 0 2, and the related information points at the definition that the call must match.
+feature: diag.e0102-arity
+slide: image
+  title: E0104: a break outside a loop
+  file: craw/images/c58-e0104.png
+say: Line 12 has a break outside a loop. The codes from E 0 1 0 3 to E 0 1 0 5 cover a return, a break, a continue or a nonlocal in the wrong place.
+feature: diag.e0103-misplaced
+slide: image
+  title: E0001: a syntax error
+  file: craw/images/c58-e0001.png
+say: Line 13 has two equals signs in a row. The code is E 0 0 0 1, a syntax error, and the message says what the parser expected and what it found.
+feature: diag.e0001-syntax
+say: The interpreter reports the same syntax error. This is the real message from the run, with the line, the column and the same words.
+slide: code
+  title: The interpreter agrees on E0001
+  lang: craw
+  run: yes
+  expect: error "expected expression"
+  > y = = 3
+slide: image
+  title: E0100: a name that does not exist
+  file: craw/images/c58-e0100.png
+say: Line 11 uses the name totl, which is not defined, imported or built in. The code is E 0 1 0 0. Press Alt plus Enter, and the quick fix offers the nearest name.
+feature: diag.e0100-name
+slide: image
+  title: E0100 after the quick fix
+  file: craw/images/c58-e0100-fixed.png
+say: The line now uses the name total, and the squiggle is gone.
+say: Other quick fixes import a name from another module of the project, or create the missing function from the call. The interpreter finds the same mistake only when the line runs.
+slide: code
+  title: The interpreter finds it late
+  lang: craw
+  run: yes
+  expect: error "NameError"
+  > print(totl)
+say: Two of these codes, E 0 1 0 0 and E 0 1 0 1, are warnings and not errors, because the program may still run. The language server reads the code without running it, so it can miss or misjudge a mistake.
+say: In summary, a diagnostic code names what went wrong, the squiggle shows where it is, and a quick fix often corrects it for you.

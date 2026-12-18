@@ -1,0 +1,252 @@
+# Chapter 22: navigation and search on a small Rust crate (rust-analyzer ready): Go to commands, references, find, find in files, bookmarks.
+title: Navigation and search
+goal: Find any symbol, reference or text in a project and move between places quickly.
+project: none
+settings: analyzer_start=auto
+theme: light
+covers: find and replace, Replace All, Local History, command bar, Back, results, Go to, symbol, definition, references, implementation, Find in Files, Search Results, bookmark, find and replace, structural search, Outline, line, file, workspace
+
+shell: $HERE/ide/batch3/mkledger.sh
+cmd: root /tmp/Projects/ledger
+wait-idle: 2 10
+cmd: edit src/main.rs 8
+wait-idle: 2 10
+fast: 8
+wait-text: "analyzer: ready" 120
+fast: off
+say: After this chapter you will be able to find any symbol, reference or text in a project and move between places quickly.
+sync:
+say: In a big project you rarely know which file holds the code you want. The Search menu has Go to commands for names, References for uses, and Find in Files for plain text, and they share one set of tools.
+slide: diagram for 10
+  title: One set of tools for names and text
+  flow: Go to commands -> Symbols and files
+  flow: References -> Every use of a name
+  flow: Find in Files -> Every match of a text
+sync:
+say: Go to Line, on Control plus G, takes a line number. Go to File, on Control plus P, takes part of a file name.
+keys: "Ctrl+G" for 1.2
+cmd: exec Search: Go to Line
+wait-idle: 1 5
+type: 4
+key: Return
+pause: 1
+feature: cmd.search.go-to-line
+keys: "Ctrl+P" for 1.2
+cmd: exec Search: Go to File
+wait-idle: 1.5 5
+type: report
+pause: 1
+snap: gotofile
+key: Return
+wait-idle: 1.5 10
+feature: cmd.search.go-to-file
+sync:
+say: Go to Symbol in File, on Shift plus Control plus O, lists the functions and types of this file. Go to Symbol in Workspace, on Control plus T, asks the language server to search the whole project, so on a large project the list takes a while.
+keys: "Shift+Ctrl+O" for 1.2
+cmd: exec Search: Go to Symbol in File
+wait-idle: 1.5 5
+type: summ
+pause: 1.5
+key: Return
+wait-idle: 1 10
+feature: cmd.search.go-to-symbol-in-file
+keys: "Ctrl+T" for 1.2
+cmd: exec Search: Go to Symbol in Workspace
+wait-idle: 1.5 5
+type: Account
+pause: 5
+feature: cmd.search.go-to-symbol-in-workspace
+key: Escape
+wait-idle: 1 5
+sync:
+say: Place the caret on a name and press F 12 for Go to Definition. Go to Declaration jumps to where a name is declared, and Go to Type Definition jumps to the type of a value.
+cmd: edit src/main.rs 7:30
+keys: "F12" for 1.2
+cmd: exec Search: Go to Definition
+wait-idle: 1.5 10
+feature: cmd.search.go-to-definition
+cmd: edit src/main.rs 7:30
+lower: "Search > Go to Declaration" for 3
+cmd: exec Search: Go to Declaration
+wait-idle: 1.5 10
+feature: cmd.search.go-to-declaration
+cmd: edit src/main.rs 7:13
+lower: "Search > Go to Type Definition" for 3
+cmd: exec Search: Go to Type Definition
+wait-idle: 1.5 10
+feature: cmd.search.go-to-type-definition
+sync:
+say: Alt plus Left goes Back to where you were, and Alt plus Right goes Forward again.
+keys: "Alt+Left" for 1.2
+cmd: exec Search: Back
+pause: 1.5
+feature: cmd.search.back
+keys: "Alt+Right" for 1.2
+cmd: exec Search: Forward
+pause: 1.5
+feature: cmd.search.forward
+sync:
+say: On a trait method, Go to Implementation lists the types that implement it. Control plus F 12 jumps to the implementation.
+cmd: edit src/report.rs 5:8
+keys: "Ctrl+F12" for 1.2
+cmd: exec Search: Go to Implementation
+wait-idle: 1.5 10
+pause: 1.5
+feature: cmd.search.go-to-implementation
+sync:
+say: Find All References, on Shift plus F 12, lists every use of the name under the caret in the Search Results pane.
+cmd: edit src/account.rs 27:12
+keys: "Shift+F12" for 1.2
+cmd: exec Search: Find All References
+wait-idle: 2 15
+zoom: 345 560 1030 300 for 4
+feature: cmd.search.find-all-references guide.editor-features.navigation-and-search
+sync:
+zoom: out
+say: The results are a tree of files and matches. Collapse All Results folds the tree, Expand All Results opens it again, and Clear Results empties it.
+cmd: exec Search: Collapse All Results
+pause: 1.5
+feature: cmd.search.collapse-all-results
+cmd: exec Search: Expand All Results
+pause: 1.5
+feature: cmd.search.expand-all-results
+cmd: exec Search: Clear Results
+pause: 1.5
+feature: cmd.search.clear-results
+sync:
+say: Control plus F opens the find and replace bar in the editor. It shows how many matches there are, and F 3 and Shift plus F 3 move to the next and the previous match.
+cmd: edit src/account.rs 1
+keys: "Ctrl+F" for 1.2
+cmd: exec Search: Find
+wait-idle: 1 5
+type: balance
+pause: 1.5
+keys: "F3" for 1.2
+cmd: exec Search: Find Next
+pause: 1
+feature: cmd.search.find cmd.search.find-next
+keys: "Shift+F3" for 1.2
+cmd: exec Search: Find Previous
+pause: 1
+feature: cmd.search.find-previous
+key: Escape
+sync:
+say: Control plus H replaces. The bar has buttons for match case, whole word, regular expression and preserve case, and Find in Selection limits the search to what is selected.
+keys: "Ctrl+H" for 1.2
+cmd: exec Search: Replace
+wait-idle: 1 5
+pause: 2.5
+zoom: 345 55 1030 120 for 3
+feature: guide.code-editor.find-and-replace
+sync:
+zoom: out
+key: Escape
+say: Find in Files, on Shift plus Control plus F, searches every file in the project as you type. The matches appear in the Search Results pane.
+keys: "Shift+Ctrl+F" for 1.2
+cmd: exec Search: Find in Files
+wait-idle: 1.5 5
+type: balance
+wait-idle: 2 15
+zoom: 345 560 1030 300 for 4
+feature: cmd.search.find-in-files
+sync:
+zoom: out
+say: Find in Files also replaces across files. Close the report file first, so that one of the two files with matches is not open.
+cmd: edit src/report.rs 16
+wait-idle: 1 5
+cmd: exec File: Close Tab
+wait-idle: 1 5
+cmd: edit src/account.rs 1
+wait-idle: 1 5
+snap: closed
+sync:
+say: Type a word in the Replace box. Each match in the Search Results shows the old text struck out and the new text after it.
+click: ui "Replace"
+type: funds
+wait-idle: 1.5 8
+zoom: 345 560 1030 300 for 4
+snap: preview
+sync:
+zoom: out
+say: Replace All asks first, and the question names the command that takes it back. The open file changes in its editor, and the closed file is written to disk.
+click: ui "Replace All"
+wait-window: "Final Forge" 8
+wait-idle: 1 5
+zoom: 470 330 660 240 for 3.5
+snap: replaceask
+pause: 3.5
+click: 663 520
+wait-idle: 1.5 8
+snap: replaced
+sync:
+say: Before a closed file is written, its old text goes to the Local History. In the command bar, Undo the Last Replace All takes the whole change back.
+key: ctrl+shift+p
+type: undo the last replace
+wait-idle: 1 8
+snap: undocmd
+key: Return
+wait-idle: 1.5 8
+zoom: 0 856 1100 34 for 2.5
+snap: undone
+cmd: edit src/report.rs 17
+wait-idle: 1.5 8
+highlight: 345 443 930 26 3
+snap: restored
+feature: cmd.search.undo-the-last-replace-all
+sync:
+say: The report file reads balance again, and so does the account file. Only the last Replace All of the session can be undone this way.
+cmd: edit src/account.rs 1
+wait-idle: 1 5
+pause: 2
+sync:
+say: Search Everywhere, on Control plus Q, looks in commands, files and symbols at once. Commands Only limits it to commands.
+key: Escape
+cmd: edit src/main.rs 1
+cmd: exec Search: Commands Only
+wait-idle: 1.5 5
+type: fold
+pause: 1.5
+feature: cmd.search.commands-only
+key: Escape
+sync:
+say: A bookmark marks a line you want to return to. Control plus Alt plus F 2 toggles one, and Alt plus F 2 and Shift plus Alt plus F 2 move to the next and the previous.
+cmd: edit src/main.rs 7
+keys: "Ctrl+Alt+F2" for 1.2
+cmd: exec Search: More Search Tools: Bookmarks: Toggle Bookmark
+cmd: edit src/main.rs 10
+keys: "Ctrl+Alt+F2" for 1.2
+cmd: exec Search: More Search Tools: Bookmarks: Toggle Bookmark
+cmd: edit src/main.rs 1
+keys: "Alt+F2" for 1.2
+cmd: exec Search: More Search Tools: Bookmarks: Next Bookmark
+pause: 1.2
+feature: cmd.search.more-search-tools-bookmarks-toggle-bookmark cmd.search.more-search-tools-bookmarks-next-bookmark
+keys: "Shift+Alt+F2" for 1.2
+cmd: exec Search: More Search Tools: Bookmarks: Previous Bookmark
+pause: 1.2
+feature: cmd.search.more-search-tools-bookmarks-previous-bookmark
+sync:
+say: The Bookmarks list shows them all. Remove Bookmark takes one away, and Clear All Bookmarks removes every one.
+keys: "Shift+Ctrl+F2" for 1.2
+cmd: exec Search: More Search Tools: Bookmarks: Bookmarks
+wait-idle: 1.5 5
+pause: 2
+feature: cmd.search.more-search-tools-bookmarks-bookmarks guide.code-editor.more-search-tools
+key: Escape
+cmd: exec Search: More Search Tools: Bookmarks: Remove Bookmark
+wait-idle: 1.5 5
+pause: 1.5
+key: Return
+feature: cmd.search.more-search-tools-bookmarks-remove-bookmark
+cmd: exec Search: More Search Tools: Bookmarks: Clear All Bookmarks
+pause: 1.5
+feature: cmd.search.more-search-tools-bookmarks-clear-all-bookmarks
+sync:
+say: Structural Search and Replace matches code by its shape, not its text. It follows the syntax only for some languages, so for others use a plain text search.
+cmd: exec Search: More Search Tools: Structural Search and Replace
+wait-idle: 1.5 10
+pause: 3
+key: Escape
+sync:
+say: In summary, Go to finds names, References finds uses, Find in Files finds text, and bookmarks let you come back.
+sync:

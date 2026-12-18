@@ -1,0 +1,16 @@
+[package]
+name = "ccl-macros"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+authors = ["Ravi Teja Bhupatiraju"]
+description = "CCL's procedural macros: #[ccl::handlers] and #[derive(ccl::Component)]."
+license = "MIT"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = { version = "2", features = ["full"] }
+quote = "1"
+proc-macro2 = "1"

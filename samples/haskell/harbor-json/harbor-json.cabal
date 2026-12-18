@@ -1,0 +1,28 @@
+cabal-version:      2.4
+name:               harbor-json
+version:            0.1.0.0
+synopsis:           Records and JSON with aeson
+build-type:         Simple
+
+common shared
+    default-language: Haskell2010
+    ghc-options:      -Wall
+
+library
+    import:           shared
+    exposed-modules:  Inventory, Report, SampleData
+    hs-source-dirs:   src
+    build-depends:    base >=4.14 && <5, aeson, bytestring, containers, text
+
+executable harbor-json
+    import:           shared
+    main-is:          Main.hs
+    hs-source-dirs:   app
+    build-depends:    base >=4.14 && <5, harbor-json, aeson, bytestring, containers, text
+
+test-suite harbor-json-test
+    import:           shared
+    type:             exitcode-stdio-1.0
+    main-is:          Spec.hs
+    hs-source-dirs:   test
+    build-depends:    base >=4.14 && <5, harbor-json, aeson, bytestring, containers, text, hspec

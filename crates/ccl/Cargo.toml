@@ -1,0 +1,663 @@
+[package]
+name = "ccl"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+authors = ["Ravi Teja Bhupatiraju"]
+description = "CCL, the Common Component Library: a Lazarus/LCL- and JVCL-inspired component library for Rust and, through its C library, other languages"
+license = "MIT"
+readme = "../../README.md"
+
+[dependencies]
+# #[ccl::handlers] and #[derive(ccl::Component)].
+ccl-macros = { path = "../ccl-macros", version = "0.1" }
+# The code editor: text storage, highlighting, search, completion ranking,
+# hover markdown.
+ropey = { workspace = true, optional = true }
+tree-sitter = { workspace = true, optional = true }
+tree-sitter-rust = { workspace = true, optional = true }
+# Highlighting grammars for other languages (no IntelliSense).
+tree-sitter-bash = { version = "0.25", optional = true }
+tree-sitter-batch = { version = "0.11", optional = true }
+tree-sitter-c = { version = "0.24", optional = true }
+tree-sitter-c-sharp = { version = "0.23", optional = true }
+tree-sitter-cmake = { version = "0.7", optional = true }
+tree-sitter-cpp = { version = "0.23", optional = true }
+tree-sitter-css = { version = "0.25", optional = true }
+tree-sitter-dart = { version = "0.3", optional = true }
+tree-sitter-diff = { version = "0.1", optional = true }
+tree-sitter-elixir = { version = "0.3", optional = true }
+tree-sitter-go = { version = "0.25", optional = true }
+tree-sitter-haskell = { version = "0.24", optional = true }
+tree-sitter-html = { version = "0.23", optional = true }
+tree-sitter-ini = { version = "1.4", optional = true }
+tree-sitter-java = { version = "0.23", optional = true }
+tree-sitter-javascript = { version = "0.25", optional = true }
+tree-sitter-json = { version = "0.24", optional = true }
+tree-sitter-lua = { version = "0.5", optional = true }
+tree-sitter-make = { version = "1.1", optional = true }
+tree-sitter-md = { version = "0.5", optional = true }
+tree-sitter-ocaml = { version = "0.26", optional = true }
+tree-sitter-pascal = { version = "0.10", optional = true }
+tree-sitter-php = { version = "0.25", optional = true }
+tree-sitter-powershell = { version = "0.26", optional = true }
+tree-sitter-proto = { version = "0.6", optional = true }
+tree-sitter-python = { version = "0.25", optional = true }
+tree-sitter-r = { version = "1.3", optional = true }
+tree-sitter-ruby = { version = "0.23", optional = true }
+tree-sitter-scala = { version = "0.26", optional = true }
+tree-sitter-sequel = { version = "0.3", optional = true }
+tree-sitter-swift = { version = "0.7", optional = true }
+tree-sitter-toml-ng = { version = "0.7", optional = true }
+tree-sitter-typescript = { version = "0.23", optional = true }
+tree-sitter-xml = { version = "0.7", optional = true }
+tree-sitter-yaml = { version = "0.7", optional = true }
+tree-sitter-zig = { version = "1.1", optional = true }
+# Nim: vendored (alaviss/tree-sitter-nim; the crates.io crate of the name is another grammar).
+tree-sitter-nim = { package = "tree-sitter-nim-ccl", path = "../tree-sitter-nim", optional = true }
+regex = { workspace = true, optional = true }
+nucleo-matcher = { workspace = true, optional = true }
+pulldown-cmark = { version = "0.13", default-features = false, optional = true }
+unicode-width = { version = "0.2", optional = true }
+# Caret steps and deletion by grapheme cluster (always built: the line edit and the rich edit use it too).
+unicode-segmentation = { version = "1.13", default-features = false }
+# The GTK widgetset loads GTK when the program starts.
+libloading = { workspace = true, optional = true }
+
+# Database components (each storage its own feature).
+csv = { version = "1.4", optional = true }
+rusqlite = { version = "0.41", features = ["bundled", "column_decltype"], optional = true }
+parquet = { version = "60", default-features = false, features = ["arrow", "snap", "zstd", "flate2", "flate2-rust_backend", "lz4"], optional = true }
+arrow-array = { version = "60", optional = true }
+arrow-schema = { version = "60", optional = true }
+arrow-cast = { version = "60", optional = true }
+# Database servers (features `db-postgres`, `db-mysql`, `db-odbc`): pure-Rust
+# wire clients for PostgreSQL and MySQL/MariaDB, the system driver manager
+# for ODBC.  `postgres` is rust-postgres' blocking client (it runs
+# tokio-postgres on a private current-thread runtime: no async in CCL).
+postgres = { version = "0.19", optional = true }
+postgres-native-tls = { version = "0.5", optional = true }
+native-tls = { version = "0.2", optional = true }
+mysql = { version = "28", default-features = false, features = ["minimal-rust"], optional = true }
+odbc-api = { version = "29", default-features = false, features = ["odbc_version_3_80"], optional = true }
+
+# Wave 1: new dependencies are optional, in a block per package.
+# --- package A ---
+# Pure-Rust image codecs (programs decode with WIC / gdk-pixbuf by default).
+png = { workspace = true, optional = true }
+zune-jpeg = { version = "0.5", optional = true }
+gif = { version = "0.14", optional = true }
+image-webp = { version = "0.2", optional = true }
+resvg = { version = "0.49", optional = true, default-features = false, features = ["text", "system-fonts"] }
+# --- package B ---
+# --- package C ---
+# --- package D ---
+# --- package E ---
+# --- package F ---
+# --- package G ---
+# --- package H ---
+# --- N14 (log view) ---
+# `LogView` as a `log` crate logger (feature `log-view-log`).
+log = { version = "0.4", optional = true, default-features = false, features = ["std"] }
+# --- N9 (localization) ---
+# Fluent catalogs (feature `i18n-fluent`); CCL's own `.po`/`.ftl`/`.mo`
+# readers need no crate.
+fluent-bundle = { version = "0.16", optional = true }
+unic-langid = { version = "0.9", optional = true }
+# --- N11 (settings) ---
+# TOML settings files (feature `settings-toml`).
+toml = { version = "1", optional = true }
+# --- N7 (accessibility) ---
+# The accessibility tree that screen readers read (feature `accessibility`).
+accesskit = { version = "0.25", optional = true }
+# --- W3 (modern controls and media) ---
+# Lottie animations (feature `lottie`): velato's model and frame renderer
+# without vello (no GPU scene: CCL rasterizes its draw calls itself).
+velato = { version = "0.12", optional = true, default-features = false }
+# The brush and geometry (kurbo) types of its draw calls, the versions it uses.
+peniko = { version = "0.6", optional = true, default-features = false, features = ["std"] }
+
+# The terminal widgetset (feature `tui`): crossterm brings raw mode, resize, mouse, key and focus events.
+crossterm = { version = "0.29", optional = true }
+
+# The Skia widgetset (feature `skia`): every control is painted by CCL through Skia
+# (CPU raster; the same pixels everywhere), windows come from winit on the desktop
+# and from the NativeActivity glue on Android.
+skia-safe = { version = "0.156", default-features = false, features = ["binary-cache", "pdf", "jpeg"], optional = true }
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+winit = { version = "0.30", optional = true, default-features = false, features = ["rwh_06", "x11", "wayland", "wayland-dlopen"] }
+softbuffer = { version = "0.4", optional = true, default-features = false, features = ["x11", "wayland", "wayland-dlopen"] }
+arboard = { version = "3", optional = true, default-features = false }
+
+[target.'cfg(target_os = "android")'.dependencies]
+android-activity = { version = "0.6", features = ["native-activity"], optional = true }
+ndk = { version = "0.9", optional = true }
+jni = { version = "0.22", optional = true }
+
+[target."cfg(windows)".dependencies]
+wry = { version = "0.57", optional = true, default-features = false }
+# UI Automation for CCL-painted controls (feature `accessibility`).
+accesskit_windows = { version = "0.35", optional = true }
+# The terminal widgetset reads the terminal's answers to its probes from the console (feature `tui`).
+windows-sys = { version = "0.61", optional = true, default-features = false, features = ["Win32_Foundation", "Win32_System_Console", "Win32_System_Threading"] }
+
+# The terminal's pseudo terminal (posix_openpt) on Unix.
+[target."cfg(unix)".dependencies]
+libc = { version = "0.2", optional = true }
+
+[[example]]
+name = "skia_demo"
+required-features = ["skia"]
+
+[[example]]
+name = "skia_look"
+required-features = ["skia", "ext-all"]
+
+[[example]]
+name = "tui_demo"
+required-features = ["tui"]
+
+[[example]]
+name = "tui_gallery"
+required-features = ["tui"]
+
+# The terminal widgetset's forms as JSON cell grids (scripts/tui-shot.py turns them into PNG screenshots).
+[[example]]
+name = "tui_snapshot"
+required-features = ["tui"]
+
+# Render the gallery pages and the modern/dashboard control scenes to JSON grids (tools to look at the TUI without a terminal).
+[[example]]
+name = "tui_dashshots"
+required-features = ["tui", "dashboard", "graph-view", "dock-host", "command-palette", "stepper", "breadcrumb", "chip", "buttongroup", "avatar", "badge", "rating", "skeleton", "empty-state", "toggleswitch", "colorbutton", "commands", "binding", "icons", "std-actions", "material"]
+
+[[example]]
+name = "tui_dashscenes"
+required-features = ["tui", "dashboard", "graph-view", "dock-host", "command-palette", "stepper", "breadcrumb", "chip", "buttongroup", "avatar", "badge", "rating", "skeleton", "empty-state", "toggleswitch", "colorbutton", "commands", "binding", "icons", "std-actions", "material"]
+
+[features]
+# The GUI core only.  Applications link CCL statically (an rlib, no DLL)
+# and add `code-editor-core` plus a `code-editor-<language>` grammar per
+# language when a form has a TCodeEdit.  The IDE, Final
+# Forge, is its own crate (ide/) built on these features.
+default = ["layout-core"]
+# Layout managers (docs/layout-managers-design.md).  `layout-core` is the
+# measure/arrange engine that runs a container's layout strategy (it is
+# tiny: no strategy of its own, a few hundred bytes of code when no form
+# uses it); each strategy is a feature of its own, declared here and empty
+# until its phase lands, so a program pays only for the ones it names.
+layout-core = []
+layout-stack = ["layout-core"]
+layout-flex = ["layout-core"]
+layout-dock = ["layout-core"]
+layout-overlay = ["layout-core"]
+layout-grid = ["layout-core"]
+layout-constraint = ["layout-core"]
+layout-responsive = ["layout-core"]
+layout-all = ["layout-stack", "layout-flex", "layout-dock", "layout-overlay", "layout-grid", "layout-constraint", "layout-responsive"]
+# The TCodeEdit control without any grammar: editing, search,
+# completion, hovers; every language is plain text until its grammar is
+# added below (a form's CodeEdit adds the one its `Language` needs).
+code-editor-core = ["dep:ropey", "dep:tree-sitter", "dep:regex", "dep:nucleo-matcher", "dep:pulldown-cmark", "dep:unicode-width"]
+# One tree-sitter grammar per language (the parse tables are large:
+# 0.1-5 MiB each), named after `CodeLanguage` (`CodeLanguage::cargo_feature`).
+code-editor-rust = ["code-editor-core", "dep:tree-sitter-rust"]
+code-editor-bash = ["code-editor-core", "dep:tree-sitter-bash"]
+code-editor-batch = ["code-editor-core", "dep:tree-sitter-batch"]
+code-editor-c = ["code-editor-core", "dep:tree-sitter-c"]
+code-editor-cpp = ["code-editor-core", "dep:tree-sitter-cpp", "dep:tree-sitter-c"]
+code-editor-csharp = ["code-editor-core", "dep:tree-sitter-c-sharp"]
+code-editor-cmake = ["code-editor-core", "dep:tree-sitter-cmake"]
+code-editor-css = ["code-editor-core", "dep:tree-sitter-css"]
+code-editor-dart = ["code-editor-core", "dep:tree-sitter-dart"]
+code-editor-diff = ["code-editor-core", "dep:tree-sitter-diff"]
+code-editor-elixir = ["code-editor-core", "dep:tree-sitter-elixir"]
+code-editor-go = ["code-editor-core", "dep:tree-sitter-go"]
+code-editor-haskell = ["code-editor-core", "dep:tree-sitter-haskell"]
+code-editor-html = ["code-editor-core", "dep:tree-sitter-html"]
+code-editor-ini = ["code-editor-core", "dep:tree-sitter-ini"]
+code-editor-java = ["code-editor-core", "dep:tree-sitter-java"]
+code-editor-javascript = ["code-editor-core", "dep:tree-sitter-javascript"]
+code-editor-json = ["code-editor-core", "dep:tree-sitter-json"]
+code-editor-lua = ["code-editor-core", "dep:tree-sitter-lua"]
+code-editor-makefile = ["code-editor-core", "dep:tree-sitter-make"]
+code-editor-markdown = ["code-editor-core", "dep:tree-sitter-md"]
+# OCaml's grammars are about 9 MB of parse tables (the implementation and interface grammars): not in `code-editor`;
+# without it OCaml is highlighted by the small line-based lexer (`ocaml_highlight.rs`).  Add `code-editor-ocaml` to build it in.
+code-editor-ocaml = ["code-editor-core", "dep:tree-sitter-ocaml"]
+code-editor-pascal = ["code-editor-core", "dep:tree-sitter-pascal"]
+code-editor-php = ["code-editor-core", "dep:tree-sitter-php"]
+code-editor-powershell = ["code-editor-core", "dep:tree-sitter-powershell"]
+code-editor-protobuf = ["code-editor-core", "dep:tree-sitter-proto"]
+code-editor-python = ["code-editor-core", "dep:tree-sitter-python"]
+code-editor-r = ["code-editor-core", "dep:tree-sitter-r"]
+code-editor-ruby = ["code-editor-core", "dep:tree-sitter-ruby"]
+code-editor-scala = ["code-editor-core", "dep:tree-sitter-scala"]
+code-editor-sql = ["code-editor-core", "dep:tree-sitter-sequel"]
+code-editor-swift = ["code-editor-core", "dep:tree-sitter-swift"]
+code-editor-toml = ["code-editor-core", "dep:tree-sitter-toml-ng"]
+code-editor-typescript = ["code-editor-core", "dep:tree-sitter-typescript", "dep:tree-sitter-javascript"]
+code-editor-xml = ["code-editor-core", "dep:tree-sitter-xml"]
+code-editor-yaml = ["code-editor-core", "dep:tree-sitter-yaml"]
+code-editor-zig = ["code-editor-core", "dep:tree-sitter-zig"]
+# Nim highlighting (a large grammar; Final Forge has it).  Not in
+# `code-editor`.
+code-editor-nim = ["code-editor-core", "dep:tree-sitter-nim"]
+# The TCodeEdit with every grammar but Nim's (what `code-editor` always
+# meant; about 40 MiB of parse tables).
+code-editor = ["code-editor-core", "code-editor-rust", "code-editor-bash", "code-editor-batch", "code-editor-c", "code-editor-cpp", "code-editor-csharp", "code-editor-cmake", "code-editor-css", "code-editor-dart", "code-editor-diff", "code-editor-elixir", "code-editor-go", "code-editor-haskell", "code-editor-html", "code-editor-ini", "code-editor-java", "code-editor-javascript", "code-editor-json", "code-editor-lua", "code-editor-makefile", "code-editor-markdown", "code-editor-pascal", "code-editor-php", "code-editor-powershell", "code-editor-protobuf", "code-editor-python", "code-editor-r", "code-editor-ruby", "code-editor-scala", "code-editor-sql", "code-editor-swift", "code-editor-toml", "code-editor-typescript", "code-editor-xml", "code-editor-yaml", "code-editor-zig"]
+# Database components: datasets, TDataSource, TDBGrid, TDBNavigator and
+# two-way binding of the data-aware controls; a storage each.
+db = []
+db-csv = ["db", "dep:csv"]
+db-sqlite = ["db", "dep:rusqlite"]
+db-parquet = ["db", "dep:parquet", "dep:arrow-array", "dep:arrow-schema", "dep:arrow-cast"]
+# Database servers.  Not in `db-all`: each brings a network client
+# (`db-postgres`: rust-postgres with a private tokio runtime; `db-mysql`:
+# the `mysql` crate; `db-odbc`: odbc-api, linked to the system's driver
+# manager, odbc32 on Windows, unixODBC's libodbc on Linux).
+db-postgres = ["db", "dep:postgres"]
+db-mysql = ["db", "dep:mysql"]
+db-odbc = ["db", "dep:odbc-api"]
+# `SslMode = require` for the servers (native-tls: SChannel on Windows,
+# OpenSSL elsewhere).
+db-postgres-tls = ["db-postgres", "dep:postgres-native-tls", "dep:native-tls"]
+db-mysql-tls = ["db-mysql", "mysql/native-tls"]
+db-servers = ["db-postgres", "db-mysql", "db-odbc"]
+# Every engine's component classes (`PostgreSQLTable`, `MySQLQuery`,
+# `ODBCConnection`...) registered, whether or not the engine
+# is built: for tools that design programs (Final Forge gets the engines
+# from its data package).  A program does not turn this on: each class comes
+# with its own engine feature, and a program with `db-sqlite` only carries
+# no PostgreSQL, MySQL, ODBC, CSV or Parquet component code.
+db-classes = ["db"]
+# Every file and embedded storage: the data package (packages/data) that
+# the IDE loads adds the servers.
+db-all = ["db-csv", "db-sqlite", "db-parquet"]
+# `BatchMove` (FireDAC's TFDBatchMove): records from a dataset, text,
+# JSON or SQL to a dataset, text, JSON or a table, by mode and mapping.
+db-batchmove = ["db"]
+# `LocalSQL` and `LocalSQLQuery` (FireDAC's TFDLocalSQL): SQL over the
+# program's datasets.  The components alone (Final Forge: its data package
+# runs them); `db-localsql` adds the sqlite engine they run on.
+db-localsql-component = ["db"]
+db-localsql = ["db-localsql-component", "db-sqlite"]
+# FireDAC's SQL preprocessing on queries: `&name`/`!name` macros
+# (`Macros`, `MacroByName`) and escape sequences (`{fn ...}`, `{d ...}`,
+# `{id ...}`, `{IF engine} ... {FI}`) turned into each engine's SQL.
+db-macros = ["db"]
+# `StoredProc` (FireDAC's TFDStoredProc): stored procedures and functions
+# with input, output and result parameters (PostgreSQL, MySQL, ODBC).
+db-storedproc = ["db"]
+# Array DML (FireDAC's `Execute(ATimes)`): a query's `ExecuteArray` runs
+# one prepared statement for many rows.
+db-array-dml = ["db"]
+# `MetaInfoQuery` (FireDAC's TFDMetaInfoQuery): tables, fields, keys,
+# indexes, procedures, sequences as a dataset.
+db-metainfo = ["db"]
+# `EventAlerter` (FireDAC's TFDEventAlerter): PostgreSQL LISTEN/NOTIFY as
+# an `OnAlert` event.
+db-events = ["db"]
+# `UpdateSQL` (FireDAC's TFDUpdateSQL): a dataset's own INSERT, UPDATE,
+# DELETE and refresh statements, with `:NEW_x`/`:OLD_x` parameters.
+db-updatesql = ["db"]
+# Delta persistence (FireDAC's briefcase model): a dataset's records saved
+# with their cached changes (JSON, XML, binary; files and streams) and
+# loaded back to apply later.
+db-delta = ["db"]
+# Tracing (FireDAC's monitor): every open, statement, schema read and
+# write with its SQL, parameters, time and rows, to `add_trace_hook` and
+# a `TraceFile` component.
+db-trace = ["db"]
+# `AutoReconnect` (FireDAC's ResourceOptions.AutoReconnect): a lost
+# server connection is opened again, with `OnLost`, `OnRecover` and
+# `OnRestored`.
+db-reconnect = ["db"]
+# `LoginPrompt` asks for the user name and password (a dialog) when a
+# server connection connects at run time; `OnLogin` can answer instead.
+db-login = ["db"]
+# Asynchronous commands (FireDAC's `CmdExecMode`: `amNonBlocking`,
+# `amCancelDialog`, `amAsync`; `AfterExecute`, `OnExecuteError`, `AbortJob`,
+# `CmdExecTimeout`): a connection runs its datasets' open and its
+# statements on a worker thread and keeps the window alive.  Built on the
+# UI thread's message queue, as `async-ui` is (enabled with it).
+db-async = ["db", "async-ui"]
+# `FetchOptions` (FireDAC's): records read a rowset at a time as they are
+# needed (`fmOnDemand`, `fmManual`), `RowsetSize`, `Unidirectional`, BLOB
+# columns left out of the rows (`Items` without `fiBlobs`), `Fetch` and
+# `FetchAll`.  Off: every record is read when the dataset opens.
+db-fetch = ["db"]
+# Connection pooling (FireDAC's `Pooled`, `PoolMaximumItems`,
+# `PoolCleanupTimeout`, `PoolExpireTimeout`): connection components that
+# reach the same database share a pool of engine connections that are
+# reused, bounded and closed when they have been idle too long.
+db-pool = ["db"]
+# Exact decimals (FireDAC's `ftBCD`, `ftFMTBcd`, `ftCurrency`): NUMERIC and
+# DECIMAL columns are read, compared, summed, shown and written back without
+# a float, up to 38 digits (`FieldKind::Decimal`/`Currency`,
+# `FieldValue::Decimal`, `ccl::db::Decimal`).  Off: they are floats, as ever.
+db-decimal = ["db"]
+# Typed dates, times, time zones and GUIDs (FireDAC's `ftDate`, `ftTime`,
+# `ftDateTime`, `ftTimeStampOffset`, `ftGuid`): DATE, TIME, TIMESTAMP,
+# TIMESTAMP WITH TIME ZONE and UUID columns are values that compare, sort and
+# bind exactly (`FieldKind::Date`..`Guid`, `ccl::db::temporal`).  Off: they
+# are text, as ever.
+db-datetime = ["db"]
+# The GTK 3 widgetset (Linux; Windows too).  GTK is loaded when the
+# program starts, so building needs neither GTK nor pkg-config.
+gtk = ["dep:libloading"]
+# `WebView` with a real browser engine (WebView2 on Windows, through
+# wry); without it a `WebView` opens its page in the system browser.
+webview = ["dep:wry"]
+# GTK on Windows too (instead of Win32), the runtime beside the program or
+# fetched by Final Forge.
+prefer-gtk = ["gtk"]
+# The Qt 6 widgetset (Linux, macOS, Windows).  Qt is loaded when the program
+# starts, through a small shim library (src/widgetsets/qt/shim, built with
+# CMake), so building needs neither Qt nor a C++ compiler.
+qt = ["dep:libloading"]
+# Qt first (before GTK on Linux, before Win32 on Windows).
+prefer-qt = ["qt"]
+
+# Wave 1: new features, in a block per package.
+# --- package A ---
+# Material-style controls (MdButton, MdSwitch, MdTextField, MdListTile...) for phone-style apps; line icons come with `icons`.
+material = ["icons"]
+# The Skia widgetset (Windows, Linux, macOS and Android): see docs/src/ccl/guides/skia.markdown.
+skia = ["dep:skia-safe", "dep:winit", "dep:softbuffer", "dep:arboard", "dep:android-activity", "dep:ndk", "dep:jni", "dep:libc"]
+# Skia first (before GTK/Qt/Win32) when no widgetset is asked for.
+prefer-skia = ["skia"]
+# The terminal widgetset (Windows, Linux, macOS): see docs/src/ccl/guides/tui.markdown.
+tui = ["dep:crossterm", "dep:unicode-width", "dep:windows-sys", "dep:libc", "tabbar"]
+# The terminal widgetset first when no widgetset is asked for and the program runs in a terminal.
+prefer-tui = ["tui"]
+# Image codecs in Rust, for platforms or widgetsets without a system
+# decoder (the text widgetset, headless tests) and compressed PNG writing.
+# Windows (WIC) and GTK (gdk-pixbuf) read PNG/JPEG/GIF/BMP/ICO without them.
+images = ["image-png", "image-jpeg", "image-gif"]
+image-png = ["dep:png"]
+image-jpeg = ["dep:zune-jpeg"]
+image-gif = ["dep:gif"]
+image-webp = ["dep:image-webp"]
+# SVG pictures, rendered by resvg (large).
+image-svg = ["dep:resvg"]
+# --- package B ---
+# The drawn edits, a feature each (every class registered is linked into
+# an `App::new` program); `ext-edits` is all.
+# NumberBox, ValidateEdit.
+numberbox = []
+# SearchBox.
+searchbox = []
+# DateEdit, TimeEdit, CalendarDialog.
+dateedit = []
+# CalcEdit, CalculatorDialog.
+calcedit = []
+# HotKey.
+hotkey = []
+ext-edits = ["numberbox", "searchbox", "dateedit", "calcedit", "hotkey"]
+# --- package C ---
+# The new list controls, a feature each; `ext-lists` is all.
+# ComboBoxEx, ImageListBox, CheckComboBox.
+comboex = []
+# ListFilterEdit, ListViewFilterEdit, TreeFilterEdit (the masks they match
+# with, `ccl::masks`, are always there).
+filteredit = []
+ext-lists = ["comboex", "filteredit"]
+# --- package D ---
+# The containers and navigation controls, a feature each (every class
+# registered is linked into an `App::new` program); `ext-containers` is all.
+# CardPanel, Card, Notebook, Page.
+cardpanel = []
+# PageList, PageListTreeView.
+pagelist = ["cardpanel"]
+# CategoryPanel (and RollOut), CategoryPanelGroup.
+categorypanel = []
+# TabBar, TabSet.
+tabbar = []
+# NavigationPane, NavPanePage.
+navpane = ["cardpanel"]
+# ButtonPanel.
+buttonpanel = []
+# Wizard, WizardPage.
+wizard = ["cardpanel", "buttonpanel"]
+# SplitView.
+splitview = []
+# CaptionPanel, DividerBevel (and GroupHeader).
+captionpanel = []
+# ButtonGroup, CategoryButtons.
+buttongroup = []
+# PairSplitter, PairSplitterSide, StackPanel.
+pairsplitter = []
+# DockHost (split tree of tab groups with drag-to-dock) and OverlayPanel / DropOverlay.
+dock-host = []
+# EmbeddedFormPanel.
+embeddedform = []
+# ControlList (virtual rows drawn from a designed item).
+controllist = []
+ext-containers = ["cardpanel", "pagelist", "categorypanel", "tabbar", "navpane", "buttonpanel", "wizard", "splitview", "captionpanel", "buttongroup", "pairsplitter", "dock-host", "embeddedform", "controllist"]
+# --- package E ---
+# The new buttons, labels, indicators and notifications, a feature each
+# (about 40-120 KB each in an `App::new` program); `ext-indicators` is all.
+# ToggleSwitch.
+toggleswitch = []
+# ActivityIndicator.
+activityindicator = []
+# ColorButton (with its drop-down palette).
+colorbutton = []
+# MarkupLabel, LinkLabel.
+markuplabel = []
+# BalloonHint, DesktopAlert, PopupNotifier.
+notifications = []
+ext-indicators = ["toggleswitch", "activityindicator", "colorbutton", "markuplabel", "notifications"]
+# --- package F ---
+# The standard actions (`TEditCopy`, `TFileOpen`, `TWindowCascade`...).
+std-actions = []
+# `ApplicationEvents`, `ApplicationProperties`, `ClipboardMonitor` (the
+# application events themselves are always on `app.events`).
+app-events = []
+# --- package G ---
+# --- package H ---
+# `Process` (TProcess/TAsyncProcess): std only, gated so that programs
+# without it do not carry the process code.
+process = []
+# `ChangeNotify` (folder watching by polling snapshots): std only.
+fswatch = []
+# `ProgressDialog`, `DSADialog`, `LoginDialog`, `DualListDialog`.
+ext-dialogs = []
+# `MRUManager`, `AppInstances`, `IdleTimer`, `SearchFiles`, `StrHolder`,
+# `MultiStringHolder`.
+app-services = []
+# `IniFileStorage`, `XMLStorage`, `JSONStorage` (the storage components;
+# `IniFile` and the config-folder helpers are always there).
+file-storage = []
+# `PrintPreview` (the control; `printers::print_preview` is always there).
+print-preview = []
+# Every optional component: what the IDE (its palette and designer) and
+# the tests need.  Programs get only the features their forms use.
+ext-all = ["richtext", "ext-edits", "ext-lists", "ext-containers", "ext-indicators", "std-actions", "app-events", "process", "fswatch", "ext-dialogs", "app-services", "file-storage", "print-preview", "icons", "dashboard", "ext-modern"]
+
+# `extra::RichView`: a read-only rich-text (RTF) view with the RTF reader and
+# writer; `RichEdit` itself is always there, and reads RTF with this reader
+# when it is on.  In `ext-all` (the designer palette has it); a program that
+# does not use it carries none of it.
+richtext = []
+
+# `extra::Terminal`: a terminal emulator control (VT/xterm parser, screen,
+# scrollback, links) on a pseudo terminal (ConPTY on Windows, a Unix pty
+# elsewhere).  Not in `ext-all`: Final Forge enables it for its Terminal
+# pane; programs that do not ask for it carry none of it.
+terminal = ["dep:unicode-width", "dep:libc"]
+
+# Method and event-argument reflection (`ccl::methods`): component methods
+# called by name (`Items.Add`, tree nodes, grid cells, `ShowModal`), every
+# event's arguments read and written by field name, and a canvas surface
+# for paint-time handlers.  What the C ABI (bindings/capi) for Nim, Zig and
+# C programs builds on.  Deliberately NOT in `ext-all` and off by default:
+# a Rust program without it is byte-identical to one built before it
+# existed, and with it a class's table is linked only when the program
+# uses the class (each table is reached from its class's vtable alone).
+reflect-methods = []
+
+# .NET gap packages (N0 hooks, N1 binding): a feature each, none in
+# `ext-all`, all off by default.  Without them a program is the same size
+# as before they existed (the core holds only no-op hooks).
+# --- N0 ---
+# Property metadata for property grids: `#[meta(category = .., description
+# = .., browsable = .., default = ..)]` rows of `published!` and
+# `Reflect::prop_meta` (without it the attributes compile to nothing).
+prop-meta = []
+# `CausesValidation`, `OnValidating`/`OnValidated` on every control and
+# `AutoValidate` on forms (WinForms validation), installed by `App::new`;
+# `ccl::ctlext::install()` installs them in any program.
+validation = []
+# `AccessibleName`/`AccessibleDescription`/`AccessibleRole` on every
+# control, installed by `App::new` (`ccl::ctlext::install()` likewise),
+# and screen reader support (N7): the accessibility tree of CCL-painted
+# controls (AccessKit; UI Automation on Win32, ATK names and roles on GTK).
+accessibility = ["dep:accesskit", "dep:accesskit_windows"]
+# `async` handlers on the UI thread (`App::spawn_local`, `run_blocking`)
+# and `Progress<T>` (coalesced progress reports from worker threads).
+async-ui = []
+# Task bar button progress on Windows (ITaskbarList3) for
+# `App::set_taskbar_progress`; without it the call does nothing.
+taskbar = []
+# --- N1 ---
+# Object data binding: `observable!` view models, `ObservableList`,
+# `BindingSource`, `Binding`; with `db` also `ObjectDataSet` (a list of
+# objects as a dataset for DBGrid and the data-aware controls).
+binding = []
+# --- N5 ---
+# `PropertyGrid`: a property inspector control for any `Reflect` object
+# (components, `observable!` view models): categories, a description
+# pane, an editor per property type.
+property-grid = []
+# --- N2 ---
+# `CommandAction` (an `Action` with a `Parameter`), relay and async
+# commands, `can_execute` sugar, `KeyBindings`.
+commands = []
+# `UndoStack` (undo/redo command objects, merge, clean marker, wired to
+# actions) and `EditTransaction` (OK/Cancel snapshots through `Reflect`).
+undo = []
+# --- N8 ---
+# `Toast`: native OS notifications (Windows toasts, else a tray balloon;
+# org.freedesktop.Notifications through GIO on Linux).
+native-notifications = ["dep:libloading"]
+# --- N11 ---
+# `AppSettings`: an `observable!` settings object loaded from and saved to
+# the user's config folder (INI, JSON or TOML), bindable.
+settings = ["binding", "file-storage"]
+# `AppSettings` files in TOML too (the `toml` crate).
+settings-toml = ["settings", "dep:toml"]
+# --- N12 ---
+# `AppLifecycle`: restart, restart registration, panic dialog.
+app-lifecycle = []
+# --- N13 ---
+# `Viewbox` (scales its child to fit).
+viewbox = []
+# `UniformGrid` (equal cells, rows and columns).
+uniform-grid = []
+# StringGrid column sort, cell text format/parse events, column styles.
+grid-extras = []
+# `DomainUpDown` (a spin edit over `Items`).
+domainupdown = []
+# `Animator` (tweens a numeric property, easing curves).
+animation = []
+# `HelpProvider` (per-control help strings and topics).
+help-provider = []
+# --- N14 ---
+# `LogView`: a virtual log list with levels, filter, search, follow tail.
+log-view = []
+# `LogView` as a `log` crate logger.
+log-view-log = ["log-view", "dep:log"]
+# --- N9 ---
+# Localization (`ccl::i18n`): per-culture `.rfm` deltas (`Form1.de.rfm`)
+# merged at load, a runtime UI-culture switch, `tr!`/`resourcestring!`
+# with `.po`/`.ftl` catalogs and string extraction, translated built-in
+# captions (en, de, fr, es), `FormatSettings` from the OS locale for the
+# number and date controls, and `BiDiMode` (right-to-left mirroring).
+i18n = []
+# Fluent `.ftl` catalogs through `fluent-bundle` (plurals, selectors).
+i18n-fluent = ["i18n", "dep:fluent-bundle", "dep:unic-langid"]
+# gettext `.mo` catalogs with their plural rule (`Plural-Forms`), read
+# by CCL.
+i18n-gettext = ["i18n"]
+# --- N10 ---
+# `PrintDocument` (OnBeginPrint, OnPrintPage, ...) wired to the print
+# dialogs and the preview, and the print helpers (grids, list views,
+# memos, rich edits, charts) with paging, header and footer.
+print-document = []
+# --- W2-S ---
+# The bundled styles (`ccl::styles::bundled`): Windows11 Light/Dark and
+# Adwaita Light/Dark as `.ccls` text.  Styles themselves (the palette
+# lookup, `StyleManager`, `.ccls` files, native dark mode) need no feature.
+styles-bundled = []
+# `StyleName`/`StyleElements` on every control in `.rfm` files: `App::lean`
+# installs the extension properties (a program that sets them in code
+# needs nothing).
+per-control-styles = []
+# --- W3 (modern controls and media) ---
+# The web-style controls, a feature each (custom-drawn, themed, keyboard
+# accessible); `ext-modern` is all.
+# Chip, ChipGroup.
+chip = []
+# Badge (a count or a dot on another control's corner).
+badge = []
+# Avatar, AvatarGroup.
+avatar = []
+# Rating (stars).
+rating = []
+# Stepper.
+stepper = []
+# Breadcrumb.
+breadcrumb = []
+# Skeleton, SkeletonPanel.
+skeleton = []
+# EmptyState.
+empty-state = []
+# CommandPalette (Ctrl+Shift+P over a form's actions and menus, fuzzy
+# matched by nucleo-matcher, which the code editor uses too).
+command-palette = ["dep:nucleo-matcher"]
+ext-modern = ["chip", "badge", "avatar", "rating", "stepper", "breadcrumb", "skeleton", "empty-state", "command-palette"]
+# `LottieView`: Lottie (Bodymovin JSON) animations, parsed and evaluated by
+# velato, rasterized by CCL.  Not in `ext-all` (serde, serde_json, kurbo).
+lottie = ["dep:velato", "dep:peniko"]
+# `MediaPlayer`: audio and video through the OS media stack (Media
+# Foundation on Windows; GStreamer, loaded at run time when present, on
+# Linux).  Not in `ext-all`.
+media-player = ["dep:libloading"]
+# --- W4 (icons and dashboards) ---
+# The bundled Lucide icons (`ccl::icons`): `IconName` on buttons, menu
+# items, tool buttons, pages and image list items, drawn crisply at any
+# DPI in the style's colors.  A program links only the icons it names
+# (each is its own static); no crate.
+icons = []
+# The dashboard components, a feature each; `dashboard` is all.
+# Sparkline (line, bars, win/loss).
+sparkline = []
+# RadialGauge, LinearGauge (value changes animate).
+gauge = ["animation"]
+# KpiCard (title, value, delta, sparkline, icon).
+kpi-card = ["sparkline", "icons"]
+# HeatMap.
+heatmap = []
+# Gantt (tasks, dependencies, zoom, drag to move and resize).
+gantt = []
+# FlameGraph (hierarchical time bars: zoom, hover, search).
+flame-graph = []
+dashboard = ["sparkline", "gauge", "kpi-card", "heatmap", "gantt", "flame-graph"]
+# `GraphView`: node and edge diagrams (pan, zoom, selection, layout, routing, SVG/PNG export).
+graph-view = []
+
+# The tests cover the storage engines too, which the IDE leaves to the
+# data package.
+[build-dependencies]
+# Finds the MSVC library folders (build.rs checks whether the C++ runtime already has the helpers CCL would supply).
+cc = { version = "1", default-features = false }
+
+[dev-dependencies]
+ccl = { path = ".", default-features = false, features = ["layout-core", "db-all", "db-servers", "db-batchmove", "db-localsql", "db-macros", "db-storedproc", "db-array-dml", "db-metainfo", "db-events", "db-trace", "db-reconnect", "db-login", "db-async", "db-fetch", "db-pool", "code-editor", "gtk", "ext-all", "images", "prop-meta", "validation", "accessibility", "async-ui", "taskbar", "binding", "property-grid", "commands", "undo", "native-notifications", "settings-toml", "app-lifecycle", "viewbox", "uniform-grid", "grid-extras", "domainupdown", "animation", "help-provider", "log-view-log", "terminal", "i18n-fluent", "i18n-gettext", "print-document", "styles-bundled", "image-webp", "lottie", "media-player"] }
+
+[lib]
+name = "ccl"
+path = "src/lib.rs"

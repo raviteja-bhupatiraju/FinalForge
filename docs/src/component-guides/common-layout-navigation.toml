@@ -1,0 +1,286 @@
+[TrackBar]
+use = "A slider for picking an integer value in a range, such as volume, zoom level or a threshold. It supports tick marks, a highlighted selection range and a tooltip showing the position while dragging."
+avoid = "Not for showing read-only progress (use `ProgressBar`) or for typing an exact number (use `UpDown` beside an edit)."
+start = "Min, Max, Position, Frequency, Orientation, TickStyle, OnChange"
+events = "OnChange"
+usage = "Set Min and Max, then Position for the initial value. Respond to OnChange to read the new Position; LineSize and PageSize control the keyboard and click steps."
+
+[ProgressBar]
+use = "Shows how far a long task has come, between Min and Max, or an endless marquee when the amount is unknown. State can turn the bar red (error) or yellow (paused), and BarShowText writes the percentage on it."
+avoid = "Not for user input; use `TrackBar` to let the user pick a value."
+start = "Min, Max, Position, Style, Step, State, BarShowText"
+events = ""
+usage = "Set Min and Max, then update Position as the work proceeds, or set Style to pbstMarquee for work of unknown length. Step is the amount advanced by the step_it method."
+
+[TreeView]
+use = "A hierarchical list of nodes that expand and collapse, with optional images and check boxes. Use it for folder structures, outlines, object hierarchies and settings categories."
+avoid = "Not for flat or tabular data (use `ListView`). For a navigation tree that switches pages use `PageListTreeView`."
+start = "Items, Images, ReadOnly, CheckBoxes, MultiSelect, ShowLines, SortType, OnChange"
+events = "OnChange, OnExpanding, OnEdited, OnCheckStateChanged"
+usage = "Fill Items in the Object Inspector (or in code) with one node per line, then handle OnChange to react to the selected node. Set Images to an image list so nodes can show their ImageIndex."
+
+[ListView]
+use = "Shows items as icons, a list or a report with columns, like a file list in Explorer. Choose it for multi-column data with sortable headers, optional check boxes and images, or very large lists in owner-data mode."
+avoid = "Not for hierarchical data (use `TreeView`), and for a plain single-column choice a simple list box is lighter."
+start = "ViewStyle, Columns, Items, SmallImages, MultiSelect, RowSelect, GridLines, OnSelectItem"
+events = "OnSelectItem, OnColumnClick, OnItemChecked, OnData"
+usage = "Define Columns for report style and fill Items. For huge data sets turn on OwnerData, set the item count and supply each row from OnData as it is shown."
+
+[StatusBar]
+use = "The bar at the bottom of a window that shows state and hints, either as several panels or as one line of text. Use it for the cursor position, mode indicators and the current operation."
+avoid = "Not for primary commands or navigation; use `ToolBar` for actions."
+start = "Panels, SimplePanel, SimpleText, SizeGrip, OnPanelClick"
+events = "OnPanelClick, OnDrawPanel"
+usage = "Define Panels in the inspector and set each panel text from code as state changes, or set SimplePanel and SimpleText to show a single message across the bar."
+
+[ToolBar]
+use = "A bar of `ToolButton`s (and other controls) under the menu for the commands used most often. Buttons take their pictures from the Images list, can show captions, and wrap onto new rows when space runs out."
+avoid = "Not for a status line (use `StatusBar`) or for a tool palette grouped under headers (use `CategoryButtons`)."
+start = "Images, ButtonWidth, ButtonHeight, Flat, ShowCaptions, List, Wrapable, DisabledImages"
+events = ""
+usage = "Set Images to an image list, then add `ToolButton`s and give each an ImageIndex and an OnClick or an Action. Double-click the bar in the designer to open the Toolbar Editor."
+
+[ToolButton]
+use = "One button, check button, drop-down or separator on a `ToolBar`. It can toggle (tbsCheck), act as part of a radio group (Grouped) or open a popup menu from its arrow."
+avoid = "Not usable outside a `ToolBar`; for a standalone button use `Button`."
+start = "Caption, Style, ImageIndex, DropdownMenu, Down, Grouped, AllowAllUp, OnClick"
+events = "OnClick, OnArrowClick"
+usage = "Place it on a tool bar, pick Style and ImageIndex, and handle OnClick. For a drop-down, set Style to tbsDropDown and DropdownMenu to a popup menu."
+
+[UpDown]
+use = "A pair of arrow buttons that step a number up and down, usually attached to an edit through Associate so the edit shows the value. Good for small counts, quantities and sizes."
+avoid = "Not for wide ranges where dragging is easier (use `TrackBar`)."
+start = "Associate, Min, Max, Position, Increment, Wrap, OnChanging"
+events = "OnChanging"
+usage = "Set Associate to the edit, then Min, Max and Position. Use Increment for the step of one click and Wrap to roll over at the ends."
+
+[PageControl]
+use = "Tabs above a stack of `TabSheet` pages, each holding its own controls. Use it for settings dialogs, property editors or any window split into several sections, with optional close buttons, drag-to-reorder tabs and page transitions."
+avoid = "Not when your code swaps the content itself (use `TabControl`), and not for tabless paging (use `Notebook` or `CardPanel`)."
+start = "ActivePage, TabPosition, Images, Style, MultiLine, ShowCloseButtons, AllowTabMoving, OnChange"
+events = "OnChange, OnChanging, OnCloseTab"
+usage = "Add `TabSheet`s from the designer, set each Caption and place controls on them. Use ActivePage to choose the page shown and OnChange to react when the user switches."
+
+[TabSheet]
+use = "One page of a `PageControl`; its Caption is the tab text. Controls placed on it show only while it is the active page."
+avoid = "Not usable alone; for a stack of pages without tabs use `Page` in a `Notebook` or `Card` in a `CardPanel`."
+start = "Caption, ImageIndex, TabVisible, IconName, OnShow"
+events = "OnShow, OnHide"
+usage = "Add it to a `PageControl`, set Caption, and drop the page controls on it. Set TabVisible to false to hide its tab while keeping the page."
+
+[TabControl]
+use = "A tab strip over one shared client area: it only reports the selected tab, and your code decides what to show. Use it when every tab displays the same kind of view with different data, such as a list of open documents."
+avoid = "Not when each tab holds different controls (use `PageControl`)."
+start = "Tabs, TabIndex, Images, TabPosition, Style, AllowTabMoving, OnChange"
+events = "OnChange, OnChanging, OnTabMoved"
+usage = "Fill Tabs with one caption per line and handle OnChange to load the content that belongs to TabIndex."
+
+[HeaderControl]
+use = "A row of column headers that the user can click, resize and optionally reorder. It is used above a custom list or grid you draw yourself to give it resizable columns."
+avoid = "A `ListView` in report style already has its own headers; use this only for custom layouts."
+start = "Sections, Images, Style, DragReorder, OnSectionClick, OnSectionResize"
+events = "OnSectionClick, OnSectionResize, OnSectionDrag"
+usage = "Define Sections in the inspector with captions and widths, then use OnSectionResize to relayout the content below when a column width changes."
+
+[RichEdit]
+use = "A multi-line editor for formatted text with fonts, colors and paragraphs that loads and saves RTF. Use it for notes, letters or any text the user should style."
+avoid = "For plain text use `Memo`; for read-only formatted text use `RichView`."
+start = "Lines, ReadOnly, WordWrap, PlainText, ScrollBars, AutoURLDetect, OnChange"
+events = "OnChange, OnSelectionChange, OnLinkClick"
+usage = "Fill Lines for initial text, or load an RTF file at run time. Set AutoURLDetect to make URLs clickable and handle OnLinkClick to open them."
+
+[RichView]
+use = "Displays a rich-text (RTF) document read-only, with links, tables, lists and pictures. Use it for help pages, release notes or formatted reports. It needs the richtext feature."
+avoid = "Not for editing; use `RichEdit`. For Markdown source use `MarkdownView`."
+start = "Rtf, Zoom, WordWrap, OnLinkClick"
+events = "OnLinkClick, OnSelectionChange"
+usage = "Put the RTF document into Rtf (or load it from code) and handle OnLinkClick to react to clicked links."
+
+[MarkdownView]
+use = "Shows Markdown as formatted text, read-only, with code blocks, tables and links. Use it for README or help content kept in Markdown. It needs the code-editor-core feature."
+avoid = "Not for editing; use `CodeEdit` or `Memo` for the Markdown source. For RTF documents use `RichView`."
+start = "Markdown, Lines, BasePath, WrapCode, OnLinkClick"
+events = "OnLinkClick, OnHoverLink"
+usage = "Set Markdown (or Lines) to the text and BasePath so relative links resolve. Handle OnLinkClick to open the target."
+
+[CodeEdit]
+use = "A code editor with syntax highlighting for Rust and many other languages, multiple cursors, folding, minimap, find and replace. Use it for scripting, configuration or source editing windows. It needs the code-editor feature."
+avoid = "For ordinary multi-line text use `Memo`; for formatted prose use `RichEdit`."
+start = "Lines, Language, ReadOnly, TabWidth, ShowLineNumbers, WordWrap, ShowMinimap, OnChange"
+events = "OnChange"
+usage = "Set Language to the syntax to highlight and fill Lines. Handle OnChange to track edits, for example to mark a document as modified."
+
+[DateTimePicker]
+use = "An edit box for a date, a time or both, with a drop-down calendar. Use it on forms that need a validated date such as a due date or appointment."
+avoid = "To show a month grid permanently use `MonthCalendar`; for free-form text use `Edit`."
+start = "Kind, Date, Time, DateFormat, Format, MinDate, MaxDate, ShowCheckBox"
+events = "OnChange, OnDropDown, OnCloseUp"
+usage = "Pick Kind for date, time or both, optionally restrict with MinDate and MaxDate, and handle OnChange. With ShowCheckBox, Checked says whether a value is set."
+
+[MonthCalendar]
+use = "A month of days laid out as a calendar from which the user picks a date, with optional week numbers and a marked today. Use it where a calendar should stay visible, such as a scheduling sidebar."
+avoid = "For a compact date field with a drop-down use `DateTimePicker`."
+start = "Date, MinDate, MaxDate, FirstDayOfWeek, ShowToday, ShowWeekNumbers, OnChange"
+events = "OnChange, OnDayDblClick"
+usage = "Set Date for the initial day and handle OnChange when another day is chosen. OnDayDblClick fires on a double-click or Enter."
+
+[WebView]
+use = "Shows a web page or an HTML text inside the form (with the webview feature; without it the page opens in the system browser). Use it for documentation, embedded web UIs or HTML reports."
+avoid = "For static formatted documents without a web engine use `RichView` or `MarkdownView`."
+start = "URL, HTML, ZoomFactor, DevToolsEnabled, OnNavigationCompleted, OnNavigationStarting"
+events = "OnNavigationStarting, OnNavigationCompleted, OnNewWindowRequested, OnMessage"
+usage = "Set URL to the address, or leave it empty and give the page as text in HTML. Use the navigation events to follow or cancel page loads."
+
+[StackPanel]
+use = "A panel that lays its children out one under another (or side by side), a fixed Spacing apart. Use it for forms, button columns and toolbars where manual positioning would be tedious."
+avoid = "For a free-form layout use `Panel` with Align and Anchors; for a resizable split use `PairSplitter`."
+start = "Orientation, Spacing, HorizontalPositioning, VerticalPositioning, Caption, BevelOuter"
+events = ""
+usage = "Drop controls onto the panel and set Orientation. HorizontalPositioning and VerticalPositioning decide how each child sits or fills in the free direction."
+
+[PairSplitter]
+use = "Two panes separated by a bar that the user drags to resize them. Use it for list-and-detail layouts and similar two-part windows."
+avoid = "For a side pane that opens and closes use `SplitView`; for more than two panes nest splitters."
+start = "SplitterType, Position, OnMoved"
+events = "OnMoved"
+usage = "Set SplitterType and Position (the size of the first side), then place controls in each of its two sides."
+
+[SplitView]
+use = "A side pane that opens and closes, as in a hamburger menu, either docked or overlaying the content. It can collapse completely or to a narrow compact strip, with optional animation."
+avoid = "For a pane the user resizes by dragging use `PairSplitter`; for an Outlook style page switcher use `NavigationPane`."
+start = "Opened, OpenedWidth, CloseStyle, CompactWidth, DisplayMode, Placement, UseAnimation"
+events = "OnOpening, OnOpened, OnClosing, OnClosed"
+usage = "Set Placement, DisplayMode and OpenedWidth, put the menu into the pane, and toggle Opened from a button handler."
+
+[CardPanel]
+use = "A stack of `Card` pages of which one shows at a time, without tabs. Use it for wizard-like flows or views switched by your own buttons, with optional transitions between cards."
+avoid = "If the user should pick pages from tabs use `PageControl`; the LCL style equivalent is `Notebook`."
+start = "ActiveCard, ActiveCardIndex, Loop, Transition, TransitionDuration, OnCardChange"
+events = "OnCardChange"
+usage = "Add cards, design each one, and switch with ActiveCardIndex or ActiveCard from a handler. Loop makes next and previous wrap around."
+
+[Card]
+use = "One card (page) of a `CardPanel`. Its controls are visible only while it is the active card."
+avoid = "Not usable on its own; in a `Notebook` use `Page`."
+start = "Caption, CardVisible, ImageIndex, IconName"
+events = ""
+usage = "Add it to a `CardPanel` and place the page controls on it. CardVisible hides it from the stack."
+
+[Notebook]
+use = "A stack of `Page`s of which one shows at a time, without tabs (the LCL counterpart of `CardPanel`). Use it for views you switch from your own code or a separate selector."
+avoid = "When the user should pick pages from tabs use `PageControl`."
+start = "PageIndex, Transition, TransitionDuration, OnPageChanged"
+events = "OnPageChanged"
+usage = "Add pages, design each one and switch by setting PageIndex from a handler."
+
+[Page]
+use = "One page of a `Notebook`; it is a `Card` and the controls on it show only while it is the active page."
+avoid = "Not usable alone; for tabbed pages use `TabSheet` in a `PageControl`."
+start = "Caption, CardVisible, ImageIndex"
+events = ""
+usage = "Add it to a `Notebook` and drop the page controls on it."
+
+[CategoryPanelGroup]
+use = "Stacks `CategoryPanel`s from top to bottom, like a sidebar of collapsible sections. With SingleExpansion it acts as an accordion where only one panel is open at a time."
+avoid = "For a single collapsible section use one `CategoryPanel` directly."
+start = "SingleExpansion, BorderStyle"
+events = ""
+usage = "Add `CategoryPanel`s to the group and set SingleExpansion if only one should stay open."
+
+[CategoryPanel]
+use = "A panel with a header that collapses it to the header and back. Use it to group optional settings or tool sections so a crowded form can be folded away."
+avoid = "For a fixed titled group box use `CaptionPanel`; for a plain divider use `DividerBevel`."
+start = "Caption, Collapsed, ExpandedHeight, HeaderHeight, Transition, OnExpand, OnCollapse"
+events = "OnExpand, OnCollapse"
+usage = "Set Caption and ExpandedHeight, place controls inside, and set Collapsed for the initial state. Setting Collapsed does not raise events; expanding by the user does."
+
+[CaptionPanel]
+use = "A panel with a colored caption bar that can carry close, maximize, minimize, restore and help buttons. Use it for dockable-looking tool panels and sections that need a title bar."
+avoid = "For collapsing sections use `CategoryPanel`; for just a titled line use `DividerBevel`."
+start = "Caption, CaptionPosition, CaptionColor, GradientEnd, Buttons, AutoDrag, OnButtonClick"
+events = "OnButtonClick"
+usage = "Set Caption and choose Buttons, then handle OnButtonClick to act on the pressed button. AutoDrag lets the user move the panel by its bar."
+
+[DividerBevel]
+use = "A caption followed by a line, used to head a section of a form. It can also be a plain horizontal or vertical divider."
+avoid = "Not a container; to group controls use `CaptionPanel` or `CategoryPanel`."
+start = "Caption, Orientation, BevelStyle, LeftIndent, CaptionSpacing"
+events = ""
+usage = "Place it above a group of controls and set Caption. Switch Orientation for a vertical line."
+
+[ControlList]
+use = "A scrolling list of rows where each row is drawn from controls you design once on the list as a template. Use it for rich rows such as contact cards or message lists; only the visible rows are asked for, so ItemCount can be large."
+avoid = "For simple text rows or columns use `ListView`."
+start = "ItemCount, ItemHeight, ColumnLayout, ItemIndex, OnBeforeDrawItem, OnItemClick"
+events = "OnBeforeDrawItem, OnItemClick, OnItemDblClick"
+usage = "Design the row with labels and other controls, set ItemCount, and fill the controls for each row in OnBeforeDrawItem using the row index."
+
+[TabBar]
+use = "A strip of document tabs with close buttons, drag reordering and scroll buttons, for an editor or multi-document window. It holds only the tabs; there are no pages behind it."
+avoid = "For tabs that own pages use `PageControl`; for spreadsheet-style sheet tabs use `TabSet`."
+start = "Tabs, TabIndex, CloseButton, AllowTabMoving, Orientation, Images, OnChange"
+events = "OnChange, OnTabClosing, OnTabClosed, OnTabMoved"
+usage = "Keep Tabs in step with your open documents and show the one for TabIndex. Handle OnTabClosing to ask about unsaved changes."
+
+[TabSet]
+use = "Sheet tabs placed below a work area, as in a spreadsheet. Use it under a grid or view whose content you switch yourself."
+avoid = "For document tabs with close buttons use `TabBar`; for tabs with pages use `PageControl`."
+start = "Tabs, TabIndex, TabPosition, OnChange"
+events = "OnChange"
+usage = "Fill Tabs with one sheet name per line and load the matching content in OnChange."
+
+[ButtonGroup]
+use = "A group of buttons built from Items and flowing left to right, optionally with captions. With gboGroupStyle only one button stays down, which suits tool or mode selectors."
+avoid = "For buttons under collapsible headers use `CategoryButtons`; for a tool bar with drop-downs use `ToolBar`."
+start = "Items, ButtonWidth, ButtonHeight, ButtonOptions, Images, ItemIndex, OnButtonClicked"
+events = "OnButtonClicked, OnReorderButton"
+usage = "Add Items in the inspector with captions and image indexes, then handle OnButtonClicked. Include gboAllowReorder in ButtonOptions to let users drag buttons."
+
+[CategoryButtons]
+use = "Buttons grouped under collapsible category headers, like a tool palette. Use it for long lists of commands or components that need organizing."
+avoid = "For a single flat set of buttons use `ButtonGroup`; for page switching use `NavigationPane`."
+start = "Categories, ButtonWidth, ButtonHeight, ButtonFlow, Images, OnButtonClicked"
+events = "OnButtonClicked, OnCategoryCollapse"
+usage = "Fill Categories with the category names, define the buttons in each, and handle OnButtonClicked to run the chosen command."
+
+[NavigationPane]
+use = "An Outlook-style navigation pane: a `PageList` whose pages are chosen with large buttons, and which can collapse to a narrow strip. Use it for the main navigation of an application with a few big sections."
+avoid = "For tabs across the top use `PageControl`; for a tree of preference pages use `PageListTreeView`."
+start = "ActivePage, Images, MaximizedCount, ButtonHeight, Collapsed, ExpandedWidth, CollapsedWidth, OnChange"
+events = "OnChange, OnCollapse, OnExpand"
+usage = "Add pages, give each an image and caption, and set Images. Handle OnChange to react when the active page changes."
+
+[PageList]
+use = "A stack of pages without tabs, chosen by a separate control such as a `PageListTreeView` or your own list. Use it for preferences dialogs and other views switched from outside."
+avoid = "If the pages should have tabs use `PageControl`."
+start = "ActivePage, Transition, TransitionDuration, OnChange"
+events = "OnChange"
+usage = "Add pages, design them, and set ActivePage from your own selector, or connect a `PageListTreeView` to it."
+
+[PageListTreeView]
+use = "A tree of the pages of a `PageList`; selecting a node shows its page. A page whose caption is a path (parts separated by backslashes) goes under the node of its first part, which suits settings dialogs."
+avoid = "Not useful without a `PageList`; for a general tree use `TreeView`."
+start = "PageList, Align"
+events = ""
+usage = "Set PageList to the page list, usually with Align on the left side. The tree is filled from the pages, applied on the next idle cycle."
+
+[Wizard]
+use = "A step-by-step dialog: pages walked through with Back, Next, Finish and Cancel buttons, a header with the page title, and an optional route map listing the pages. Use it for installers, setup assistants and guided data entry."
+avoid = "For free navigation between sections use `PageControl`."
+start = "ActivePage, ShowHeader, ShowRouteMap, ShowHelp, Images, OnActivePageChanging, OnFinishButtonClick"
+events = "OnActivePageChanging, OnActivePageChanged, OnFinishButtonClick, OnCancelButtonClick"
+usage = "Add the wizard pages and design each one. Handle OnActivePageChanging to validate a step before moving on, and OnFinishButtonClick to apply the result."
+
+[ButtonPanel]
+use = "A bar of standard dialog buttons (OK, Cancel, Close, Help), laid out in the platform order. Use it at the bottom of dialogs instead of placing the buttons yourself."
+avoid = "For arbitrary command buttons use `ToolBar` or `Button`."
+start = "ShowButtons, DefaultButton, ButtonOrder, ShowBevel, Spacing, OnButtonClick"
+events = "OnButtonClick"
+usage = "Choose ShowButtons and DefaultButton (the one Enter clicks), and handle OnButtonClick to close the dialog with the right result."
+
+[EmbeddedFormPanel]
+use = "A panel that hosts another form at run time, filling it. Use it to show a settings page or a document view that is designed as its own form."
+avoid = "For pages designed in place, use `PageControl` or `Notebook`."
+start = "Caption, ShowCaption, BorderStyle, BevelOuter, OnFormEmbedded"
+events = "OnFormEmbedded"
+usage = "Place the panel where the form should appear and put the form into it from code. OnFormEmbedded fires when a form has been put inside."

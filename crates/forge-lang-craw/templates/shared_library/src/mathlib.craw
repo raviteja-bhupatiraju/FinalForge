@@ -1,0 +1,58 @@
+# mathlib: the Craw side of a shared library with a C ABI.
+#
+# These are ordinary Craw functions. src/rust/c_api.rs turns the ones registered at the end of this
+# file into C functions (mathlib_add, mathlib_fib, ...): it converts the C arguments to Craw values,
+# calls the function and converts the result back. Keep the functions pure where you can; a
+# function that fails (a type error, an index out of range) makes its C function return an error
+# status instead of crashing the caller.
+
+def add(a, b):
+    return a + b
+
+def fib(n):
+    # The n-th Fibonacci number (fib(0) = 0, fib(1) = 1); exact up to fib(92) in a 64-bit integer.
+    a = 0
+    b = 1
+    i = 0
+    while i < n:
+        t = a + b
+        a = b
+        b = t
+        i = i + 1
+    return a
+
+def is_prime(n):
+    if n < 2:
+        return False
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            return False
+        i = i + 1
+    return True
+
+def dot(xs, ys):
+    # The dot product of two equally long lists of numbers.
+    total = 0.0
+    i = 0
+    while i < len(xs):
+        total = total + xs[i] * ys[i]
+        i = i + 1
+    return total
+
+def shout(text):
+    return text.upper() + "!"
+
+# A counter: the state lives in a Craw dict that the C side holds as an opaque handle.
+def counter_new(start):
+    return {"value": start}
+
+def counter_add(counter, by):
+    counter["value"] = counter["value"] + by
+    return counter["value"]
+
+# Publish the functions to the C layer. The rust: block runs inside craw_main, where the names above are
+# in scope; export! (src/rust/c_api.rs) registers each one under its own name. A new function is added
+# to this one list.
+rust:
+    c_api::export!(add, fib, is_prime, dot, shout, counter_new, counter_add);

@@ -1,0 +1,20 @@
+== classes ==
+generic says ...
+Rex says woof! [sit, roll]
+True False Dog
+2 1
+== properties ==
+40 10
+2
+[OK] method
+[OK] override and super
+[OK] is_a
+[OK] read-only property
+
+[OK] exercise: increment
+[OK] exercise: reset
+[OK] exercise: withdraw succeeds
+[OK] exercise: withdraw fails
+[OK] exercise: balance
+[OK] exercise: Square area
+lesson09: 10 passed, 0 failed, 0 skipped

@@ -1,0 +1,3 @@
+key = "stm_bank"
+title = "STM: Bank and Philosophers"
+pitch = "Concurrency without locks: software transactional memory moves money between accounts from many threads, blocks with retry until funds arrive, and seats five dining philosophers without deadlock."

@@ -1,0 +1,84 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Sort",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 595.75,
+      "Total Cost": 595.75,
+      "Plan Rows": 3,
+      "Plan Width": 43,
+      "Sort Key": ["(count(*)) DESC"],
+      "Plans": [
+        {
+          "Node Type": "Aggregate",
+          "Strategy": "Hashed",
+          "Partial Mode": "Simple",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 595.68,
+          "Total Cost": 595.72,
+          "Plan Rows": 3,
+          "Plan Width": 43,
+          "Group Key": ["c.country"],
+          "Planned Partitions": 0,
+          "Plans": [
+            {
+              "Node Type": "Hash Join",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Join Type": "Inner",
+              "Startup Cost": 56.00,
+              "Total Cost": 475.98,
+              "Plan Rows": 15960,
+              "Plan Width": 7,
+              "Inner Unique": true,
+              "Hash Cond": "(o.cust_id = c.id)",
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "fx_ord",
+                  "Alias": "o",
+                  "Startup Cost": 0.00,
+                  "Total Cost": 378.00,
+                  "Plan Rows": 15960,
+                  "Plan Width": 8,
+                  "Filter": "(total > '100'::numeric)"
+                },
+                {
+                  "Node Type": "Hash",
+                  "Parent Relationship": "Inner",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 31.00,
+                  "Total Cost": 31.00,
+                  "Plan Rows": 2000,
+                  "Plan Width": 7,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "fx_cust",
+                      "Alias": "c",
+                      "Startup Cost": 0.00,
+                      "Total Cost": 31.00,
+                      "Plan Rows": 2000,
+                      "Plan Width": 7
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

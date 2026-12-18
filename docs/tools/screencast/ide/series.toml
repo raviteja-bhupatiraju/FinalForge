@@ -1,0 +1,7 @@
+title = "Final Forge: build it your way"
+subtitle = "A tour of the IDE by what you want to do"
+blurb = "Design a form, make it do something, run and debug it, work with data, draw diagrams, collaborate and ship. Each chapter explains why a feature exists before it shows how."
+
+[settings.voice]
+name = "af_heart"
+speed = 0.8

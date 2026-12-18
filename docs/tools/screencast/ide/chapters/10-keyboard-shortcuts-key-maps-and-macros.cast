@@ -1,0 +1,206 @@
+# Chapter 10: key maps, the keys of each tool, and hotkey macros on the To Do sample.
+title: Keyboard shortcuts, key maps and macros
+goal: Choose the key map you know, find the keys of each tool, and record a macro.
+project: samples/todo
+covers: key map, Delphi, VS Code, Keyboard page, form designer, code editor, terminal, TODO window, class diagram, macro, Hotkey Macros, replay, saved macro
+theme: light
+
+say: After this chapter you will be able to choose the key map that matches your habits. You will also find the keys of each tool and record a macro.
+sync:
+shell: printf 'pub struct Task {\n    pub title: String,\n    pub done: bool,\n}\n\npub struct TaskList {\n    pub items: Vec<Task>,\n}\n\npub trait Store {\n    fn load(&self) -> TaskList;\n}\n' > $PROJ/src/model.rs
+say: Muscle memory is slow to change. In Delphi, F9 runs a program, and in VS Code, Ctrl+F5 does. Final Forge can use the key map of your previous IDE.
+slide: compare for 14
+  title: The same command, different keys
+  left: Delphi | Run: F9 | Step over: F8 | Toggle breakpoint: F5
+  right: VS Code | Run: Ctrl+F5 | Step over: F10 | Toggle breakpoint: F9
+sync:
+say: Every menu command shows its key beside its name, whatever the key map. Open the Edit menu to see the keys of Undo, Cut, Copy and Paste.
+click: 56 20
+pause: 0.8
+zoom: 55 20 460 330 for 4
+feature: guide.keyboard-shortcuts.menu-commands
+sync:
+zoom: out
+key: Escape
+say: Final Forge has five key maps: Delphi, Eclipse, IntelliJ IDEA, VS Code and Visual Studio. You choose one on the Keyboard page of Tools, then Options.
+cmd: exec Preferences: Open Keyboard Shortcuts
+wait-window: "Options" 20
+wait-idle: 1 10
+sync:
+say: There are two layers. The IDE profile sets the keys of the menu commands. The editor profile sets the keys for editing and navigation, and these win inside a code editor.
+highlight: 773 222 290 56 4
+callout: 1 "IDE profile" @ 807 233 for 3
+callout: 2 "Editor profile" @ 807 262 for 3
+sync:
+say: The defaults are Delphi for the IDE and Eclipse for the editor. Choose VS Code for the IDE profile.
+click: 807 233
+pause: 0.8
+click: text "VS Code" in 690 230 240 200
+pause: 1
+sync:
+say: The list on the Keyboard page shows the keys of that key map. Type Run in the search box, and the Run command shows its VS Code key.
+click: 940 416
+type: Run
+wait-idle: 1 5
+highlight: 614 435 575 70 4
+sync:
+say: Assign sets the key you press for the selected command, and Clear removes it. Editing a key of a built-in key map creates your own key map, named Custom.
+move: 915 613
+pause: 1
+move: 1000 613
+pause: 1
+sync:
+click: ui "OK"
+wait-idle: 1 10
+say: A command that a key map does not name keeps the key of Final Forge itself. Chords of two strokes, such as Ctrl+K Ctrl+D, show a waiting message in the status bar.
+sync:
+say: Beyond the menus, each tool has its own keys. In the form designer, the arrow keys select the neighboring component.
+click: text "Design" in 345 60 400 60
+click: 749 158
+pause: 0.6
+key: Left
+pause: 1.2
+key: Tab
+pause: 1.2
+feature: guide.keyboard-shortcuts.in-the-form-designer
+sync:
+say: In the form designer, Escape selects the parent. Control plus the arrow keys moves the selection by one pixel, and Shift plus the arrows resizes it.
+key: Escape
+pause: 1.2
+key: ctrl+Right ctrl+Right ctrl+Right
+pause: 0.5
+key: shift+Down shift+Down
+pause: 1
+sync:
+say: In the code editor, Ctrl plus the arrows moves by words, and Shift selects as you move. Ctrl+End jumps to the end of the file, and Ctrl+Home returns.
+cmd: edit src/main_form.rs 26
+wait-idle: 1 10
+key: Home
+key: ctrl+shift+Right ctrl+shift+Right ctrl+shift+Right
+pause: 1
+key: ctrl+End
+pause: 1
+key: ctrl+Home
+pause: 1
+feature: guide.keyboard-shortcuts.in-the-code-editor
+sync:
+say: The TODO window has its own keys. Shift+Alt+K shows it, with its list of TODO comments and their tags.
+key: shift+alt+k
+wait-idle: 1 5
+pause: 1
+feature: guide.keyboard-shortcuts.in-the-todo-window
+sync:
+say: In a class diagram, plus and minus zoom, Home fits the diagram, and the arrows select the box in that direction.
+cmd: exec Model: Refresh Code Model
+wait-idle: 2 10
+cmd: edit src/model.rs 1
+wait-idle: 1 10
+key: shift+ctrl+d
+wait-idle: 3 20
+key: Home
+pause: 1.5
+key: Right
+pause: 1.5
+feature: guide.keyboard-shortcuts.in-a-class-diagram
+sync:
+say: The terminal version of Final Forge cannot receive some keys. Alt plus K, then a key, stands in for Control plus Shift and that key.
+slide: bullets for 11
+  title: On the terminal
+  - Alt+K, then P: the command palette
+  - Alt+PageDown and Alt+PageUp: next and previous tab
+  - Shift+F10: the context menu
+  - F10: the menu bar
+sync:
+feature: guide.keyboard-shortcuts.on-the-terminal
+cmd: edit src/main_form.rs 17
+wait-idle: 1 10
+say: A hotkey macro records what you type in an editor and plays it back. The commands are in Edit, then Hotkey Macros, and they have no default keys.
+click: 56 20
+move: 115 529
+pause: 2
+highlight: 270 520 360 145 4
+sync:
+key: Escape
+key: Escape
+say: Click in the editor and choose Start Recording Macro. The status bar says that a macro is being recorded.
+click: 56 20
+move: 115 529
+click: 403 529
+zoom: 0 868 700 24 for 3
+sync:
+say: Press End, type a short comment, and press Down. Typed text, caret moves and editor actions are recorded. Mouse clicks are not.
+key: End space
+type: // check
+key: Down
+pause: 1
+feature: guide.keyboard-macros.what-is-recorded cmd.edit.hotkey-macros-start-recording-macro
+sync:
+say: Choose Stop Recording Macro, and the recording becomes the last macro.
+click: 56 20
+move: 115 529
+click: 403 552
+pause: 1
+feature: cmd.edit.hotkey-macros-stop-recording-macro
+sync:
+say: Replay Last Macro plays it at the caret, and it works in any tab. One replay is one undo step.
+click: 56 20
+move: 115 529
+click: 403 576
+pause: 1.5
+feature: cmd.edit.hotkey-macros-replay-last-macro guide.keyboard-macros.replaying
+sync:
+say: Replay Macro Multiple Times asks how many times. Enter 3, and the macro runs three more times.
+click: 56 20
+move: 115 529
+click: 403 599
+wait-window: "Multiple" 10
+type: 3
+key: Return
+pause: 1.5
+feature: cmd.edit.hotkey-macros-replay-macro-multiple-times
+sync:
+say: Save Macro As keeps the macro under a name in your user settings, so it is there in every project and after a restart.
+click: 56 20
+move: 115 529
+click: 403 622
+wait-window: "Save Macro" 10
+type: mark-line
+pause: 0.8
+key: Return
+pause: 1.5
+feature: cmd.edit.hotkey-macros-save-macro-as guide.keyboard-macros.saved-macros
+sync:
+say: Some actions cannot be recorded. Undo, completion and commands that are not editor actions stop the recording and keep nothing.
+click: 56 20
+move: 115 529
+click: 403 529
+pause: 0.8
+key: ctrl+z
+zoom: 0 868 800 24 for 4
+feature: guide.keyboard-macros.what-stops-a-recording
+sync:
+say: Clear Macro forgets the last macro, and the saved macro stays. Replay Saved Macro lists the saved ones, and you pick one to play.
+click: 56 20
+move: 115 529
+click: 403 692
+pause: 1
+feature: cmd.edit.hotkey-macros-clear-macro
+click: 56 20
+move: 115 529
+click: 403 645
+pause: 2
+key: Return
+pause: 1.5
+feature: cmd.edit.hotkey-macros-replay-saved-macro
+sync:
+say: Delete Saved Macro removes one from the list. A macro replays keystrokes only, so it cannot click or run a program.
+click: 56 20
+move: 115 529
+click: 403 668
+pause: 2
+key: Return
+pause: 1.5
+feature: cmd.edit.hotkey-macros-delete-saved-macro
+sync:
+say: In summary, choose your key map on the Keyboard page, learn the fixed keys of each tool, and record a macro for work you repeat.
+sync:

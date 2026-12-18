@@ -1,0 +1,3 @@
+key = "sized_vectors"
+title = "Sized Vectors"
+pitch = "Lists that know their length in their type: head of an empty vector is a compile error, zip needs equal lengths, append adds the numbers at compile time. DataKinds, GADTs and a type family."

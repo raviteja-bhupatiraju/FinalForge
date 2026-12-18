@@ -1,0 +1,51 @@
+[package]
+name = "forge-lang-craw"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+authors = ["Ravi Teja Bhupatiraju"]
+description = "craw for Final Forge (a language crate above the shell)"
+license = "MIT"
+publish = false
+
+[dependencies]
+forge-core = { path = "../forge-core" }
+forge-shell = { path = "../forge-shell" }
+# The component library the IDE is built from (and designs with): the GUI
+# core, the code editor and the data components without their storage
+# engines (those are the data package, a library the IDE loads).
+ccl = { path = "../ccl", default-features = false, features = ["code-editor", "code-editor-nim", "db", "db-classes", "db-batchmove", "db-localsql-component", "db-macros", "db-storedproc", "db-array-dml", "db-metainfo", "db-events", "db-updatesql", "db-delta", "db-trace", "db-reconnect", "db-login", "db-async", "db-fetch", "db-pool", "db-decimal", "db-datetime", "gtk", "ext-all", "images", "image-svg", "terminal", "validation", "accessibility", "prop-meta", "binding", "property-grid", "commands", "undo", "native-notifications", "settings", "app-lifecycle", "log-view", "viewbox", "uniform-grid", "grid-extras", "domainupdown", "animation", "help-provider", "i18n", "print-document", "styles-bundled", "image-webp", "lottie", "media-player"] }
+# The rust-analyzer client.
+lsp-types = { workspace = true }
+serde_json = { workspace = true }
+# Build configurations: the project's Cargo.toml edited in place.
+toml_edit = { workspace = true }
+# Component packages: their design-time libraries, loaded at run time.
+zip = { workspace = true }
+# Deployment: extra files by glob, the Alpine package's data hash.
+sha2 = { workspace = true }
+# Project files (honoring .gitignore) for the explorer, quick open and
+# find in files.
+ignore = { workspace = true }
+regex = { workspace = true }
+
+[dev-dependencies]
+# The tests open real databases: SQLite always, PostgreSQL and MySQL when
+# their test servers are named (the IDE itself takes the engines from the
+# data package, never from its own build).
+ccl = { path = "../ccl", default-features = false, features = ["db-sqlite", "db-postgres", "db-mysql"] }
+
+[features]
+# GTK on Windows too (instead of Win32).
+prefer-gtk = ["ccl/prefer-gtk", "forge-core/prefer-gtk", "forge-shell/prefer-gtk"]
+# The Qt 6 widgetset too (choose it with --widgetset=qt or CCL_WIDGETSET=qt).
+qt = ["ccl/qt", "forge-core/qt", "forge-shell/qt"]
+# Qt first.
+prefer-qt = ["ccl/prefer-qt", "forge-core/prefer-qt", "forge-shell/prefer-qt"]
+# `WebView` with a real browser engine (WebView2 on Windows, through wry).
+webview = ["ccl/webview", "forge-core/webview", "forge-shell/webview"]
+
+[lib]
+name = "forge_lang_craw"
+path = "src/lib.rs"
+

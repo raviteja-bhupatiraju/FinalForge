@@ -1,0 +1,8 @@
+# Output of F9 / go build and of coverage runs.
+bin/
+*.exe
+*.test
+*.out
+!expected/*.out
+coverage.*
+.rust-studio/

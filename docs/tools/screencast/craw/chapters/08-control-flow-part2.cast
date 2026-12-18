@@ -1,0 +1,123 @@
+# Craw chapter 8: the range function, break and continue, augmented assignment and the inclusive range operator.  Slide-only, real output.
+# Features: ctl.range-function, ctl.break-continue, ctl.augmented-assignment, op.inclusive-range.
+title: Decide and repeat (part 2 of 2)
+goal: Control a loop with range steps, break, continue and augmented assignment.
+mode: slides
+covers: range, function, exclusive, step, break, continue, augmented assignment, inclusive, operator, loop, counter, semicolon, bound
+
+say: After this chapter you will be able to count with the range function, steer a loop with break and continue, and update a variable in place.
+slide: bullets
+  title: The problem: loops need more than a plain walk
+  - Count in steps, not only by one
+  - Stop early when the answer is found
+  - Skip the passes that do not apply
+  - Update a counter without writing it twice
+say: A plain loop walks every value from the start to the end. Real loops need more control than that, and four small tools provide it.
+next:
+say: The range function counts in steps, and a break statement stops a loop early.
+next:
+say: A continue statement skips a single pass of the loop.
+next:
+say: Augmented assignment updates a counter without repeating its name.
+slide: code
+  title: range excludes its upper bound
+  lang: craw
+  run: yes
+  stages: 1, 2, output
+  > print(range(1, 5))
+  > print(range(0, 10, 3))
+say: The range function takes a start and an upper bound. Here the call is range of 1 and 5.
+next:
+say: A third argument is the step, and the call range of 0, 10 and 3 counts in steps of three.
+next:
+say: The first result stops at 4, because the upper bound of the range function is exclusive, which is the opposite of the range literal. The second result is 0, 3, 6 and 9.
+feature: ctl.range-function
+slide: table
+  title: Two ways to write a range
+  reveal: rows
+  cols: Example | Includes the end | Has a step | Result
+  row: 1..4 | yes | no | @
+  row: range(1, 5) | no | yes | @
+  row: range(0, 10, 3) | no | yes | @
+  row: range(10, 0, -3) | no | counting down | @
+say: The table sets the two forms of range side by side. The first row is the literal with two dots, and it includes its bound.
+next:
+say: The second row is the range function. It excludes its upper bound, so the list ends at 4.
+next:
+say: The third row adds a step of 3, and the loop counter moves in jumps.
+next:
+say: A negative step counts down, so the last row starts at 10 and goes down to 1, never reaching the bound 0.
+slide: code
+  title: The inclusive range operator
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > for i in 2..4:
+  >     print(i)
+say: The two dots are an operator in their own right, the inclusive range operator. It builds a range from the number on its left to the number on its right.
+next:
+say: The loop prints 2, 3 and 4. When you want the bound included, this is the shorter way to write it.
+feature: op.inclusive-range
+slide: code
+  title: break stops the loop, continue skips one pass
+  lang: craw
+  run: yes
+  stages: 1, 2-3, 4-5, 6, output
+  > for i in 1..6:
+  >     if i == 2:
+  >         continue
+  >     if i == 5:
+  >         break
+  >     print(i)
+say: Here a loop runs over the inclusive range from 1 to 6. Inside it, two if statements test the counter.
+next:
+say: When i is 2, the continue statement skips the rest of that pass. The loop goes straight on to 3, without printing 2.
+next:
+say: When i is 5, the break statement ends the whole loop. Nothing after it runs, so 5 and 6 never print.
+next:
+say: The print statement at the end of the loop body runs for every other pass.
+next:
+say: The output is 1, 3 and 4. The loop skipped 2 with continue and stopped at 5 with break.
+feature: ctl.break-continue
+slide: code
+  title: Augmented assignment updates in place
+  lang: craw
+  run: yes
+  stages: 1-2, 3, 4-5, 6-7, output
+  > x = 1
+  > x += 2
+  > x *= 3
+  > s = "a"
+  > s += "b"
+  > a = 0; b = 1
+  > print(x, s, a, b)
+say: An augmented assignment such as x plus equals 2 reads the variable, adds, and stores the result. You do not write the name twice.
+next:
+say: Starting from 1, adding 2 gives 3, and multiplying by 3 gives 9. The minus and divide forms of augmented assignment exist as well.
+next:
+say: The plus form of augmented assignment also works on strings. Adding b to a gives the string ab.
+next:
+say: A semicolon separates two statements on one line, so the last assignment sets a to 0 and b to 1.
+next:
+say: The output shows 9, ab, 0 and 1, the four values after the augmented assignments.
+feature: ctl.augmented-assignment
+slide: code
+  title: The limit: set operators have no augmented form
+  lang: craw
+  run: yes
+  expect: error "expected expression"
+  > s = {1, 2, 3}
+  > s &= {2, 3, 4}
+say: The augmented forms cover plus, minus, star, slash, double slash, percent and double star. The set operators have none, so this intersection does not parse. Write it in full, as s equals s ampersand the other set.
+slide: bullets
+  title: The limits
+  - range excludes its end, the literal includes it
+  - A range literal has no step: use range(a, b, step)
+  - Augmented forms: += -= *= /= //= %= **=
+say: Keep three limits in mind: the range function and the literal disagree about the end, the literal has no step, and the set operators have no augmented form.
+slide: bullets
+  title: What to keep
+  - 1..4 includes 4, range(1, 5) stops before 5
+  - break leaves the loop, continue skips a pass
+  - x += 1 updates in place
+say: In summary, the range function counts with an exclusive end and a step, break and continue steer a loop, and augmented assignment updates a variable in place.

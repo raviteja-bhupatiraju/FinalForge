@@ -1,0 +1,134 @@
+# Lesson 02: Strings: literals, methods, slicing and f-strings
+# ============================================================
+#
+# This lesson covers:
+#
+# * string literals: single and double quotes, escapes, triple quotes;
+# * `+` and `*`, `in`, `len`;
+# * indexing and slicing (they work per character);
+# * the string methods Craw has: upper, lower, strip, split, join, replace,
+#   startswith, endswith;
+# * f-strings: "{expression}" inside f"...".
+#
+# Strings are immutable: every method returns a new string.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Literals
+# ---------------------------------------------------------------------------
+print("== literals ==")
+print("double", 'single')
+print("tab[\t] quote[\"] backslash[\\]")      # escapes
+text = """first line
+second line"""                                # triple quotes span lines,
+print(text)                                   # the content is kept verbatim
+
+# ---------------------------------------------------------------------------
+# Joining, repeating, searching
+# ---------------------------------------------------------------------------
+greeting = "Hello" + ", " + "Craw"
+print("== operators ==")
+print(greeting, "ab" * 3, len(greeting))
+print("Craw" in greeting, "Rust" in greeting)
+
+# BEWARE: len() counts BYTES, not characters ("é" is two bytes in UTF-8).
+# Indexing and slicing, on the other hand, count characters.
+print(len("héllo"), "héllo"[1])
+
+# ---------------------------------------------------------------------------
+# Indexing and slicing: s[start:stop:step]
+# ---------------------------------------------------------------------------
+# Indexes start at 0, negative indexes count from the end, the stop index is
+# exclusive and any part can be left out.
+s = "Hello, Craw"
+print("== slicing ==")
+print(s[0], s[-1], s[0:5], s[7:], s[:5], s[::2], s[::-1])
+
+# ---------------------------------------------------------------------------
+# Methods
+# ---------------------------------------------------------------------------
+print("== methods ==")
+print("  padded  ".strip() + "|")
+print(s.upper(), s.lower())
+print(s.replace("l", "L"))
+print(s.startswith("Hello"), s.endswith("Craw"), s.startswith("Craw"))
+print("a,b,c".split(","))                    # a list of strings
+print("-".join(["a", "b", "c"]))             # the separator comes first
+print(", ".join("a,b,c".split(",")))
+
+# str() turns any value into its text:
+print(str(42) + "!", str(3.5), str([1, 2]), str(True), str(None))
+
+# ---------------------------------------------------------------------------
+# f-strings
+# ---------------------------------------------------------------------------
+# f"..." evaluates every {expression} and puts its text in. There are no
+# format specs: f"{x:.2f}" prints the literal text `x:.2f`; build the text yourself.
+name = "Craw"
+n = 3
+print("== f-strings ==")
+print(f"Hello {name}, 1 + 2 = {1 + 2}, n squared = {n * n}")
+print(f"{name.upper()} has {len(name)} letters")
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("slice", s[7:], "Craw")
+check("reverse", "abc"[::-1], "cba")
+check("split and join", "-".join("a b c".split(" ")), "a-b-c")
+check("f-string", f"{n} + {n} = {n + n}", "3 + 3 = 6")
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+
+def shout(word):
+    # TODO 1: return the word in capitals with "!" added: shout("hey") is
+    # "HEY!".
+    return word.upper() + "!"
+
+def is_palindrome(word):
+    # TODO 2: return True if the word reads the same backwards. Hint: a
+    # slice with a negative step reverses a string.
+    return word == word[::-1]
+
+def initials(full_name):
+    # TODO 3: return the initials in capitals: initials("ada lovelace") is
+    # "AL". Hint: split the name, take the first character of each part
+    # (part[0]) and join them with "". You may use a for loop (lesson 04) or
+    # a list comprehension: [part[0] for part in parts].
+    parts = full_name.split(" ")
+    return "".join([part[0] for part in parts]).upper()
+
+def test_exercises():
+    check("exercise: shout", shout("hey"), "HEY!")
+    check("exercise: palindrome yes", is_palindrome("level"), True)
+    check("exercise: palindrome no", is_palindrome("craw"), False)
+    check("exercise: initials", initials("ada lovelace"), "AL")
+
+print()
+test_exercises()
+finish("lesson02")

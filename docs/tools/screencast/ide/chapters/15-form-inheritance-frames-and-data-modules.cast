@@ -1,0 +1,145 @@
+# Chapter 15: visual form inheritance, then forms, data modules and frames.
+title: Form inheritance, frames and data modules
+goal: Make a descendant form that inherits an ancestor, and share components with data modules and frames.
+project: ide/batch2/twoforms
+covers: ancestor, layout, Cancel, menu, ancestor form, descendant, inherited form, Inherit From, Structure, Object Inspector, Revert to Inherited, handler, data module, frame, Palette, form file, Nim, Zig, View Forms
+theme: light
+
+say: After this chapter you will be able to make a form that inherits from another form, and to share components with a data module or a frame.
+sync:
+say: Several windows often share a layout, such as a dialog with a header and the buttons OK and Cancel. Copying that layout into each form means fixing every copy of the form when it changes.
+slide: compare for 10
+  title: Sharing a layout between windows
+  left: Copy the form | Every copy drifts apart | A change must be made in each one
+  right: Inherit from it | The common part is designed once | A descendant adds or changes things
+sync:
+say: This project has one form, the ancestor. It has a header panel and the buttons OK and Cancel. Choose File, then New Items, open the Files page and select Inherited Form.
+lower: "File > New Items > Files > Inherited Form" for 5
+menu: File > New Items... => "New Items"
+click: 455 462
+wait-idle: 1 8
+click: text "Inherited Form" in 585 240 340 400
+wait-idle: 1 8
+sync:
+say: The Inherit From list names the forms of the project. Pick Form1, and Final Forge adds a new unit with a form that starts from the ancestor.
+click: 1054 652
+wait-idle: 2 10
+dblclick: 800 260
+wait-idle: 2.5 15
+feature: guide.form-inheritance.making-an-inherited-form
+sync:
+say: The designer shows the whole form. The Structure tree marks every inherited component, and a small purple square on the form marks it too.
+highlight: 0 85 340 80 4
+zoom: 0 85 340 80 4
+sync:
+say: Work in the descendant as usual. Select the Cancel button and change its Caption, and the changed value is shown in bold.
+zoom: out
+cmd: select CancelButton
+wait-idle: 1 6
+click: 40 411
+key: Return
+wait-idle: 0.8 6
+type: Close
+key: Return
+wait-idle: 1 8
+zoom: 0 395 340 50 3
+sync:
+say: You can also add new components, even inside inherited containers. Draw a Memo on the form.
+zoom: out
+click: 1441 498
+drag: 400 250 -> 700 400
+wait-idle: 1 8
+feature: guide.form-inheritance.working-in-the-descendant
+sync:
+say: An inherited component cannot be deleted or renamed, because it belongs to the ancestor. Press Delete on the header panel, and it stays. To hide one, set its Visible property to False.
+click: 600 190
+key: Delete
+wait-idle: 1 5
+sync:
+say: Revert to Inherited, in the right-click menu of a property, goes back to the ancestor's value.
+cmd: select CancelButton
+click: 40 411
+rightclick: 40 411
+wait-idle: 1 6
+zoom: 0 395 400 200 3
+sync:
+say: The same menu resets a value to its default. Revert to Inherited restores the ancestor's caption.
+click: text "Revert to Inherited" in 0 380 400 200
+wait-idle: 1 8
+zoom: out
+sync:
+say: Inherited components keep the ancestor's handlers. To override one, give the event a new handler in the descendant. On the Events tab, name a new handler for OnClick of the OK button, and double-click it.
+cmd: select OKButton
+click: 110 366
+click: 250 411
+click: 250 411
+key: ctrl+a
+type: SaveClick
+key: Return
+wait-idle: 1.5 8
+dblclick: 250 411
+wait-idle: 2.5 15
+feature: guide.form-inheritance.events
+sync:
+say: The handler goes into the descendant's unit, in the code of the descendant form. The ancestor's own handler is untouched.
+sync:
+say: The descendant is saved as the differences only. The file names the ancestor on its first line, then lists the changed components and the new ones.
+click: text "Design" in 345 60 400 60
+wait-idle: 1 8
+cmd: exec File: Save All
+wait-idle: 1.5 8
+slide: code for 12
+  title: What the descendant file holds
+  lang: pascal
+  > inherited Form2: Form1
+  >   inherited CancelButton: Button
+  >     Caption = 'Close'
+  >   end
+  >   inherited OKButton: Button
+  >     OnClick = SaveClick
+  >   end
+  >   object Memo1: Memo
+  >     Left = 32
+  >     Top = 80
+  >   end
+  > end
+  stages: 1, 2-3, 4-6, 7-11
+feature: guide.form-inheritance.what-is-saved
+sync:
+say: The text tab of the designer shows the merged form, with the ancestor's parts included. The file on disk keeps the short version.
+click: text "unit2.rfm" in 345 60 400 60
+wait-idle: 1.5 8
+sync:
+say: Inherited forms work in Nim and Zig projects too, with the same designer. The descendant's unit builds on its ancestor's unit. This video runs a Rust project and does not show them.
+click: text "Design" in 345 60 400 60
+slide: bullets for 11
+  title: In Nim and Zig projects
+  - Nim: the form type is an object of the ancestor's type
+  - Nim: a proc of the same name in the descendant overrides a handler
+  - Zig: the ancestor's handlers run unless the descendant has the same function
+  - The program loads the ancestor's form file, then the descendant's
+feature: guide.form-inheritance.in-nim-and-zig-projects
+sync:
+say: A project can have more forms. File, then New Form adds one, and Project, then View Forms switches between them.
+lower: "Project > View Forms" for 4
+cmd: exec Project: View Forms
+wait-idle: 2 10
+snap: vf
+key: Escape
+wait-idle: 1 5
+sync:
+say: A data module holds non-visual components that several forms share. Choose File, then New Data Module, and the designer opens it. A form picks the modules it uses with File, then Use Data Module.
+cmd: exec File: New Data Module
+wait-idle: 2.5 15
+lower: "File > Use Data Module" "Alt+F11" for 4
+sync:
+say: A frame is a reusable piece of a form. Make one with File, then New Frame, and it appears on the Project page of the Tool Palette.
+cmd: exec File: New Frame
+wait-idle: 2.5 15
+highlight: 1380 340 220 70 3
+feature: guide.form-designer.forms-data-modules-and-frames
+sync:
+say: A descendant needs its ancestor's form file in the same folder, and a form cannot inherit from itself. A change in the ancestor shows up in every descendant.
+sync:
+say: In summary, design the common part once as an ancestor form, and let descendants, data modules and frames add what differs.
+sync:

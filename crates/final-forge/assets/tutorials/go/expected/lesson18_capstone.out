@@ -1,0 +1,15 @@
+== chunks (generic) ==
+[[1 2] [3 4] [5]] [[a b]] 0
+== counting ==
+distinct words: 26 | the: 9 | fox: 4
+== top words ==
+the    9
+dog    4
+fox    4
+is     4
+quick  4
+== analysis ==
+{Total:50 Unique:26 Top:[{Word:the Count:9} {Word:dog Count:4} {Word:fox Count:4}]} <nil>
+canceled: analyze: context canceled
+== served as JSON ==
+200 {"total":50,"unique":26,"top":[{"word":"the","count":9},{"word":"dog","count":4},{"word":"fox","count":4},{"word":"is","count":4},{"word":"quick","count":4}]}

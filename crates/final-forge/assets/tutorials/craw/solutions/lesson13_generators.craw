@@ -1,0 +1,160 @@
+# Lesson 13: Generators: gen, yield and lazy sequences
+# ====================================================
+#
+# A generator is a function that `yield`s values one at a time and suspends
+# between them. Declare one with `gen name(params):` (a `def` that contains
+# `yield` is a generator too).
+#
+# * `for x in generator():` consumes it;
+# * `next(g)` asks for one value;
+# * generators are LAZY: the body runs only as far as the values requested,
+#   so infinite sequences are fine;
+# * a generator can be consumed only once.
+#
+# In compiled programs each generator runs on its own thread and the values
+# travel over a channel; in the interpreter it behaves the same.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+gen count_to(n):
+    for i in range(1, n + 1):
+        yield i
+
+print("== for over a generator ==")
+for x in count_to(3):
+    print(x)
+
+# Collect the values of a finite generator with a loop:
+def collect(g):
+    out = []
+    for x in g:
+        out.append(x)
+    return out
+
+print(collect(count_to(5)))
+
+# ---------------------------------------------------------------------------
+# Infinite generators and next()
+# ---------------------------------------------------------------------------
+gen naturals():
+    n = 0
+    while True:
+        yield n
+        n += 1
+
+g = naturals()
+print("== next ==")
+print(next(g), next(g), next(g))       # the generator remembers its place
+print(next(g))
+
+# take(g, n): the next n values (a helper you will use again below)
+def take(g, n):
+    out = []
+    for i in range(n):
+        out.append(next(g))
+    return out
+
+print(take(naturals(), 5))
+
+# ---------------------------------------------------------------------------
+# Generators that use other generators: a lazy pipeline
+# ---------------------------------------------------------------------------
+# (Known limit: handing a generator to ANOTHER generator as an argument works
+# in the interpreter but panics in compiled programs, "Cannot deep-clone this
+# variant to plain". Everything above this line works in both.)
+gen evens(source):
+    for n in source:
+        if n % 2 == 0:
+            yield n
+
+gen squares(source):
+    for n in source:
+        yield n * n
+
+print("== a lazy pipeline ==")
+print(take(squares(evens(naturals())), 5))     # 0 4 16 36 64 -- never ends early
+
+# State lives in the generator's local variables:
+gen fibonacci():
+    a = 0
+    b = 1
+    while True:
+        yield a
+        t = a + b
+        a = b
+        b = t
+
+print(take(fibonacci(), 10))
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("finite generator", collect(count_to(4)), [1, 2, 3, 4])
+check("infinite generator, first five", take(naturals(), 5), [0, 1, 2, 3, 4])
+check("composed generators", take(squares(evens(naturals())), 4), [0, 4, 16, 36])
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+
+gen countdown(n):
+    # TODO 1: yield n, n-1, ... down to 1: collect(countdown(3)) is [3, 2, 1].
+    while n > 0:
+        yield n
+        n -= 1
+
+gen primes():
+    # TODO 2: yield the prime numbers 2, 3, 5, 7, 11, ... forever. Count up
+    # from 2 and yield each number that no smaller number from 2 up divides.
+    candidate = 2
+    while True:
+        is_prime = True
+        for d in range(2, candidate):
+            if candidate % d == 0:
+                is_prime = False
+                break
+        if is_prime:
+            yield candidate
+        candidate += 1
+
+gen take_while_small(source, limit):
+    # TODO 3: yield the values of `source` until one is >= limit, then stop
+    # (use break or return).
+    for x in source:
+        if x >= limit:
+            break
+        yield x
+
+def test_exercises():
+    c = collect(countdown(3))
+    check("exercise: countdown", None if c == [None] else c, [3, 2, 1])
+    p = take(primes(), 8)
+    check("exercise: primes", None if p[0] is None else p, [2, 3, 5, 7, 11, 13, 17, 19])
+    w = collect(take_while_small(fibonacci(), 30))
+    check("exercise: take_while_small", None if w == [None] else w, [0, 1, 1, 2, 3, 5, 8, 13, 21])
+
+print()
+test_exercises()
+finish("lesson13")

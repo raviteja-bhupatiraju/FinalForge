@@ -1,0 +1,23 @@
+title: Scratch ide two
+goal: Exploring.
+project: ide/batch2/layout
+covers: form
+say: After this chapter you will be able to see the form.
+wait-idle: 2 10
+click: 500 460
+key: ctrl+a
+wait-idle: 1 10
+snap: v1
+click: 500 460
+shell: xdotool keydown ctrl
+drag: 385 150 -> 640 250
+shell: xdotool keyup ctrl
+wait-idle: 1 10
+snap: v2
+click: 1433 477
+click: 450 400
+click: 500 460
+key: ctrl+a
+wait-idle: 1 10
+snap: v3
+sync:

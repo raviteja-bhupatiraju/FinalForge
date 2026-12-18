@@ -1,0 +1,18 @@
+# lesson12_textutil.craw: a one-file module used by lesson 12.
+# Any .craw file in the program's directory can be imported by its name
+# (without the extension).
+
+def shout(text):
+    return text.upper() + "!"
+
+def banner(text, width):
+    line = "-" * width
+    return line + "\n" + text + "\n" + line
+
+def title_case(text):
+    # TODO (lesson 12, exercise 1): capitalize the first letter of every
+    # word, so that title_case("hello big world") is "Hello Big World".
+    # There is no .title() method: split on " ", rebuild each word from
+    # word[0].upper() and word[1:], and join the words with " ".
+    words = text.split(" ")
+    return " ".join([w[0].upper() + w[1:] for w in words])

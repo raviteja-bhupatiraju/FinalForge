@@ -1,0 +1,81 @@
+# A Final Forge language tour. Help > Language Tours lists these lessons;
+# F9 runs the lesson in the active editor, Ctrl+Alt+K checks its exercises.
+title = "Nim Tour"
+language = "nim"
+written_for = "Nim 2.2.12"
+
+[[lesson]]
+file = "lessons/lesson01_hello.nim"
+title = "Hello, Nim: echo, comments and indentation"
+[[lesson]]
+file = "lessons/lesson02_variables.nim"
+title = "var, let, const and identifiers"
+[[lesson]]
+file = "lessons/lesson03_basic_types.nim"
+title = "Basic types: integers, floats, bool, char"
+[[lesson]]
+file = "lessons/lesson04_control_flow.nim"
+title = "Control flow: if, case, when, loops and blocks"
+[[lesson]]
+file = "lessons/lesson05_procs.nim"
+title = "Procs and funcs: parameters, overloading, UFCS, varargs"
+[[lesson]]
+file = "lessons/lesson06_ordinals.nim"
+title = "Ordinal types: enums, subranges and sets"
+[[lesson]]
+file = "lessons/lesson07_arrays_seqs.nim"
+title = "Arrays, seqs, openArray and slices"
+[[lesson]]
+file = "lessons/lesson08_strings.nim"
+title = "Strings, chars, strutils and strformat"
+[[lesson]]
+file = "lessons/lesson09_tuples_objects.nim"
+title = "Tuples, objects, ref objects and distinct types"
+[[lesson]]
+file = "lessons/lesson10_iterators_closures.nim"
+title = "Iterators, anonymous procs and closures"
+[[lesson]]
+file = "lessons/lesson11_generics.nim"
+title = "Generics, type classes, static and concepts"
+[[lesson]]
+file = "lessons/lesson12_object_variants.nim"
+title = "Object variants (case objects)"
+[[lesson]]
+file = "lessons/lesson13_oop.nim"
+title = "Inheritance and methods"
+[[lesson]]
+file = "lessons/lesson14_exceptions.nim"
+title = "Exceptions, defer and Defects"
+[[lesson]]
+file = "lessons/lesson15_effects.nim"
+title = "The effect system: raises, func, noSideEffect, tags"
+[[lesson]]
+file = "lessons/lesson16_memory.nim"
+title = "Memory: ARC/ORC, destructors, move, sink and lent"
+[[lesson]]
+file = "lessons/lesson17_templates.nim"
+title = "Templates"
+[[lesson]]
+file = "lessons/lesson18_macros.nim"
+title = "Macros and compile-time execution"
+[[lesson]]
+file = "lessons/lesson19_modules.nim"
+title = "Modules, export and visibility"
+[[lesson]]
+file = "lessons/lesson20_operators_converters.nim"
+title = "Operators, converters and borrowing for distinct types"
+[[lesson]]
+file = "lessons/lesson21_pragmas_ffi.nim"
+title = "Pragmas and the C FFI"
+[[lesson]]
+file = "lessons/lesson22_async.nim"
+title = "async/await with asyncdispatch"
+[[lesson]]
+file = "lessons/lesson23_threads.nim"
+title = "Threads, channels, locks and atomics"
+[[lesson]]
+file = "lessons/lesson24_testing.nim"
+title = "Testing with unittest"
+[[lesson]]
+file = "lessons/lesson25_capstone.nim"
+title = "Capstone: a tiny expression language"

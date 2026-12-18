@@ -1,0 +1,109 @@
+# Chapter 59: the idea of remote development.  A real ssh session from the IDE to a throwaway sshd on the build server, as the neutral host dev-box.
+title: Remote development: the idea
+goal: Open a project that lives on another machine and work on it as if it were local.
+project: none
+covers: remote, SSH, host, mirror, language server, terminal, debugger, ssh config, Remote pane, fingerprint, agent, target, project
+env: PATH=/tmp/ffcast/bin:/usr/local/bin:/usr/bin:/bin
+env: XDG_CACHE_HOME=/tmp/ffcast/home-ide-59/.cache
+settings: feature.trust.folder.remote=/tmp/ffcast
+shell: $HERE/ide/batch7/mkgreeter.sh && $HERE/ide/batch7/setup-remote.sh 59 && $SC_HOME/ssh/sshd.sh start
+
+say: After this chapter you will be able to open a project that lives on another machine and work on it from your own computer.
+sync:
+say: Sometimes the code and the power are somewhere else: a build server with many cores, a Linux machine, or a system that you cannot copy to your laptop. Copying files back and forth is slow, and the copies drift apart.
+slide: bullets for 11
+  title: The problem
+  - The code lives on another machine
+  - The cores, the compilers and the data live there too
+  - Copying files back and forth is slow and drifts
+sync:
+say: Final Forge keeps its windows on your computer. The files, language servers, builds, programs, terminal and debugger live on the other machine, and Final Forge starts them over ssh.
+slide: diagram for 11
+  title: Where things run
+  flow: Your computer: windows and editor -> ssh -> Target: files, builds, terminal
+  flow: Language server -> stays on the target -> Debugger
+sync:
+say: Nothing is installed on the other side except what the project needs anyway. There is no agent: Final Forge talks to the standard input and output of the programs it starts.
+sync:
+say: On your computer you need the OpenSSH client and tar. On the target you need an ssh server with bash, find and tar, and the project's own tools.
+slide: compare for 10
+  title: What you need
+  left: Your computer | OpenSSH client | tar
+  right: The target | sshd, bash, find, tar | cargo and the project's tools
+feature: guide.remote-development.what-you-need
+sync:
+say: Choose Tools, then Remote, then Show Remote Hosts. The Remote page opens at the bottom with a tool bar and a list of saved hosts.
+click: 676 21
+click: 709 161
+click: 1155 161
+pause: 2
+zoom: 345 675 1030 200 4
+feature: pane.remote
+sync:
+zoom: out
+say: The import button saves every host named in your ssh config. A host from the config keeps only its alias, so the host name, user, port and key keep coming from that file.
+click: 503 716
+pause: 3
+zoom: 345 675 1030 200 5
+feature: guide.remote-development.ssh-hosts
+sync:
+zoom: out
+say: Select a host and click Connect. Type the folder to open on the target. A tilde stands for its home folder.
+click: 420 742
+click: 363 716
+pause: 3
+key: ctrl+a
+type: ~/greeter
+key: Return
+pause: 4
+sync:
+say: The first time, Final Forge shows the key fingerprints of the host and asks whether to trust it. Compare them with what the administrator gave you. A changed key is never accepted silently.
+zoom: 535 345 530 230 6
+sync:
+zoom: out
+click: 667 549
+fast: 6
+wait-text: "Opened" 60
+fast: off
+snap: c1
+say: The folder is copied into a local mirror and opened as a project. The status bar shows the connection, SSH and the host name, with a dot while the link is up.
+zoom: 0 855 1600 45 5
+feature: guide.newer-features.remote-and-container-development
+sync:
+zoom: out
+say: Open a Terminal on the Remote, from the Remote page. The shell runs on the target, in the project folder on the target, not in the copy on your computer.
+click: 641 690
+click: 578 716
+wait-idle: 1 15
+type: pwd
+key: Return
+pause: 1.5
+type: ls
+key: Return
+pause: 2
+snap: t1
+sync:
+say: Editing happens on the mirror. Type a change and save, and within seconds the same text is on the target.
+click: 700 555
+key: ctrl+End
+type: // saved on the mirror
+key: ctrl+s
+pause: 6
+click: 700 790
+type: tail -n 2 src/main.rs
+key: Return
+pause: 3
+snap: t2
+sync:
+say: Language servers start on the target when they are installed there. Remote Toolchains lists what the target has, and says how to install what is missing.
+click: 740 692
+pause: 1.5
+click: 607 716
+pause: 5
+snap: t3
+sync:
+say: Final Forge needs an ssh server on the target, and it signs in with a key, never with a password. The folder is watched by polling every few seconds, and one remote workspace is active at a time.
+key: Escape
+sync:
+say: In summary, with remote development the windows stay on your computer while the files, builds, terminal and language servers run on the target.
+sync:

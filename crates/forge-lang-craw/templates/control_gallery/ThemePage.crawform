@@ -1,0 +1,207 @@
+object theme_page: Form
+    caption = "Theme Switcher"
+    width = 1150
+    height = 690
+    object theme_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 90
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object theme_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "Theme Switcher"
+            anchors = "left,top,right"
+        object theme_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 16
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "Pick a style and every control on this form (and the form itself) is painted with it: light, dark, Adwaita, high contrast."
+            anchors = "left,top,right"
+        object theme_page_classes: Label
+            left = 16
+            top = 53
+            width = 1118
+            height = 14
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            caption = "RadioGroup, Edit, Button, CheckBox, RadioButton, ComboBox, ProgressBar, TrackBar, ToggleSwitch, ListBox"
+            anchors = "left,top,right"
+    object style_group_box: GroupBox
+        left = 16
+        top = 90
+        width = 300
+        height = 584
+        tab_order = 1
+        caption = "Style"
+        anchors = "left,top,bottom"
+        object theme_style_group: RadioGroup
+            left = 8
+            top = 6
+            width = 280
+            height = 182
+            tab_order = 0
+            caption = "Application style"
+            items = ["Native", "System", "Windows11 Light", "Windows11 Dark", "Adwaita Light", "Adwaita Dark", "High contrast (black)"]
+            item_index = 0
+            on SelectionChanged = theme_style_group_selection_changed
+            anchors = "left,top,right"
+        object theme_active: Label
+            left = 8
+            top = 204
+            width = 280
+            height = 16
+            font_bold = True
+            tab_order = 1
+            caption = "Style in effect: Native"
+            anchors = "left,top,right"
+        object theme_note: Label
+            left = 8
+            top = 226
+            width = 280
+            height = 330
+            font_color = "gray_text"
+            tab_order = 2
+            anchors = "left,top,right,bottom"
+            caption = "Native and System follow the desktop's light or\ndark setting. The bundled styles are the same on\nevery platform. The high contrast style is white\non black, like the system's. The same style can\nbe given from the command line: --style\n\"Windows11 Dark\"."
+    object sample_group_box: GroupBox
+        left = 332
+        top = 90
+        width = 802
+        height = 584
+        tab_order = 2
+        caption = "The same controls, restyled"
+        anchors = "left,top,right,bottom"
+        object sample_left: Panel
+            left = 0
+            top = 0
+            width = 260
+            height = 564
+            tab_order = 0
+            bevel_outer = "none"
+            anchors = "left,top,bottom"
+            object theme_label: Label
+                left = 8
+                top = 8
+                width = 244
+                height = 16
+                tab_order = 0
+                caption = "Label, edit and button:"
+                anchors = "left,top,right"
+            object theme_edit: Edit
+                left = 8
+                top = 26
+                width = 244
+                height = 23
+                tab_order = 1
+                text = "Some text"
+                anchors = "left,top,right"
+            object theme_button: Button
+                left = 8
+                top = 57
+                width = 244
+                height = 25
+                tab_order = 2
+                on Click = theme_button_click
+                caption = "A button"
+                anchors = "left,top,right"
+            object theme_check: CheckBox
+                left = 8
+                top = 90
+                width = 244
+                height = 16
+                tab_order = 3
+                caption = "A checked box"
+                checked = True
+                anchors = "left,top,right"
+            object theme_check_off: CheckBox
+                left = 8
+                top = 114
+                width = 244
+                height = 16
+                enabled = False
+                tab_order = 4
+                caption = "A disabled box"
+                anchors = "left,top,right"
+            object theme_radio1: RadioButton
+                left = 8
+                top = 138
+                width = 244
+                height = 16
+                tab_order = 5
+                caption = "A radio button"
+                checked = True
+                anchors = "left,top,right"
+            object theme_radio2: RadioButton
+                left = 8
+                top = 162
+                width = 244
+                height = 16
+                tab_order = 6
+                caption = "Another one"
+                anchors = "left,top,right"
+            object theme_combo: ComboBox
+                left = 8
+                top = 186
+                width = 244
+                height = 23
+                tab_order = 7
+                style = "drop_down_list"
+                items = ["Light", "Dark", "High contrast"]
+                item_index = 0
+                text = "Light"
+                anchors = "left,top,right"
+        object sample_right: Panel
+            left = 260
+            top = 0
+            width = 538
+            height = 564
+            tab_order = 1
+            bevel_outer = "none"
+            anchors = "left,top,right,bottom"
+            object theme_progress: ProgressBar
+                left = 8
+                top = 8
+                width = 522
+                height = 14
+                tab_order = 0
+                position = 60
+                anchors = "left,top,right"
+            object theme_track: TrackBar
+                left = 8
+                top = 30
+                width = 522
+                height = 30
+                tab_order = 1
+                max = 100
+                position = 40
+                anchors = "left,top,right"
+            object theme_switch: ToggleSwitch
+                left = 8
+                top = 68
+                width = 522
+                height = 24
+                tab_order = 2
+                anchors = "left,top,right"
+            object theme_list: ListBox
+                left = 8
+                top = 100
+                width = 522
+                height = 456
+                tab_order = 3
+                items = ["A list box", "with an item", "selected below", "and others", "around it"]
+                item_index = 2
+                anchors = "left,top,right,bottom"

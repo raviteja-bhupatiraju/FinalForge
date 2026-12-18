@@ -1,0 +1,49 @@
+# Chapter 26: Large File Mode on a generated 6 MB file.
+title: Large files
+goal: Open a huge file without a freeze, and turn its features on when you need them.
+project: none
+theme: light
+covers: Large File Mode, large file, 5 MB, status bar, minimap, folding, highlighting, language server, threshold, settings, Tools Options
+
+shell: mkdir -p /tmp/Projects/bigdata && python3 -c "import sys; w=sys.stdout.write; f=open('/tmp/Projects/bigdata/readings.rs','w'); f.write('// Generated sensor readings\n'); [f.write('pub const READING_%06d: f64 = %d.%03d; // sensor %d\n' % (i, i % 997, (i*7) % 1000, i % 41)) for i in range(0, 110000)]; f.close()"; ls -l /tmp/Projects/bigdata/readings.rs
+say: After this chapter you will be able to open a huge file without a freeze, and turn its features on when you need them.
+sync:
+say: A very large file can make an editor stop responding. Highlighting, folding, the minimap and the language server all read the whole text, and each of them costs time on every change.
+slide: bullets for 10
+  title: A huge file
+  - Highlighting, folding and the minimap read the whole text
+  - The language server would index every line
+  - One large file can make a normal editor stop responding
+sync:
+say: Final Forge opens any file over 5 megabytes in Large File Mode. The generated file here has about 110 thousand lines. It opens as a plain text editor, and the file is never sent to the language server.
+cmd: root /tmp/Projects/bigdata
+wait-idle: 2 20
+cmd: edit readings.rs 1
+wait-idle: 3 120
+zoom: 0 856 1100 34 for 4
+snap: large
+sync:
+zoom: out
+say: The text has no syntax colors. The minimap, folding, word wrap, sticky scroll, bracket colors and inlay hints are off for this tab as well.
+highlight: 345 70 1230 400 3
+pause: 2
+sync:
+say: To turn the features on for this one tab, run Large File Mode, Enable Features for This File. The status bar item Large file does the same. Typing becomes slower on a file this size.
+cmd: exec Large File Mode: Enable Features for This File
+wait-idle: 3 60
+snap: large2
+feature: cmd.large-file-mode.enable-features-for-this-file
+sync:
+say: Close and reopen the file to get the Large File Mode tab back. A file larger than 512 megabytes is refused, and the file still loads in one piece, so the window may stop responding while it loads.
+pause: 2
+sync:
+say: The threshold is a setting. The Large Files page of Tools, Options, and the settings file, hold the size in megabytes, the refusal ceiling and an off switch.
+slide: bullets for 11
+  title: Large file settings
+  - largefile.enabled: turns the mode on or off
+  - largefile.threshold_mb: files over this size open in the mode (5)
+  - largefile.ceiling_mb: files over this size are refused (512)
+feature: guide.large-files.settings
+sync:
+say: In summary, a file over 5 megabytes opens as plain text for speed, and you can turn the features on for one tab when you need them.
+sync:

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CCL's default Android theme: transparent system bars (the app draws under them), the Material surface color as the
+     window background (no white or black flash at start, and the Android 12 splash screen takes it too), and light
+     or dark bar icons by the system theme.  Copy the folder to android/res in a project to change it. -->
+<resources>
+    <color name="ccl_window">#FEF7FF</color>
+    <color name="ccl_icon_background">#6750A4</color>
+    <bool name="ccl_light_bars">true</bool>
+    <style name="CclTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ccl_window</item>
+        <item name="android:colorBackground">@color/ccl_window</item>
+        <item name="android:colorPrimary">@color/ccl_window</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/ccl_light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/ccl_light_bars</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

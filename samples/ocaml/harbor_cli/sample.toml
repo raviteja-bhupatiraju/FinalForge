@@ -1,0 +1,3 @@
+title = "Harbor Inventory CLI"
+pitch = "A real command-line tool: JSON in with Yojson, records with derived show/eq/ord, subcommands and help from cmdliner, all testable."
+open = "lib/cli.ml"

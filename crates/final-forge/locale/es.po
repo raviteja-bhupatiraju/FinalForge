@@ -1,0 +1,2860 @@
+# Final Forge user interface, Spanish (a sample: the main menus, the commonest
+# tool tips and the Language options).  Keys are the English text as written in
+# the code, access keys (&) included.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+
+msgid "&File"
+msgstr "&Archivo"
+
+msgid "&Edit"
+msgstr "&Edición"
+
+msgid "&View"
+msgstr "&Ver"
+
+msgid "Se&arch"
+msgstr "&Buscar"
+
+msgid "&Run"
+msgstr "E&jecutar"
+
+msgid "&Project"
+msgstr "&Proyecto"
+
+msgid "&Component"
+msgstr "&Componente"
+
+msgid "&Tools"
+msgstr "&Herramientas"
+
+msgid "&Help"
+msgstr "Ay&uda"
+
+msgid "&Debug"
+msgstr "&Depurar"
+
+msgid "&Reopen"
+msgstr "&Reabrir"
+
+msgid "&Open File..."
+msgstr "&Abrir archivo..."
+
+msgid "Open &Folder..."
+msgstr "Abrir &carpeta..."
+
+msgid "Open Pro&ject..."
+msgstr "Abrir pro&yecto..."
+
+msgid "Close &Project"
+msgstr "Cerrar &proyecto"
+
+msgid "&Save"
+msgstr "&Guardar"
+
+msgid "Save &As..."
+msgstr "Guardar &como..."
+
+msgid "Sa&ve All"
+msgstr "Guardar &todo"
+
+msgid "&Close Tab"
+msgstr "&Cerrar pestaña"
+
+msgid "Close A&ll"
+msgstr "Cerrar to&do"
+
+msgid "Rever&t"
+msgstr "Re&vertir"
+
+msgid "E&xit"
+msgstr "&Salir"
+
+msgid "&Undo"
+msgstr "&Deshacer"
+
+msgid "&Redo"
+msgstr "&Rehacer"
+
+msgid "Cu&t"
+msgstr "Cor&tar"
+
+msgid "&Copy"
+msgstr "&Copiar"
+
+msgid "&Paste"
+msgstr "&Pegar"
+
+msgid "&Delete"
+msgstr "&Eliminar"
+
+msgid "Select &All"
+msgstr "Seleccionar &todo"
+
+msgid "Re&name Symbol..."
+msgstr "Re&nombrar símbolo..."
+
+msgid "F&ormat Document"
+msgstr "&Formatear documento"
+
+msgid "&Find..."
+msgstr "&Buscar..."
+
+msgid "R&eplace..."
+msgstr "&Reemplazar..."
+
+msgid "Find &Next"
+msgstr "Buscar &siguiente"
+
+msgid "Find &Previous"
+msgstr "Buscar &anterior"
+
+msgid "Go to &Line..."
+msgstr "Ir a &línea..."
+
+msgid "&Options..."
+msgstr "&Opciones..."
+
+msgid "&About Final Forge..."
+msgstr "&Acerca de Final Forge..."
+
+msgid "T&heme"
+msgstr "T&ema"
+
+msgid "&Light"
+msgstr "&Claro"
+
+msgid "&Dark"
+msgstr "&Oscuro"
+
+msgid "Follow &System"
+msgstr "Seguir al &sistema"
+
+msgid "High &Contrast Light"
+msgstr "Alto &contraste claro"
+
+msgid "High Contrast Dar&k"
+msgstr "Alto contraste oscur&o"
+
+msgid "&Focus"
+msgstr "&Foco"
+
+msgid "&Next Pane"
+msgstr "&Panel siguiente"
+
+msgid "Pre&vious Pane"
+msgstr "Panel &anterior"
+
+msgid "&Editor"
+msgstr "&Editor"
+
+msgid "&Projects"
+msgstr "&Proyectos"
+
+msgid "&Structure"
+msgstr "E&structura"
+
+msgid "&Messages"
+msgstr "&Mensajes"
+
+msgid "&Output"
+msgstr "&Salida"
+
+msgid "&Bottom Pane"
+msgstr "Panel &inferior"
+
+msgid "Reset Window &Layout"
+msgstr "Restablecer &diseño de ventana"
+
+msgid "Command &Palette..."
+msgstr "&Paleta de comandos..."
+
+msgid "Object Inspector"
+msgstr "Inspector de objetos"
+
+msgid "Run"
+msgstr "Ejecutar"
+
+msgid "Stop"
+msgstr "Detener"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Run the statement at the caret"
+msgstr "Ejecutar la instrucción en el cursor"
+
+msgid "Messages"
+msgstr "Mensajes"
+
+msgid "Output"
+msgstr "Salida"
+
+msgid "Problems"
+msgstr "Problemas"
+
+msgid "Structure"
+msgstr "Estructura"
+
+msgid "Projects"
+msgstr "Proyectos"
+
+msgid "Search Results"
+msgstr "Resultados de búsqueda"
+
+msgid "Accessibility and Language"
+msgstr "Accesibilidad e idioma"
+
+msgid "Language:"
+msgstr "Idioma:"
+
+msgid "UI size:"
+msgstr "Tamaño de la interfaz:"
+
+msgid "Motion:"
+msgstr "Movimiento:"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Ready."
+msgstr "Listo."
+
+msgid "Saved."
+msgstr "Guardado."
+
+msgid "{n} problem(s) found."
+msgstr "{n} problema(s) encontrado(s)."
+
+# Guided tours (their own entries: "tour|" + the English text).
+
+msgid "tour|Tour of Final Forge"
+msgstr "Recorrido por Final Forge"
+
+msgid "tour|Sample database walkthrough"
+msgstr "Recorrido por la base de datos de ejemplo"
+
+msgid "tour|Step {n} of {total}"
+msgstr "Paso {n} de {total}"
+
+msgid "tour|The menus"
+msgstr "Los menús"
+
+msgid "tour|Every command is in a menu, with its key beside it. Search Everywhere (Ctrl+Q) finds a command, file, symbol, setting or help topic by a few letters, so you rarely need to look for one."
+msgstr "Cada comando está en un menú, con su tecla al lado. Buscar en todas partes (Ctrl+Q) encuentra un comando, archivo, símbolo, ajuste o tema de ayuda con unas pocas letras, así que casi nunca hace falta buscarlos."
+
+msgid "tour|The tool bar"
+msgstr "La barra de herramientas"
+
+msgid "tour|New, Open, Save, the designer's grid and snap, and Run and Stop. Hold the pointer over a button for its name, key and what it does."
+msgstr "Nuevo, Abrir, Guardar, la cuadrícula e imanes del diseñador, y Ejecutar y Detener. Deje el puntero sobre un botón para ver su nombre, su tecla y lo que hace."
+
+msgid "tour|The Tool Palette"
+msgstr "La paleta de herramientas"
+
+msgid "tour|The components of CCL, in groups. Click one, then click the form to drop it, or drag it. The box above filters by name. F1 on a component opens its reference page."
+msgstr "Los componentes de CCL, en grupos. Haga clic en uno y luego en el formulario para colocarlo, o arrástrelo. El cuadro de arriba filtra por nombre. F1 sobre un componente abre su página de referencia."
+
+msgid "tour|The form designer"
+msgstr "El diseñador de formularios"
+
+msgid "tour|The Design tab is the form as the running program shows it. Select a component to move or size it; right-click for its commands. Toggle Form/Unit switches between the form and its code."
+msgstr "La pestaña Diseño es el formulario tal como lo muestra el programa en ejecución. Seleccione un componente para moverlo o cambiar su tamaño; clic derecho para sus comandos. Alternar Formulario/Unidad cambia entre el formulario y su código."
+
+msgid "tour|The Structure tree"
+msgstr "El árbol de estructura"
+
+msgid "tour|The form's components as a tree, with their owners. Select one here when it is hidden behind another on the form."
+msgstr "Los componentes del formulario como un árbol, con sus propietarios. Seleccione uno aquí cuando quede oculto detrás de otro en el formulario."
+
+msgid "tour|The Object Inspector"
+msgstr "El Inspector de objetos"
+
+msgid "tour|Properties on the first tab, events on the second. Change a property and the form changes at once; double-click an event to write its handler in the code. F1 on a row opens that property's help."
+msgstr "Propiedades en la primera pestaña, eventos en la segunda. Cambie una propiedad y el formulario cambia al instante; haga doble clic en un evento para escribir su manejador en el código. F1 sobre una fila abre la ayuda de esa propiedad."
+
+msgid "tour|The code editor"
+msgstr "El editor de código"
+
+msgid "tour|Code files open as tabs beside the form's. Completion, diagnostics and go to definition come from the language server (rust-analyzer for Rust; Nim, Zig, Python and Craw have theirs)."
+msgstr "Los archivos de código se abren en pestañas junto a las del formulario. La finalización, los diagnósticos e ir a la definición vienen del servidor de lenguaje (rust-analyzer para Rust; Nim, Zig, Python y Craw tienen los suyos)."
+
+msgid "tour|The Database Explorer"
+msgstr "El Explorador de bases de datos"
+
+msgid "tour|Connections to SQLite, DuckDB, PostgreSQL, MySQL and ODBC databases. Expand one for its tables and views, right-click a table for rows, a diagram or SQL. Database: Add Sample Database (Harbor Foods) makes one to try."
+msgstr "Conexiones a bases de datos SQLite, DuckDB, PostgreSQL, MySQL y ODBC. Expanda una para ver sus tablas y vistas; clic derecho en una tabla para sus filas, un diagrama o SQL. Base de datos: Agregar base de datos de ejemplo (Harbor Foods) crea una para probar."
+
+msgid "tour|Messages and tool tabs"
+msgstr "Mensajes y pestañas de herramientas"
+
+msgid "tour|Build messages, the program's output, Problems, the SQL results, Test Explorer, Terminal and the debugger's pages live here. Click a message to go to its line."
+msgstr "Aquí están los mensajes de compilación, la salida del programa, Problemas, los resultados SQL, el Explorador de pruebas, la Terminal y las páginas del depurador. Haga clic en un mensaje para ir a su línea."
+
+msgid "tour|Run"
+msgstr "Ejecutar el programa"
+
+msgid "tour|Builds the project and starts it. In a language tour F9 runs the lesson you are reading."
+msgstr "Compila el proyecto y lo inicia. En un recorrido de lenguaje, F9 ejecuta la lección que está leyendo."
+
+msgid "tour|Stop"
+msgstr "Detener el programa"
+
+msgid "tour|Stops the build or the program, with everything it started."
+msgstr "Detiene la compilación o el programa, con todo lo que iniciaron."
+
+msgid "tour|Help is one key away"
+msgstr "La ayuda está a una tecla"
+
+msgid "tour|F1 opens the help of what has the focus: a property, a component, a word in the code. Help > Search Help searches every page, Help > Keyboard Shortcuts lists your keys, and Help > Product Tour plays this tour again."
+msgstr "F1 abre la ayuda de lo que tiene el foco: una propiedad, un componente, una palabra del código. Ayuda > Buscar en la ayuda recorre todas las páginas, Ayuda > Métodos abreviados de teclado lista sus teclas y Ayuda > Recorrido del producto repite este recorrido."
+
+msgid "tour|Add Harbor Foods"
+msgstr "Agregar Harbor Foods"
+
+msgid "tour|Harbor Foods is a food wholesaler in 13 tables, with foreign keys, views, triggers and 250 orders. It is a SQLite file in your data folder, and its connection is now in the Database Explorer. Expand it."
+msgstr "Harbor Foods es un mayorista de alimentos en 13 tablas, con claves externas, vistas, disparadores y 250 pedidos. Es un archivo SQLite en su carpeta de datos y su conexión ya está en el Explorador de bases de datos. Expándala."
+
+msgid "tour|Browse the schema"
+msgstr "Explorar el esquema"
+
+msgid "tour|Tables list their columns with primary and foreign keys marked; views come with them. The filter box finds a table or a column. F4 shows a table's Properties, its References and its DDL."
+msgstr "Las tablas muestran sus columnas con las claves primarias y externas marcadas; las vistas vienen con ellas. El cuadro de filtro encuentra una tabla o una columna. F4 muestra las Propiedades de una tabla, sus Referencias y su DDL."
+
+msgid "tour|Draw the diagram"
+msgstr "Dibujar el diagrama"
+
+msgid "tour|Right-click Harbor Foods and choose Show Data Diagram: every table and the foreign keys between them. order_details has a two-column key and employees points at itself."
+msgstr "Haga clic derecho en Harbor Foods y elija Mostrar diagrama de datos: cada tabla y las claves externas entre ellas. order_details tiene una clave de dos columnas y employees apunta a sí misma."
+
+msgid "tour|Ask a question in SQL"
+msgstr "Hacer una pregunta en SQL"
+
+msgid "tour|File > New SQL Script opens a script; Choose the Connection picks Harbor Foods. Write a query, press Run (Ctrl+Alt+Enter runs the statement at the caret) and read the result tab. Try: SELECT country, COUNT(*) FROM customers GROUP BY country;"
+msgstr "Archivo > Nuevo script SQL abre un script; Elegir la conexión selecciona Harbor Foods. Escriba una consulta, pulse Ejecutar (Ctrl+Alt+Enter ejecuta la instrucción bajo el cursor) y lea la pestaña de resultados. Pruebe: SELECT country, COUNT(*) FROM customers GROUP BY country;"
+
+msgid "tour|Ask it by drawing"
+msgstr "Preguntar dibujando"
+
+msgid "tour|Tools > Database > Visual Query Builder: drop orders and customers on the canvas (the join is drawn from the foreign key), tick columns, choose Group By and Sum in the grid. The SQL below is editable and reads back into the canvas."
+msgstr "Herramientas > Base de datos > Generador visual de consultas: suelte orders y customers en el lienzo (la unión se dibuja a partir de la clave externa), marque columnas, elija Agrupar por y Suma en la cuadrícula. El SQL de abajo es editable y se vuelve a leer en el lienzo."
+
+msgid "tour|Bind it to a form"
+msgstr "Enlazarlo a un formulario"
+
+msgid "tour|Right-click Harbor Foods > Create Data Module makes a connection, a table and a data source for each table. In a new application drag the customers table onto the form: a grid bound to it. Drag single columns for labeled, bound controls."
+msgstr "Clic derecho en Harbor Foods > Crear módulo de datos crea una conexión, una tabla y un origen de datos para cada tabla. En una aplicación nueva, arrastre la tabla customers al formulario: una cuadrícula enlazada a ella. Arrastre columnas sueltas para obtener controles enlazados con etiqueta."
+
+# Menus, status bar and tool windows.
+
+msgid "Accept All"
+msgstr "Aceptar todo"
+
+msgid "Add"
+msgstr "Agregar"
+
+msgid "Add a Row"
+msgstr "Agregar una fila"
+
+msgid "Add Cursor Above"
+msgstr "Agregar cursor arriba"
+
+msgid "Add Cursor Below"
+msgstr "Agregar cursor abajo"
+
+msgid "Add Cursors to Line Ends"
+msgstr "Agregar cursores al final de las líneas"
+
+msgid "Add Existing File..."
+msgstr "Agregar archivo existente..."
+
+msgid "Add Host"
+msgstr "Agregar host"
+
+msgid "Add Host..."
+msgstr "Agregar host..."
+
+msgid "Add Next Occurrence"
+msgstr "Agregar siguiente coincidencia"
+
+msgid "Add Page"
+msgstr "Agregar página"
+
+msgid "Add Python Language Server to Project"
+msgstr "Agregar el servidor de lenguaje de Python al proyecto"
+
+msgid "Add Sample Database..."
+msgstr "Agregar base de datos de ejemplo..."
+
+msgid "Add Watch"
+msgstr "Agregar inspección"
+
+msgid "Add Watch..."
+msgstr "Agregar inspección..."
+
+msgid "Address:"
+msgstr "Dirección:"
+
+msgid "After Delay"
+msgstr "Tras un retraso"
+
+msgid "AI"
+msgstr "IA"
+
+msgid "AI Assistant Settings..."
+msgstr "Ajustes del asistente de IA..."
+
+msgid "AI inline"
+msgstr "IA en línea"
+
+msgid "Align"
+msgstr "Alinear"
+
+msgid "Align Bottoms"
+msgstr "Alinear bordes inferiores"
+
+msgid "Align Horizontal Centers"
+msgstr "Alinear centros horizontales"
+
+msgid "Align Lefts"
+msgstr "Alinear bordes izquierdos"
+
+msgid "Align lefts"
+msgstr "Alinear bordes izquierdos"
+
+msgid "Align Rights"
+msgstr "Alinear bordes derechos"
+
+msgid "Align Tops"
+msgstr "Alinear bordes superiores"
+
+msgid "Align tops"
+msgstr "Alinear bordes superiores"
+
+msgid "Align Vertical Centers"
+msgstr "Alinear centros verticales"
+
+msgid "Alignment Guides"
+msgstr "Guías de alineación"
+
+msgid "Amend"
+msgstr "Enmendar"
+
+msgid "Application Style..."
+msgstr "Estilo de la aplicación..."
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "Apply Clippy Fixes in File"
+msgstr "Aplicar correcciones de Clippy en el archivo"
+
+msgid "Apply the Changes"
+msgstr "Aplicar los cambios"
+
+msgid "Arrange by Category"
+msgstr "Ordenar por categoría"
+
+msgid "Ask"
+msgstr "Preguntar"
+
+msgid "ASK"
+msgstr "PREGUNTAR"
+
+msgid "Attach to Process..."
+msgstr "Adjuntar al proceso..."
+
+msgid "Auto Save"
+msgstr "Guardado automático"
+
+msgid "Auto-accept Edits"
+msgstr "Aceptar cambios automáticamente"
+
+msgid "Back"
+msgstr "Atrás"
+
+msgid "Bind Visually..."
+msgstr "Enlazar visualmente..."
+
+msgid "Bind..."
+msgstr "Enlazar..."
+
+msgid "Bindings Designer"
+msgstr "Diseñador de enlaces"
+
+msgid "Bindings Manager..."
+msgstr "Administrador de enlaces..."
+
+msgid "Bracket Pair Colors"
+msgstr "Colores de pares de corchetes"
+
+msgid "Breadcrumbs"
+msgstr "Ruta de navegación"
+
+msgid "Break on Panic"
+msgstr "Interrumpir en panic"
+
+msgid "Break When Changed"
+msgstr "Interrumpir al cambiar"
+
+msgid "Break When Value Changes"
+msgstr "Interrumpir al cambiar el valor"
+
+msgid "Breakpoint Properties..."
+msgstr "Propiedades del punto de interrupción..."
+
+msgid "Breakpoints"
+msgstr "Puntos de interrupción"
+
+msgid "Bring to front"
+msgstr "Traer al frente"
+
+msgid "Bring to Front"
+msgstr "Traer al frente"
+
+msgid "Build configuration"
+msgstr "Configuración de compilación"
+
+msgid "Build Configurations..."
+msgstr "Configuraciones de compilación..."
+
+msgid "Call Hierarchy"
+msgstr "Jerarquía de llamadas"
+
+msgid "Call Stack"
+msgstr "Pila de llamadas"
+
+msgid "Camel Case"
+msgstr "camelCase"
+
+msgid "Center Horizontally in Window"
+msgstr "Centrar horizontalmente en la ventana"
+
+msgid "Center Vertically in Window"
+msgstr "Centrar verticalmente en la ventana"
+
+msgid "Change Signature"
+msgstr "Cambiar la firma"
+
+msgid "Check Environment..."
+msgstr "Comprobar el entorno..."
+
+msgid "Check for Dependency Updates"
+msgstr "Buscar actualizaciones de dependencias"
+
+msgid "Check Form Accessibility"
+msgstr "Comprobar la accesibilidad del formulario"
+
+msgid "Check Lesson's Exercises"
+msgstr "Comprobar los ejercicios de la lección"
+
+msgid "Class Diagram"
+msgstr "Diagrama de clases"
+
+msgid "Clear"
+msgstr "Borrar"
+
+msgid "Clear Coverage"
+msgstr "Borrar cobertura"
+
+msgid "Clear Handler"
+msgstr "Quitar manejador"
+
+msgid "Clear History"
+msgstr "Borrar historial"
+
+msgid "Clear Search Results"
+msgstr "Borrar resultados de búsqueda"
+
+msgid "Clear Terminal"
+msgstr "Borrar terminal"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Close Group"
+msgstr "Cerrar grupo"
+
+msgid "Close Project"
+msgstr "Cerrar proyecto"
+
+msgid "Close Tab"
+msgstr "Cerrar pestaña"
+
+msgid "Close Tool Window Group"
+msgstr "Cerrar grupo de ventanas de herramientas"
+
+msgid "Code Lens"
+msgstr "Code Lens"
+
+msgid "Collapse All"
+msgstr "Contraer todo"
+
+msgid "Collapse all categories"
+msgstr "Contraer todas las categorías"
+
+msgid "Collapse every variable"
+msgstr "Contraer todas las variables"
+
+msgid "Column Selection"
+msgstr "Selección de columna"
+
+msgid "Column Statistics..."
+msgstr "Estadísticas de columnas..."
+
+msgid "Commit"
+msgstr "Confirmar"
+
+msgid "Compare"
+msgstr "Comparar"
+
+msgid "Compare Data with Another Table..."
+msgstr "Comparar datos con otra tabla..."
+
+msgid "Compare Schemas..."
+msgstr "Comparar esquemas..."
+
+msgid "Compare Tables"
+msgstr "Comparar tablas"
+
+msgid "Compare with Last Commit"
+msgstr "Comparar con la última confirmación"
+
+msgid "Compare with Selected"
+msgstr "Comparar con la selección"
+
+msgid "Compare with the Marked Result"
+msgstr "Comparar con el resultado marcado"
+
+msgid "Compile"
+msgstr "Compilar"
+
+msgid "Component Reference"
+msgstr "Referencia de componentes"
+
+msgid "Configure Tasks..."
+msgstr "Configurar tareas..."
+
+msgid "Connect"
+msgstr "Conectar"
+
+msgid "Connect to Database..."
+msgstr "Conectar a una base de datos..."
+
+msgid "Connect to Host..."
+msgstr "Conectar a un host..."
+
+msgid "Connection Settings..."
+msgstr "Ajustes de la conexión..."
+
+msgid "Contents"
+msgstr "Contenido"
+
+msgid "Context Help"
+msgstr "Ayuda contextual"
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Convert Between Forms"
+msgstr "Convertir entre formas"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Copy All"
+msgstr "Copiar todo"
+
+msgid "Copy Path"
+msgstr "Copiar ruta"
+
+msgid "Copy Table to Another Connection..."
+msgstr "Copiar tabla a otra conexión..."
+
+msgid "Copy the Selected Rows As..."
+msgstr "Copiar las filas seleccionadas como..."
+
+msgid "Copy Value"
+msgstr "Copiar valor"
+
+msgid "Coverage"
+msgstr "Cobertura"
+
+msgid "Create Data Module"
+msgstr "Crear módulo de datos"
+
+msgid "Create Script of the Database..."
+msgstr "Crear script de la base de datos..."
+
+msgid "Current file only"
+msgstr "Solo el archivo actual"
+
+msgid "Cursor Redo"
+msgstr "Rehacer cursor"
+
+msgid "Cursor Undo"
+msgstr "Deshacer cursor"
+
+msgid "Cut"
+msgstr "Cortar"
+
+msgid "Dark"
+msgstr "Oscuro"
+
+msgid "Data"
+msgstr "Datos"
+
+msgid "Data Diagram"
+msgstr "Diagrama de datos"
+
+msgid "Database Explorer"
+msgstr "Explorador de bases de datos"
+
+msgid "Debug Console"
+msgstr "Consola de depuración"
+
+msgid "Debug Selected Test"
+msgstr "Depurar la prueba seleccionada"
+
+msgid "Debug Test"
+msgstr "Depurar prueba"
+
+msgid "Debug Test at Cursor"
+msgstr "Depurar la prueba en el cursor"
+
+msgid "Debug Windows"
+msgstr "Ventanas de depuración"
+
+msgid "Debugger Setup..."
+msgstr "Configurar el depurador..."
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Delete All"
+msgstr "Eliminar todo"
+
+msgid "Delete All Breakpoints"
+msgstr "Eliminar todos los puntos de interrupción"
+
+msgid "Delete All Left"
+msgstr "Eliminar todo a la izquierda"
+
+msgid "Delete All Right"
+msgstr "Eliminar todo a la derecha"
+
+msgid "Delete Chat"
+msgstr "Eliminar chat"
+
+msgid "Delete Connection"
+msgstr "Eliminar conexión"
+
+msgid "Delete Duplicate Lines"
+msgstr "Eliminar líneas duplicadas"
+
+msgid "Delete every breakpoint"
+msgstr "Eliminar todos los puntos de interrupción"
+
+msgid "Delete Page"
+msgstr "Eliminar página"
+
+msgid "Delete the selected breakpoint"
+msgstr "Eliminar el punto de interrupción seleccionado"
+
+msgid "Delete the Selected Row"
+msgstr "Eliminar la fila seleccionada"
+
+msgid "Design Table..."
+msgstr "Diseñar tabla..."
+
+msgid "Disable All"
+msgstr "Desactivar todo"
+
+msgid "Disassembly"
+msgstr "Desensamblado"
+
+msgid "Discard"
+msgstr "Descartar"
+
+msgid "Discard Changes..."
+msgstr "Descartar cambios..."
+
+msgid "Disconnect"
+msgstr "Desconectar"
+
+msgid "Dismiss"
+msgstr "Descartar"
+
+msgid "Document the Schema..."
+msgstr "Documentar el esquema..."
+
+msgid "Documentation for Symbol"
+msgstr "Documentación del símbolo"
+
+msgid "Drop..."
+msgstr "Eliminar (Drop)..."
+
+msgid "Duplicate Connection"
+msgstr "Duplicar conexión"
+
+msgid "Duplicate Table..."
+msgstr "Duplicar tabla..."
+
+
+msgid "Edit Binding..."
+msgstr "Editar enlace..."
+
+msgid "Edit Configurations..."
+msgstr "Editar configuraciones..."
+
+msgid "Edit Connection..."
+msgstr "Editar conexión..."
+
+msgid "Edit Host"
+msgstr "Editar host"
+
+msgid "Edit Value"
+msgstr "Editar valor"
+
+msgid "Editor Groups"
+msgstr "Grupos de editores"
+
+msgid "Enable All"
+msgstr "Activar todo"
+
+msgid "Enable/Disable Breakpoint"
+msgstr "Activar/desactivar punto de interrupción"
+
+msgid "Equal Group Sizes"
+msgstr "Mismo tamaño de grupos"
+
+msgid "Equalize Tool Window Groups"
+msgstr "Igualar grupos de ventanas de herramientas"
+
+msgid "Evaluate..."
+msgstr "Evaluar..."
+
+msgid "Evaluate:"
+msgstr "Evaluar:"
+
+msgid "Exception Settings..."
+msgstr "Ajustes de excepciones..."
+
+msgid "Expand All"
+msgstr "Expandir todo"
+
+msgid "Expand all categories"
+msgstr "Expandir todas las categorías"
+
+msgid "Expand Selection"
+msgstr "Expandir selección"
+
+msgid "Explain"
+msgstr "Explicar"
+
+msgid "Explain Selection or Function"
+msgstr "Explicar la selección o la función"
+
+msgid "Explain the Error Code or Lint"
+msgstr "Explicar el código de error o el lint"
+
+msgid "Export"
+msgstr "Exportar"
+
+msgid "Export Connections..."
+msgstr "Exportar conexiones..."
+
+msgid "Export Data..."
+msgstr "Exportar datos..."
+
+msgid "Export Diagram..."
+msgstr "Exportar diagrama..."
+
+msgid "Export the Result..."
+msgstr "Exportar el resultado..."
+
+msgid "Extract Function or Method"
+msgstr "Extraer función o método"
+
+msgid "Extract Strings..."
+msgstr "Extraer cadenas..."
+
+msgid "Extract Variable"
+msgstr "Extraer variable"
+
+msgid "Failed Only"
+msgstr "Solo fallidas"
+
+msgid "Favorite"
+msgstr "Favorito"
+
+msgid "Fetch"
+msgstr "Recuperar"
+
+msgid "Fetch GTK Runtime"
+msgstr "Descargar el entorno de ejecución de GTK"
+
+msgid "Fetch More Rows"
+msgstr "Recuperar más filas"
+
+msgid "File History"
+msgstr "Historial del archivo"
+
+msgid "Filter symbols"
+msgstr "Filtrar símbolos"
+
+msgid "Find All References"
+msgstr "Buscar todas las referencias"
+
+msgid "Find in Database..."
+msgstr "Buscar en la base de datos..."
+
+msgid "Find in Files..."
+msgstr "Buscar en archivos..."
+
+msgid "Find in selection"
+msgstr "Buscar en la selección"
+
+msgid "Fix All with cargo clippy --fix..."
+msgstr "Corregir todo con cargo clippy --fix..."
+
+msgid "Fix Failing Tests"
+msgstr "Corregir las pruebas fallidas"
+
+msgid "Fix Problems in This File"
+msgstr "Corregir los problemas de este archivo"
+
+msgid "Fix Selection or Function"
+msgstr "Corregir la selección o la función"
+
+msgid "Fix with AI"
+msgstr "Corregir con IA"
+
+msgid "Flame graph"
+msgstr "Gráfico de llamas"
+
+msgid "Focus Next Group"
+msgstr "Enfocar el grupo siguiente"
+
+msgid "Focus Next Tool Window Group"
+msgstr "Enfocar el siguiente grupo de ventanas de herramientas"
+
+msgid "Focus Previous Group"
+msgstr "Enfocar el grupo anterior"
+
+msgid "Focus Previous Tool Window Group"
+msgstr "Enfocar el grupo anterior de ventanas de herramientas"
+
+msgid "Fold"
+msgstr "Plegar"
+
+msgid "Fold All"
+msgstr "Plegar todo"
+
+msgid "Folding"
+msgstr "Plegado de código"
+
+msgid "Form Preview"
+msgstr "Vista previa del formulario"
+
+msgid "Format Document"
+msgstr "Dar formato al documento"
+
+msgid "Format on Paste"
+msgstr "Dar formato al pegar"
+
+msgid "Format on Save"
+msgstr "Dar formato al guardar"
+
+msgid "Format on Type"
+msgstr "Dar formato al escribir"
+
+msgid "Format Selection"
+msgstr "Dar formato a la selección"
+
+msgid "Forward"
+msgstr "Adelante"
+
+msgid "Generate Commit Message"
+msgstr "Generar mensaje de confirmación"
+
+msgid "Generate Message"
+msgstr "Generar mensaje"
+
+msgid "Generate SQL..."
+msgstr "Generar SQL..."
+
+msgid "Generate Test Data..."
+msgstr "Generar datos de prueba..."
+
+msgid "Generate Tests for This Function"
+msgstr "Generar pruebas para esta función"
+
+msgid "Generate..."
+msgstr "Generar..."
+
+msgid "Getting Started"
+msgstr "Primeros pasos"
+
+msgid "Getting Started Checklist"
+msgstr "Lista de primeros pasos"
+
+msgid "Git Output"
+msgstr "Salida de Git"
+
+msgid "Go"
+msgstr "Ir"
+
+msgid "Go To"
+msgstr "Ir a"
+
+msgid "Go to Address"
+msgstr "Ir a la dirección"
+
+msgid "Go to Bracket"
+msgstr "Ir al corchete"
+
+msgid "Go to Declaration"
+msgstr "Ir a la declaración"
+
+msgid "Go to Definition"
+msgstr "Ir a la definición"
+
+msgid "Go To Disassembly"
+msgstr "Ir al desensamblado"
+
+msgid "Go to Failure"
+msgstr "Ir al fallo"
+
+msgid "Go to File..."
+msgstr "Ir al archivo..."
+
+msgid "Go to Implementation"
+msgstr "Ir a la implementación"
+
+msgid "Go to Problem"
+msgstr "Ir al problema"
+
+msgid "Go to Symbol in File..."
+msgstr "Ir al símbolo del archivo..."
+
+msgid "Go to Symbol in Workspace..."
+msgstr "Ir al símbolo del espacio de trabajo..."
+
+msgid "Go to Test"
+msgstr "Ir a la prueba"
+
+msgid "Go to Type Definition"
+msgstr "Ir a la definición del tipo"
+
+msgid "Grow Height to Largest"
+msgstr "Igualar altura a la mayor"
+
+msgid "Grow Width to Largest"
+msgstr "Igualar anchura a la mayor"
+
+msgid "Import Connections..."
+msgstr "Importar conexiones..."
+
+msgid "Import Data..."
+msgstr "Importar datos..."
+
+msgid "Import from DBeaver..."
+msgstr "Importar desde DBeaver..."
+
+msgid "Import Hosts from ~/.ssh/config"
+msgstr "Importar hosts desde ~/.ssh/config"
+
+msgid "Import ~/.ssh/config"
+msgstr "Importar ~/.ssh/config"
+
+msgid "Import/Export"
+msgstr "Importar/Exportar"
+
+msgid "Initialize Repository"
+msgstr "Inicializar repositorio"
+
+msgid "Inlay Hints"
+msgstr "Sugerencias en línea"
+
+msgid "Inlay Type Hints"
+msgstr "Sugerencias de tipo en línea"
+
+msgid "Inlay type hints"
+msgstr "Sugerencias de tipo en línea"
+
+msgid "Inline Completions"
+msgstr "Completados en línea"
+
+msgid "Inline Function"
+msgstr "Alinear función"
+
+msgid "Inline Variable"
+msgstr "Alinear variable"
+
+msgid "Insert"
+msgstr "Insertar"
+
+msgid "Insert Final Newline"
+msgstr "Insertar salto de línea final"
+
+msgid "Insert Snippet..."
+msgstr "Insertar fragmento..."
+
+msgid "Install C Compiler for Nim..."
+msgstr "Instalar el compilador de C para Nim..."
+
+msgid "Install Package..."
+msgstr "Instalar paquete..."
+
+msgid "Install rust-analyzer"
+msgstr "Instalar rust-analyzer"
+
+msgid "Install Web Language Servers"
+msgstr "Instalar servidores de lenguaje web"
+
+msgid "Introduce Parameter"
+msgstr "Introducir parámetro"
+
+msgid "Join Groups"
+msgstr "Unir grupos"
+
+msgid "Join Lines"
+msgstr "Unir líneas"
+
+msgid "Kebab Case"
+msgstr "kebab-case"
+
+msgid "Keep the breakpoints but stop at none"
+msgstr "Conservar los puntos de interrupción sin detenerse"
+
+msgid "Key Assist..."
+msgstr "Asistente de teclas..."
+
+msgid "Keyboard Shortcuts"
+msgstr "Métodos abreviados de teclado"
+
+msgid "Kill Terminal"
+msgstr "Terminar terminal"
+
+msgid "Language Tours"
+msgstr "Recorridos por lenguajes"
+
+msgid "Lessons..."
+msgstr "Lecciones..."
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Live data"
+msgstr "Datos en vivo"
+
+msgid "Live Data in the Designer"
+msgstr "Datos en vivo en el diseñador"
+
+msgid "Localize Form..."
+msgstr "Localizar formulario..."
+
+msgid "Locals"
+msgstr "Variables locales"
+
+msgid "Lock Controls"
+msgstr "Bloquear controles"
+
+msgid "Log"
+msgstr "Registro"
+
+msgid "Maintenance..."
+msgstr "Mantenimiento..."
+
+msgid "Manage"
+msgstr "Administrar"
+
+msgid "Manage Dependencies..."
+msgstr "Administrar dependencias..."
+
+msgid "Mark the Result for Comparing"
+msgstr "Marcar el resultado para comparar"
+
+msgid "Match Case"
+msgstr "Coincidir mayúsculas y minúsculas"
+
+msgid "Match case"
+msgstr "Coincidir mayúsculas y minúsculas"
+
+msgid "Match Whole Word"
+msgstr "Solo palabras completas"
+
+msgid "Maximize Editor"
+msgstr "Maximizar editor"
+
+msgid "Maximize Tool Window Group"
+msgstr "Maximizar grupo de ventanas de herramientas"
+
+msgid "Memory"
+msgstr "Memoria"
+
+msgid "Minimap"
+msgstr "Minimapa"
+
+msgid "Mode:"
+msgstr "Modo:"
+
+msgid "Model"
+msgstr "Modelo"
+
+msgid "Module Dependencies"
+msgstr "Dependencias de módulos"
+
+msgid "Modules"
+msgstr "Módulos"
+
+msgid "Move Editor to Next Group"
+msgstr "Mover editor al grupo siguiente"
+
+msgid "Move Editor to Previous Group"
+msgstr "Mover editor al grupo anterior"
+
+msgid "Move Last Selection to Next Match"
+msgstr "Mover la última selección a la siguiente coincidencia"
+
+msgid "Move to Module or File"
+msgstr "Mover a módulo o archivo"
+
+msgid "Move Tool Window to New Group Down"
+msgstr "Mover ventana de herramientas a un grupo nuevo debajo"
+
+msgid "Move Tool Window to New Group Right"
+msgstr "Mover ventana de herramientas a un grupo nuevo a la derecha"
+
+msgid "Move Tool Window to Next Group"
+msgstr "Mover ventana de herramientas al grupo siguiente"
+
+msgid "Move Tool Window to Previous Group"
+msgstr "Mover ventana de herramientas al grupo anterior"
+
+msgid "Multiple Cursors"
+msgstr "Varios cursores"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "New Branch..."
+msgstr "Nueva rama..."
+
+msgid "New Chat"
+msgstr "Nuevo chat"
+
+msgid "New Data Module"
+msgstr "Nuevo módulo de datos"
+
+msgid "New Database Data Module..."
+msgstr "Nuevo módulo de datos de base de datos..."
+
+msgid "New File..."
+msgstr "Nuevo archivo..."
+
+msgid "New Folder..."
+msgstr "Nueva carpeta..."
+
+msgid "New Form"
+msgstr "Nuevo formulario"
+
+msgid "New Function"
+msgstr "Nueva función"
+
+msgid "New Function Breakpoint..."
+msgstr "Nuevo punto de interrupción de función..."
+
+msgid "New Items..."
+msgstr "Nuevos elementos..."
+
+msgid "New name:"
+msgstr "Nuevo nombre:"
+
+msgid "New SQL Script"
+msgstr "Nuevo script SQL"
+
+msgid "New Table..."
+msgstr "Nueva tabla..."
+
+msgid "New Terminal"
+msgstr "Nueva terminal"
+
+msgid "New Terminal With Shell..."
+msgstr "Nueva terminal con shell..."
+
+msgid "New Visual Query..."
+msgstr "Nueva consulta visual..."
+
+msgid "Next Change"
+msgstr "Cambio siguiente"
+
+msgid "Next Lesson"
+msgstr "Lección siguiente"
+
+msgid "Next Match"
+msgstr "Coincidencia siguiente"
+
+msgid "Next Page"
+msgstr "Página siguiente"
+
+msgid "Next Problem"
+msgstr "Problema siguiente"
+
+msgid "Next Search Result"
+msgstr "Resultado de búsqueda siguiente"
+
+msgid "Next Suggestion"
+msgstr "Sugerencia siguiente"
+
+msgid "Next Tab"
+msgstr "Pestaña siguiente"
+
+msgid "Off"
+msgstr "Desactivado"
+
+msgid "On Focus Change"
+msgstr "Al cambiar el foco"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Open a file to see its history."
+msgstr "Abra un archivo para ver su historial."
+
+msgid "Open a Language Tour..."
+msgstr "Abrir un recorrido por un lenguaje..."
+
+msgid "Open a Terminal on the Remote"
+msgstr "Abrir una terminal en el remoto"
+
+msgid "Open Chat"
+msgstr "Abrir chat"
+
+msgid "Open Diagram..."
+msgstr "Abrir diagrama..."
+
+msgid "Open Diff"
+msgstr "Abrir diferencias"
+
+msgid "Open File"
+msgstr "Abrir archivo"
+
+msgid "Open File in VS Code"
+msgstr "Abrir archivo en VS Code"
+
+msgid "Open File..."
+msgstr "Abrir archivo..."
+
+msgid "Open Form Text in VS Code"
+msgstr "Abrir texto del formulario en VS Code"
+
+msgid "Open in Browser"
+msgstr "Abrir en el navegador"
+
+msgid "Open in VS Code"
+msgstr "Abrir en VS Code"
+
+msgid "Open or Close All Tool Cards"
+msgstr "Abrir o cerrar todas las tarjetas de herramientas"
+
+msgid "Open Project in VS Code"
+msgstr "Abrir proyecto en VS Code"
+
+msgid "Open Results in an Editor"
+msgstr "Abrir resultados en un editor"
+
+msgid "Open Search Results in Editor"
+msgstr "Abrir resultados de búsqueda en el editor"
+
+msgid "Open SQL Editor"
+msgstr "Abrir editor SQL"
+
+msgid "Organize Imports"
+msgstr "Organizar importaciones"
+
+msgid "Parameters"
+msgstr "Parámetros"
+
+msgid "Parameters..."
+msgstr "Parámetros..."
+
+msgid "Pascal Case"
+msgstr "PascalCase"
+
+msgid "Paste"
+msgstr "Pegar"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Pause the program"
+msgstr "Pausar el programa"
+
+msgid "Peek Definition"
+msgstr "Ver definición"
+
+msgid "Performance Report"
+msgstr "Informe de rendimiento"
+
+msgid "Ports"
+msgstr "Puertos"
+
+msgid "Preserve Case"
+msgstr "Conservar mayúsculas"
+
+msgid "Preview Form"
+msgstr "Vista previa del formulario"
+
+msgid "Preview Form in Culture..."
+msgstr "Vista previa del formulario en una cultura..."
+
+msgid "Preview Rows"
+msgstr "Vista previa de filas"
+
+msgid "Preview the Replacement in the File..."
+msgstr "Vista previa del reemplazo en el archivo..."
+
+msgid "Previous Change"
+msgstr "Cambio anterior"
+
+msgid "Previous Lesson"
+msgstr "Lección anterior"
+
+msgid "Previous Match"
+msgstr "Coincidencia anterior"
+
+msgid "Previous Page"
+msgstr "Página anterior"
+
+msgid "Previous Problem"
+msgstr "Problema anterior"
+
+msgid "Previous Search Result"
+msgstr "Resultado de búsqueda anterior"
+
+msgid "Previous Tab"
+msgstr "Pestaña anterior"
+
+msgid "Print Keyboard Shortcuts"
+msgstr "Imprimir métodos abreviados de teclado"
+
+msgid "Product Tour"
+msgstr "Recorrido del producto"
+
+msgid "Profile"
+msgstr "Perfil"
+
+msgid "Profile with samply"
+msgstr "Perfilar con samply"
+
+msgid "Profiler"
+msgstr "Generador de perfiles"
+
+msgid "Program Reset"
+msgstr "Restablecer programa"
+
+msgid "Project code only"
+msgstr "Solo código del proyecto"
+
+msgid "Pull"
+msgstr "Pull"
+
+msgid "Push"
+msgstr "Push"
+
+msgid "Qualified Name"
+msgstr "Nombre completo"
+
+msgid "Query This Table Visually"
+msgstr "Consultar esta tabla visualmente"
+
+msgid "Quick Fix Light Bulb"
+msgstr "Bombilla de corrección rápida"
+
+msgid "Quick Fix..."
+msgstr "Corrección rápida..."
+
+msgid "Re-run on save"
+msgstr "Volver a ejecutar al guardar"
+
+msgid "Re-run Tests on Save"
+msgstr "Volver a ejecutar pruebas al guardar"
+
+msgid "Rebuild and Reopen in Container"
+msgstr "Reconstruir y reabrir en el contenedor"
+
+msgid "Rebuild Packages"
+msgstr "Reconstruir paquetes"
+
+msgid "Reconnect"
+msgstr "Reconectar"
+
+msgid "Reconnect Now"
+msgstr "Reconectar ahora"
+
+msgid "Redo"
+msgstr "Rehacer"
+
+msgid "Refactor"
+msgstr "Refactorizar"
+
+msgid "Refactor Preview"
+msgstr "Vista previa de la refactorización"
+
+msgid "Refactor This..."
+msgstr "Refactorizar esto..."
+
+msgid "Refactoring Support"
+msgstr "Compatibilidad con refactorización"
+
+msgid "Refactoring Support..."
+msgstr "Compatibilidad con refactorización..."
+
+msgid "References"
+msgstr "Referencias"
+
+msgid "Refresh"
+msgstr "Actualizar"
+
+msgid "Refresh Code Model"
+msgstr "Actualizar el modelo de código"
+
+msgid "Refresh from Database"
+msgstr "Actualizar desde la base de datos"
+
+msgid "Refresh Tests"
+msgstr "Actualizar pruebas"
+
+msgid "Regular expression"
+msgstr "Expresión regular"
+
+msgid "Reject All"
+msgstr "Rechazar todo"
+
+msgid "Remote"
+msgstr "Remoto"
+
+msgid "Remote Toolchains"
+msgstr "Cadenas de herramientas remotas"
+
+msgid "Remote Toolchains..."
+msgstr "Cadenas de herramientas remotas..."
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Remove All"
+msgstr "Quitar todo"
+
+msgid "Remove Binding"
+msgstr "Quitar enlace"
+
+msgid "Remove every watch"
+msgstr "Quitar todas las inspecciones"
+
+msgid "Remove from Project..."
+msgstr "Quitar del proyecto..."
+
+msgid "Remove Host"
+msgstr "Quitar host"
+
+msgid "Remove the selected watch"
+msgstr "Quitar la inspección seleccionada"
+
+msgid "Rename"
+msgstr "Cambiar nombre"
+
+msgid "Rename Chat"
+msgstr "Cambiar nombre del chat"
+
+msgid "Rename or Move File..."
+msgstr "Cambiar nombre o mover archivo..."
+
+msgid "Rename Symbol with Preview..."
+msgstr "Cambiar nombre del símbolo con vista previa..."
+
+msgid "Rename Symbol..."
+msgstr "Cambiar nombre del símbolo..."
+
+msgid "Rename..."
+msgstr "Cambiar nombre..."
+
+msgid "Render Whitespace"
+msgstr "Mostrar espacios en blanco"
+
+msgid "Reopen"
+msgstr "Reabrir"
+
+msgid "Reopen Folder Locally"
+msgstr "Reabrir carpeta localmente"
+
+msgid "Reopen in Container"
+msgstr "Reabrir en el contenedor"
+
+msgid "Reopen Locally"
+msgstr "Reabrir localmente"
+
+msgid "Replace"
+msgstr "Reemplazar"
+
+msgid "Replace All"
+msgstr "Reemplazar todo"
+
+msgid "Rerun Last Task"
+msgstr "Repetir la última tarea"
+
+msgid "Reset Layout"
+msgstr "Restablecer diseño"
+
+msgid "Reset Packages to Defaults..."
+msgstr "Restablecer paquetes a los valores predeterminados..."
+
+msgid "Reset to Default"
+msgstr "Restablecer valores predeterminados"
+
+msgid "Reset Zoom"
+msgstr "Restablecer zoom"
+
+msgid "Restart"
+msgstr "Reiniciar"
+
+msgid "Restart rust-analyzer"
+msgstr "Reiniciar rust-analyzer"
+
+msgid "Restart Terminal"
+msgstr "Reiniciar terminal"
+
+msgid "Restore"
+msgstr "Restaurar"
+
+msgid "Restore the Last Project on Start"
+msgstr "Restaurar el último proyecto al iniciar"
+
+msgid "Reverse Lines"
+msgstr "Invertir líneas"
+
+msgid "Revert"
+msgstr "Revertir"
+
+msgid "Revert Changes"
+msgstr "Revertir cambios"
+
+msgid "Revert the Changes"
+msgstr "Revertir los cambios"
+
+msgid "Revert to Inherited"
+msgstr "Volver a lo heredado"
+
+msgid "Rollback"
+msgstr "Revertir transacción"
+
+msgid "Rulers..."
+msgstr "Reglas..."
+
+msgid "Run Active Configuration"
+msgstr "Ejecutar la configuración activa"
+
+msgid "Run Again"
+msgstr "Ejecutar de nuevo"
+
+msgid "Run All Tests"
+msgstr "Ejecutar todas las pruebas"
+
+msgid "Run Clippy"
+msgstr "Ejecutar Clippy"
+
+msgid "Run configuration"
+msgstr "Configuración de ejecución"
+
+msgid "Run Failed Tests"
+msgstr "Ejecutar las pruebas fallidas"
+
+msgid "Run in Terminal"
+msgstr "Ejecutar en la terminal"
+
+msgid "Run Lesson"
+msgstr "Ejecutar lección"
+
+msgid "Run Script"
+msgstr "Ejecutar script"
+
+msgid "Run Selected Tests"
+msgstr "Ejecutar las pruebas seleccionadas"
+
+msgid "Run Selected Text"
+msgstr "Ejecutar el texto seleccionado"
+
+msgid "Run Statement or Selection"
+msgstr "Ejecutar instrucción o selección"
+
+msgid "Run Task..."
+msgstr "Ejecutar tarea..."
+
+msgid "Run Test"
+msgstr "Ejecutar prueba"
+
+msgid "Run Test at Cursor"
+msgstr "Ejecutar la prueba en el cursor"
+
+msgid "Run Tests in File"
+msgstr "Ejecutar las pruebas del archivo"
+
+msgid "Run Tests with Coverage"
+msgstr "Ejecutar pruebas con cobertura"
+
+msgid "Run This Thread Only"
+msgstr "Ejecutar solo este hilo"
+
+msgid "Run to Cursor"
+msgstr "Ejecutar hasta el cursor"
+
+msgid "Run with Coverage"
+msgstr "Ejecutar con cobertura"
+
+msgid "Run Without Debugging"
+msgstr "Ejecutar sin depurar"
+
+msgid "Safe Delete..."
+msgstr "Eliminación segura..."
+
+msgid "Same height"
+msgstr "Misma altura"
+
+msgid "Same Height"
+msgstr "Misma altura"
+
+msgid "Same width"
+msgstr "Misma anchura"
+
+msgid "Same Width"
+msgstr "Misma anchura"
+
+msgid "Sample Database Walkthrough"
+msgstr "Recorrido por la base de datos de ejemplo"
+
+msgid "Save all"
+msgstr "Guardar todo"
+
+msgid "Scale..."
+msgstr "Escalar..."
+
+msgid "Search Data..."
+msgstr "Buscar datos..."
+
+msgid "Search Everywhere..."
+msgstr "Buscar en todas partes..."
+
+msgid "Search Help..."
+msgstr "Buscar en la ayuda..."
+
+msgid "Search the history"
+msgstr "Buscar en el historial"
+
+msgid "Select All"
+msgstr "Seleccionar todo"
+
+msgid "Select All Occurrences"
+msgstr "Seleccionar todas las coincidencias"
+
+msgid "Select Default Shell..."
+msgstr "Elegir shell predeterminada..."
+
+msgid "Select for Compare"
+msgstr "Seleccionar para comparar"
+
+msgid "Select Run Configuration..."
+msgstr "Elegir configuración de ejecución..."
+
+msgid "SELECT the First Rows"
+msgstr "SELECT de las primeras filas"
+
+msgid "Select to Bracket"
+msgstr "Seleccionar hasta el corchete"
+
+msgid "Semantic Colors"
+msgstr "Colores semánticos"
+
+msgid "Send to Back"
+msgstr "Enviar al fondo"
+
+msgid "Send to back"
+msgstr "Enviar al fondo"
+
+msgid "Server Information..."
+msgstr "Información del servidor..."
+
+msgid "Set Next Statement"
+msgstr "Establecer la siguiente instrucción"
+
+msgid "Set Up Languages..."
+msgstr "Configurar lenguajes..."
+
+msgid "Settings..."
+msgstr "Ajustes..."
+
+msgid "Show Anchors"
+msgstr "Mostrar anclas"
+
+msgid "Show Coverage in Editor"
+msgstr "Mostrar cobertura en el editor"
+
+msgid "Show Diagram"
+msgstr "Mostrar diagrama"
+
+msgid "Show Form Components"
+msgstr "Mostrar componentes del formulario"
+
+msgid "Show Forwarded Ports"
+msgstr "Mostrar puertos reenviados"
+
+msgid "Show grid"
+msgstr "Mostrar cuadrícula"
+
+msgid "Show Grid"
+msgstr "Mostrar cuadrícula"
+
+msgid "Show in Class Diagram"
+msgstr "Mostrar en el diagrama de clases"
+
+msgid "Show in editor"
+msgstr "Mostrar en el editor"
+
+msgid "Show in Test Explorer"
+msgstr "Mostrar en el Explorador de pruebas"
+
+msgid "Show Inline Values"
+msgstr "Mostrar valores en línea"
+
+msgid "Show Log"
+msgstr "Mostrar registro"
+
+msgid "Show Remote Hosts"
+msgstr "Mostrar hosts remotos"
+
+msgid "Show Table Diagram"
+msgstr "Mostrar diagrama de tablas"
+
+msgid "Show Test Code Lens"
+msgstr "Mostrar Code Lens de pruebas"
+
+msgid "Show the errors"
+msgstr "Mostrar los errores"
+
+msgid "Show the form in dark colors"
+msgstr "Mostrar el formulario en colores oscuros"
+
+msgid "Show the form in light colors"
+msgstr "Mostrar el formulario en colores claros"
+
+msgid "Show the hints"
+msgstr "Mostrar las sugerencias"
+
+msgid "Show the info"
+msgstr "Mostrar la información"
+
+msgid "Show the warnings"
+msgstr "Mostrar las advertencias"
+
+msgid "Shrink Height to Smallest"
+msgstr "Igualar altura a la menor"
+
+msgid "Shrink Selection"
+msgstr "Reducir selección"
+
+msgid "Shrink Width to Smallest"
+msgstr "Igualar anchura a la menor"
+
+msgid "Size"
+msgstr "Tamaño"
+
+msgid "Size..."
+msgstr "Tamaño..."
+
+msgid "Sizes..."
+msgstr "Tamaños..."
+
+msgid "Snake Case"
+msgstr "snake_case"
+
+msgid "Snap to grid"
+msgstr "Ajustar a la cuadrícula"
+
+msgid "Snap to Grid"
+msgstr "Ajustar a la cuadrícula"
+
+msgid "Sort and Join"
+msgstr "Ordenar y unir"
+
+msgid "Sort Lines Ascending"
+msgstr "Ordenar líneas ascendentemente"
+
+msgid "Sort Lines Descending"
+msgstr "Ordenar líneas descendentemente"
+
+msgid "Source Control"
+msgstr "Control de código fuente"
+
+msgid "Space Equally Horizontally"
+msgstr "Espaciar por igual horizontalmente"
+
+msgid "Space Equally Vertically"
+msgstr "Espaciar por igual verticalmente"
+
+msgid "Split Editor Down"
+msgstr "Dividir editor hacia abajo"
+
+msgid "Split Editor Right"
+msgstr "Dividir editor a la derecha"
+
+msgid "Split Terminal"
+msgstr "Dividir terminal"
+
+msgid "SSH Keys and Agent..."
+msgstr "Claves SSH y agente..."
+
+msgid "Stage"
+msgstr "Preparar"
+
+msgid "Stage All"
+msgstr "Preparar todo"
+
+msgid "Stage All Changes"
+msgstr "Preparar todos los cambios"
+
+msgid "Standard Library Documentation"
+msgstr "Documentación de la biblioteca estándar"
+
+msgid "Start Debugging"
+msgstr "Iniciar depuración"
+
+msgid "Start debugging"
+msgstr "Iniciar depuración"
+
+msgid "Start Page"
+msgstr "Página de inicio"
+
+msgid "Step by Instruction"
+msgstr "Paso por instrucción"
+
+msgid "Step Into"
+msgstr "Entrar"
+
+msgid "Step Into Instruction"
+msgstr "Entrar en la instrucción"
+
+msgid "Step Out"
+msgstr "Salir"
+
+msgid "Step out"
+msgstr "Salir"
+
+msgid "Step Over"
+msgstr "Saltar"
+
+msgid "Step over"
+msgstr "Saltar"
+
+msgid "Step Over Instruction"
+msgstr "Saltar la instrucción"
+
+msgid "Sticky Scroll"
+msgstr "Desplazamiento fijo"
+
+msgid "Stop at every breakpoint again"
+msgstr "Detenerse de nuevo en cada punto de interrupción"
+
+msgid "Stop Debugging"
+msgstr "Detener depuración"
+
+msgid "Stop Forwarding"
+msgstr "Detener reenvío"
+
+msgid "Stop Profiling"
+msgstr "Detener perfilado"
+
+msgid "Stop Test Run"
+msgstr "Detener la ejecución de pruebas"
+
+msgid "Stop Web Servers"
+msgstr "Detener servidores web"
+
+msgid "Style Designer..."
+msgstr "Diseñador de estilos..."
+
+msgid "Suggest Completion Now"
+msgstr "Sugerir completado ahora"
+
+msgid "Surround With..."
+msgstr "Rodear con..."
+
+msgid "Switch Branch..."
+msgstr "Cambiar de rama..."
+
+msgid "Switch To"
+msgstr "Cambiar a"
+
+msgid "Tab Order..."
+msgstr "Orden de tabulación..."
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Test"
+msgstr "Prueba"
+
+msgid "Test Connection"
+msgstr "Probar conexión"
+
+msgid "Test Explorer"
+msgstr "Explorador de pruebas"
+
+msgid "The current branch"
+msgstr "La rama actual"
+
+msgid "Threads"
+msgstr "Hilos"
+
+msgid "Tidy on Save"
+msgstr "Ordenar al guardar"
+
+msgid "Timeline"
+msgstr "Línea de tiempo"
+
+msgid "Title Case"
+msgstr "Tipo título"
+
+msgid "Toggle Blame"
+msgstr "Alternar blame"
+
+msgid "Toggle Breakpoint"
+msgstr "Alternar punto de interrupción"
+
+msgid "Toggle Form/Unit"
+msgstr "Alternar formulario/unidad"
+
+msgid "Toggle Search Details"
+msgstr "Alternar detalles de búsqueda"
+
+msgid "Tool Windows"
+msgstr "Ventanas de herramientas"
+
+msgid "Trait Implementations"
+msgstr "Implementaciones de traits"
+
+msgid "Transfer Data to Another Connection..."
+msgstr "Transferir datos a otra conexión..."
+
+msgid "Transform Case"
+msgstr "Transformar mayúsculas y minúsculas"
+
+msgid "Transpose Characters"
+msgstr "Transponer caracteres"
+
+msgid "Trim Final Newlines"
+msgstr "Quitar saltos de línea finales"
+
+msgid "Trim Trailing Whitespace"
+msgstr "Quitar espacios finales"
+
+msgid "Truncate..."
+msgstr "Vaciar (Truncate)..."
+
+msgid "Types"
+msgstr "Tipos"
+
+msgid "Undo"
+msgstr "Deshacer"
+
+msgid "Undo Last Refactoring"
+msgstr "Deshacer la última refactorización"
+
+msgid "Unfold"
+msgstr "Desplegar"
+
+msgid "Unfold All"
+msgstr "Desplegar todo"
+
+msgid "Uninstall Package..."
+msgstr "Desinstalar paquete..."
+
+msgid "Unstage"
+msgstr "Quitar de preparados"
+
+msgid "Unstage All"
+msgstr "Quitar todo de preparados"
+
+msgid "Update Rust Toolchain..."
+msgstr "Actualizar la cadena de herramientas de Rust..."
+
+msgid "Use Data Module..."
+msgstr "Usar módulo de datos..."
+
+msgid "Use Exclude Settings and Ignore Files"
+msgstr "Usar ajustes de exclusión y archivos de ignorados"
+
+msgid "Use GTK Widgetset"
+msgstr "Usar el conjunto de widgets GTK"
+
+msgid "Use Regular Expression"
+msgstr "Usar expresión regular"
+
+msgid "User Snippets..."
+msgstr "Fragmentos de usuario..."
+
+msgid "Utilities"
+msgstr "Utilidades"
+
+msgid "View and Edit the Data"
+msgstr "Ver y editar los datos"
+
+msgid "View as Text"
+msgstr "Ver como texto"
+
+msgid "View Form as Text"
+msgstr "Ver formulario como texto"
+
+msgid "View Forms..."
+msgstr "Ver formularios..."
+
+msgid "View Memory"
+msgstr "Ver memoria"
+
+msgid "Visual Query Builder..."
+msgstr "Generador visual de consultas..."
+
+msgid "Watch the selected variable"
+msgstr "Inspeccionar la variable seleccionada"
+
+msgid "Watches"
+msgstr "Inspecciones"
+
+msgid "What's New"
+msgstr "Novedades"
+
+msgid "Whole word"
+msgstr "Palabra completa"
+
+msgid "Window"
+msgstr "Ventana"
+
+msgid "Windows"
+msgstr "Ventanas"
+
+msgid "Word Wrap"
+msgstr "Ajuste de línea"
+
+msgid "Write Bytes"
+msgstr "Escribir bytes"
+
+msgid "WSL Toolchains..."
+msgstr "Cadenas de herramientas de WSL..."
+
+msgid "Zen Mode"
+msgstr "Modo Zen"
+
+msgid "Zoom In"
+msgstr "Acercar"
+
+msgid "Zoom Out"
+msgstr "Alejar"
+
+msgid "Modified"
+msgstr "Modificado"
+
+msgid "local"
+msgstr "local"
+
+msgid "AI inline: off"
+msgstr "IA en línea: desactivada"
+
+msgid "rust-analyzer missing - click to install"
+msgstr "Falta rust-analyzer: haga clic para instalarlo"
+
+msgid "off"
+msgstr "desactivado"
+
+msgid "Properties"
+msgstr "Propiedades"
+
+msgid "Events"
+msgstr "Eventos"
+
+msgid "Tool Palette"
+msgstr "Paleta de herramientas"
+
+msgid "Search properties"
+msgstr "Buscar propiedades"
+
+msgid "Search components"
+msgstr "Buscar componentes"
+
+msgid "{n} components"
+msgstr "{n} componentes"
+
+msgid "{n} component"
+msgstr "{n} componente"
+
+msgid "{m} of {n} components"
+msgstr "{m} de {n} componentes"
+
+msgid "No components match"
+msgstr "Ningún componente coincide"
+
+msgid "Outline"
+msgstr "Esquema"
+
+msgid "Default run"
+msgstr "Ejecución predeterminada"
+
+msgid "Tour"
+msgstr "Recorrido"
+
+msgid "Text Selection"
+msgstr "Selección de texto"
+
+msgid "Clipboard"
+msgstr "Portapapeles"
+
+msgid "More Search Tools"
+msgstr "Más herramientas de búsqueda"
+
+msgid "Code and Data Views"
+msgstr "Vistas de código y datos"
+
+msgid "Debug Adapters"
+msgstr "Adaptadores de depuración"
+
+msgid "Save Behavior"
+msgstr "Comportamiento de guardado"
+
+msgid "Background Tasks"
+msgstr "Tareas en segundo plano"
+
+msgid "Background Tasks: Show"
+msgstr "Tareas en segundo plano: Mostrar"
+
+msgid "Background Tasks: Cancel Selected"
+msgstr "Tareas en segundo plano: Cancelar la selección"
+
+msgid "Background Tasks: Cancel All"
+msgstr "Tareas en segundo plano: Cancelar todas"
+
+msgid "Navigate: Go to Related Test or Source"
+msgstr "Navegar: Ir a la prueba o al código relacionado"
+
+msgid "Large File Mode: Enable Features for This File"
+msgstr "Modo de archivos grandes: activar funciones para este archivo"
+
+msgid "Large file"
+msgstr "Archivo grande"
+
+msgid "Large Files"
+msgstr "Archivos grandes"
+
+msgid "Settings: Export..."
+msgstr "Configuración: Exportar..."
+
+msgid "Settings: Import..."
+msgstr "Configuración: Importar..."
+
+msgid "Settings: Save Profile As..."
+msgstr "Configuración: Guardar perfil como..."
+
+msgid "Settings: Switch Profile..."
+msgstr "Configuración: Cambiar de perfil..."
+
+msgid "Settings: Delete Profile..."
+msgstr "Configuración: Eliminar perfil..."
+
+msgid "Export Settings"
+msgstr "Exportar configuración"
+
+msgid "Import Settings"
+msgstr "Importar configuración"
+
+msgid "Save Settings Profile"
+msgstr "Guardar perfil de configuración"
+
+msgid "Switch Settings Profile"
+msgstr "Cambiar de perfil de configuración"
+
+msgid "Delete Settings Profile"
+msgstr "Eliminar perfil de configuración"
+
+msgid "Run: Stop All Launched Configurations"
+msgstr "Ejecutar: Detener todas las configuraciones iniciadas"
+
+msgid "Run: Show Launch Steps of the Active Configuration"
+msgstr "Ejecutar: Mostrar los pasos de inicio de la configuración activa"
+
+msgid "Before launch:"
+msgstr "Antes de iniciar:"
+
+msgid "Compound of:"
+msgstr "Compuesta de:"
+
+msgid "Debug: Toggle Skipping Library Frames"
+msgstr "Depurar: Alternar omitir marcos de bibliotecas"
+
+msgid "Debug: Edit Skip Files (.forge/debug.json)..."
+msgstr "Depurar: Editar archivos omitidos (.forge/debug.json)..."
+
+msgid "Skip &library and std frames when stepping into"
+msgstr "Omitir marcos de &bibliotecas y std al entrar en funciones"
+
+msgid "Hotkey Macros"
+msgstr "Macros de teclado"
+
+msgid "Start Recording Macro"
+msgstr "Iniciar grabación de macro"
+
+msgid "Stop Recording Macro"
+msgstr "Detener grabación de macro"
+
+msgid "Replay Last Macro"
+msgstr "Reproducir la última macro"
+
+msgid "Replay Macro Multiple Times..."
+msgstr "Reproducir macro varias veces..."
+
+msgid "Save Macro As..."
+msgstr "Guardar macro como..."
+
+msgid "Replay Saved Macro..."
+msgstr "Reproducir macro guardada..."
+
+msgid "Delete Saved Macro..."
+msgstr "Eliminar macro guardada..."
+
+msgid "Clear Macro"
+msgstr "Borrar macro"
+
+msgid "Git: Stage Selected Lines"
+msgstr "Git: Preparar líneas seleccionadas"
+
+msgid "Git: Unstage Selected Lines"
+msgstr "Git: Quitar de preparación las líneas seleccionadas"
+
+msgid "Git: Revert Selected Lines"
+msgstr "Git: Revertir líneas seleccionadas"
+
+msgid "Problems: Analyze Whole Project"
+msgstr "Problemas: Analizar todo el proyecto"
+
+msgid "Problems: Cancel Project Analysis"
+msgstr "Problemas: Cancelar el análisis del proyecto"
+
+msgid "Problems: Clear Project Analysis Results"
+msgstr "Problemas: Borrar los resultados del análisis del proyecto"
+
+msgid "Problems: Ignore All of This Code"
+msgstr "Problemas: Ignorar este código en todas partes"
+
+msgid "Problems: Ignore This Code in This File"
+msgstr "Problemas: Ignorar este código en este archivo"
+
+msgid "Problems: Ignore This Line"
+msgstr "Problemas: Ignorar esta línea"
+
+msgid "Problems: Restore Selected Suppressed Problem"
+msgstr "Problemas: Restaurar el problema suprimido seleccionado"
+
+msgid "Problems: Clear the Ignore List"
+msgstr "Problemas: Vaciar la lista de ignorados"
+
+msgid "Problems: Show Suppressed Problems"
+msgstr "Problemas: Mostrar problemas suprimidos"
+
+msgid "Ignore All of This C&ode"
+msgstr "Ignorar este c&ódigo en todas partes"
+
+msgid "Ignore This Code in This &File"
+msgstr "Ignorar este código en este &archivo"
+
+msgid "Ignore This &Line"
+msgstr "Ignorar esta &línea"
+
+msgid "&Restore Suppressed Problem"
+msgstr "&Restaurar problema suprimido"
+
+msgid "Show &Suppressed Problems"
+msgstr "Mostrar problemas &suprimidos"
+
+msgid "Upgrade All &Dependencies in This File"
+msgstr "Actualizar todas las &dependencias de este archivo"
+
+msgid "Packages: Update Dependency at Caret"
+msgstr "Paquetes: actualizar la dependencia en el cursor"
+
+msgid "Packages: Add Missing Crate to Manifest"
+msgstr "Paquetes: añadir el crate que falta al manifiesto"
+msgid "Fi&x All Problems"
+msgstr "Corregir todos los &problemas"
+
+msgid "Extract &Constant"
+msgstr "Extraer &constante"
+
+
+msgid "Surround with Stat&ement..."
+msgstr "Rodear con instr&ucción..."
+
+
+
+msgid "Na&vigate"
+msgstr "Na&vegar"
+
+msgid "&Recent Files..."
+msgstr "Archivos &recientes..."
+
+msgid "&Last Edit Location"
+msgstr "&Última posición editada"
+
+msgid "&Next Member"
+msgstr "Miembro &siguiente"
+
+msgid "&Previous Member"
+msgstr "Miembro &anterior"
+
+msgid "Next &Usage in File"
+msgstr "Siguiente &uso en el archivo"
+
+msgid "Previous U&sage in File"
+msgstr "Uso anterior en el arc&hivo"
+
+msgid "&Quick Documentation"
+msgstr "Documentación &rápida"
+
+msgid "&Type Hierarchy..."
+msgstr "&Jerarquía de tipos..."
+
+msgid "Select in Pro&jects"
+msgstr "Seleccionar en &Proyectos"
+
+msgid "Link with &Editor"
+msgstr "Vincular con el &editor"
+msgid "To&ggle Case"
+msgstr "Alternar &mayúsculas y minúsculas"
+
+msgid "Auto-&Indent Lines"
+msgstr "Auto-&sangrar líneas"
+
+msgid "Cycle E&xpand Word"
+msgstr "Completar palabra (&cíclico)"
+
+msgid "Cycle Expand Word &Back"
+msgstr "Completar palabra (cíclico, hacia &atrás)"
+
+msgid "&Overwrite Mode"
+msgstr "Modo de &sobrescritura"
+
+msgid "&CamelHump Word Stops"
+msgstr "Paradas de palabra &CamelHump"
+
+msgid "Smart Paste (&Indent Block)"
+msgstr "Pegado inteligente (&sangrar bloque)"
+
+msgid "He&lp"
+msgstr "Ay&uda"
+
+msgid "&Home"
+msgstr "&Inicio"
+
+msgid "D&esign"
+msgstr "Di&seño"
+
+msgid "&Code"
+msgstr "&Código"
+
+msgid "Dat&a"
+msgstr "&Datos"
+
+msgid "&Ribbon"
+msgstr "&Cinta de opciones"
+
+msgid "New"
+msgstr "Nuevo"
+
+msgid "VS Code"
+msgstr "VS Code"
+
+msgid "Edit"
+msgstr "Edición"
+
+msgid "Find"
+msgstr "Buscar"
+
+msgid "Go to"
+msgstr "Ir a"
+
+msgid "Commands"
+msgstr "Comandos"
+
+msgid "Build and run"
+msgstr "Compilar y ejecutar"
+
+msgid "Packages"
+msgstr "Paquetes"
+
+msgid "Project"
+msgstr "Proyecto"
+
+msgid "Platform"
+msgstr "Plataforma"
+
+msgid "Quality"
+msgstr "Calidad"
+
+msgid "Order"
+msgstr "Orden"
+
+msgid "Grid"
+msgstr "Cuadrícula"
+
+msgid "Panes"
+msgstr "Paneles"
+
+msgid "Navigate"
+msgstr "Navegar"
+
+msgid "Borrow checker"
+msgstr "Borrow checker"
+
+msgid "Docs"
+msgstr "Documentación"
+
+msgid "Step"
+msgstr "Paso"
+
+msgid "Setup"
+msgstr "Configuración"
+
+msgid "Connection"
+msgstr "Conexión"
+
+msgid "Data modules"
+msgstr "Módulos de datos"
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Assistant"
+msgstr "Asistente"
+
+msgid "Accessibility"
+msgstr "Accesibilidad"
+
+msgid "Tabs"
+msgstr "Pestañas"
+
+msgid "Focus"
+msgstr "Foco"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "Notices"
+msgstr "Avisos"
+
+msgid "Help"
+msgstr "Ayuda"
+
+msgid "Learn"
+msgstr "Aprender"
+
+msgid "About"
+msgstr "Acerca de"
+
+msgid "All commands"
+msgstr "Todos los comandos"
+
+msgid "Bindings"
+msgstr "Enlaces de datos"
+
+msgid "Edit the Selected Connection..."
+msgstr "Editar la conexión seleccionada..."
+
+msgid "Test the Selected Connection"
+msgstr "Probar la conexión seleccionada"
+
+msgid "Refresh the Database Explorer"
+msgstr "Actualizar el explorador de bases de datos"
+
+msgid "Delete the Selected Connection"
+msgstr "Eliminar la conexión seleccionada"
+
+msgid "Create a Data Module from the Selected Connection"
+msgstr "Crear un módulo de datos a partir de la conexión seleccionada"
+
+msgid "Show the Data Diagram of the Selected Connection"
+msgstr "Mostrar el diagrama de datos de la conexión seleccionada"
+
+msgid "Preview the Selected Table's Rows"
+msgstr "Vista previa de las filas de la tabla seleccionada"
+
+msgid "Add All Tables to the Data Module"
+msgstr "Añadir todas las tablas al módulo de datos"
+
+msgid "Properties of the Selected Object"
+msgstr "Propiedades del objeto seleccionado"
+
+msgid "Rename the Selected Object"
+msgstr "Cambiar el nombre del objeto seleccionado"
+
+msgid "Drop the Selected Object..."
+msgstr "Eliminar el objeto seleccionado (DROP)..."
+
+msgid "Delete All Rows of the Selected Table..."
+msgstr "Eliminar todas las filas de la tabla seleccionada..."
+
+msgid "Duplicate the Selected Table..."
+msgstr "Duplicar la tabla seleccionada..."
+
+msgid "Maintenance of the Selected Object..."
+msgstr "Mantenimiento del objeto seleccionado..."
+
+msgid "Generate SQL for the Selected Table..."
+msgstr "Generar SQL para la tabla seleccionada..."
+
+msgid "Copy the Selected Object's Name"
+msgstr "Copiar el nombre del objeto seleccionado"
+
+msgid "Copy the Selected Object's Qualified Name"
+msgstr "Copiar el nombre completo del objeto seleccionado"
+
+msgid "Copy the Selected Table's DDL"
+msgstr "Copiar el DDL de la tabla seleccionada"
+
+msgid "Compare the Selected Tables' DDL"
+msgstr "Comparar el DDL de las tablas seleccionadas"
+
+msgid "Find in Database (Names, Columns, Types)..."
+msgstr "Buscar en la base de datos (nombres, columnas, tipos)..."
+
+msgid "Search the Data of All Tables..."
+msgstr "Buscar en los datos de todas las tablas..."
+
+msgid "Server Information (Sessions, Locks, Variables, Users)..."
+msgstr "Información del servidor (sesiones, bloqueos, variables, usuarios)..."
+
+msgid "Add or Remove the Selected Object as a Favorite"
+msgstr "Añadir o quitar el objeto seleccionado como favorito"
+
+msgid "Connection Settings (Folder, Type, Flags, SSH)..."
+msgstr "Ajustes de la conexión (carpeta, tipo, marcas, SSH)..."
+
+msgid "Duplicate the Selected Connection"
+msgstr "Duplicar la conexión seleccionada"
+
+msgid "Import Connections (connections.toml)..."
+msgstr "Importar conexiones (connections.toml)..."
+
+msgid "Import Connections from DBeaver (data-sources.json)..."
+msgstr "Importar conexiones de DBeaver (data-sources.json)..."
+
+msgid "Collapse the Database Explorer"
+msgstr "Contraer el explorador de bases de datos"
+
+msgid "Show the Selected Table in the Schema Diagram"
+msgstr "Mostrar la tabla seleccionada en el diagrama del esquema"
+
+msgid "Design the Selected Table..."
+msgstr "Diseñar la tabla seleccionada..."
+
+msgid "New Table in the Selected Connection..."
+msgstr "Nueva tabla en la conexión seleccionada..."
+
+msgid "Edit the Schema Diagram of the Selected Connection..."
+msgstr "Editar el diagrama del esquema de la conexión seleccionada..."
+
+msgid "Document the Schema of the Selected Connection (Markdown)..."
+msgstr "Documentar el esquema de la conexión seleccionada (Markdown)..."
+
+msgid "New Schema Diagram (Design a Schema, Get Its Script)..."
+msgstr "Nuevo diagrama de esquema (diseñar un esquema y obtener su script)..."
+
+msgid "Save a Snapshot of the Selected Connection's Schema..."
+msgstr "Guardar una instantánea del esquema de la conexión seleccionada..."
+
+msgid "Create Script of the Selected Connection's Database (for Any Dialect)..."
+msgstr "Crear el script de la base de datos de la conexión seleccionada (para cualquier dialecto)..."
+
+msgid "Copy the Selected Table to Another Connection..."
+msgstr "Copiar la tabla seleccionada a otra conexión..."
+
+msgid "Reverse Engineer a Connection into an ER Model..."
+msgstr "Obtener un modelo ER de una conexión (ingeniería inversa)..."
+
+msgid "Open an ER Model File..."
+msgstr "Abrir un archivo de modelo ER..."
+
+msgid "Compare the Selected Connection with an ER Model File (Migration)..."
+msgstr "Comparar la conexión seleccionada con un archivo de modelo ER (migración)..."
+
+msgid "Move Plain-Text Passwords of Connection Files into the Encrypted Store..."
+msgstr "Mover las contraseñas en texto plano de los archivos de conexión al almacén cifrado..."
+
+msgid "Credential Store (Where Passwords Are Kept, Unlock)..."
+msgstr "Almacén de credenciales (dónde se guardan las contraseñas, desbloquear)..."
+
+msgid "Reset Sample Database"
+msgstr "Restablecer la base de datos de ejemplo"
+
+msgid "Show Sample Database Script..."
+msgstr "Mostrar el script de la base de datos de ejemplo..."
+
+msgid "Sample Database Tour"
+msgstr "Recorrido por la base de datos de ejemplo"
+
+msgid "Query the Selected Table Visually"
+msgstr "Consultar visualmente la tabla seleccionada"
+
+msgid "Open a Saved Visual Query..."
+msgstr "Abrir una consulta visual guardada..."
+
+msgid "View and Edit the Data of the Selected Table"
+msgstr "Ver y editar los datos de la tabla seleccionada"
+
+msgid "Export Data of the Selected Table or Connection..."
+msgstr "Exportar los datos de la tabla o conexión seleccionada..."
+
+msgid "Import Data from a File..."
+msgstr "Importar datos de un archivo..."
+
+msgid "Compare the Data of the Selected Table with Another Table..."
+msgstr "Comparar los datos de la tabla seleccionada con otra tabla..."
+
+msgid "Generate Test Data for the Selected Table..."
+msgstr "Generar datos de prueba para la tabla seleccionada..."
+
+msgid "Column Statistics of the Selected Table..."
+msgstr "Estadísticas de columnas de la tabla seleccionada..."
+
+msgid "Generate Test Data for Several Tables..."
+msgstr "Generar datos de prueba para varias tablas..."
+
+msgid "Open a Saved Query Plan..."
+msgstr "Abrir un plan de consulta guardado..."
+
+msgid "Compare Two Query Plans..."
+msgstr "Comparar dos planes de consulta..."
+
+msgid "Cancel the Running Script"
+msgstr "Cancelar el script en ejecución"
+
+msgid "&Explain the Statement"
+msgstr "&Explicar la instrucción"
+
+msgid "Explain with &Analyze (runs the statement)"
+msgstr "Explicar con &Analyze (ejecuta la instrucción)"
+
+msgid "&Format the Script"
+msgstr "&Formatear el script"
+
+msgid "Make Keywords &Upper Case"
+msgstr "Palabras clave en &mayúsculas"
+
+msgid "Choose the &Connection of the Script..."
+msgstr "Elegir la &conexión del script..."
+
+msgid "&Disconnect the Script"
+msgstr "&Desconectar el script"
+
+msgid "Copy the Result &As..."
+msgstr "Copiar el resultado &como..."
+
+msgid "Compare the Result with the Marked One"
+msgstr "Comparar el resultado con el marcado"
+
+msgid "Save the Statement as a Snippet..."
+msgstr "Guardar la instrucción como fragmento..."
+
+msgid "Insert a Snippet..."
+msgstr "Insertar un fragmento..."
+
+msgid "Query &History"
+msgstr "&Historial de consultas"
+
+msgid "Ask the Assistant about this Statement"
+msgstr "Preguntar al asistente sobre esta instrucción"
+
+msgid "Open SQL Editor on the Selected Item"
+msgstr "Abrir el editor SQL sobre el elemento seleccionado"
+
+msgid "SELECT the First Rows of the Selected Table"
+msgstr "Consultar (SELECT) las primeras filas de la tabla seleccionada"
+
+msgid "Apply the Changes to the Result's Table"
+msgstr "Aplicar los cambios a la tabla del resultado"
+
+msgid "Revert the Changes to the Result"
+msgstr "Revertir los cambios del resultado"
+
+msgid "Add a Row to the Result"
+msgstr "Añadir una fila al resultado"
+
+msgid "Delete the Selected Row of the Result"
+msgstr "Eliminar la fila seleccionada del resultado"
+
+msgid "Rebuild the Help"
+msgstr "Volver a generar la ayuda"
+
+msgid "Next Step"
+msgstr "Paso siguiente"
+
+msgid "Previous Step"
+msgstr "Paso anterior"
+
+msgid "Workspace"
+msgstr "Área de trabajo"
+
+msgid "Extract"
+msgstr "Extraer"
+
+msgid "Restructure"
+msgstr "Reestructurar"
+
+msgid "SQL"
+msgstr "SQL"
+
+msgid "Form data"
+msgstr "Datos del formulario"
+
+msgid "Git"
+msgstr "Git"
+
+msgid "Database"
+msgstr "Base de datos"
+
+msgid "Keyboard"
+msgstr "Teclado"
+
+msgid "Appearance"
+msgstr "Apariencia"
+
+msgid "Use Classic &Menu Bar"
+msgstr "Usar la &barra de menús clásica"
+
+msgid "&Collapse the Ribbon"
+msgstr "&Contraer la cinta de opciones"
+
+msgid "&Expand the Ribbon"
+msgstr "&Expandir la cinta de opciones"
+
+msgid "&Use the Ribbon"
+msgstr "&Usar la cinta de opciones"
+
+msgid "Ribbon on (View > Appearance > Ribbon brings the menu bar back)."
+msgstr "Cinta de opciones activada (Ver > Apariencia > Cinta de opciones recupera la barra de menús)."
+
+msgid "Ribbon off: the menu bar is back."
+msgstr "Cinta de opciones desactivada: la barra de menús vuelve."
+
+msgid "The terminal IDE has no ribbon: it keeps the menu bar."
+msgstr "El IDE de terminal no tiene cinta de opciones: conserva la barra de menús."
+
+msgid "&Appearance"
+msgstr "&Apariencia"

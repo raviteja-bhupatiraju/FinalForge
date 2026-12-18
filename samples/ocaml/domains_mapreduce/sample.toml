@@ -1,0 +1,3 @@
+title = "Parallel Map-Reduce with Domains"
+pitch = "Use every core: parallel word counts, prime counting and a Monte Carlo pi with domainslib, plus Atomic counters, with results identical to the sequential code."
+open = "lib/mapreduce.ml"

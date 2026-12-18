@@ -1,0 +1,96 @@
+# A Final Forge language tour. Help > Language Tours lists these lessons;
+# F9 runs the lesson in the active editor, Ctrl+Alt+K checks its exercises.
+title = "Rust Tour"
+language = "rust"
+written_for = "Rust 1.98, edition 2024"
+
+[[lesson]]
+file = "lessons/lesson01_hello.rs"
+title = "Hello, world: printing, comments and Cargo"
+[[lesson]]
+file = "lessons/lesson02_variables.rs"
+title = "Variables, mutability, shadowing and constants"
+[[lesson]]
+file = "lessons/lesson03_types.rs"
+title = "Scalar and compound types"
+[[lesson]]
+file = "lessons/lesson04_functions.rs"
+title = "Functions, statements and expressions"
+[[lesson]]
+file = "lessons/lesson05_control_flow.rs"
+title = "Control flow: if, loop, while, for"
+[[lesson]]
+file = "lessons/lesson06_ownership.rs"
+title = "Ownership, moves, copies and drop"
+[[lesson]]
+file = "lessons/lesson07_borrowing.rs"
+title = "References and borrowing"
+[[lesson]]
+file = "lessons/lesson08_slices.rs"
+title = "Slices"
+[[lesson]]
+file = "lessons/lesson09_strings.rs"
+title = "Strings, chars and UTF-8"
+[[lesson]]
+file = "lessons/lesson10_structs.rs"
+title = "Structs and methods"
+[[lesson]]
+file = "lessons/lesson11_enums.rs"
+title = "Enums and match"
+[[lesson]]
+file = "lessons/lesson12_patterns.rs"
+title = "Patterns everywhere: let-else, if-let chains, every pattern form"
+[[lesson]]
+file = "lessons/lesson13_option_result.rs"
+title = "Option, Result and the ? operator"
+[[lesson]]
+file = "lessons/lesson14_errors.rs"
+title = "Error handling: panics, custom errors, From"
+[[lesson]]
+file = "lessons/lesson15_modules.rs"
+title = "Modules, paths and visibility"
+[[lesson]]
+file = "lessons/lesson16_collections.rs"
+title = "Collections: Vec, String, HashMap, BTreeMap, VecDeque and more"
+[[lesson]]
+file = "lessons/lesson17_closures.rs"
+title = "Closures: Fn, FnMut, FnOnce"
+[[lesson]]
+file = "lessons/lesson18_iterators.rs"
+title = "Iterators"
+[[lesson]]
+file = "lessons/lesson19_traits.rs"
+title = "Traits: default methods, bounds, impl Trait, dyn Trait, associated items"
+[[lesson]]
+file = "lessons/lesson20_operators.rs"
+title = "Operator overloading, derive and the standard conversion traits"
+[[lesson]]
+file = "lessons/lesson21_generics.rs"
+title = "Generics and const generics"
+[[lesson]]
+file = "lessons/lesson22_lifetimes.rs"
+title = "Lifetimes"
+[[lesson]]
+file = "lessons/lesson23_smart_pointers.rs"
+title = "Smart pointers and interior mutability: Box, Rc, Weak, RefCell, Cell"
+[[lesson]]
+file = "lessons/lesson24_concurrency.rs"
+title = "Concurrency: threads, channels, Mutex, Arc, scoped threads, atomics"
+[[lesson]]
+file = "lessons/lesson25_async.rs"
+title = "async/await and a tiny executor"
+[[lesson]]
+file = "lessons/lesson26_macros.rs"
+title = "Macros: macro_rules! and procedural macros"
+[[lesson]]
+file = "lessons/lesson27_unsafe_ffi.rs"
+title = "unsafe Rust and FFI"
+[[lesson]]
+file = "lessons/lesson28_testing.rs"
+title = "Testing: unit, integration and doc tests"
+[[lesson]]
+file = "lessons/lesson29_cargo_editions.rs"
+title = "Cargo: features, profiles, workspaces; editions and Rust 2024"
+[[lesson]]
+file = "lessons/lesson30_capstone.rs"
+title = "Capstone: a library inventory"

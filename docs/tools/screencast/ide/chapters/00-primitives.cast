@@ -1,0 +1,51 @@
+# The toolbox: every presentation primitive once, on the To Do sample.  Not part of the series (id 00); render it to check the engine.
+title: Toolbox of presentation steps
+goal: Every presentation primitive used once.
+project: samples/todo
+covers: highlight, callout, lower third, keycap, caption, zoom, split, freeze, slide
+
+say: After this example you will be able to use every presentation step in a chapter.
+slide: title for 4
+  title: Toolbox
+  subtitle: Every presentation step once
+sync:
+say: A highlight draws an amber box around a region, and a callout points at one control with a numbered label.
+highlight: 0 58 340 225 3
+callout: 1 "Structure" @ 100 148 for 3
+callout: 2 "Tool Palette" @ 1490 400 for 3
+sync:
+say: A lower third names a feature, and a keycap overlay shows the keys you press.
+lower: "Lower third" "a feature name and its shortcut" for 4
+key: ctrl+s
+keys: "Ctrl+Shift+N" for 2
+sync:
+say: A caption puts one short sentence on the screen. A zoom moves into a region and back out.
+caption: "A caption states one fact" for 3
+zoom: 0 285 340 300 for 4
+sync:
+say: A split shows two regions side by side, and a freeze holds the picture while the voice continues.
+split: 0 58 340 225 | 345 58 1030 300 "Structure" "Design" for 4
+freeze: 2
+sync:
+say: Slides carry lists, comparisons, diagrams and code.
+slide: bullets for 6
+  title: Bullets
+  - Each bullet is revealed in turn
+  - The reveal is a fade
+slide: diagram for 5
+  title: Diagram
+  flow: Script -> Timeline -> Video
+slide: compare for 5
+  title: Compare
+  left: Before | One fact | Another fact
+  right: After | A result | Another result
+slide: code for 6
+  title: Code
+  lang: python
+  highlight: 2
+  > a = 1
+  > b = a + 1
+  output: 2
+sync:
+say: In summary, highlights, callouts, lower thirds, keycaps, captions, zooms, splits, freezes and slides are the presentation steps.
+sync:

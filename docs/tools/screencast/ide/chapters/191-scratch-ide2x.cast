@@ -1,0 +1,24 @@
+title: Scratch ide two x
+goal: Exploring.
+project: ide/batch2/layout
+covers: form
+say: After this chapter you will be able to see the form.
+wait-idle: 2 10
+click: 1438 708
+drag: 385 440 -> 840 490
+click: 250 411
+click: 250 411
+click: 170 469
+click: 601 231
+click: 681 231
+key: ctrl+shift+F9
+wait-window: "Layout" 20
+pause: 2
+snap: q0
+shell: xdotool search --name '^Layout$' | head -1 | xargs -I{} xdotool windowsize {} 1280 900
+pause: 2
+snap: q1
+shell: xdotool search --name '^Layout$' | head -1 | xargs -I{} xdotool windowsize {} 1300 920
+wait-idle: 1.5 10
+snap: q2
+sync:

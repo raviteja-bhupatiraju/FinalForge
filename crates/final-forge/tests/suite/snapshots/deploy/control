@@ -1,0 +1,11 @@
+Package: todo-app
+Version: 1.2.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: Ada Lovelace <ada@example.com>
+Installed-Size: 1234
+Depends: libgtk-3-0, libsqlite3-0
+Homepage: https://example.com/todo
+Description: Tasks, done
+ Tasks, done.

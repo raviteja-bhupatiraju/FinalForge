@@ -1,0 +1,49 @@
+title: scratch4
+goal: scratch
+project: ide/batch4/ledger
+covers: x
+cmd: edit src/lib.rs 1
+pause: 3
+click: 357 495
+pause: 0.5
+cmd: edit src/lib.rs 11
+key: F5
+pause: 0.5
+snap: s1
+key: F5
+pause: 0.5
+key: shift+F9
+wait-text: "Paused" 60
+snap: s2
+click: 836 630
+pause: 0.7
+snap: s3
+key: F7
+pause: 1.5
+snap: s4
+key: F8
+pause: 1
+key: F8
+pause: 1
+cmd: edit src/lib.rs 13
+key: F4
+pause: 2
+snap: s5
+key: shift+F8
+pause: 2
+snap: s6
+key: F8
+pause: 2
+snap: s7
+key: F9
+pause: 4
+snap: s8
+click: 940 630
+pause: 1
+snap: s9
+menu: Debug > Restart
+pause: 4
+snap: s10
+menu: Debug > Code and Data Views
+pause: 1
+snap: s11

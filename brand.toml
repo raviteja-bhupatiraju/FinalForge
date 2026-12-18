@@ -1,0 +1,35 @@
+# The product's name, in one place. The IDE's constants live in
+# crates/forge-core/src/brand.rs and a test keeps the two in step (brand_toml_matches_constants).
+# The same names are repeated, as plain text, in installer/FinalForge.iss (AppName, AppPublisher,
+# DefaultDirName, OutputBaseFilename), scripts/linux/app.env and the docs generator; the guards in
+# crates/final-forge/tests/suite (rename_guard.rs, release_guard.rs) keep those in step.
+# To rename the product again, change all of them and run the guard tests.
+
+name = "Final Forge"
+short_name = "Forge"
+tagline = "The IDE is dead. Long live the IDE."
+description = "The IDE for native code, built for people and their agents."
+author = "Ravi Teja Bhupatiraju"
+
+# Names without spaces (executable, install folder, installer file).
+exe_stem = "final-forge"
+install_dir = "FinalForge"
+installer_stem = "FinalForge-Setup"
+
+# Where the user's data lives (a folder under %APPDATA% and %LOCALAPPDATA%;
+# ~/.config/<unix_dir> and ~/.cache/<unix_dir> elsewhere).
+data_dir = "Final Forge"
+unix_dir = "final-forge"
+
+# Environment variables: FINAL_FORGE_*; the old prefix still works.
+env_prefix = "FINAL_FORGE_"
+legacy_env_prefix = "RUST_STUDIO_"
+legacy_data_dir = "Rust Studio"
+legacy_unix_dir = "rust-studio"
+
+# The MCP server's name; the old one stays an alias for one release.
+mcp_server_name = "final-forge"
+legacy_mcp_server_name = "rust-studio"
+
+# Never changes: the installer's AppId, so a new installer upgrades in place.
+app_id = "{9DC3B7D1-134F-4C89-8729-BDF697E719CF}"

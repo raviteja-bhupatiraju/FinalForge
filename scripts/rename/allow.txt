@@ -1,0 +1,18 @@
+# Paths (prefixes, relative to the repository root, forward slashes) that keep the old name.
+# One per line; text after '#' is the reason. The guard test and apply.py both read this.
+changes.md                       # history; a note at the top says when the name changed
+docs/superpowers/specs/          # history
+docs/superpowers/plans/          # history (plans name the old product on purpose)
+docs/superpowers/2026-12-16-opus-prompt-rcl-to-ccl.md  # the task prompt of the RCL to CCL rename names the earlier rename
+scripts/rename/                    # the rename tools list the old names
+brand.toml                       # legacy_* keys
+crates/forge-core/src/brand.rs            # LEGACY_* constants
+installer/FinalForge.iss         # removes the old Rust Studio shortcuts and uninstalls an older install
+crates/final-forge/tests/suite/rename_guard.rs  # the guard lists the old names
+crates/final-forge/tests/suite/ide_roots_workspace.rs  # a fixture in the old rustStudio key (the legacy read path)
+scripts/split/                     # one-off scripts of the workspace split; they name the old crates
+docs/reports/                    # review reports quote the old name (REL-08, LANG-13)
+docs/tools/screencast/craw/features.toml  # source anchor: the Craw guide's heading "Parity with rust-analyzer in Rust Studio" (another repository)
+docs/tools/screencast/craw/FEATURES.md     # same anchor
+docs/tools/screencast/craw/COVERAGE.md     # same anchor
+docs/tools/screencast/craw/recorded-drafts/  # a record of what was recorded (the video still says the old name until re-recorded)

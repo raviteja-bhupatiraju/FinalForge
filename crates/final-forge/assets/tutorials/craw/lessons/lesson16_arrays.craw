@@ -1,0 +1,114 @@
+# Lesson 16: Matrices, indexing and numeric work
+# ==============================================
+#
+# Craw has native matrix literals: commas separate the entries of a row and
+# semicolons separate rows. This lesson also collects the numeric helpers
+# and the advanced indexing forms.
+#
+# Plain `+ - *` are NOT defined for matrices (there is no matrix product):
+# use the dot operators (`.+ .- .* ./`), which work element by element and
+# broadcast a scalar. The result of an element-wise operation is an array
+# value: print it or index it, but do not compare it with `==` to a list.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+M = [1, 2; 3, 4]
+print("== matrices ==")
+print(M)                         # [1 2; 3 4]
+print(M[0, 0], M[1, 0], M[1, 1]) # M[row, column]
+print(M .* 2)
+print(M .+ M)
+print([1, 2, 3] .* [4, 5, 6])
+
+# ---------------------------------------------------------------------------
+# Indexing lists: negative, slices, steps, masks and gathers
+# ---------------------------------------------------------------------------
+vals = [10, 20, 30, 40, 50]
+print("== indexing ==")
+print(vals[-1], vals[1:3], vals[::2], vals[::-1])
+print(vals[[0, 2, 4]])                       # gather by position
+print(vals[[True, False, True, False, True]])   # select by a Bool mask
+print("hello"[1:3])                            # strings slice the same way
+
+# ---------------------------------------------------------------------------
+# Numbers
+# ---------------------------------------------------------------------------
+print("== numbers ==")
+print(sqrt(16), abs(-3), abs(-2.5), pow(2, 10), 2 ** 0.5 ≈ sqrt(2))
+print(sum([1, 2, 3]), product([1, 2, 3, 4]), 7 // 2, 7 ÷ 2)
+print(10 / 4, 10 // 4, 10 % 4, -10 // 4)   # // truncates toward zero
+print(1e9, 1.5e-3, 0xFF, 0o17, 0b1010)
+
+# There is no int()/float()/max()/min()/sorted() builtin; write them with
+# reduce or a loop:
+def largest(xs):
+    return reduce((a, b) => a if a > b else b, xs)
+
+print(largest([3, 9, 2]))
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("matrix indexing", M[1, 0], 3)
+check("matrix printing", str(M .+ M), "[2 4; 6 8]")
+check("slice with step", vals[::2], [10, 30, 50])
+check("gather", vals[[1, 3]], [20, 40])
+check("largest", largest([3, 9, 2]), 9)
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+
+def mean(xs):
+    # TODO 1: the average of a list of numbers: mean([1, 2, 3, 4]) is 2.5.
+    # Use sum, len and /.
+    return None
+
+def smallest(xs):
+    # TODO 2: the smallest number of a non-empty list, like `largest`
+    # above, with reduce.
+    return None
+
+def every_other(xs):
+    # TODO 3: the items at positions 0, 2, 4, ...: every_other([1, 2, 3, 4,
+    # 5]) is [1, 3, 5]. One slice does it.
+    return None
+
+def dot(a, b):
+    # TODO 4: the dot product of two equal-length lists: multiply them
+    # position by position and add the products. dot([1, 2, 3], [4, 5, 6])
+    # is 32. Hint: sum a[i] * b[i] over range(len(a)) in a comprehension
+    # (a .* b makes an array that sum() cannot add up).
+    return None
+
+def test_exercises():
+    check("exercise: mean", mean([1, 2, 3, 4]), 2.5)
+    check("exercise: smallest", smallest([3, 9, 2]), 2)
+    check("exercise: every_other", every_other([1, 2, 3, 4, 5]), [1, 3, 5])
+    check("exercise: dot", dot([1, 2, 3], [4, 5, 6]), 32)
+
+print()
+test_exercises()
+finish("lesson16")

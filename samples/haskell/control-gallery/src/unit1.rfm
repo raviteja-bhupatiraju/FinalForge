@@ -1,0 +1,2063 @@
+object Form1: Form
+  Left = 120
+  Top = 60
+  Width = 1000
+  Height = 680
+  Caption = 'Haskell Control Gallery'
+  ClientWidth = 1000
+  ClientHeight = 680
+  Position = poScreenCenter
+  Menu = MainMenu1
+  Constraints.MinWidth = 800
+  Constraints.MinHeight = 560
+  object ToolBar1: ToolBar
+    ButtonHeight = 26
+    ShowCaptions = True
+    List = True
+    Flat = True
+    ShowHint = True
+    Images = ImageList1
+    object OpenTool: ToolButton
+      Caption = 'Open'
+      Hint = 'Open a file (an open dialog)'
+      IconName = 'folder-open'
+      OnClick = OpenButtonClick
+    end
+    object SaveTool: ToolButton
+      Caption = 'Save'
+      Hint = 'Save a file (a save dialog)'
+      IconName = 'save'
+      OnClick = SaveButtonClick
+    end
+    object FontTool: ToolButton
+      Caption = 'Font'
+      Hint = 'Pick a font (a font dialog)'
+      IconName = 'type'
+      OnClick = FontButtonClick
+    end
+    object ColorTool: ToolButton
+      Caption = 'Color'
+      Hint = 'Pick a color (a color dialog)'
+      IconName = 'palette'
+      OnClick = ColorButtonClick
+    end
+    object FindTool: ToolButton
+      Caption = 'Find'
+      Hint = 'Find text in the dialogs page''s memo'
+      IconName = 'search'
+      OnClick = FindButtonClick
+    end
+    object AboutTool: ToolButton
+      Caption = 'About'
+      Hint = 'About the gallery'
+      IconName = 'info'
+      OnClick = AboutItemClick
+    end
+  end
+  object StatusBar1: StatusBar
+    SimplePanel = True
+    SimpleText = 'Welcome to the Haskell control gallery.'
+  end
+  object Pages: PageControl
+    Align = alClient
+    MultiLine = True
+    OnChange = PagesChange
+    object StandardPage: TabSheet
+      Caption = 'Standard'
+      object TextButtonGroup: GroupBox
+        Left = 10
+        Top = 8
+        Width = 480
+        Height = 206
+        Caption = 'Labels, edits and buttons'
+        object NameLabel: Label
+          Left = 12
+          Top = 10
+          Width = 60
+          Height = 15
+          Caption = '&Name:'
+        end
+        object NameEdit: Edit
+          Left = 80
+          Top = 6
+          Width = 150
+          Height = 23
+          Text = 'Ada'
+          TextHint = 'Your name'
+        end
+        object GreetButton: Button
+          Left = 240
+          Top = 4
+          Width = 90
+          Height = 27
+          Caption = '&Greet'
+          Default = True
+          OnClick = GreetButtonClick
+        end
+        object GreetLabel: Label
+          Left = 12
+          Top = 40
+          Width = 450
+          Height = 15
+          Caption = 'Press Greet.'
+          Font.Style = [fsBold]
+        end
+        object StaticText1: StaticText
+          Left = 12
+          Top = 66
+          Width = 230
+          Height = 22
+          Caption = 'Static text with a sunken border'
+          BorderStyle = sbsSunken
+        end
+        object OkButton: BitBtn
+          Left = 12
+          Top = 102
+          Width = 90
+          Height = 28
+          Kind = bkOK
+          OnClick = BitBtnClick
+        end
+        object CancelButton: BitBtn
+          Left = 108
+          Top = 102
+          Width = 90
+          Height = 28
+          Kind = bkCancel
+          OnClick = BitBtnClick
+        end
+        object SpeedButton1: SpeedButton
+          Left = 204
+          Top = 102
+          Width = 130
+          Height = 28
+          Caption = 'A flat speed button'
+          Flat = True
+          OnClick = SpeedButtonClick
+        end
+        object ToggleBox1: ToggleBox
+          Left = 340
+          Top = 102
+          Width = 120
+          Height = 28
+          Caption = '&Toggle me'
+          OnClick = ToggleBoxClick
+        end
+        object DisabledButton: Button
+          Left = 12
+          Top = 142
+          Width = 130
+          Height = 27
+          Caption = 'A disabled button'
+          Enabled = False
+        end
+      end
+      object ChoiceGroup: GroupBox
+        Left = 500
+        Top = 8
+        Width = 462
+        Height = 206
+        Caption = 'Choices'
+        object WrapCheck: CheckBox
+          Left = 12
+          Top = 6
+          Width = 220
+          Height = 19
+          Caption = 'Wrap the memo''s lines'
+          Checked = True
+          OnClick = WrapCheckClick
+        end
+        object TriStateCheck: CheckBox
+          Left = 12
+          Top = 30
+          Width = 220
+          Height = 19
+          Caption = 'A three-state check box'
+          AllowGrayed = True
+          State = cbGrayed
+          OnClick = TriStateCheckClick
+        end
+        object RadioButton1: RadioButton
+          Left = 250
+          Top = 6
+          Width = 100
+          Height = 19
+          Caption = 'Radio &one'
+          Checked = True
+          OnClick = RadioButtonClick
+        end
+        object RadioButton2: RadioButton
+          Left = 250
+          Top = 30
+          Width = 100
+          Height = 19
+          Caption = 'Radio t&wo'
+          OnClick = RadioButtonClick
+        end
+        object ColorGroup: RadioGroup
+          Left = 12
+          Top = 62
+          Width = 210
+          Height = 114
+          Caption = 'Radio group'
+          Items.Strings = (
+            'Red'
+            'Green'
+            'Blue'
+          )
+          ItemIndex = 2
+          OnSelectionChanged = ColorGroupSelectionChanged
+        end
+        object StyleGroup: CheckGroup
+          Left = 236
+          Top = 62
+          Width = 210
+          Height = 114
+          Caption = 'Check group'
+          Items.Strings = (
+            'Bold'
+            'Italic'
+            'Underline'
+          )
+          OnItemClick = StyleGroupItemClick
+        end
+      end
+      object PanelGroup: GroupBox
+        Left = 10
+        Top = 222
+        Width = 480
+        Height = 136
+        Caption = 'Panels, bevels and shapes'
+        object RaisedPanel: Panel
+          Left = 12
+          Top = 6
+          Width = 100
+          Height = 60
+          Caption = 'Raised'
+          BevelOuter = bvRaised
+        end
+        object LoweredPanel: Panel
+          Left = 120
+          Top = 6
+          Width = 100
+          Height = 60
+          Caption = 'Lowered'
+          BevelOuter = bvLowered
+        end
+        object Bevel1: Bevel
+          Left = 12
+          Top = 78
+          Width = 208
+          Height = 4
+          Shape = bsTopLine
+        end
+        object BevelLabel: Label
+          Left = 12
+          Top = 88
+          Width = 208
+          Height = 15
+          Caption = 'A bevel draws a line or a box.'
+        end
+        object EllipseShape: Shape
+          Left = 240
+          Top = 6
+          Width = 70
+          Height = 60
+          Shape = stEllipse
+          BrushColor = $0000C8FF
+        end
+        object RoundShape: Shape
+          Left = 320
+          Top = 6
+          Width = 70
+          Height = 60
+          Shape = stRoundRect
+          BrushColor = $00FFB478
+        end
+        object StarShape: Shape
+          Left = 400
+          Top = 6
+          Width = 64
+          Height = 60
+          Shape = stStar
+          BrushColor = $005A5AF0
+        end
+        object TriangleShape: Shape
+          Left = 240
+          Top = 74
+          Width = 70
+          Height = 34
+          Shape = stTriangle
+          BrushColor = $0078BE5A
+        end
+        object DiamondShape: Shape
+          Left = 320
+          Top = 74
+          Width = 70
+          Height = 34
+          Shape = stDiamond
+          BrushColor = $00DC78AA
+        end
+      end
+      object MemoGroup: GroupBox
+        Left = 500
+        Top = 222
+        Width = 462
+        Height = 136
+        Caption = 'Memo with a pop-up menu (right-click it)'
+        object Memo1: Memo
+          Left = 12
+          Top = 6
+          Width = 438
+          Height = 100
+          Lines.Strings = (
+            'A memo holds several lines of plain text.'
+            'Right-click it for its pop-up menu.'
+            'The check box above turns word wrapping on and off: a long line like this one then wraps at the edge of the memo, or runs on past it.'
+          )
+          ScrollBars = ssVertical
+          WordWrap = True
+          PopupMenu = PopupMenu1
+        end
+      end
+      object ListGroup: GroupBox
+        Left = 10
+        Top = 366
+        Width = 952
+        Height = 176
+        Caption = 'Lists, a combo box and a scroll bar'
+        object ListBoxLabel: Label
+          Left = 12
+          Top = 4
+          Width = 170
+          Height = 15
+          Caption = '&List box:'
+        end
+        object ListBox1: ListBox
+          Left = 12
+          Top = 22
+          Width = 180
+          Height = 126
+          Items.Strings = (
+            'Haskell'
+            'OCaml'
+            'Rust'
+            'Zig'
+            'Go'
+            'Nim'
+          )
+          ItemIndex = 0
+          OnClick = ListBox1Click
+        end
+        object ComboLabel: Label
+          Left = 212
+          Top = 4
+          Width = 170
+          Height = 15
+          Caption = 'Co&mbo box:'
+        end
+        object ComboBox1: ComboBox
+          Left = 212
+          Top = 22
+          Width = 170
+          Height = 23
+          Items.Strings = (
+            'Small'
+            'Medium'
+            'Large'
+          )
+          ItemIndex = 1
+          Style = csDropDownList
+          OnSelect = ComboBox1Select
+        end
+        object ScrollLabel: Label
+          Left = 212
+          Top = 66
+          Width = 170
+          Height = 15
+          Caption = 'Scroll bar: 30'
+        end
+        object ScrollBar1: ScrollBar
+          Left = 212
+          Top = 86
+          Width = 170
+          Height = 17
+          Max = 100
+          Position = 30
+          OnChange = ScrollBar1Change
+        end
+        object CheckListLabel: Label
+          Left = 402
+          Top = 4
+          Width = 170
+          Height = 15
+          Caption = 'Check list box:'
+        end
+        object CheckListBox1: CheckListBox
+          Left = 402
+          Top = 22
+          Width = 180
+          Height = 126
+          Items.Strings = (
+            'Milk'
+            'Bread'
+            'Eggs'
+            'Coffee'
+            'Apples'
+            'Cheese'
+          )
+          OnClickCheck = CheckListBox1ClickCheck
+        end
+        object ColorLabel: Label
+          Left = 602
+          Top = 4
+          Width = 170
+          Height = 15
+          Caption = 'Color box and color list:'
+        end
+        object ColorBox1: ColorBox
+          Left = 602
+          Top = 22
+          Width = 160
+          Height = 23
+          OnChange = ColorBox1Change
+        end
+        object ColorPreview: Shape
+          Left = 772
+          Top = 22
+          Width = 40
+          Height = 23
+          Shape = stRoundRect
+          BrushColor = $0000FFFF
+        end
+        object ColorListBox1: ColorListBox
+          Left = 602
+          Top = 52
+          Width = 210
+          Height = 96
+          OnChange = ColorListBox1Change
+        end
+      end
+    end
+    object EditsPage: TabSheet
+      Caption = 'Edits and Pickers'
+      object TextEditGroup: GroupBox
+        Left = 10
+        Top = 8
+        Width = 470
+        Height = 262
+        Caption = 'Text edits'
+        object EditLabel1: Label
+          Left = 12
+          Top = 10
+          Width = 130
+          Height = 15
+          Caption = 'Edit:'
+        end
+        object Edit1: Edit
+          Left = 150
+          Top = 6
+          Width = 200
+          Height = 23
+          Text = 'Type here'
+          OnChange = Edit1Change
+        end
+        object EchoLabel: Label
+          Left = 360
+          Top = 10
+          Width = 100
+          Height = 15
+          Caption = '9 characters'
+        end
+        object LabeledEdit1: LabeledEdit
+          Left = 150
+          Top = 56
+          Width = 200
+          Height = 23
+          EditLabel.Caption = 'Labeled edit:'
+          LabelPosition = lpLeft
+          Text = 'Ada Lovelace'
+        end
+        object MaskLabel: Label
+          Left = 12
+          Top = 102
+          Width = 130
+          Height = 15
+          Caption = 'Mask edit (a phone):'
+        end
+        object PhoneEdit: MaskEdit
+          Left = 150
+          Top = 98
+          Width = 200
+          Height = 23
+          EditMask = '(000) 000-0000;0;_'
+          OnChange = PhoneEditChange
+        end
+        object SpinLabel: Label
+          Left = 12
+          Top = 138
+          Width = 130
+          Height = 15
+          Caption = 'Spin edit (0..100):'
+        end
+        object SpinEdit1: SpinEdit
+          Left = 150
+          Top = 134
+          Width = 100
+          Height = 23
+          MinValue = 0
+          MaxValue = 100
+          Value = 7
+          OnChange = SpinEdit1Change
+        end
+        object FloatSpinLabel: Label
+          Left = 12
+          Top = 170
+          Width = 130
+          Height = 15
+          Caption = 'Float spin edit:'
+        end
+        object FloatSpinEdit1: FloatSpinEdit
+          Left = 150
+          Top = 166
+          Width = 100
+          Height = 23
+          Increment = 0.25
+          Value = 2.5
+          DecimalPlaces = 2
+          OnChange = FloatSpinEdit1Change
+        end
+        object UpDownLabel: Label
+          Left = 12
+          Top = 202
+          Width = 130
+          Height = 15
+          Caption = 'Up-down (0..10):'
+        end
+        object UpDownEdit: Edit
+          Left = 150
+          Top = 198
+          Width = 60
+          Height = 23
+          Text = '5'
+        end
+        object UpDown1: UpDown
+          Left = 210
+          Top = 198
+          Width = 17
+          Height = 23
+          Max = 10
+          Position = 5
+          Associate = UpDownEdit
+        end
+      end
+      object ButtonEditGroup: GroupBox
+        Left = 490
+        Top = 8
+        Width = 472
+        Height = 262
+        Caption = 'Edits with a button, dates and times'
+        object EditButtonLabel: Label
+          Left = 12
+          Top = 10
+          Width = 130
+          Height = 15
+          Caption = 'Edit button:'
+        end
+        object EditButton1: EditButton
+          Left = 150
+          Top = 6
+          Width = 300
+          Height = 23
+          Text = 'Click the button'
+          OnButtonClick = EditButton1ButtonClick
+        end
+        object FileLabel: Label
+          Left = 12
+          Top = 46
+          Width = 130
+          Height = 15
+          Caption = 'File name edit:'
+        end
+        object FileNameEdit1: FileNameEdit
+          Left = 150
+          Top = 42
+          Width = 300
+          Height = 23
+          TextHint = 'Pick a file'
+          OnAcceptFileName = FileNameEdit1AcceptFileName
+        end
+        object DirLabel: Label
+          Left = 12
+          Top = 82
+          Width = 130
+          Height = 15
+          Caption = 'Directory edit:'
+        end
+        object DirectoryEdit1: DirectoryEdit
+          Left = 150
+          Top = 78
+          Width = 300
+          Height = 23
+          TextHint = 'Pick a folder'
+          OnAcceptDirectory = DirectoryEdit1AcceptDirectory
+        end
+        object DateLabel: Label
+          Left = 12
+          Top = 118
+          Width = 130
+          Height = 15
+          Caption = 'Date picker:'
+        end
+        object DatePicker1: DateTimePicker
+          Left = 150
+          Top = 114
+          Width = 140
+          Height = 23
+          OnChange = DatePicker1Change
+        end
+        object TimeLabel: Label
+          Left = 12
+          Top = 154
+          Width = 130
+          Height = 15
+          Caption = 'Time picker:'
+        end
+        object TimePicker1: DateTimePicker
+          Left = 150
+          Top = 150
+          Width = 140
+          Height = 23
+          Kind = dtkTime
+        end
+        object PickedLabel: Label
+          Left = 12
+          Top = 194
+          Width = 450
+          Height = 15
+          Caption = 'Pick a date, a file or a folder: it shows here.'
+          Font.Style = [fsBold]
+        end
+      end
+      object SliderGroup: GroupBox
+        Left = 10
+        Top = 278
+        Width = 470
+        Height = 124
+        Caption = 'Track bar and progress bar'
+        object TrackLabel: Label
+          Left = 12
+          Top = 4
+          Width = 440
+          Height = 15
+          Caption = 'Track bar (drag it; the progress bar follows):'
+        end
+        object TrackBar1: TrackBar
+          Left = 12
+          Top = 22
+          Width = 440
+          Height = 30
+          Max = 100
+          Position = 40
+          Frequency = 10
+          OnChange = TrackBar1Change
+        end
+        object ProgressLabel: Label
+          Left = 12
+          Top = 60
+          Width = 440
+          Height = 15
+          Caption = 'Progress bar: 40 %'
+        end
+        object ProgressBar1: ProgressBar
+          Left = 12
+          Top = 78
+          Width = 440
+          Height = 18
+          Max = 100
+          Position = 40
+        end
+      end
+      object CalendarGroup: GroupBox
+        Left = 490
+        Top = 278
+        Width = 280
+        Height = 264
+        Caption = 'Month calendar'
+        object MonthCalendar1: MonthCalendar
+          Left = 12
+          Top = 6
+          Width = 250
+          Height = 200
+          ShowWeekNumbers = True
+          OnChange = MonthCalendar1Change
+        end
+        object CalendarLabel: Label
+          Left = 12
+          Top = 214
+          Width = 250
+          Height = 15
+          Caption = 'Pick a day.'
+        end
+      end
+      object RichGroup: GroupBox
+        Left = 10
+        Top = 410
+        Width = 470
+        Height = 132
+        Caption = 'Rich edit'
+        object RichEdit1: RichEdit
+          Left = 12
+          Top = 6
+          Width = 446
+          Height = 96
+          Lines.Strings = (
+            'A rich edit holds text with fonts, colors and paragraphs.'
+            'Type here.'
+          )
+        end
+      end
+    end
+    object ListsPage: TabSheet
+      Caption = 'Lists and Trees'
+      object TreeGroup: GroupBox
+        Left = 10
+        Top = 8
+        Width = 300
+        Height = 290
+        Caption = 'Tree view'
+        object TreeView1: TreeView
+          Left = 12
+          Top = 6
+          Width = 276
+          Height = 254
+          Items.Strings = (
+            'Components'#1'Expanded'
+            #9'Standard'#1'Expanded'
+            #9#9'Button'
+            #9#9'Edit'
+            #9'Additional'
+            #9#9'Gantt'
+            #9'Common Controls'
+            #9#9'TreeView'
+            #9#9'ListView'
+          )
+          OnChange = TreeView1Change
+        end
+      end
+      object ListViewGroup: GroupBox
+        Left = 320
+        Top = 8
+        Width = 642
+        Height = 290
+        Caption = 'Header control and list view'
+        object HeaderControl1: HeaderControl
+          Left = 12
+          Top = 6
+          Width = 618
+          Height = 24
+          Sections = <
+            item
+              Text = 'A header'
+              Width = 150
+            end
+            item
+              Text = 'control: click'
+              Width = 150
+            end
+            item
+              Text = 'a section'
+              Width = 150
+            end
+          >
+          OnSectionClick = HeaderControl1SectionClick
+        end
+        object ListView1: ListView
+          Left = 12
+          Top = 36
+          Width = 618
+          Height = 224
+          ViewStyle = vsReport
+          RowSelect = True
+          GridLines = True
+          Columns = <
+            item
+              Caption = 'Language'
+              Width = 150
+            end
+            item
+              Caption = 'Year'
+              Width = 80
+            end
+            item
+              Caption = 'Typing'
+              Width = 200
+            end
+          >
+          Items.Strings = (
+            'Haskell'#9'1990'#9'static, lazy, pure'
+            'OCaml'#9'1996'#9'static, strict'
+            'Rust'#9'2015'#9'static, ownership'
+            'Zig'#9'2016'#9'static, explicit'
+            'Go'#9'2009'#9'static, simple'
+            'Nim'#9'2008'#9'static, expressive'
+          )
+          OnClick = ListView1Click
+        end
+      end
+      object TabControlGroup: GroupBox
+        Left = 10
+        Top = 306
+        Width = 460
+        Height = 130
+        Caption = 'Tab control (the program changes what it shows)'
+        object TabControl1: TabControl
+          Left = 12
+          Top = 6
+          Width = 436
+          Height = 94
+          Tabs.Strings = (
+            'General'
+            'Layout'
+            'Colors'
+          )
+          OnChange = TabControl1Change
+          object TabLabel: Label
+            Left = 12
+            Top = 36
+            Width = 410
+            Height = 34
+            Caption = 'One control, several tabs. This is General.'
+            WordWrap = True
+          end
+        end
+      end
+      object PagesGroup: GroupBox
+        Left = 480
+        Top = 306
+        Width = 482
+        Height = 236
+        Caption = 'Page control (tabs that hold controls)'
+        object InnerPages: PageControl
+          Left = 12
+          Top = 6
+          Width = 458
+          Height = 200
+          OnChange = InnerPagesChange
+          object InnerSheet1: TabSheet
+            Caption = 'First'
+            object InnerLabel1: Label
+              Left = 12
+              Top = 12
+              Width = 400
+              Height = 15
+              Caption = 'Each page of a page control holds its own controls.'
+            end
+            object InnerNextButton: Button
+              Left = 12
+              Top = 40
+              Width = 100
+              Height = 25
+              Caption = 'Next page'
+              OnClick = InnerNextButtonClick
+            end
+          end
+          object InnerSheet2: TabSheet
+            Caption = 'Second'
+            object InnerCheck: CheckBox
+              Left = 12
+              Top = 12
+              Width = 260
+              Height = 19
+              Caption = 'A check box on the second page'
+            end
+          end
+          object InnerSheet3: TabSheet
+            Caption = 'Third'
+            object InnerEdit: Edit
+              Left = 12
+              Top = 12
+              Width = 260
+              Height = 23
+              Text = 'An edit on the third page'
+            end
+          end
+        end
+      end
+    end
+    object GridsPage: TabSheet
+      Caption = 'Grids'
+      object StringGridGroup: GroupBox
+        Left = 10
+        Top = 8
+        Width = 620
+        Height = 300
+        Caption = 'String grid (edit the cells)'
+        object StringGrid1: StringGrid
+          Left = 12
+          Top = 6
+          Width = 594
+          Height = 228
+          ColCount = 6
+          RowCount = 8
+          DefaultColWidth = 80
+          Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goEditing, goRangeSelect]
+          OnSelectCell = StringGrid1SelectCell
+        end
+        object FillGridButton: Button
+          Left = 12
+          Top = 244
+          Width = 130
+          Height = 27
+          Caption = 'Fill with a table'
+          OnClick = FillGridButtonClick
+        end
+        object ClearGridButton: Button
+          Left = 150
+          Top = 244
+          Width = 90
+          Height = 27
+          Caption = 'Clear'
+          OnClick = ClearGridButtonClick
+        end
+        object GridLabel: Label
+          Left = 250
+          Top = 249
+          Width = 350
+          Height = 15
+          Caption = 'Select a cell.'
+        end
+      end
+      object ValueListGroup: GroupBox
+        Left = 640
+        Top = 8
+        Width = 322
+        Height = 300
+        Caption = 'Value list editor (names and values)'
+        object ValueListEditor1: ValueListEditor
+          Left = 12
+          Top = 6
+          Width = 296
+          Height = 264
+          Strings.Strings = (
+            'Name=Ada Lovelace'
+            'Born=1815'
+            'Known for=The first program'
+            'Worked with=Charles Babbage'
+            'Machine=Analytical Engine'
+          )
+        end
+      end
+      object GridNoteGroup: GroupBox
+        Left = 10
+        Top = 316
+        Width = 952
+        Height = 226
+        Caption = 'About the grids'
+        object GridNote: Label
+          Left = 12
+          Top = 6
+          Width = 920
+          Height = 60
+          WordWrap = True
+          Caption = 'The string grid keeps its cells as text; Fill puts a multiplication table in them with the grid''s own cell calls. Edit a cell and the table is yours. The value list editor shows Name=Value lines as a two-column grid: edit a value, or add a line.'
+        end
+      end
+    end
+    object LayoutPage: TabSheet
+      Caption = 'Layout'
+      object FlowGroup: GroupBox
+        Left = 10
+        Top = 8
+        Width = 470
+        Height = 130
+        Caption = 'Flow panel (wraps its children)'
+        object FlowPanel1: FlowPanel
+          Left = 12
+          Top = 6
+          Width = 446
+          Height = 94
+          Caption = ''
+          BevelOuter = bvLowered
+          object FlowButton1: Button
+            Left = 0
+            Top = 0
+            Width = 82
+            Height = 27
+            Caption = 'Flow 1'
+          end
+          object FlowButton2: Button
+            Left = 0
+            Top = 0
+            Width = 92
+            Height = 27
+            Caption = 'Flow 2'
+          end
+          object FlowButton3: Button
+            Left = 0
+            Top = 0
+            Width = 72
+            Height = 27
+            Caption = 'Flow 3'
+          end
+          object FlowButton4: Button
+            Left = 0
+            Top = 0
+            Width = 82
+            Height = 27
+            Caption = 'Flow 4'
+          end
+          object FlowButton5: Button
+            Left = 0
+            Top = 0
+            Width = 92
+            Height = 27
+            Caption = 'Flow 5'
+          end
+          object FlowButton6: Button
+            Left = 0
+            Top = 0
+            Width = 72
+            Height = 27
+            Caption = 'Flow 6'
+          end
+          object FlowButton7: Button
+            Left = 0
+            Top = 0
+            Width = 82
+            Height = 27
+            Caption = 'Flow 7'
+          end
+        end
+      end
+      object GridPanelGroup: GroupBox
+        Left = 490
+        Top = 8
+        Width = 472
+        Height = 130
+        Caption = 'Grid panel (cells in rows and columns)'
+        object GridPanel1: GridPanel
+          Left = 12
+          Top = 6
+          Width = 448
+          Height = 94
+          Caption = ''
+          BevelOuter = bvLowered
+          object GridButton1: Button
+            Left = 0
+            Top = 0
+            Width = 60
+            Height = 25
+            Caption = 'Cell 1'
+          end
+          object GridButton2: Button
+            Left = 0
+            Top = 0
+            Width = 60
+            Height = 25
+            Caption = 'Cell 2'
+          end
+          object GridButton3: Button
+            Left = 0
+            Top = 0
+            Width = 60
+            Height = 25
+            Caption = 'Cell 3'
+          end
+          object GridButton4: Button
+            Left = 0
+            Top = 0
+            Width = 60
+            Height = 25
+            Caption = 'Cell 4'
+          end
+        end
+      end
+      object SplitGroup: GroupBox
+        Left = 10
+        Top = 146
+        Width = 470
+        Height = 150
+        Caption = 'Splitter (drag the bar between the panels)'
+        object LeftPane: Panel
+          Align = alLeft
+          Width = 150
+          Caption = 'Left pane'
+          BevelOuter = bvLowered
+        end
+        object Splitter1: Splitter
+          Align = alLeft
+          Width = 6
+          OnMoved = Splitter1Moved
+        end
+        object RightPane: Panel
+          Align = alClient
+          Caption = 'Right pane (fills the rest)'
+          BevelOuter = bvLowered
+        end
+      end
+      object ScrollGroup: GroupBox
+        Left = 490
+        Top = 146
+        Width = 472
+        Height = 150
+        Caption = 'Scroll box (scrolls what does not fit)'
+        object ScrollBox1: ScrollBox
+          Left = 12
+          Top = 6
+          Width = 448
+          Height = 114
+          AutoScroll = True
+          object BigPanel: Panel
+            Left = 0
+            Top = 0
+            Width = 640
+            Height = 300
+            Caption = 'A panel larger than the scroll box: scroll to see the rest'
+            BevelOuter = bvRaised
+            Color = $00F0E6D2
+          end
+          object ScrollButton: Button
+            Left = 480
+            Top = 250
+            Width = 140
+            Height = 27
+            Caption = 'A button far away'
+            OnClick = ScrollButtonClick
+          end
+        end
+      end
+      object AnchorGroup: GroupBox
+        Left = 10
+        Top = 304
+        Width = 952
+        Height = 238
+        Caption = 'Anchors and alignment'
+        object TopBar: Panel
+          Align = alTop
+          Height = 30
+          Caption = 'alTop: as wide as the group'
+          BevelOuter = bvLowered
+        end
+        object BottomBar: Panel
+          Align = alBottom
+          Height = 30
+          Caption = 'alBottom'
+          BevelOuter = bvLowered
+        end
+        object ClientArea: Panel
+          Align = alClient
+          Caption = 'alClient: takes the rest. Resize the window and watch.'
+          BevelOuter = bvRaised
+        end
+      end
+    end
+    object CommandPage: TabSheet
+      Caption = 'Menus, Actions, Timer'
+      object ActionGroup: GroupBox
+        Left = 10
+        Top = 8
+        Width = 470
+        Height = 130
+        Caption = 'Action (one command for a button and a menu item)'
+        object ActionButton: Button
+          Left = 12
+          Top = 8
+          Width = 130
+          Height = 27
+          Action = SayAction
+        end
+        object ActionEnabledCheck: CheckBox
+          Left = 160
+          Top = 12
+          Width = 220
+          Height = 19
+          Caption = 'The action is enabled'
+          Checked = True
+          OnClick = ActionEnabledCheckClick
+        end
+        object ActionLabel: Label
+          Left = 12
+          Top = 50
+          Width = 440
+          Height = 34
+          Caption = 'The button and the Edit > Say hello menu item run the same action.'
+          WordWrap = True
+        end
+      end
+      object TimerGroup: GroupBox
+        Left = 490
+        Top = 8
+        Width = 472
+        Height = 130
+        Caption = 'Timer'
+        object TimerCheck: CheckBox
+          Left = 12
+          Top = 10
+          Width = 300
+          Height = 19
+          Caption = 'Run the timer (ticks once a second)'
+          OnClick = TimerCheckClick
+        end
+        object TickLabel: Label
+          Left = 12
+          Top = 42
+          Width = 300
+          Height = 15
+          Caption = 'Ticks: 0'
+          Font.Style = [fsBold]
+        end
+        object TickBar: ProgressBar
+          Left = 12
+          Top = 68
+          Width = 440
+          Height = 18
+          Max = 10
+        end
+      end
+      object TrayGroup: GroupBox
+        Left = 10
+        Top = 146
+        Width = 470
+        Height = 150
+        Caption = 'Tray icon and menus'
+        object BalloonButton: Button
+          Left = 12
+          Top = 8
+          Width = 150
+          Height = 27
+          Caption = 'Show a tray balloon'
+          OnClick = BalloonButtonClick
+        end
+        object PageButton: Button
+          Left = 172
+          Top = 8
+          Width = 160
+          Height = 27
+          Caption = 'Go to the Dialogs page'
+          OnClick = PageButtonClick
+        end
+        object MenuNote: Label
+          Left = 12
+          Top = 48
+          Width = 440
+          Height = 60
+          WordWrap = True
+          Caption = 'The window has a main menu (File, Edit, View, Help), a tool bar, a pop-up menu on the Standard page''s memo, a status bar below, and a tray icon.'
+        end
+      end
+      object ClockGroup: GroupBox
+        Left = 490
+        Top = 146
+        Width = 472
+        Height = 150
+        Caption = 'What the handlers can read'
+        object LogMemo: Memo
+          Left = 12
+          Top = 6
+          Width = 448
+          Height = 114
+          ReadOnly = True
+          ScrollBars = ssVertical
+        end
+      end
+    end
+    object DialogsPage: TabSheet
+      Caption = 'Dialogs'
+      object DialogButtonGroup: GroupBox
+        Left = 10
+        Top = 8
+        Width = 230
+        Height = 272
+        Caption = 'Dialogs (a button each)'
+        object OpenButton: Button
+          Left = 12
+          Top = 6
+          Width = 200
+          Height = 27
+          Caption = '&Open...'
+          OnClick = OpenButtonClick
+        end
+        object SaveButton: Button
+          Left = 12
+          Top = 40
+          Width = 200
+          Height = 27
+          Caption = '&Save as...'
+          OnClick = SaveButtonClick
+        end
+        object FolderButton: Button
+          Left = 12
+          Top = 74
+          Width = 200
+          Height = 27
+          Caption = 'Choose a fol&der...'
+          OnClick = FolderButtonClick
+        end
+        object ColorButton: Button
+          Left = 12
+          Top = 108
+          Width = 200
+          Height = 27
+          Caption = '&Color...'
+          OnClick = ColorButtonClick
+        end
+        object FontButton: Button
+          Left = 12
+          Top = 142
+          Width = 200
+          Height = 27
+          Caption = '&Font...'
+          OnClick = FontButtonClick
+        end
+        object FindButton: Button
+          Left = 12
+          Top = 176
+          Width = 200
+          Height = 27
+          Caption = 'F&ind...'
+          OnClick = FindButtonClick
+        end
+        object TaskButton: Button
+          Left = 12
+          Top = 210
+          Width = 200
+          Height = 27
+          Caption = 'Tas&k dialog...'
+          OnClick = TaskButtonClick
+        end
+      end
+      object DialogResultGroup: GroupBox
+        Left = 250
+        Top = 8
+        Width = 712
+        Height = 534
+        Caption = 'What the dialogs answer'
+        object DialogResult: Label
+          Left = 12
+          Top = 6
+          Width = 680
+          Height = 15
+          Caption = 'Press a button: the answer shows here.'
+          Font.Style = [fsBold]
+        end
+        object DialogMemo: Memo
+          Left = 12
+          Top = 32
+          Width = 686
+          Height = 470
+          Lines.Strings = (
+            'The Find dialog searches this text.'
+            ''
+            'Find a word and the memo selects it.'
+            ''
+            'The Font dialog sets this memo''s font.'
+          )
+          ScrollBars = ssVertical
+        end
+      end
+    end
+    object GraphicsPage: TabSheet
+      Caption = 'Graphics'
+      object ShapeGroup: GroupBox
+        Left = 10
+        Top = 8
+        Width = 952
+        Height = 118
+        Caption = 'Shapes (they draw themselves)'
+        object GalleryShape1: Shape
+          Left = 12
+          Top = 6
+          Width = 140
+          Height = 80
+          Shape = stEllipse
+          BrushColor = $0000C8FF
+        end
+        object GalleryShape2: Shape
+          Left = 166
+          Top = 6
+          Width = 140
+          Height = 80
+          Shape = stRoundRect
+          BrushColor = $00FFB478
+        end
+        object GalleryShape3: Shape
+          Left = 320
+          Top = 6
+          Width = 140
+          Height = 80
+          Shape = stStar
+          BrushColor = $005A5AF0
+        end
+        object GalleryShape4: Shape
+          Left = 474
+          Top = 6
+          Width = 140
+          Height = 80
+          Shape = stTriangle
+          BrushColor = $0078BE5A
+        end
+        object GalleryShape5: Shape
+          Left = 628
+          Top = 6
+          Width = 140
+          Height = 80
+          Shape = stDiamond
+          BrushColor = $00DC78AA
+        end
+        object GalleryShape6: Shape
+          Left = 782
+          Top = 6
+          Width = 140
+          Height = 80
+          Shape = stCircle
+          BrushColor = $00B4A000
+        end
+      end
+      object PaintGroup: GroupBox
+        Left = 10
+        Top = 134
+        Width = 600
+        Height = 408
+        Caption = 'Paint box (drawn by the program in OnPaint)'
+        object PaintBox1: PaintBox
+          Left = 12
+          Top = 6
+          Width = 576
+          Height = 372
+          OnPaint = PaintBox1Paint
+        end
+      end
+      object PaintControlGroup: GroupBox
+        Left = 620
+        Top = 134
+        Width = 342
+        Height = 408
+        Caption = 'Change the drawing'
+        object DotsLabel: Label
+          Left = 12
+          Top = 10
+          Width = 300
+          Height = 15
+          Caption = 'Number of circles:'
+        end
+        object DotsTrack: TrackBar
+          Left = 12
+          Top = 28
+          Width = 310
+          Height = 30
+          Min = 1
+          Max = 24
+          Position = 8
+          OnChange = DotsTrackChange
+        end
+        object OutlineCheck: CheckBox
+          Left = 12
+          Top = 72
+          Width = 200
+          Height = 19
+          Caption = 'Draw outlines only'
+          OnClick = OutlineCheckClick
+        end
+        object PaintNote: Label
+          Left = 12
+          Top = 108
+          Width = 310
+          Height = 80
+          WordWrap = True
+          Caption = 'The paint box fires OnPaint whenever it needs to be drawn; the handler draws with the canvas it receives (lines, rectangles, ellipses, text). Change a control and the program asks the box to repaint.'
+        end
+      end
+    end
+    object DashboardPage: TabSheet
+      Caption = 'Dashboard'
+      object KpiGroup: GroupBox
+        Left = 10
+        Top = 8
+        Width = 952
+        Height = 156
+        Caption = 'KPI cards (click one)'
+        object RevenueCard: KpiCard
+          Left = 12
+          Top = 6
+          Width = 220
+          Height = 120
+          Title = 'Revenue'
+          Value = 1284500.0
+          ValueFormat = '$#,##0'
+          Delta = 0.084
+          HigherIsBetter = True
+          DeltaCaption = 'vs last month'
+          Values = '820, 860, 845, 910, 940, 925, 990, 1010, 1060, 1105, 1170, 1284'
+          OnClick = KpiCardClick
+        end
+        object UsersCard: KpiCard
+          Left = 244
+          Top = 6
+          Width = 220
+          Height = 120
+          Title = 'Active users'
+          Value = 48210.0
+          ValueFormat = '#,##0'
+          Delta = -0.021
+          HigherIsBetter = True
+          DeltaCaption = 'vs last month'
+          Values = '51, 50.4, 50.8, 49.9, 49.6, 50.1, 49.2, 48.8, 49.1, 48.6, 48.4, 48.2'
+          OnClick = KpiCardClick
+        end
+        object ConversionCard: KpiCard
+          Left = 476
+          Top = 6
+          Width = 220
+          Height = 120
+          Title = 'Conversion'
+          Value = 0.0362
+          ValueFormat = '0.00%'
+          Delta = 0.041
+          HigherIsBetter = True
+          DeltaCaption = 'vs last month'
+          Values = '3.1, 3.2, 3.15, 3.3, 3.28, 3.35, 3.4, 3.38, 3.47, 3.52, 3.5, 3.62'
+          OnClick = KpiCardClick
+        end
+        object LatencyCard: KpiCard
+          Left = 708
+          Top = 6
+          Width = 220
+          Height = 120
+          Title = 'Response time'
+          Value = 182.0
+          ValueFormat = '0 ms'
+          Delta = -0.12
+          HigherIsBetter = False
+          DeltaCaption = 'p95, vs last week'
+          Values = '240, 232, 236, 221, 215, 219, 204, 199, 196, 190, 188, 182'
+          OnClick = KpiCardClick
+        end
+      end
+      object GaugeGroup: GroupBox
+        Left = 10
+        Top = 172
+        Width = 470
+        Height = 200
+        Caption = 'Gauges (drag the track bar)'
+        object CpuGauge: RadialGauge
+          Left = 12
+          Top = 6
+          Width = 160
+          Height = 164
+          Title = 'CPU'
+          Value = 72.0
+          Units = '%'
+          Bands = <
+            item
+              StartValue = 0.0
+              EndValue = 60.0
+              Kind = gbGood
+              Caption = 'Normal'
+            end
+            item
+              StartValue = 60.0
+              EndValue = 85.0
+              Kind = gbWarning
+              Caption = 'Busy'
+            end
+            item
+              StartValue = 85.0
+              EndValue = 100.0
+              Kind = gbCritical
+              Caption = 'Overload'
+            end
+          >
+        end
+        object MemoryGauge: LinearGauge
+          Left = 184
+          Top = 6
+          Width = 270
+          Height = 46
+          Title = 'Memory'
+          Value = 58.0
+          Units = '%'
+          Bands = <
+            item
+              StartValue = 0.0
+              EndValue = 60.0
+              Kind = gbGood
+              Caption = 'Normal'
+            end
+            item
+              StartValue = 60.0
+              EndValue = 85.0
+              Kind = gbWarning
+              Caption = 'Busy'
+            end
+            item
+              StartValue = 85.0
+              EndValue = 100.0
+              Kind = gbCritical
+              Caption = 'Overload'
+            end
+          >
+          ShowTicks = False
+        end
+        object DiskGauge: LinearGauge
+          Left = 184
+          Top = 58
+          Width = 270
+          Height = 46
+          Title = 'Disk'
+          Value = 87.0
+          Units = '%'
+          Bands = <
+            item
+              StartValue = 0.0
+              EndValue = 60.0
+              Kind = gbGood
+              Caption = 'Normal'
+            end
+            item
+              StartValue = 60.0
+              EndValue = 85.0
+              Kind = gbWarning
+              Caption = 'Busy'
+            end
+            item
+              StartValue = 85.0
+              EndValue = 100.0
+              Kind = gbCritical
+              Caption = 'Overload'
+            end
+          >
+          ShowTicks = False
+        end
+        object LoadTrack: TrackBar
+          Left = 184
+          Top = 114
+          Width = 270
+          Height = 30
+          Max = 100
+          Position = 72
+          Frequency = 10
+          OnChange = LoadTrackChange
+        end
+        object LoadLabel: Label
+          Left = 184
+          Top = 150
+          Width = 270
+          Height = 15
+          Caption = 'Load: 72 %'
+        end
+      end
+      object SparkGroup: GroupBox
+        Left = 490
+        Top = 172
+        Width = 472
+        Height = 200
+        Caption = 'Sparklines (sales by region)'
+        object NorthTrendLabel: Label
+          Left = 12
+          Top = 16
+          Width = 110
+          Height = 15
+          Caption = 'North America'
+        end
+        object NorthTrend: Sparkline
+          Left = 130
+          Top = 10
+          Width = 300
+          Height = 28
+          Values = '31, 33, 32, 35, 37, 36, 39, 41'
+          Kind = skArea
+        end
+        object EuropeTrendLabel: Label
+          Left = 12
+          Top = 52
+          Width = 110
+          Height = 15
+          Caption = 'Europe'
+        end
+        object EuropeTrend: Sparkline
+          Left = 130
+          Top = 46
+          Width = 300
+          Height = 28
+          Values = '28, 29, 31, 30, 32, 34, 33, 36'
+          Kind = skArea
+        end
+        object AsiaTrendLabel: Label
+          Left = 12
+          Top = 88
+          Width = 110
+          Height = 15
+          Caption = 'Asia Pacific'
+        end
+        object AsiaTrend: Sparkline
+          Left = 130
+          Top = 82
+          Width = 300
+          Height = 28
+          Values = '18, 20, 23, 22, 25, 27, 29, 30'
+          Kind = skArea
+        end
+        object LatinTrendLabel: Label
+          Left = 12
+          Top = 124
+          Width = 110
+          Height = 15
+          Caption = 'Latin America'
+        end
+        object LatinTrend: Sparkline
+          Left = 130
+          Top = 118
+          Width = 300
+          Height = 28
+          Values = '12, 11, 12, 10, 11, 10, 9, 10'
+          Kind = skArea
+        end
+      end
+      object HeatGroup: GroupBox
+        Left = 10
+        Top = 380
+        Width = 470
+        Height = 162
+        Caption = 'Heat map (orders by weekday and hour)'
+        object OrdersHeatMap: HeatMap
+          Left = 12
+          Top = 6
+          Width = 446
+          Height = 126
+          RowLabels.Strings = (
+            'Mon'
+            'Tue'
+            'Wed'
+            'Thu'
+            'Fri'
+            'Sat'
+            'Sun'
+          )
+          ColumnLabels.Strings = (
+            '8a'
+            '10a'
+            '12p'
+            '2p'
+            '4p'
+            '6p'
+            '8p'
+          )
+          Values.Strings = (
+            '12 31 58 47 40 52 28'
+            '15 34 61 50 43 55 30'
+            '14 30 63 49 41 58 33'
+            '16 36 66 54 47 61 37'
+            '18 38 70 57 52 74 49'
+            '9 21 44 46 48 63 51'
+            '7 18 39 41 44 57 45'
+          )
+        end
+      end
+      object GanttGroup: GroupBox
+        Left = 490
+        Top = 380
+        Width = 472
+        Height = 162
+        Caption = 'Gantt chart (a release plan)'
+        object ReleasePlan: Gantt
+          Left = 12
+          Top = 6
+          Width = 448
+          Height = 126
+          Tasks = <
+            item
+              Name = 'design'
+              Caption = 'Design'
+              Start = '2026-10-05'
+              Finish = '2026-10-21'
+              Progress = 100
+              Group = 'Plan'
+            end
+            item
+              Name = 'build'
+              Caption = 'Build'
+              Start = '2026-10-15'
+              Finish = '2026-11-06'
+              Progress = 45
+              Group = 'Build'
+              DependsOn = 'design'
+            end
+            item
+              Name = 'test'
+              Caption = 'Test'
+              Start = '2026-11-02'
+              Finish = '2026-11-13'
+              Progress = 0
+              Group = 'Build'
+              DependsOn = 'build'
+            end
+            item
+              Name = 'release'
+              Caption = 'Release'
+              Start = '2026-11-16'
+              Finish = '2026-11-16'
+              Progress = 0
+              Group = 'Ship'
+              DependsOn = 'test'
+              Milestone = True
+            end
+          >
+          TaskColumnWidth = 90
+          RowHeight = 22
+        end
+      end
+    end
+    object BindingsPage: TabSheet
+      Caption = 'Bindings'
+      object BindingGroup: GroupBox
+        Left = 10
+        Top = 8
+        Width = 600
+        Height = 250
+        Caption = 'Bindings: no event handlers at all'
+        object VolumeTrackLabel: Label
+          Left = 12
+          Top = 6
+          Width = 560
+          Height = 15
+          Caption = 'Track bar (drag it):'
+        end
+        object VolumeTrack: TrackBar
+          Left = 12
+          Top = 24
+          Width = 560
+          Height = 30
+          Max = 100
+          Position = 40
+          Frequency = 10
+        end
+        object VolumeLabel: Label
+          Left = 12
+          Top = 64
+          Width = 560
+          Height = 15
+          Caption = ''
+          Font.Style = [fsBold]
+        end
+        object VolumeBar: ProgressBar
+          Left = 12
+          Top = 86
+          Width = 560
+          Height = 20
+          Max = 100
+        end
+        object TrackEnabledCheck: CheckBox
+          Left = 12
+          Top = 120
+          Width = 300
+          Height = 19
+          Caption = 'The track bar is enabled'
+          Checked = True
+        end
+        object SourceEdit: Edit
+          Left = 12
+          Top = 154
+          Width = 250
+          Height = 23
+          Text = 'Edit me'
+        end
+        object MirrorLabel: Label
+          Left = 280
+          Top = 158
+          Width = 290
+          Height = 15
+          Caption = ''
+        end
+        object BindingNote: Label
+          Left = 12
+          Top = 186
+          Width = 560
+          Height = 40
+          WordWrap = True
+          Font.Color = $00505050
+          Caption = 'The label''s Caption and the progress bar''s Position follow the track bar''s Position, its Enabled follows the check box, and the label beside the edit shows the edit''s Text. These are Binding components in the form file; the program has no code for them.'
+        end
+      end
+    end
+    object WebPage: TabSheet
+      Caption = 'Web View'
+      object WebGroup: GroupBox
+        Left = 10
+        Top = 8
+        Width = 952
+        Height = 534
+        Caption = 'Web view (a page the program writes)'
+        object WebView1: WebView
+          Left = 12
+          Top = 38
+          Width = 926
+          Height = 466
+          HTML = '<h2>Hello from a web view</h2><p>This page is HTML given to the control. Press the button to write another.</p>'
+        end
+        object WebButton: Button
+          Left = 12
+          Top = 4
+          Width = 150
+          Height = 27
+          Caption = 'Write another page'
+          OnClick = WebButtonClick
+        end
+      end
+    end
+  end
+  object ImageList1: ImageList
+  end
+  object MainMenu1: MainMenu
+    Images = ImageList1
+    object FileMenu: MenuItem
+      Caption = '&File'
+      object OpenItem: MenuItem
+        Caption = '&Open...'
+        IconName = 'folder-open'
+        OnClick = OpenButtonClick
+      end
+      object SaveItem: MenuItem
+        Caption = '&Save as...'
+        IconName = 'save'
+        OnClick = SaveButtonClick
+      end
+      object FileSep1: MenuItem
+        Caption = '-'
+      end
+      object ExitItem: MenuItem
+        Caption = 'E&xit'
+        IconName = 'log-out'
+        OnClick = ExitItemClick
+      end
+    end
+    object EditMenu: MenuItem
+      Caption = '&Edit'
+      object SayItem: MenuItem
+        Caption = '&Say hello'
+        OnClick = SayItemClick
+      end
+      object EditSep1: MenuItem
+        Caption = '-'
+      end
+      object FindItem: MenuItem
+        Caption = '&Find...'
+        IconName = 'search'
+        OnClick = FindButtonClick
+      end
+      object FontItem: MenuItem
+        Caption = 'F&ont...'
+        IconName = 'type'
+        OnClick = FontButtonClick
+      end
+      object ColorItem: MenuItem
+        Caption = '&Color...'
+        IconName = 'palette'
+        OnClick = ColorButtonClick
+      end
+    end
+    object ViewMenu: MenuItem
+      Caption = '&View'
+      object ViewStandardItem: MenuItem
+        Caption = '&Standard page'
+        OnClick = ViewStandardItemClick
+      end
+      object ViewDashboardItem: MenuItem
+        Caption = '&Dashboard page'
+        OnClick = ViewDashboardItemClick
+      end
+      object ViewGraphicsItem: MenuItem
+        Caption = '&Graphics page'
+        OnClick = ViewGraphicsItemClick
+      end
+    end
+    object HelpMenu: MenuItem
+      Caption = '&Help'
+      object AboutItem: MenuItem
+        Caption = '&About the gallery...'
+        IconName = 'info'
+        OnClick = AboutItemClick
+      end
+    end
+  end
+  object ActionList1: ActionList
+    Images = ImageList1
+    object SayAction: Action
+      Caption = '&Say hello'
+      Hint = 'Writes a line to the log'
+      OnExecute = SayActionExecute
+    end
+  end
+  object PopupMenu1: PopupMenu
+    object ClearMemoItem: MenuItem
+      Caption = '&Clear the memo'
+      IconName = 'eraser'
+      OnClick = ClearMemoItemClick
+    end
+    object ResetMemoItem: MenuItem
+      Caption = '&Put the text back'
+      IconName = 'undo-2'
+      OnClick = ResetMemoItemClick
+    end
+  end
+  object OpenDialog1: OpenDialog
+    Title = 'Open a file'
+  end
+  object SaveDialog1: SaveDialog
+    Title = 'Save as'
+  end
+  object SelectDirectoryDialog1: SelectDirectoryDialog
+    Title = 'Choose a folder'
+  end
+  object ColorDialog1: ColorDialog
+  end
+  object FontDialog1: FontDialog
+  end
+  object FindDialog1: FindDialog
+    OnFind = FindDialog1Find
+  end
+  object TaskDialog1: TaskDialog
+    Caption = 'Haskell Control Gallery'
+    Title = 'A task dialog'
+    Text = 'A task dialog has a title, text, buttons and an icon.'
+  end
+  object Timer1: Timer
+    Interval = 1000
+    Enabled = False
+    OnTimer = Timer1Timer
+  end
+  object TrayIcon1: TrayIcon
+    BalloonTitle = 'Haskell Control Gallery'
+    BalloonHint = 'Hello from the tray'
+  end
+  object BindVolumeLabelCaption: Binding
+    Source = VolumeTrack
+    SourcePath = 'Position'
+    Target = VolumeLabel
+    TargetProperty = 'Caption'
+    Mode = bmOneWay
+    FormatString = 'Volume: {0} %'
+  end
+  object BindVolumeBarPosition: Binding
+    Source = VolumeTrack
+    SourcePath = 'Position'
+    Target = VolumeBar
+    TargetProperty = 'Position'
+    Mode = bmOneWay
+  end
+  object BindVolumeTrackEnabled: Binding
+    Source = TrackEnabledCheck
+    SourcePath = 'Checked'
+    Target = VolumeTrack
+    TargetProperty = 'Enabled'
+    Mode = bmOneWay
+  end
+  object BindMirrorLabelCaption: Binding
+    Source = SourceEdit
+    SourcePath = 'Text'
+    Target = MirrorLabel
+    TargetProperty = 'Caption'
+    Mode = bmOneWay
+    FormatString = 'You typed: {0}'
+  end
+end

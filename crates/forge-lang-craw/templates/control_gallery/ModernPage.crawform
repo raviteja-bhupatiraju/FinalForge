@@ -1,0 +1,312 @@
+object modern_page: Form
+    caption = "Modern Controls"
+    width = 1150
+    height = 690
+    object modern_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 105
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object modern_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "Modern Controls"
+            anchors = "left,top,right"
+        object modern_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 28
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "Web-style controls, drawn by CCL: chips, a badge, avatars, a rating, a stepper, a breadcrumb, skeletons while loading and an empty state. Press Ctrl+Shift+P for the command palette."
+            anchors = "left,top,right"
+        object modern_page_classes: Label
+            left = 16
+            top = 67
+            width = 1118
+            height = 14
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            caption = "ChipGroup, Chip, Button, Badge, Avatar, AvatarGroup, Rating, EmptyState, Stepper, Breadcrumb, SkeletonPanel, Skeleton, Timer, CommandPalette"
+            anchors = "left,top,right"
+    object modern_left: Panel
+        left = 0
+        top = 105
+        width = 432
+        height = 585
+        tab_order = 1
+        bevel_outer = "none"
+        anchors = "left,top,bottom"
+        object chips_group: GroupBox
+            left = 16
+            top = 0
+            width = 416
+            height = 136
+            tab_order = 0
+            caption = "Chips"
+            anchors = "left,top,right"
+            object chip_group1: ChipGroup
+                left = 10
+                top = 6
+                width = 392
+                height = 64
+                tab_order = 0
+                items = ["Rust", "Nim", "Zig", "C", "Pascal", "Python"]
+                selection_mode = "multi"
+                on SelectionChange = chip_group1_selection_change
+            object chip1: Chip
+                left = 10
+                top = 78
+                width = 116
+                height = 28
+                auto_size = False
+                tab_order = 1
+                caption = "Starred"
+                icon_name = "star"
+                selectable = True
+                auto_size = False
+                on Change = chip1_change
+            object chip2: Chip
+                left = 142
+                top = 78
+                width = 150
+                height = 28
+                auto_size = False
+                tab_order = 2
+                caption = "Closable tag"
+                closable = True
+                variant = "outlined"
+                auto_size = False
+                on Close = chip2_close
+        object people_group: GroupBox
+            left = 16
+            top = 152
+            width = 416
+            height = 116
+            tab_order = 1
+            caption = "Badge, avatars and rating"
+            anchors = "left,top,right"
+            object inbox_button: Button
+                left = 10
+                top = 14
+                width = 96
+                height = 25
+                tab_order = 0
+                on Click = inbox_button_click
+                caption = "Inbox"
+            object badge1: Badge
+                left = 93
+                top = 9
+                width = 18
+                height = 18
+                tab_order = 1
+                caption = "unread messages"
+                count = 3
+            object avatar1: Avatar
+                left = 134
+                top = 6
+                width = 40
+                height = 40
+                tab_order = 2
+                caption = "Ada Lovelace"
+                status = "online"
+            object avatar2: Avatar
+                left = 182
+                top = 6
+                width = 40
+                height = 40
+                tab_order = 3
+                caption = "Grace Hopper"
+                status = "busy"
+            object avatar_group1: AvatarGroup
+                left = 234
+                top = 10
+                width = 108
+                height = 36
+                tab_order = 4
+                items = ["Alan Turing", "Edsger Dijkstra", "Barbara Liskov", "Niklaus Wirth", "Margaret Hamilton", "Donald Knuth"]
+                max_visible = 4
+            object rating1: Rating
+                left = 10
+                top = 56
+                width = 126
+                height = 30
+                tab_order = 5
+                allow_half = True
+                value = 3.5
+                on Change = rating1_change
+            object rating_label: Label
+                left = 154
+                top = 62
+                width = 258
+                height = 16
+                tab_order = 6
+                caption = "Hover, click or use the arrow keys (half stars)."
+        object empty_group: GroupBox
+            left = 16
+            top = 284
+            width = 416
+            height = 285
+            tab_order = 2
+            caption = "Empty state"
+            anchors = "left,top,right,bottom"
+            object empty_state1: EmptyState
+                left = 8
+                top = 6
+                width = 396
+                height = 251
+                tab_order = 0
+                title = "No messages"
+                text = "When someone writes to you, their messages show up here."
+                action_caption = "Write a message"
+                on Action = empty_state1_action
+                anchors = "left,top,right,bottom"
+    object modern_right: Panel
+        left = 432
+        top = 105
+        width = 718
+        height = 585
+        tab_order = 2
+        bevel_outer = "none"
+        anchors = "left,top,right,bottom"
+        object stepper_group: GroupBox
+            left = 16
+            top = 0
+            width = 686
+            height = 141
+            tab_order = 0
+            caption = "Stepper"
+            anchors = "left,top,right"
+            object stepper1: Stepper
+                left = 10
+                top = 6
+                width = 392
+                height = 72
+                tab_order = 0
+                steps = ["Account", "Details", "Payment", "Confirm"]
+                current_step = 1
+                on StepClick = stepper1_step_click
+            object step_back_button: Button
+                left = 234
+                top = 86
+                width = 80
+                height = 25
+                tab_order = 1
+                on Click = step_back_button_click
+                caption = "Back"
+            object step_next_button: Button
+                left = 322
+                top = 86
+                width = 80
+                height = 25
+                tab_order = 2
+                on Click = step_next_button_click
+                caption = "Next"
+        object breadcrumb_group: GroupBox
+            left = 16
+            top = 157
+            width = 686
+            height = 87
+            tab_order = 1
+            caption = "Breadcrumb"
+            anchors = "left,top,right"
+            object breadcrumb1: Breadcrumb
+                left = 10
+                top = 6
+                width = 392
+                height = 28
+                tab_order = 0
+                path = "Home/Documents/Projects/Reports/Quarterly/Summary"
+                path = "Home/Documents/Projects/Reports/Quarterly/Summary"
+                auto_navigate = True
+                on ItemClick = breadcrumb1_item_click
+            object breadcrumb_label: Label
+                left = 10
+                top = 42
+                width = 424
+                height = 16
+                tab_order = 1
+                caption = "Narrow, the middle folds into a menu. A click goes back to that place."
+        object skeleton_group: GroupBox
+            left = 16
+            top = 260
+            width = 686
+            height = 309
+            tab_order = 2
+            caption = "Skeleton while loading"
+            anchors = "left,top,right,bottom"
+            object reload_button: Button
+                left = 10
+                top = 6
+                width = 110
+                height = 25
+                tab_order = 0
+                on Click = reload_button_click
+                caption = "Load again"
+            object skeleton_label: Label
+                left = 128
+                top = 11
+                width = 275
+                height = 16
+                tab_order = 1
+                caption = "The panel shows skeletons for two seconds."
+            object skeleton_panel1: SkeletonPanel
+                left = 10
+                top = 39
+                width = 392
+                height = 112
+                tab_order = 2
+                object avatar3: Avatar
+                    left = 8
+                    top = 8
+                    width = 40
+                    height = 40
+                    tab_order = 0
+                    caption = "Linus Torvalds"
+                object post_title: Label
+                    left = 56
+                    top = 10
+                    width = 147
+                    height = 16
+                    font_bold = True
+                    tab_order = 1
+                    caption = "Release notes are out"
+                object post_date: Label
+                    left = 56
+                    top = 30
+                    width = 125
+                    height = 16
+                    tab_order = 2
+                    caption = "Posted an hour ago"
+                object post_text: Label
+                    left = 8
+                    top = 58
+                    width = 368
+                    height = 46
+                    tab_order = 3
+                    caption = "Skeletons stand in for content that is on its way: the same\nshapes, shimmering, so the page does not jump when it arrives."
+            object skeleton1: Skeleton
+                left = 10
+                top = 161
+                width = 36
+                height = 36
+                tab_order = 3
+                shape = "circle"
+            object skeleton2: Skeleton
+                left = 56
+                top = 163
+                width = 346
+                height = 34
+                tab_order = 4
+                lines = 2

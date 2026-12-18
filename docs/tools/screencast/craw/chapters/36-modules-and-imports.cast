@@ -1,0 +1,180 @@
+# Slide-only chapter 36 (batch 5).  The snippets create real module files with shell heredocs and run the real interpreter on them (via: shell),
+# because a code slide has no multi-file support.  Every output panel is the output of that run.
+# Features: mod.import, mod.from-import-as, mod.package, mod.star-and-underscore.
+title: Modules and imports
+goal: Split a program into modules and packages, and import their names three ways.
+mode: slides
+covers: module, import, package, file, namespace, directory, geometry, from, alias, star, underscore, top level, circle, init, name, Point, area, interpreter
+
+say: After this chapter you will be able to split a program into modules and packages, and import their names in three ways.
+slide: compare
+  title: The problem: one big file
+  left: One big file | Every function and type shares one namespace | Finding a name means scrolling | Two names can collide
+  right: Modules | One file for one topic | A name is reached through its module | Each module has its own namespace
+say: A program that grows in one file mixes every function and type in one namespace. Finding a name means scrolling, and two names can collide.
+next:
+say: The design idea is the one Python uses. A file is a module, a directory is a package, and an import brings in what another file defines.
+slide: code
+  title: The idea: a file is a module, a directory is a package
+  lang: text
+  stages: 1-2, 3-4, 5-6
+  > project/
+  > ├── main.craw
+  > ├── geometry.craw
+  > └── shapes/
+  >     ├── __init__.craw
+  >     └── circle.craw
+say: This project has a main file. The main file is the entry point of the program.
+next:
+say: Beside it is a geometry module, and the shapes directory is a package.
+next:
+say: The package keeps its own code in a file named init, and it holds a circle module. The next slides run each import form on real files.
+slide: code
+  title: import: reach a module's names through a dot
+  lang: bash
+  run: yes
+  via: shell
+  stages: 1-5, 6-10, 11, output
+  > cat > geometry.craw <<'EOF'
+  > data Point(x, y)
+  > def area(w, h):
+  >     return w * h
+  > EOF
+  > cat > main.craw <<'EOF'
+  > import geometry
+  > print(geometry.area(3, 4))
+  > print(geometry.Point(1, 2))
+  > EOF
+  > craw repl main.craw
+say: The geometry module defines a record type named Point and a function named area.
+next:
+say: The main file starts with an import statement. A name from the module is then reached with a dot, as in geometry dot area.
+next:
+say: The last line runs the main file with the interpreter, and every module it imports is loaded first.
+next:
+say: The output shows the area, 12, and the point with x equal to 1 and y equal to 2.
+feature: mod.import
+slide: code
+  title: from import as: bind names directly
+  lang: bash
+  run: yes
+  via: shell
+  stages: 1-5, 6-7, 8-10, 11-13, output
+  > cat > geometry.craw <<'EOF'
+  > data Point(x, y)
+  > def area(w, h):
+  >     return w * h
+  > EOF
+  > cat > main.craw <<'EOF'
+  > from geometry import area, Point as P
+  > from geometry import (
+  >     area as rect_area,
+  > )
+  > print(area(1, 2), P(0, 0), rect_area(2, 5))
+  > EOF
+  > craw repl main.craw
+say: The same module can be imported by name. The from form binds area and Point directly, so the calls need no prefix.
+next:
+say: The as keyword gives an alias, so Point is bound to the short name P.
+next:
+say: A parenthesized list may span several lines, and each name in it can have its own alias. Here area is bound again as rect area.
+next:
+say: The print line uses all three names, and the interpreter runs the file.
+next:
+say: The output is 2, a point at the origin, and 10.
+feature: mod.from-import-as
+slide: code
+  title: A package is a directory
+  lang: bash
+  run: yes
+  via: shell
+  stages: 1-6, 7-8, 9, 10-12, output
+  > mkdir shapes
+  > echo 'name = "shapes"' > shapes/__init__.craw
+  > cat > shapes/circle.craw <<'EOF'
+  > def origin():
+  >     return (0, 0)
+  > EOF
+  > cat > main.craw <<'EOF'
+  > import shapes.circle
+  > import shapes.circle as circle
+  > print(shapes.circle.origin(), circle.origin())
+  > EOF
+  > craw repl main.craw
+say: A directory is a package. This one has an init file with one line of its own code, and a circle module inside it.
+next:
+say: A dotted import reaches the module. Importing shapes dot circle binds the name shapes, so the call is written in full.
+next:
+say: With as, the import binds the module itself under a short name, circle.
+next:
+say: The last lines print both calls and run the file.
+next:
+say: Both calls of the module print the same origin, a pair of zeros.
+feature: mod.package
+slide: code
+  title: Star imports leave out names that start with an underscore
+  lang: bash
+  run: yes
+  via: shell
+  stages: 1-6, 7-11, output
+  > cat > util.craw <<'EOF'
+  > def shown():
+  >     return 1
+  > def _hidden():
+  >     return 2
+  > EOF
+  > cat > main.craw <<'EOF'
+  > from util import *
+  > print(shown())
+  > EOF
+  > craw repl main.craw
+say: A star import brings in every name of a module, except names that start with an underscore. Here the util module defines shown and an underscore name.
+next:
+say: The main file imports with a star and calls shown.
+next:
+say: The call to the imported name works, and the output is 1.
+feature: mod.star-and-underscore
+slide: code
+  title: The underscore name was not imported
+  lang: bash
+  run: yes
+  via: shell
+  expect: error "undefined variable"
+  stages: 1-6, 7-11, output
+  > cat > util.craw <<'EOF'
+  > def shown():
+  >     return 1
+  > def _hidden():
+  >     return 2
+  > EOF
+  > cat > main.craw <<'EOF'
+  > from util import *
+  > print(_hidden())
+  > EOF
+  > craw repl main.craw
+say: This time the main file asks for the underscore name after the star import.
+next:
+say: The call fails with an undefined variable error, because a star import does not bring in names that start with an underscore.
+next:
+say: The error names the file, the line and the missing name.
+slide: code
+  title: The limit: imports belong at the top level
+  lang: bash
+  run: yes
+  via: shell
+  expect: error "top level"
+  > cat > main.craw <<'EOF'
+  > def load():
+  >     import geometry
+  >     return 1
+  > print(load())
+  > EOF
+  > craw repl main.craw
+say: An import is allowed only at the top level of a file. Inside a function, the interpreter reports that imports must be at the top level.
+slide: bullets
+  title: What to keep
+  - A file is a module; a directory is a package with an init file
+  - import m reaches names through a dot; from m import n binds them directly
+  - as gives an alias; a star import skips names that start with an underscore
+  - Imports belong at the top level of a file
+say: In summary, a file is a module and a directory is a package, and the import forms bring in their names at the top level.

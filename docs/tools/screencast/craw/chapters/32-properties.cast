@@ -1,0 +1,161 @@
+# Craw chapter 32, slide-only: properties (auto, custom getters and setters, get-only read only, published) and how a ui form uses them.
+# Every output is produced by the real craw at render time (run: yes).  Craw build: settings.toml [craw].
+# Features: prop.auto, prop.custom-accessors, prop.read-only, prop.published.
+title: Properties
+goal: Declare auto and custom properties with getters and setters, and see how forms read and write them.
+mode: slides
+covers: auto, custom accessors, read only, published, property, getter, setter, accessor, field, component, form, designer
+
+say: After this chapter you will be able to declare a property with a getter and a setter, make one read only, and publish it to the designer.
+slide: code
+  title: The problem: a field cannot run code
+  lang: craw
+  run: yes
+  stages: 1-4, 5-7, output
+  > class Rect:
+  >     w = 3
+  >     h = 4
+  >     area = 12
+  > r = Rect()
+  > r.w = 10
+  > print(r.w, r.area)
+say: A field is plain storage, and storing a value runs no code. This class keeps a width, a height and an area as three fields.
+next:
+say: Changing the width field leaves the area field untouched. Nothing recomputes it, and nothing can reject a bad value.
+next:
+say: The output shows the width 10 and the old area 12. The two fields disagree, and any code that reads the area gets a stale number.
+slide: code
+  title: The idea: a property looks like a field
+  lang: craw
+  run: yes
+  stages: 1-2, 3-5, output
+  > class Control:
+  >     property caption = ""
+  > c = Control()
+  > c.caption = "OK"
+  > print(c.caption)
+say: The design idea is a property. From the outside you read and write it with a dot, exactly like a field.
+next:
+say: The simplest form is an auto property. The keyword property, a name and a default value declare it, and Craw adds a hidden backing field to hold the value.
+next:
+say: The output shows the stored caption of the property. Because callers only use the dot, you can later give the property custom code without changing a single caller.
+feature: prop.auto
+slide: code
+  title: Custom accessors: a getter and a setter
+  lang: craw
+  run: yes
+  stages: 1-3, 4-6, 7-8, 9-10, 11-12, output
+  > class Rect:
+  >     w = 3
+  >     h = 4
+  >     property area:
+  >         get:
+  >             return self.w * self.h
+  >         set(v):
+  >             self.w = v
+  > r = Rect()
+  > print(r.area)
+  > r.area = 10
+  > print(r.w, r.area)
+say: A custom property has accessors, which are blocks of code. This Rect has the fields w and h, and now the area is a property instead of a field.
+next:
+say: The getter block runs each time someone reads the property. It returns the width times the height, so the area is always computed from the fields.
+next:
+say: The setter block runs each time someone assigns the property. It receives the new value in v. Here the rule sets the width to that value.
+next:
+say: Reading the area calls the getter, so the first output is 12.
+next:
+say: Assigning 10 to the area calls the setter, and the width becomes 10. The next read calls the getter again.
+next:
+say: The output shows 12, then the width 10 and the area 40. The area stayed consistent with the fields.
+feature: prop.custom-accessors
+slide: code
+  title: A setter can check its value
+  lang: craw
+  run: yes
+  stages: 1-2, 3-10, 11-14, output
+  > class Account:
+  >     balance = 0
+  >     property amount:
+  >         get:
+  >             return self.balance
+  >         set(v):
+  >             if v < 0:
+  >                 print("rejected")
+  >             else:
+  >                 self.balance = v
+  > a = Account()
+  > a.amount = 50
+  > a.amount = -5
+  > print(a.amount)
+say: The setter is the place for rules. This Account keeps its balance in a field, and exposes the amount as a property.
+next:
+say: The setter rejects a negative value and stores only a valid one. The code that assigns the property does not need to know the rule.
+next:
+say: The first assignment of 50 is stored in the balance. The assignment of minus 5 prints the word rejected and keeps the old value of the property.
+next:
+say: The output shows the rejection, then the amount 50. This is the problem from the start, solved: assigning a property can run code.
+slide: code
+  title: Published properties and the designer
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, output
+  > component Panel:
+  >     published property title = "untitled"
+  > p = Panel()
+  > print(properties(p))
+say: The word published marks a property for the Object Inspector. A component is a class that the form designer can place.
+next:
+say: The function properties returns the property names of an object. The Panel has one, title.
+next:
+say: The designer lists exactly these published properties and writes the values you set into the form file.
+feature: prop.published
+slide: code
+  title: Where forms use properties
+  lang: craw
+  run: yes
+  stages: 1-3, 4-8, 9, output
+  > import ui
+  > form = ui.load_form_text("""
+  > object Main: Form
+  >     caption = "Greeter"
+  >     object GoButton: Button
+  >         caption = "Greet"
+  >         width = 120
+  > """)
+  > print(form.caption, form.find("GoButton").width)
+say: A UI form is a tree of components, and a form file is a list of property values. Each line such as caption equals a text is one property assignment.
+next:
+say: Loading the form creates a Form and a Button, and assigns each property in the file through the same setter you saw.
+next:
+say: The code reads two properties back, the caption of the form and the width of the button.
+next:
+say: The output shows Greeter and 120. In a running window, reading a property such as the text of an edit gives the live value that the user typed.
+slide: code
+  title: The limit: a get-only property is read only
+  lang: craw
+  run: yes
+  expect: error "AttributeError"
+  stages: 1-6, 7-8, output
+  caption: A property with only a getter is read only
+  > class Rect:
+  >     w = 3
+  >     h = 4
+  >     property area:
+  >         get:
+  >             return self.w * self.h
+  > r = Rect()
+  > r.area = 5
+say: A property with a getter and no setter is read only. This area can be computed, but it cannot be stored.
+next:
+say: Assigning to it is an error, and Craw reports an attribute error that says the property is read only.
+next:
+say: That is the intended limit. The error names the property, so you can assign the fields it depends on, or add a setter.
+feature: prop.read-only
+slide: bullets
+  title: What to keep
+  - An auto property is a field with a hidden backing field
+  - A getter and a setter run code on read and write
+  - A property with only a getter is read only
+  - A published property appears in the designer
+say: In summary, a property reads like a field but runs a getter or setter, a get only property is read only, and published ones reach the designer.

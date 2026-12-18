@@ -1,0 +1,71 @@
+# Craw chapter 59: the five warning and hint codes, in the real IDE (recorded): squiggles, faded code, strike-through, three quick fixes.
+title: Diagnostic codes (part 2 of 2)
+goal: Warnings and hints mark code that is legal but suspicious, unused or outdated, and most of them come with a quick fix.
+project: craw/samples/warnings
+covers: warning, hint, unused local, native import, unused import, unreachable code, deprecated, quick fix, squiggle, Problems pane
+setup: edit main.craw 1
+
+say: After this chapter you will be able to tell a warning from a hint, and fix the five common ones with a quick fix.
+sync:
+say: Not every warning is a failure. Some code is legal and still suspicious, or unused, or outdated. If each of these stopped the build, you could not work, and if none were shown they would pile up.
+sync:
+say: Craw gives them a lower severity. A warning has an amber squiggle. A hint is drawn faded, or struck through, and it does not count as a problem that blocks anything.
+sync:
+say: Each code has one severity. The unused local and the native import are warnings, with an amber squiggle under the name. The unused import and the unreachable code are hints, and the editor fades them. A deprecated symbol is also a hint, and the editor draws its name with a line through it.
+slide: table for 18
+  title: Severity and appearance of the five codes
+  reveal: rows
+  cols: Code | Severity | In the editor
+  row: W0200 | warning | amber squiggle, marked unnecessary
+  row: W0201 | warning | amber squiggle
+  row: W0202 | hint | faded name
+  row: W0300 | hint | faded line
+  row: W0301 | hint | struck-through name
+sync:
+say: This file has five of them. Click the status bar, and the Problems pane lists the warnings, with the hints filtered into a separate box.
+click: 22 879
+pause: 2
+snap: w0
+sync:
+say: On line 10, the local variable unused is assigned and never read. The code is W 0 2 0 0. Press Alt plus Enter, and the quick fix puts an underscore in front of the name.
+click: 467 335
+key: alt+Return
+pause: 2
+feature: diag.w0200-unused-local
+sync:
+say: The underscore tells the reader and the server that the variable is meant to be unused, so the warning goes away.
+pause: 1
+sync:
+say: Line 2 imports from std with Craw syntax. The code is W 0 2 0 1. Rust paths use the use statement, and the quick fix rewrites the line in that form.
+click: 662 135
+key: alt+Return
+pause: 2
+feature: diag.w0201-native-import
+sync:
+say: Line 12 follows a return, so it can never run. The code is W 0 3 0 0, and the editor draws the unreachable line faded. It is a hint, and the program still runs.
+move: 462 375
+pause: 3
+feature: diag.w0300-unreachable
+sync:
+say: The doc comment above share says deprecated, with a reason. Every use gets the code W 0 3 0 1, and the hover shows the word Deprecated and the replacement to use.
+move: 480 415
+pause: 3
+feature: diag.w0301-deprecated
+sync:
+say: Line 3 imports the name double, and nothing in the file uses it. The code is W 0 2 0 2, a faded hint. The quick fix removes the unused import.
+click: 575 155
+key: alt+Return
+pause: 2
+feature: diag.w0202-unused-import
+sync:
+say: A quick fix changes only the text. It does not know your intent, so read the result before you save, as with any edit.
+slide: bullets for 12
+  title: Warnings and hints
+  - W0200  local never used: prefix with an underscore
+  - W0201  native import in Craw syntax: rewrite as use
+  - W0202  unused import: remove unused imports
+  - W0300  unreachable code: delete it or move it
+  - W0301  deprecated symbol: switch to the replacement
+sync:
+say: In summary, warnings and hints point at code that is legal but doubtful, and each of these five has a quick fix that corrects it.
+sync:

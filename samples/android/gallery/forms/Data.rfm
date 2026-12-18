@@ -1,0 +1,162 @@
+object DataPage: Form
+  Width = 360
+  Height = 1228
+  StyleName = 'Material Light'
+  Caption = 'Data'
+  ClientWidth = 360
+  ClientHeight = 1228
+  OnCreate = form_create
+  object Section1: Panel
+    Width = 360
+    Height = 292
+    TabOrder = 0
+    BevelOuter = bvNone
+    object MdText1001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Key figures'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object KpiCard1002: KpiCard
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 120
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Title = 'Revenue'
+      Value = 48210.0
+      Delta = 0.124
+      Values = '3, 5, 4, 6, 8, 7, 9, 12'
+      IconName = 'trending-up'
+    end
+    object KpiCard1003: KpiCard
+      Left = 16
+      Top = 164
+      Width = 328
+      Height = 120
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Title = 'Active users'
+      Value = 2391.0
+      Delta = -0.031
+      Values = '9, 8, 9, 7, 8, 6, 7, 6'
+      IconName = 'users'
+    end
+  end
+  object Section2: Panel
+    Top = 304
+    Width = 360
+    Height = 228
+    TabOrder = 1
+    BevelOuter = bvNone
+    object MdText2001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Sparklines'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Sparkline2002: Sparkline
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 56
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Values = '1, 3, 2, 5, 4, 6, 5, 8, 7, 9'
+    end
+    object Sparkline2003: Sparkline
+      Left = 16
+      Top = 100
+      Width = 328
+      Height = 56
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Kind = skBar
+      Values = '3, 5, 2, 6, 4, 7, 5, 8'
+    end
+    object Sparkline2004: Sparkline
+      Left = 16
+      Top = 164
+      Width = 328
+      Height = 56
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      Kind = skArea
+      Values = '2, 4, 3, 6, 5, 8, 6, 9'
+    end
+  end
+  object Section3: Panel
+    Top = 544
+    Width = 360
+    Height = 332
+    TabOrder = 2
+    BevelOuter = bvNone
+    object MdText3001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Gauges'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object RadialGauge3002: RadialGauge
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 200
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Value = 72.0
+      Title = 'Battery'
+      Units = '%'
+    end
+    object LinearGauge3003: LinearGauge
+      Left = 16
+      Top = 244
+      Width = 328
+      Height = 80
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Value = 55.0
+      Title = 'Storage'
+      Units = 'GB'
+    end
+  end
+  object Section4: Panel
+    Top = 884
+    Width = 360
+    Height = 332
+    TabOrder = 3
+    BevelOuter = bvNone
+    object MdText4001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Flame graph'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object FlameGraph4002: FlameGraph
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 280
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      ValueFormat = '0 ms'
+    end
+  end
+end

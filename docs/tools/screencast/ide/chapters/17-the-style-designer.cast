@@ -1,0 +1,93 @@
+# Chapter 17: the Style Designer: a CCL style is a palette. Start, edit colors, contrast, derive from an accent, metrics, preview, use in the project.
+title: The Style Designer
+goal: Make a style from a palette, check its contrast and use it in your project.
+project: samples/todo
+covers: Style Designer, style, palette, colors, Hex, contrast, accent, Derive, Metrics, preview, Use in Project, ccls, Start from, Pick, Reset, undo, badge, Save As, Export
+theme: light
+
+say: After this chapter you will be able to make a style for your program, check that its text is readable, and apply it to a project.
+sync:
+say: Programs that must match a brand need their own colors. In Final Forge a style is not a set of bitmaps but a palette: a color for every system color, a few metrics and some design values.
+slide: bullets for 11
+  title: What a CCL style holds
+  - A color for every system color and for named colors such as Accent
+  - A few system metrics and design values
+  - Saved as a text file with the extension ccls
+sync:
+say: Choose Tools, then Style Designer. It opens on the style of the open project, or on a copy of a bundled style.
+lower: "Tools > Style Designer..." "Make and edit CCL styles" for 4
+menu: Tools > Style Designer... => "Style"
+wait-idle: 2 10
+feature: cmd.tools.style-designer
+sync:
+say: The Start from list offers the bundled styles, and two new styles that are made from an accent color. Open and Import read a style file.
+click: 300 50
+pause: 2.5
+feature: guide.style-designer.starting-a-style
+key: Escape
+sync:
+say: The Colors page lists every color by group. Select Window background, type a new value in the Hex box, and press Enter. The preview on the right changes at once.
+click: 300 148
+click: 352 716
+key: ctrl+a
+type: #FFF4E0
+key: Return
+wait-idle: 1 10
+zoom: 190 640 400 100 3
+feature: guide.style-designer.editing-colors
+sync:
+say: Pick opens the color dialog, and Reset leaves the color to the platform. Every change is one undo step.
+zoom: out
+highlight: 300 700 280 32 3
+pause: 2
+sync:
+say: The Style and Contrast page measures the pairs of colors that must stay readable. Text needs a ratio of 4.5 to 1, and large text needs 3 to 1.
+click: 368 93
+wait-idle: 1 10
+zoom: 195 330 395 420 5
+feature: guide.style-designer.contrast
+sync:
+say: Each pair has a badge. Triple A and double A pass, and Low marks a pair that needs a different color.
+zoom: out
+sync:
+say: Instead of editing every color, type an accent color, choose Light or Dark, and press Derive. Final Forge makes the surfaces, text, borders and selection from it, and darkens or lightens colors until every pair passes.
+click: 343 267
+key: ctrl+a
+type: #0B7A75
+click: 527 267
+wait-idle: 1.5 10
+highlight: 195 225 395 85 3
+feature: guide.style-designer.deriving-a-palette-from-an-accent-color
+sync:
+say: The Metrics page sets design values such as the corner radius and the font, and system metrics such as the scroll bar width. An empty box keeps the platform value.
+click: 276 93
+wait-idle: 1 10
+click: 373 160
+type: 6
+click: 373 262
+type: 32
+feature: guide.style-designer.metrics-and-design-values
+sync:
+say: The preview paints real controls with the style as you edit. Light and Dark switch the colors, and 100, 150 and 200 percent show the scale.
+click: 777 95
+pause: 1.5
+click: 995 95
+pause: 2.5
+feature: guide.style-designer.the-preview
+sync:
+say: Back to light and 100 percent. Save and Save As write the file, and Export writes a copy as a style file, JSON or Rust code.
+click: 707 95
+click: 868 95
+pause: 1.5
+highlight: 190 35 400 30 3
+feature: guide.style-designer.saving-exporting-and-using-a-style
+sync:
+say: Use in Project writes the style into the project, makes it the application style and closes the designer.
+click: 1337 50
+wait-idle: 2 15
+highlight: 1380 80 220 160 3
+sync:
+say: A style recolors controls. It cannot change how a control is built or where it sits. The form designer then paints your forms in the style.
+sync:
+say: In summary, the Style Designer edits a palette, checks its contrast, can derive a whole style from one accent color, and applies it to the project.
+sync:

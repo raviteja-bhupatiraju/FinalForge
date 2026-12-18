@@ -1,0 +1,184 @@
+# Craw chapter 64: the 21-lesson tour, lessons 13 to 18.  Slide-only; every output comes from the real craw.
+# Lesson 18 runs compiled (craw run), the others in the interpreter.
+title: The 21-lesson tour, part 3 of 4
+goal: Use lessons 13 to 18 of the tour: generators, pipelines, errors, arrays, the two run modes and Rust.
+mode: slides
+covers: tour, lesson, generator, yield, lazy, pipe, composition, broadcasting, helper, None, Ok, Err, result, matrix, indexing, interpreter, compiler, rust block, escape, shell, exercise, check
+
+say: After this chapter you will be able to use lessons 13 to 18 of the tour, from generators to Rust interop.
+slide: code
+  title: Lesson 13: generators
+  lang: craw
+  run: yes
+  stages: 1-5, 6-7, output
+  > gen naturals():
+  >     n = 0
+  >     while True:
+  >         yield n
+  >         n += 1
+  > g = naturals()
+  > print(next(g), next(g), next(g))
+say: Some sequences never end, and a list cannot hold them. Lesson 13 teaches the generator, a function that yields one value at a time.
+feature: lesson.13
+next:
+say: The generator remembers its place between calls. Each call to next resumes after the last yield.
+next:
+say: The output counts 0, 1, 2. The infinite loop never runs ahead, because the generator is lazy.
+slide: code
+  title: A lazy pipeline of generators
+  lang: craw
+  run: yes
+  stages: 1-12, 13-14, output
+  > gen naturals():
+  >     n = 0
+  >     while True:
+  >         yield n
+  >         n += 1
+  > gen evens(source):
+  >     for n in source:
+  >         if n % 2 == 0:
+  >             yield n
+  > gen squares(source):
+  >     for n in source:
+  >         yield n * n
+  > g = squares(evens(naturals()))
+  > print(next(g), next(g), next(g), next(g), next(g))
+say: Generators can feed one another. Here naturals feeds evens, evens feeds squares, and five calls to next pull five values through the chain.
+next:
+say: Handing a generator to another generator works in the interpreter only. The lesson records that a compiled program panics on it.
+next:
+say: Nothing is computed until next asks for it. The lazy chain finishes with five squares of even numbers, and the generator never ends early.
+slide: code
+  title: Lesson 14: pipes, composition and broadcasting
+  lang: craw
+  run: yes
+  stages: 1-5, 6-7, 8-10, output
+  > def square(x):
+  >     return x * x
+  > nums = [1, 2, 3, 4, 5, 6]
+  > evens = nums |> filter((_ % 2 == 0))
+  > print(evens |> map(square) |> sum)
+  > inc_then_square = (_ + 1) >> square
+  > print(inc_then_square(3))
+  > v = [1, 2, 3]
+  > print(v .+ 10, v .* [4, 5, 6])
+  > print(groupsof(2, [1, 2, 3, 4, 5]))
+say: Nested calls read from the inside out. Lesson 14 shows the pipe, so that a program reads from left to right.
+feature: lesson.14
+next:
+say: Composition joins two functions into one. The right shift operator runs the left function first, so add one and then square.
+next:
+say: A dot before an operator applies it to every element. The lesson also lists helpers such as flatten, groupsof and windowsof.
+next:
+say: The lesson notes that these element-wise results are arrays, not lists, so compare them by their printed text.
+slide: code
+  title: Lesson 15: None and results
+  lang: craw
+  run: yes
+  stages: 1-4, 5-7, output
+  > data Address(city)
+  > data User(name, address)
+  > def city_of(user):
+  >     return user?.address?.city ?? "unknown"
+  > print(city_of(User("ann", Address("Paris"))))
+  > print(city_of(User("bob", None)))
+  > print(city_of(None))
+say: A missing value is the most common error. Lesson 15 uses the question dot to stop at None, and the double question mark to give a default.
+feature: lesson.15
+next:
+say: The first call finds the city. The second and third meet None on the way, and each gives the default.
+next:
+say: The lesson also returns Ok or Err values, takes them apart with match, and wraps a risky call in safe call.
+slide: code
+  title: Ok and Err
+  lang: craw
+  run: yes
+  > def parse_digit(text):
+  >     if len(text) != 1:
+  >         return Err("not a single character: " + text)
+  >     if text in "0123456789":
+  >         return Ok(text)
+  >     return Err("not a digit: " + text)
+  > def describe(result):
+  >     match result:
+  >         case Ok(value):
+  >             return "ok " + str(value)
+  >         case Err(reason):
+  >             return "error: " + reason
+  > for t in ["7", "x", "42"]:
+  >     print(describe(parse_digit(t)))
+say: A function that can fail returns Err with a reason, or Ok with the value. The caller matches on the result and must handle both cases.
+slide: code
+  title: Lesson 16: matrices and indexing
+  lang: craw
+  run: yes
+  stages: 1-3, 4-6, output
+  > M = [1, 2; 3, 4]
+  > print(M)
+  > print(M[1, 0], M .* 2)
+  > vals = [10, 20, 30, 40, 50]
+  > print(vals[[0, 2, 4]], vals[::-1])
+  > print(sqrt(16), pow(2, 10), 7 // 2)
+say: Numeric work needs matrices. Lesson 16 writes one with a semicolon between rows, and indexes it with a row and a column.
+feature: lesson.16
+next:
+say: Indexing with a list of positions gathers items, a step of minus one reverses the list, and a list of true and false values selects by a mask.
+next:
+say: The lesson ends with numbers: square root, power and integer division, and a largest function the exercises ask you to write.
+slide: code
+  title: Lesson 17: the interpreter and the compiler
+  lang: craw
+  run: yes
+  via: shell
+  stages: 1-10, 11-12, output
+  > cat > primes.craw <<'X'
+  > def is_prime(n):
+  >     d = 2
+  >     while d * d <= n:
+  >         if n % d == 0:
+  >             return False
+  >         d += 1
+  >     return True
+  > print("primes:", len([n for n in range(2, 20000) if is_prime(n)]))
+  > X
+  > craw repl primes.craw
+  > craw run primes.craw
+say: Craw runs a file two ways. Lesson 17 counts primes with a loop, and the same file runs in the interpreter and in the compiler.
+feature: lesson.17
+next:
+say: The interpreter starts at once and needs no compiler. The compiler translates the file to Rust and builds a native program.
+next:
+say: Both print the same count. The lesson says to raise the limit and time them, and the compiled program wins by a large factor.
+slide: code
+  title: Lesson 18: Rust inside Craw
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1-4, 5-10, 11-12, output
+  > words = rust:
+  >     let w: Vec<i64> = vec![1, 2, 3];
+  >     w
+  > print(words, len(words))
+  > def rust_square(n):
+  >     result = rust:
+  >         let k: i64 = n.clone().try_into_native().unwrap();
+  >         k * k
+  >     return result
+  > print(rust_square(7))
+  > out = `echo hello from the shell`
+  > print(out.strip())
+say: When Craw lacks something, you can write Rust. Lesson 18 uses a rust block, whose last expression becomes the value in Craw.
+feature: lesson.18
+next:
+say: A function can have a Rust body. The argument arrives as a Craw value, and the lesson converts it to a native integer.
+next:
+say: A backquoted command runs in the shell and returns its output as text.
+next:
+say: This lesson runs only in the compiler, because rust blocks and shell commands do not exist in the interpreter.
+slide: bullets
+  title: What to keep
+  - Generators produce values lazily, one yield at a time
+  - Pipes read left to right; a dot broadcasts an operator
+  - None, Ok and Err make failure part of the value
+  - Rust blocks and shell commands run in compiled programs only
+say: In summary, lessons 13 to 18 teach lazy generators, pipelines, explicit errors and arrays, and then show how the compiler and Rust interop extend the interpreter.

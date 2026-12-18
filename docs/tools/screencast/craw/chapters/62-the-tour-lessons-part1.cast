@@ -1,0 +1,157 @@
+# Craw chapter 62: the 21-lesson tour, lessons 1 to 6.  Slide-only; every output comes from the real craw (run: yes).
+# Lesson 5 runs since the bundled tour was fixed (2026-12-17): no keyword arguments, by design.
+title: The 21-lesson tour, part 1 of 4
+goal: Learn Craw by running the first lessons of the tour and reading their checks.
+mode: slides
+covers: tour, lesson, check, exercise, walkthrough, print, variable, string, slice, f-string, list, tuple, dict, loop, range, comprehension, function, lambda, partial application, pipe, F9, Check, keyword
+
+say: After this chapter you will be able to use the first lessons of the Craw tour, and know what each one teaches.
+slide: diagram
+  title: How a lesson works
+  flow: Lesson file -> Run with F9 -> Walkthrough and checks
+  flow: Exercise stub -> Your answer -> Check
+say: Reading about a language teaches less than running it. The tour is 21 lessons, and each lesson is one Craw file you can run.
+say: Press F9 and the lesson prints a short walkthrough, followed by one line for every check.
+say: Each lesson ends with exercises. An exercise is a stub that returns nothing until you write your answer, and Check runs them all.
+slide: code
+  title: What a check reports
+  lang: craw
+  run: yes
+  stages: 1-8, 9-11, output
+  > def check(name, got, want):
+  >     if got is None:
+  >         print("[SKIPPED]", name)
+  >     else:
+  >         if got == want:
+  >             print("[OK]", name)
+  >         else:
+  >             print("[FAILED]", name, "got", got)
+  > def shout(text):
+  >     return None
+  > check("shout", shout("hi"), "HI!")
+say: This is a simplified version of the check function that every lesson contains. It compares what an exercise returned with the expected value.
+next:
+say: An exercise that still returns nothing is reported as skipped. A wrong answer is reported as failed, and the lesson passes only when every check says OK.
+next:
+say: Here the stub is untouched, so the check prints a skipped line.
+slide: code
+  title: Lesson 1: print and variables
+  lang: craw
+  run: yes
+  stages: 1, 2-4, output
+  > print("several", "arguments", 42, 3.14, True)
+  > count = 10
+  > count += 1
+  > print(count, "and", 1 + 2)
+say: Lesson 1 starts with print. It takes any number of arguments and writes them separated by spaces.
+feature: lesson.01
+next:
+say: A variable needs no declaration. Assignment creates it, and the same variable can later hold a value of another type.
+next:
+say: The lesson then covers the scalar types, comments, and arithmetic.
+slide: code
+  title: Lesson 2: strings
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, 5-6, output
+  > s = "Hello, Craw"
+  > print(s[0:5], s[7:], s[::-1])
+  > print(s.upper(), s.replace("l", "L"))
+  > print("-".join(["a", "b", "c"]))
+  > name = "Craw"
+  > print(f"{name.upper()} has {len(name)} letters")
+say: Lesson 2 is about strings. A slice takes the characters between two positions, and a step of minus one reverses the string.
+feature: lesson.02
+next:
+say: Strings are immutable, so every method such as upper or replace returns a new string.
+next:
+say: An f-string puts the value of each expression in braces into the text. It has no format specifiers, which the lesson states plainly.
+next:
+say: The exercises ask you to write shout, palindrome and initials, and each one is checked against its expected value.
+slide: code
+  title: Lesson 3: collections
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, 5-6, output
+  > nums = [3, 1, 2]
+  > nums.append(10)
+  > ages = {"ann": 31, "bob": 25}
+  > print(nums, ages["ann"], ages.get("zed"))
+  > [first, *rest] = [1, 2, 3, 4]
+  > print(first, rest)
+say: Lesson 3 covers the collections. A list is mutable and ordered, so append adds an item at the end.
+feature: lesson.03
+next:
+say: A dict maps keys to values. Looking up a missing key with get gives None instead of an error.
+next:
+say: Destructuring takes a list apart, and the star collects the remaining items. The lesson also covers tuples, sets and multisets.
+next:
+say: The exercises ask for the second largest item of a list, the length of each word, and the number of unique items.
+slide: code
+  title: Lesson 4: control flow
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, 5-6, output
+  > status = if 20 >= 18 then "adult" else "minor"
+  > print(status)
+  > for i in 1..3:
+  >     print("inclusive", i)
+  > print([k * k for k in range(5)])
+  > print(None ?? "default")
+say: Lesson 4 is control flow. An if can be an expression that gives a value, as in the status line.
+feature: lesson.04
+next:
+say: The range one to three includes both ends, while the function range stops before its end.
+next:
+say: A list comprehension builds a new list in one line, and the double question mark supplies a default for None.
+next:
+say: The lesson also covers while loops with break and continue, and its exercises include fizzbuzz and the collatz sequence.
+slide: code
+  title: Lesson 5: functions, defaults, varargs and where
+  lang: craw
+  run: yes
+  stages: 1-2, 3-5, 6-9, output
+  > def add(a, b) = a + b
+  > def greet(name, greeting="Hello") = greeting + ", " + name + "!"
+  > def total(*xs):
+  >     return sum(xs)
+  > print(add(2, 3), greet("Ann"), greet("Ann", "Hi"), total(1, 2, 3))
+  > area = w * h where:
+  >     w = 6
+  >     h = w - 1
+  > print(area)
+say: Lesson 5 teaches functions. A one-line function ends in an equals sign and an expression, and a parameter can have a default value.
+feature: lesson.05
+next:
+say: A star parameter collects the remaining arguments into a list. Arguments are passed by position only: Craw has no keyword arguments, and the lesson says so.
+next:
+say: A where clause binds names for one expression, and a later binding may use an earlier one. The lesson also covers closures, global and nonlocal.
+next:
+say: The program prints 5, both greetings and 6, and then the area, 30.
+slide: code
+  title: Lesson 6: lambdas and partial application
+  lang: craw
+  run: yes
+  stages: 1-3, 4-5, 6-7, output
+  > def add(a, b):
+  >     return a + b
+  > double = (_ * 2)
+  > add_ten = add$(10)
+  > print(double(4), add_ten(5))
+  > nums = [1, 2, 3, 4, 5, 6]
+  > print(nums |> filter((_ % 2 == 0)) |> map(double))
+say: Lesson 6 introduces lambdas. A parenthesized expression with an underscore is a lambda of one argument.
+feature: lesson.06
+next:
+say: Partial application fixes some arguments now. The dollar form gives a new function that waits for the rest.
+next:
+say: With a pipe, a list flows left to right through filter and map, which is how the lesson builds its higher-order examples.
+next:
+say: The lesson also shows a function called as a method, and its exercises ask for a negate function and a filter on word length.
+slide: bullets
+  title: What to keep
+  - Each lesson is one file: run it with F9
+  - The walkthrough prints, then one line per check
+  - Exercises are stubs: Check reports OK, SKIPPED or FAILED
+  - Arguments pass by position: Craw has no keyword arguments
+say: In summary, each lesson is one runnable file with checks, and lessons one to six teach values, strings, collections, control flow and lambdas.

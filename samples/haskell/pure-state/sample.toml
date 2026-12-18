@@ -1,0 +1,3 @@
+key = "pure_state"
+title = "Pure State"
+pitch = "Monads without the mystery: a State monad written by hand, a stack machine and a random-number generator that stay pure."

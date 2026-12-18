@@ -1,0 +1,8 @@
+# Shell scripts run on Linux and macOS: keep LF on every checkout.
+*.sh text eol=lf
+
+# Generated sources: kept in the repo so builds need no generator, left out of GitHub's language statistics.
+crates/tree-sitter-nim/src/parser.c linguist-generated
+crates/tree-sitter-nim/src/tree_sitter/** linguist-generated
+bindings/zig/ccl/ccl_classes.zig linguist-generated
+bindings/nim/ccl_classes.nim linguist-generated

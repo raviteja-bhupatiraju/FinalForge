@@ -1,0 +1,62 @@
+# Chapter 9: the IDE in other languages, the pseudo-locale and the list of untranslated strings.
+title: Localization
+goal: Run the IDE in another language and find the text that is still untranslated.
+project: samples/todo
+covers: language, translation, pseudo-locale, command palette, Messages pane, menu, Options, catalog
+theme: light
+
+say: After this chapter you will be able to check how the Final Forge window looks in another language and list the text that is not translated yet.
+sync:
+say: An IDE that speaks one language leaves many developers reading a second one. Final Forge translates its own menus, dialogs and tool tips, and you choose the language in Tools, then Options.
+slide: diagram for 9
+  title: One English source, one catalog per language
+  flow: English text in the IDE -> Catalog file for a language -> Translated menus and dialogs
+sync:
+say: The program ships German and Spanish catalogs. Any other language is a catalog file in the settings folder, so a team can add its own.
+slide: compare for 9
+  title: Where a translation comes from
+  left: Shipped | German | Spanish | Pseudo-locale for testing
+  right: Added by you | A catalog file in the locale folder | Read when the IDE starts
+sync:
+say: A translation can break a layout, because German words are longer than English ones. The pseudo-locale shows you that without knowing any language.
+sync:
+say: Open the command palette with Control Shift P and run Localization, Switch Pseudo-locale On or Off.
+lower: "Localization: Switch Pseudo-locale On or Off" "Command palette" for 5
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Pseudo-locale
+pause: 0.8
+key: Return
+wait-idle: 1.5 10
+feature: cmd.localization.switch-pseudo-locale-on-or-off
+sync:
+say: Pane titles, tool tips and the menus and buttons of the form are now accented and padded. A label that is cut off or overlaps a neighbor will break the same way in a real translation.
+zoom: 0 58 700 330 for 6
+move: 300 150
+sync:
+say: Text that stays plain English was not sent through the translation at all. Run Localization, List Untranslated Strings to find it.
+zoom: out
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: List Untranslated
+pause: 0.8
+key: Return
+wait-idle: 1.5 10
+feature: cmd.localization.list-untranslated-strings
+sync:
+say: The Messages pane lists each string on screen that is still plain English. Here it is only the port number in the status bar, which no translation changes.
+highlight: 345 680 1030 190 4
+move: 860 790
+sync:
+say: Run the pseudo-locale command again to return to English. The language you chose in Options is kept the whole time.
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Pseudo-locale
+pause: 0.8
+key: Return
+wait-idle: 1.5 10
+sync:
+say: These translations cover the text of the IDE. They do not translate your own code, and the forms you build have a separate tool for that, Localize Form in the Tools menu.
+sync:
+say: In summary, the IDE reads its language from a catalog, and the pseudo-locale and the untranslated list show you what a translation would change.
+sync:

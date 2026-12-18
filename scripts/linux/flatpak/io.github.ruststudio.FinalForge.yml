@@ -1,0 +1,32 @@
+# A Flatpak manifest for the IDE (not published).  Build with:
+#   flatpak-builder --user --install build-dir scripts/linux/flatpak/io.github.ruststudio.FinalForge.yml
+# The IDE runs GTK 3 on the GNOME runtime.  The compilers and debuggers of the languages it drives live on the
+# host: from inside the sandbox they are reached with `flatpak-spawn --host` (the permission below), which the
+# IDE does not do yet; until then a Flatpak is for trying the designer and editor, and the tar.gz, deb, rpm or
+# Arch package is the way to work with the toolchains.  The app id equals APP_APPID of scripts/linux/app.env.
+app-id: io.github.ruststudio.FinalForge
+runtime: org.gnome.Platform
+runtime-version: '48'
+sdk: org.gnome.Sdk
+command: final-forge
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --device=dri
+  - --share=network
+  - --filesystem=home
+  - --talk-name=org.freedesktop.Flatpak
+  - --talk-name=org.freedesktop.Notifications
+  - --env=GTK_USE_PORTAL=1
+modules:
+  - name: final-forge
+    buildsystem: simple
+    build-commands:
+      - cp -a bin lib share /app/
+    sources:
+      - type: archive
+        # The release archive of scripts/package-linux.sh, published where the manifest can fetch it.
+        url: https://example.invalid/final-forge-0.1.0-linux-x86_64.tar.gz
+        sha256: REPLACE-WITH-THE-ARCHIVE-SHA256
+        strip-components: 1

@@ -1,0 +1,157 @@
+# Slide-only chapter 38 (batch 5).  Outputs are real; the Rust panel is the real output of craw transpile.
+# Features: tmpl.repeat, tmpl.branches, tmpl.non-hygienic, tmpl.expansion, tmpl.arity-error.
+title: Templates
+goal: Define your own block statement with a template, and know that its expansion is textual.
+mode: slides
+covers: template, block, repeat, body, parameter, expansion, expand, branch, otherwise, hygienic, hygiene, collide, arity, call, argument, keyword, Rust, compile, loop
+
+say: After this chapter you will be able to define your own block statement with a template, and know that its expansion is textual.
+slide: code
+  title: The problem: the same loop skeleton, again and again
+  lang: craw
+  run: yes
+  stages: 1, 2-3, 4, output
+  > i = 0
+  > while i < 3:
+  >     print("hello")
+  >     i = i + 1
+say: Running a block of code a few times needs a counter and a loop. The loop starts with a counter set to zero.
+next:
+say: It tests the counter, runs the block, and adds one at the end of every pass.
+next:
+say: Only the body, the print call, changes from one use to the next. Everything around it is the same skeleton.
+next:
+say: The output is correct, but each new repeated block needs the whole skeleton again.
+slide: code
+  title: The idea: a template is a block statement you define
+  lang: craw
+  run: yes
+  stages: 1, 2-5, 7-8, output
+  > template repeat(count, body):
+  >     i = 0
+  >     while i < count:
+  >         body
+  >         i = i + 1
+  >
+  > repeat 3:
+  >     print("hello")
+say: A template defines the skeleton once, with parameters for the parts that change. The name is repeat, and the parameters are count and body.
+next:
+say: The skeleton is the loop. The parameter body appears on a line of its own, and that is where the block of the call is placed.
+next:
+say: The call is a line with the template name, an argument, a colon and an indented block. Craw has no repeat keyword, and none is needed.
+next:
+say: The block runs three times, and the output shows hello three times.
+feature: tmpl.repeat
+slide: steps
+  title: How a call becomes inline code
+  step: repeat 2: print("hello") | the call: the arguments are the number and the indented block |
+  step: count becomes 2 | each use of a parameter is replaced by its argument |
+  step: body becomes the block | the indented block is placed where the statement body stands |
+  step: i = 0 and the while loop stay | the rest of the template is copied as it is |
+  step: the expanded code is compiled | the template itself leaves no trace in the program |
+say: Expansion happens at compile time, before the rest of the program is compiled. The call has two arguments, the number and the block.
+next:
+say: Every use of the parameter count in the template is replaced by the argument.
+next:
+say: The statement body is replaced by the indented block of the call.
+next:
+say: The rest of the template, the counter and the loop, is copied as it is.
+next:
+say: The expanded code is then compiled like any other code, so a template adds no cost at run time.
+slide: rust
+  title: The expansion, in the Rust that Craw generates
+  > template repeat(count, body):
+  >     i = 0
+  >     while i < count:
+  >         body
+  >         i = i + 1
+  >
+  > repeat 2:
+  >     print("hello")
+say: Here is a template with a call that repeats twice.
+next:
+say: On the right is the real output of craw transpile. The count has become the number 2 inside the while condition, and the print call sits inside the loop. There is no template in the generated Rust, only its expansion.
+feature: tmpl.expansion
+slide: code
+  title: A template can also be called like a function
+  lang: craw
+  run: yes
+  stages: 1-2, 4-5, output
+  > template log(msg, val):
+  >     print("LOG:", msg, "=", val)
+  >
+  > x = 3
+  > log("x", x)
+say: Without a trailing block, a template is called like a function and its body is inlined. This template prints a label and a value.
+next:
+say: The call passes a message and a variable.
+next:
+say: The output shows the label, the message and the value of the variable, printed by the inlined template body.
+slide: code
+  title: Branches: a template can take named blocks
+  lang: craw
+  run: yes
+  stages: 1-6, 8-12, output
+  > template when(cond, then_body, branch_kw, else_body):
+  >     matched = cond
+  >     if matched:
+  >         then_body
+  >     if not matched:
+  >         else_body
+  >
+  > x = 5
+  > when x > 0:
+  >     print("positive")
+  > otherwise:
+  >     print("non-positive")
+say: A call can carry named branches, each with its own block. This template, when, builds an if and else out of two blocks.
+next:
+say: The call has a condition and a first block. The branch keyword otherwise follows, with the second block.
+next:
+say: The condition holds, so the first block runs and the output is positive.
+feature: tmpl.branches
+slide: code
+  title: The limit: parameters are not hygienic
+  lang: craw
+  run: yes
+  stages: 1-5, 7-9, output
+  > template twice(body):
+  >     i = 0
+  >     while i < 2:
+  >         body
+  >         i = i + 1
+  >
+  > i = 100
+  > twice:
+  >     print(i)
+say: Substitution is purely textual, so a template is not hygienic. The template twice uses a counter named i for its own loop.
+next:
+say: The caller also has a variable named i, set to 100, and prints it inside the block.
+next:
+say: The block does not print 100. It prints 0 and then 1, because the counter of the template and the variable of the caller are the same name.
+feature: tmpl.non-hygienic
+slide: code
+  title: The limit: every argument must be supplied
+  lang: craw
+  run: yes
+  expect: error "expects 2 arguments"
+  stages: 1-2, 4-5, output
+  > template wrap(a, body):
+  >     body
+  >
+  > wrap:
+  >     print("x")
+say: A call must supply one argument or block for every parameter, in order. This template, wrap, declares two parameters.
+next:
+say: The call passes only the block, so one argument is missing.
+next:
+say: The error points at the line of the call, names the template, and says it expects 2 arguments but found 1. The indented block counts as one of them.
+feature: tmpl.arity-error
+slide: bullets
+  title: What to keep
+  - A template is a compile-time block statement you define
+  - The call is replaced by the template text, with arguments pasted in
+  - Parameters are not hygienic: a name in the template can collide with the caller's
+  - The call must supply every argument and block
+say: In summary, a template expands into inline code at compile time, so it adds a block statement to Craw, but its names are not protected.

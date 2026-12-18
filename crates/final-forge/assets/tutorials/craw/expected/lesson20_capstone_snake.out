@@ -1,0 +1,37 @@
+== the game ==
+  the snake ate food #1
+after D
+..ooo...
+....@...
+....*...
+........
+........
+........
+  the snake ate food #2
+  the snake ate food #3
+  the snake ate food #4
+  the snake died: hit the wall
+score: 4 length: 7 alive: False
+the last board:
+....*...
+........
+........
+........
+.oooooo@
+........
+
+[OK] exercise: next_head right
+[OK] exercise: next_head up
+[OK] exercise: next_head down
+[OK] exercise: next_head left
+[OK] exercise: off_board inside
+[OK] exercise: off_board right
+[OK] exercise: off_board above
+[OK] exercise: bites_itself yes
+[OK] exercise: bites_itself no
+[OK] exercise: opposite
+[OK] exercise: not opposite
+[OK] the snake ate four foods
+[OK] the snake grew to length 7
+[OK] the snake hit the wall
+lesson20: 14 passed, 0 failed, 0 skipped

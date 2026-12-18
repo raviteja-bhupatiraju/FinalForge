@@ -1,0 +1,210 @@
+import ui
+import kernels
+from rust.helpers import now_ns, rust_case, expected, summarize, comparison, snippet, execution_mode, save_csv
+
+CASES = ["Arithmetic", "Function calls", "Lists", "ASCII strings", "Mutable records", "Generators"]
+DETAILS = [
+    "Integer arithmetic and accumulation over N inputs.",
+    "N affine function evaluations; both compilers may inline or simplify them.",
+    "Allocate N odd integers, then traverse the complete list.",
+    "Construct, uppercase, replace and inspect N short ASCII strings.",
+    "N updates and field reads on one mutable Craw class / Rust struct.",
+    "Create and consume N odd integers through a generator / Rust iterator."
+]
+WORK = [100, 500, 2000, 5000]
+TRIALS = [5, 7, 15, 31]
+WARMUPS = [1, 2, 5]
+STATE = {"running": False, "token": 0, "queue": [], "position": 0, "round": 0, "turn": 0, "samples": [], "rows": [], "work": 500, "trials": 7, "warmups": 2, "outcome": "Not run", "mode": "", "form": None}
+
+def control(name):
+    return STATE["form"].find(name)
+
+def selected_case():
+    index = control("Cases").item_index
+    return index if index >= 0 and index < len(CASES) else 0
+
+def show_source(sender):
+    index = selected_case()
+    rust = control("SourceLanguage").item_index == 1
+    control("CaseDescription").caption = DETAILS[index]
+    control("Source").text = snippet(index, rust)
+
+def set_running(running):
+    STATE["running"] = running
+    for name in ["RunSelected", "RunSuite", "Work", "Trials", "Warmups", "Clear"]:
+        control(name).enabled = not running
+    control("Cancel").enabled = running
+    control("Export").enabled = not running and len(STATE["rows"]) > 0
+
+def render_results():
+    text = STATE["outcome"] + " | " + STATE["mode"] + "\n"
+    text = text + "N=" + str(STATE["work"]) + "; measured trials=" + str(STATE["trials"]) + "; discarded warmups=" + str(STATE["warmups"]) + " per implementation\n"
+    if len(STATE["rows"]) == 0:
+        control("Results").text = text + "\nNo measured samples yet. Select a case and press Run selected or Run suite."
+        return None
+    if control("ResultView").item_index == 1:
+        text = text + "\nCase | Implementation | Sample | Order in pair | Total ns | Checksum\n"
+        for row in STATE["rows"]:
+            name = "Craw" if row[1] == 0 else "Rust"
+            text = text + CASES[row[0]] + " | " + name + " | " + str(row[2]) + " | " + str(row[3]) + " | " + str(row[4]) + " | " + str(row[5]) + "\n"
+        control("Results").text = text
+        return None
+    index = 0
+    for pair in STATE["samples"]:
+        if len(pair[0]) > 0 or len(pair[1]) > 0:
+            text = text + "\n" + CASES[index] + " | expected checksum " + str(expected(index, STATE["work"])) + "\n"
+            for backend in [0, 1]:
+                if len(pair[backend]) > 0:
+                    name = "Craw" if backend == 0 else "Rust reference"
+                    text = text + "  " + name + " (" + str(len(pair[backend])) + " samples): " + summarize([sample for sample in pair[backend]]) + "\n"
+            text = text + "  " + comparison([sample for sample in pair[0]], [sample for sample in pair[1]]) + "\n"
+        index = index + 1
+    control("Results").text = text
+
+def show_results(sender):
+    render_results()
+
+def measured(case_id, backend, work):
+    start = now_ns()
+    if backend == 0:
+        checksum = kernels.run_case(case_id, work)
+    else:
+        checksum = rust_case(case_id, work)
+    duration = now_ns() - start
+    return [duration, checksum]
+
+def fail(message):
+    STATE["outcome"] = "Failed: " + message
+    STATE["token"] = STATE["token"] + 1
+    set_running(False)
+    control("Progress").caption = STATE["outcome"]
+    render_results()
+
+def step(token):
+    if token != STATE["token"] or not STATE["running"]:
+        return None
+    if STATE["position"] >= len(STATE["queue"]):
+        STATE["outcome"] = "Complete: every recorded sample passed its checksum"
+        set_running(False)
+        control("Progress").caption = STATE["outcome"]
+        render_results()
+        return None
+    case_id = STATE["queue"][STATE["position"]]
+    round = STATE["round"]
+    backend = STATE["turn"] if round % 2 == 0 else 1 - STATE["turn"]
+    name = "Craw" if backend == 0 else "Rust reference"
+    phase = "warmup " + str(round + STATE["warmups"] + 1) if round < 0 else "sample " + str(round + 1)
+    control("Progress").caption = CASES[case_id] + " | " + name + " | " + phase
+    outcome = safe_call(measured, case_id, backend, STATE["work"])
+    match outcome:
+        case Ok(pair):
+            wanted = expected(case_id, STATE["work"])
+            if pair[1] != wanted:
+                fail(CASES[case_id] + " / " + name + ": checksum " + str(pair[1]) + ", expected " + str(wanted))
+                return None
+            if pair[0] < 0:
+                fail("The monotonic clock returned a negative duration")
+                return None
+            if round >= 0:
+                STATE["samples"][case_id][backend].append(pair[0])
+                STATE["rows"].append([case_id, backend, round + 1, STATE["turn"] + 1, pair[0], pair[1]])
+        case Err(message):
+            fail(CASES[case_id] + " / " + name + ": " + str(message))
+            return None
+    STATE["turn"] = STATE["turn"] + 1
+    if STATE["turn"] == 2:
+        STATE["turn"] = 0
+        STATE["round"] = round + 1
+        if STATE["round"] >= STATE["trials"]:
+            STATE["position"] = STATE["position"] + 1
+            STATE["round"] = -STATE["warmups"]
+    render_results()
+    ui.after(10, lambda: step(token))
+
+def start(queue):
+    if STATE["running"]:
+        return None
+    STATE["token"] = STATE["token"] + 1
+    token = STATE["token"]
+    STATE["queue"] = queue
+    STATE["position"] = 0
+    STATE["work"] = WORK[control("Work").item_index]
+    STATE["trials"] = TRIALS[control("Trials").item_index]
+    STATE["warmups"] = WARMUPS[control("Warmups").item_index]
+    STATE["round"] = -STATE["warmups"]
+    STATE["turn"] = 0
+    STATE["rows"] = []
+    STATE["samples"] = [[[], []], [[], []], [[], []], [[], []], [[], []], [[], []]]
+    STATE["outcome"] = "Running (partial results)"
+    set_running(True)
+    render_results()
+    ui.after(10, lambda: step(token))
+
+def run_selected(sender):
+    start([selected_case()])
+
+def run_suite(sender):
+    start([0, 1, 2, 3, 4, 5])
+
+def cancel(sender):
+    if STATE["running"]:
+        STATE["token"] = STATE["token"] + 1
+        STATE["outcome"] = "Canceled (partial results)"
+        set_running(False)
+        control("Progress").caption = "Canceled between samples; recorded samples remain available for export."
+        render_results()
+
+def clear(sender):
+    if not STATE["running"]:
+        STATE["rows"] = []
+        STATE["samples"] = []
+        STATE["outcome"] = "Not run"
+        control("Export").enabled = False
+        control("Progress").caption = "Ready. No timings have been recorded."
+        render_results()
+
+def csv_field(text):
+    return "\"" + str(text).replace("\"", "\"\"") + "\""
+
+def export(sender):
+    if STATE["running"] or len(STATE["rows"]) == 0:
+        return None
+    path = ui.save_file("CSV files|*.csv|All files|*.*")
+    if path == None or path == "":
+        return None
+    body = "case,implementation,execution_mode,work,warmups,requested_trials,sample,order_in_pair,total_ns,checksum,expected_checksum,session_outcome\n"
+    for row in STATE["rows"]:
+        backend = "Craw" if row[1] == 0 else "Rust reference (inclusive boundary)"
+        fields = [CASES[row[0]], backend, STATE["mode"], STATE["work"], STATE["warmups"], STATE["trials"], row[2], row[3], row[4], row[5], expected(row[0], STATE["work"]), STATE["outcome"]]
+        line = ""
+        separator = ""
+        for field in fields:
+            line = line + separator + csv_field(field)
+            separator = ","
+        body = body + line + "\n"
+    error = save_csv(path, body)
+    if error != "":
+        ui.error(error, "Export failed")
+    else:
+        control("Progress").caption = "Exported " + str(len(STATE["rows"])) + " checked samples to " + path
+
+form = ui.load_form("main.crawform")
+STATE["form"] = form
+STATE["mode"] = execution_mode()
+form.find("Mode").caption = STATE["mode"]
+form.find("Cases").items = CASES
+form.find("Cases").item_index = 0
+form.find("SourceLanguage").items = ["Craw", "Rust reference"]
+form.find("SourceLanguage").item_index = 0
+form.find("ResultView").items = ["Summary", "Raw samples"]
+form.find("ResultView").item_index = 0
+form.find("Work").items = ["100", "500", "2000", "5000"]
+form.find("Work").item_index = 1
+form.find("Trials").items = ["5", "7", "15", "31"]
+form.find("Trials").item_index = 1
+form.find("Warmups").items = ["1", "2", "5"]
+form.find("Warmups").item_index = 1
+set_running(False)
+show_source(None)
+render_results()
+ui.run(form)

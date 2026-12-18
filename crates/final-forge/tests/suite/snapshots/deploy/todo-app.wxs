@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by Final Forge (Project > Deployment) from the project's installer settings. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Todo App" Manufacturer="Example Ltd" Version="1.2.0" UpgradeCode="4403F237-C27F-4A84-A6E2-30D729BB6359" Scope="perUser" Compressed="yes">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="AppIcon" SourceFile="C:\p\icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://example.com/todo" />
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="UserPrograms" Name="Programs">
+      <Directory Id="INSTALLFOLDER" Name="Todo App">
+        <Directory Id="Dir0" Name="assets">
+          <Directory Id="Dir1" Name="img">
+          </Directory>
+        </Directory>
+      </Directory>
+      </Directory>
+    </StandardDirectory>
+    <Property Id="INSTALLFOLDER">
+      <RegistrySearch Id="FindInstallFolder" Root="HKCU" Key="Software\Example Ltd\Todo App" Name="InstallFolder" Type="raw" />
+    </Property>
+    <ComponentGroup Id="AppFiles">
+      <Component Id="InstallFolderKey" Directory="INSTALLFOLDER" Guid="*">
+        <RegistryValue Root="HKCU" Key="Software\Example Ltd\Todo App" Name="InstallFolder" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+      </Component>
+      <Component Id="C0" Directory="INSTALLFOLDER" Guid="3EC36143-49BD-4ABB-A2F9-C56D8EBA1C94">
+        <File Id="F0" Source="C:\p\target\release\todo-app.exe" Name="todo-app.exe" />
+        <RegistryValue Root="HKCU" Key="Software\Example Ltd\Todo App" Name="F0" Type="integer" Value="1" KeyPath="yes" />
+        <RemoveFolder Id="RmC0" On="uninstall" />
+      </Component>
+      <Component Id="C1" Directory="Dir1" Guid="DD4DDBF6-8EA3-443D-A035-EAA8205863C0">
+        <File Id="F1" Source="C:\p\assets\img\logo.png" Name="logo.png" />
+        <RegistryValue Root="HKCU" Key="Software\Example Ltd\Todo App" Name="F1" Type="integer" Value="1" KeyPath="yes" />
+        <RemoveFolder Id="RmC1" On="uninstall" />
+      </Component>
+      <Component Id="C2" Directory="INSTALLFOLDER" Guid="EE2DD9BD-53F6-4EF0-A23C-38481AA21BB5">
+        <File Id="F2" Source="C:\p\assets\readme.md" Name="readme.md" />
+        <RegistryValue Root="HKCU" Key="Software\Example Ltd\Todo App" Name="F2" Type="integer" Value="1" KeyPath="yes" />
+        <RemoveFolder Id="RmC2" On="uninstall" />
+      </Component>
+    </ComponentGroup>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenuShortcut" Guid="*">
+        <Shortcut Id="StartMenuLink" Name="Todo App" Target="[INSTALLFOLDER]todo-app.exe" WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKCU" Key="Software\Example Ltd\Todo App" Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="*">
+        <Shortcut Id="DesktopLink" Name="Todo App" Target="[INSTALLFOLDER]todo-app.exe" WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKCU" Key="Software\Example Ltd\Todo App" Name="Desktop" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+    <Feature Id="Main">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+  </Package>
+</Wix>

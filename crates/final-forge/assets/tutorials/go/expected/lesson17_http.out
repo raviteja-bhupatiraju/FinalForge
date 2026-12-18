@@ -1,0 +1,13 @@
+== a handler and a recorder (no network) ==
+200 application/json {"id":7,"name":"item 7"}
+
+== a real server on a loopback port ==
+200 application/json "{\"id\":42,\"name\":\"item 42\"}\n"
+400 text/plain; charset=utf-8 "id must be a number\n"
+404 text/plain; charset=utf-8 "404 page not found\n"
+== exercises ==
+200 text/plain; charset=utf-8 "Hello, Gopher!"
+200 text/plain; charset=utf-8 "Hello, world!"
+200 application/json "{\"sum\":42}\n"
+400 text/plain; charset=utf-8 "a and b must be integers\n"
+X-Tour header: go

@@ -1,0 +1,109 @@
+# Chapter 16: trying a form without building it, Form Preview at other DPIs, themes and sizes, the form as text, the form on the terminal.
+title: Trying, previewing and the form as text
+goal: Check a form in a real window and in other DPIs, themes and sizes, and read the form file as text.
+project: ide/batch2/todo-preview
+covers: Preview Form, Form Preview pane, DPI, theme, window sizes, badge, problem, Sizes, View Form as Text, rfm, terminal IDE, anchors, designer, tile, tab, text, component, form file, running program
+theme: light
+
+say: After this chapter you will be able to try a form without building it, check it at other scales, themes and sizes, and read it as text.
+sync:
+say: A design can look right in the designer and still run wrong. Another screen scale, a dark theme or a narrow window can clip a caption or push a control out of place. Building the program to find out is slow.
+slide: bullets for 11
+  title: What can differ from your design
+  - The scale of the screen: 100, 150 or 200 percent
+  - The colors: a light or a dark theme
+  - The size of the window the user chooses
+sync:
+say: The first check is Preview Form. Choose Run, then Preview Form, and the form opens as a real window, without building any code.
+lower: "Run > Preview Form" "Shift+Ctrl+F9" for 4
+key: ctrl+shift+F9
+wait-window: "To Do" 20
+pause: 1.5
+feature: guide.form-designer.trying-the-form
+sync:
+say: Resize the window, and the anchors do their work. The edit field stretches, and the Add button follows the right edge.
+shell: for i in $(seq 1 24); do w=$((880 + i * 18)); h=$((1006 + i * 6)); xdotool search --name '^To Do$' | head -1 | xargs -I{} xdotool windowsize {} $w $h; sleep 0.06; done
+pause: 2
+sync:
+say: Close the preview window to return to the designer. The preview shows one configuration. The Form Preview pane shows many at once.
+shell: wmctrl -c 'To Do'
+pause: 1.5
+sync:
+say: Open it with Shift plus Alt plus P, or with the monitor and phone button on the tool bar. It sits beside the designer, and here it is maximized to show all its tiles.
+lower: "View > Tool Windows > Form Preview" "Shift+Alt+P" for 4
+key: shift+alt+p
+wait-idle: 2 20
+click: 1589 69
+wait-idle: 3 20
+feature: pane.preview
+sync:
+say: Each tile is a picture of the form made off-screen from its text. The tiles cover 100, 150 and 200 percent, light and dark colors, and the designed size, a narrow window and a large one.
+zoom: 0 60 1000 330 4
+sync:
+say: The tiles follow the designer. When you change something, the tiles in view are drawn again a moment after you stop.
+zoom: out
+feature: guide.form-designer.previewing-other-dpis-themes-and-sizes
+sync:
+say: The badge on each tile counts the problems it shows. Here the caption of the Delete button is wider than the button, so every tile is outlined. Click a tile to enlarge it.
+highlight: 200 150 70 14 3
+click: 60 280
+wait-idle: 3 20
+sync:
+say: The list of problems sits under the picture. Text clipped, overlap, outside its parent, squeezed and low contrast are the kinds it finds. Click a problem, and its control is selected in the designer.
+scroll: 12
+wait-idle: 2 10
+snap: pr1
+sync:
+say: Press Escape to return to all the tiles. The Sizes button edits the list of window sizes, and the choices are saved in the settings of the IDE.
+key: Escape
+wait-idle: 1.5 10
+click: 40 124
+wait-idle: 2 10
+snap: pr2
+key: Escape
+sync:
+say: Double-click the tab of the pane to restore the layout.
+dblclick: 254 69
+wait-idle: 2 10
+snap: pr3
+sync:
+say: The form itself is plain text. Choose View, then View Form as Text, or press Alt plus F12, and the form file opens beside the design.
+lower: "View > View Form as Text" "Alt+F12" for 4
+key: alt+F12
+wait-idle: 2 10
+snap: tx1
+sync:
+say: Each component is an object block with its properties. The file is close to a Delphi form file, and it diffs well in version control.
+pause: 1
+sync:
+say: Edit the text, and the designer follows. Change the caption of the form, and the title of the window changes with it.
+click: 800 213
+key: End
+key: Left
+key: BackSpace BackSpace BackSpace BackSpace BackSpace
+type: My tasks
+wait-idle: 1 10
+click: text "Design" in 345 60 400 60
+wait-idle: 2 10
+feature: guide.form-designer.forms-are-text
+snap: tx2
+sync:
+say: The text tab also completes class names, properties and values as you type.
+sync:
+say: The designer works in the terminal IDE as well. Here the same form is drawn on a grid of character cells, and everything above works the same unless the guide says otherwise.
+shell: (QT_SCALE_FACTOR=2 konsole -e env CCL_WIDGETSET=tui $HOME/screencast/bin/final-forge $PROJ > /dev/null 2>&1 & echo $! > /tmp/ffcast/konsole.pid)
+pause: 8
+shell: w=$(xdotool search --onlyvisible --class konsole | head -1); xdotool windowmove $w 240 80 windowsize $w 2700 1500
+pause: 8
+feature: guide.form-designer.on-the-terminal
+sync:
+say: The form sits in a frame with its menu bar under the caption. It moves and sizes in whole cells, and there are no anchor pins, so you set Anchors in the Object Inspector.
+zoom: 420 150 600 380 5
+sync:
+say: The preview is not the running program. It draws the form from a copy, with datasets closed and no handlers run, so press F9 to test what your code does.
+zoom: out
+shell: kill $(cat /tmp/ffcast/konsole.pid) 2>/dev/null; true
+pause: 1
+sync:
+say: In summary, Preview Form and the Form Preview pane check a design at other sizes and themes, and the form text is always there to read.
+sync:

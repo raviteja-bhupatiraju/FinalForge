@@ -1,0 +1,145 @@
+examples::hello::HelloFactory <<class>> : PluginFactory
+  + createPlugin(_: Config): unique_ptr<Plugin>
+  + createWidget(p: Plugin): unique_ptr<Widget>
+  + kind(): std::string
+examples::hello::HelloPlugin <<class>> : Plugin
+  - info_: PluginInfo
+  + HelloPlugin()
+  + info(): PluginInfo
+  + init(host: Host): bool
+  + shutdown()
+examples::hello::HelloWidget <<class>> : Widget
+  + paint()
+include::plug::api::plug::Config <<class>>
+  - values_: HashMap<std::string, std::string>
+  - parent_: &Config
+  + get(key: std::string, def: std::string): std::string
+  + as(key: std::string): T
+  + set(k: std::string, v: std::string): Config
+include::plug::api::plug::Host <<interface>> abstract
+  + ~Host()
+  + log(msg: std::string) abstract
+  + config(): Config abstract
+  + registerFactory(f: unique_ptr<PluginFactory>): bool abstract
+include::plug::api::plug::Plugin <<abstract class>> abstract
+  - state_: State
+  + ~Plugin()
+  + info(): PluginInfo abstract
+  + init(host: Host): bool abstract
+  + shutdown() abstract
+  + state(): State
+  # Plugin(s: State)
+  # setState(s: State)
+include::plug::api::plug::PluginFactory <<abstract class>> abstract
+  + ~PluginFactory()
+  + createPlugin(cfg: Config): unique_ptr<Plugin> abstract
+  + createWidget(p: Plugin): unique_ptr<Widget> abstract
+  + kind(): std::string abstract
+  + forKind(kind: std::string): &PluginFactory static
+include::plug::api::plug::PluginInfo <<struct>>
+  + name: std::string
+  + version: Version
+  + deps: Vec<std::string>
+  + meta: HashMap<std::string, std::string>
+include::plug::api::plug::State <<enum class>>
+  variant Created
+  variant Loaded
+  variant Active
+  variant Failed
+include::plug::api::plug::Version <<struct>>
+  + major: int
+  + minor: int
+  + patch: int
+  + operator<(o: Version): bool
+include::plug::api::plug::Widget <<abstract class>> abstract
+  # owner_: &Plugin
+  # title_: std::string
+  # kids_: Vec<Rc<Widget>>
+  + Widget(owner: &Plugin, title: std::string)
+  + ~Widget()
+  + paint() abstract
+  + owner(): &Plugin
+include::plug::api::plug_vtable_t <<struct>>
+  + name: &char
+  + init: fn
+  + shutdown: fn
+include::plug::manager::plug::DynamicLoader <<class>> : Loader
+  - dir_: std::string
+  - handles_: HashMap<std::string, unique_ptr<Handle>>
+  + DynamicLoader(dir: std::string)
+  + scan(): Vec<PluginInfo>
+  + load(i: PluginInfo, h: Host): unique_ptr<Plugin>
+  impl plug::Loader
+include::plug::manager::plug::Handle <<struct>>
+  + lib: &void
+include::plug::manager::plug::Impl <<class>>
+  + order: Vec<std::string>
+  + generation: int
+include::plug::manager::plug::Loader <<interface>> abstract
+  + ~Loader()
+  + scan(): Vec<PluginInfo> abstract
+  + load(_: PluginInfo, _: Host): unique_ptr<Plugin> abstract
+include::plug::manager::plug::Manager <<class>> : Host
+  - cfg_: Config
+  - loaders_: Vec<unique_ptr<Loader>>
+  - plugins_: HashMap<std::string, unique_ptr<Plugin>>
+  - factories_: HashMap<std::string, unique_ptr<PluginFactory>>
+  - failed_: Vec<std::string>
+  - mu_: std::mutex
+  - impl_: unique_ptr<Impl>
+  + Manager()
+  + ~Manager()
+  + log(msg: std::string)
+  + config(): Config
+  + registerFactory(f: unique_ptr<PluginFactory>): bool
+  + loadAll(): bool
+  + find(name: std::string): &Plugin
+  impl plug::Host
+include::plug::manager::plug::StaticLoader <<class>> : Loader
+  - factories_: HashMap<std::string, Factory>
+  + add(name: std::string, f: Factory)
+  + scan(): Vec<PluginInfo>
+  + load(_: PluginInfo, _: Host): unique_ptr<Plugin>
+  impl plug::Loader
+--
+examples::hello::HelloFactory -Dependency-> include::plug::api::plug::Config
+examples::hello::HelloFactory -Dependency-> include::plug::api::plug::Plugin
+examples::hello::HelloFactory -Dependency-> include::plug::api::plug::Widget
+examples::hello::HelloFactory -Generalization-> include::plug::api::plug::PluginFactory
+examples::hello::HelloPlugin -Composition-> include::plug::api::plug::PluginInfo .info_ [1]
+examples::hello::HelloPlugin -Dependency-> include::plug::api::plug::Host
+examples::hello::HelloPlugin -Generalization-> include::plug::api::plug::Plugin
+examples::hello::HelloWidget -Generalization-> include::plug::api::plug::Widget
+include::plug::api::plug::Config -Association-> include::plug::api::plug::Config .parent_ [1]
+include::plug::api::plug::Host -Dependency-> include::plug::api::plug::Config
+include::plug::api::plug::Host -Dependency-> include::plug::api::plug::PluginFactory
+include::plug::api::plug::Plugin -Composition-> include::plug::api::plug::State .state_ [1]
+include::plug::api::plug::Plugin -Dependency-> include::plug::api::plug::Host
+include::plug::api::plug::Plugin -Dependency-> include::plug::api::plug::PluginInfo
+include::plug::api::plug::PluginFactory -Dependency-> include::plug::api::plug::Config
+include::plug::api::plug::PluginFactory -Dependency-> include::plug::api::plug::Plugin
+include::plug::api::plug::PluginFactory -Dependency-> include::plug::api::plug::Widget
+include::plug::api::plug::PluginInfo -Composition-> include::plug::api::plug::Version .version [1]
+include::plug::api::plug::Widget -Aggregation-> include::plug::api::plug::Widget .kids_ [*]
+include::plug::api::plug::Widget -Association-> include::plug::api::plug::Plugin .owner_ [1]
+include::plug::manager::plug::DynamicLoader -Composition-> include::plug::manager::plug::Handle .handles_ [*]
+include::plug::manager::plug::DynamicLoader -Dependency-> include::plug::api::plug::Host
+include::plug::manager::plug::DynamicLoader -Dependency-> include::plug::api::plug::Plugin
+include::plug::manager::plug::DynamicLoader -Dependency-> include::plug::api::plug::PluginInfo
+include::plug::manager::plug::DynamicLoader -Realization-> include::plug::manager::plug::Loader
+include::plug::manager::plug::Loader -Dependency-> include::plug::api::plug::Host
+include::plug::manager::plug::Loader -Dependency-> include::plug::api::plug::Plugin
+include::plug::manager::plug::Loader -Dependency-> include::plug::api::plug::PluginInfo
+include::plug::manager::plug::Manager -Composition-> include::plug::api::plug::Config .cfg_ [1]
+include::plug::manager::plug::Manager -Composition-> include::plug::api::plug::Plugin .plugins_ [*]
+include::plug::manager::plug::Manager -Composition-> include::plug::api::plug::PluginFactory .factories_ [*]
+include::plug::manager::plug::Manager -Composition-> include::plug::manager::plug::Impl .impl_ [1]
+include::plug::manager::plug::Manager -Composition-> include::plug::manager::plug::Loader .loaders_ [*]
+include::plug::manager::plug::Manager -Realization-> include::plug::api::plug::Host
+include::plug::manager::plug::StaticLoader -Dependency-> include::plug::api::plug::Host
+include::plug::manager::plug::StaticLoader -Dependency-> include::plug::api::plug::Plugin
+include::plug::manager::plug::StaticLoader -Dependency-> include::plug::api::plug::PluginInfo
+include::plug::manager::plug::StaticLoader -Realization-> include::plug::manager::plug::Loader
+--
+examples::hello => include::plug::api
+include::plug::manager => include::plug::api

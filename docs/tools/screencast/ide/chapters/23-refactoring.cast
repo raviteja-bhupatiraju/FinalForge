@@ -1,0 +1,239 @@
+# Chapter 23: refactoring with a preview (Rust crate, rust-analyzer ready).
+title: Refactoring
+goal: Rename, extract, inline and move code with a preview of every change before it is applied.
+project: none
+settings: analyzer_start=auto
+theme: light
+covers: Refactor menu, Refactor Preview, rename, extract, inline, preview, language server, Apply, Undo Last Refactoring, Organize Imports, Cargo.toml, caret, selection
+
+shell: $HERE/ide/batch3/mkledger.sh
+cmd: root /tmp/Projects/ledger
+wait-idle: 2 10
+cmd: edit src/main.rs 8
+wait-idle: 2 10
+fast: 8
+wait-text: "analyzer: ready" 120
+fast: off
+say: After this chapter you will be able to rename, extract, inline and move code, and see every change before it is applied.
+sync:
+say: Renaming or moving code by hand misses a use, and you learn of it when the build fails. Refactorings ask the language server for the exact edits, and show a preview before anything changes.
+slide: bullets for 11
+  title: Changing code by hand breaks things
+  - A rename misses one use, and the build fails
+  - A moved function leaves its callers behind
+  - You find out only after the edit is done
+sync:
+say: The Refactor menu lists them all. Each entry works on the caret or the selection, and the server decides whether it applies there.
+click: 211 21
+wait-idle: 1 5
+zoom: 100 0 900 510 for 4
+snap: refmenu
+feature: cmd.refactor.refactoring-support
+sync:
+zoom: out
+key: Escape
+say: Put the caret on a variable and press Shift plus Control plus Alt plus R for Rename Symbol with Preview. A dialog asks for the new name.
+cmd: edit src/main.rs 7:13
+key: ctrl+shift+alt+r
+wait-idle: 1.5 10
+type: main_account
+sync:
+say: Press Enter. The Refactor Preview pane opens at the bottom and lists every change by file and line, each with a check box.
+key: Return
+wait-idle: 3 15
+zoom: 345 100 1030 790 for 4
+feature: cmd.refactor.rename-symbol-with-preview pane.refactor cmd.refactor-preview.apply
+sync:
+zoom: out
+say: Reject All unchecks every change, and Accept All checks them all again. Apply makes the checked changes as one undoable step.
+cmd: exec Refactor Preview: Reject All
+pause: 1.5
+feature: cmd.refactor-preview.reject-all
+cmd: exec Refactor Preview: Accept All
+pause: 1.5
+feature: cmd.refactor-preview.accept-all
+cmd: exec Refactor Preview: Apply
+wait-idle: 2 10
+pause: 1.5
+sync:
+say: Undo Last Refactoring takes the whole rename back in one step.
+menu: Refactor > Undo Last Refactoring
+wait-idle: 2 10
+pause: 1.5
+feature: cmd.refactor.undo-last-refactoring
+sync:
+say: Select the number 120.0 and choose Extract Variable. The preview shows the new line and the changed call. Discard throws the preview away and leaves the code as it was.
+cmd: edit src/main.rs 8:22
+key: shift+Right
+key: shift+Right
+key: shift+Right
+key: shift+Right
+key: shift+Right
+lower: "Refactor > Extract Variable" for 3
+menu: Refactor > Extract Variable
+wait-idle: 3 15
+zoom: 345 100 1030 790 for 5
+feature: cmd.refactor.extract-variable
+sync:
+zoom: out
+cmd: exec Refactor Preview: Discard
+wait-idle: 1.5 10
+pause: 1
+feature: cmd.refactor-preview.discard
+sync:
+say: Extract Constant turns the same selection into a constant. Extract Function or Method moves the selected lines into a new function, and the preview lists the change before Apply.
+cmd: edit src/main.rs 8:22
+key: shift+Right
+key: shift+Right
+key: shift+Right
+key: shift+Right
+key: shift+Right
+menu: Refactor > Extract Constant
+wait-idle: 3 15
+pause: 2.5
+feature: cmd.refactor.extract-constant
+key: ctrl+z
+wait-idle: 1.5 5
+cmd: edit src/main.rs 8:1
+key: shift+Down
+key: shift+Down
+menu: Refactor > Extract Function or Method
+wait-idle: 3 15
+zoom: 345 100 1030 790 for 4
+feature: cmd.refactor.extract-function-or-method
+sync:
+zoom: out
+cmd: exec Refactor Preview: Apply
+wait-idle: 2 10
+pause: 2
+menu: Refactor > Undo Last Refactoring
+wait-idle: 2 10
+pause: 1
+sync:
+say: Inline Variable does the reverse. Put the caret on the variable, and the preview shows its value written out where it is used. Inline Function does the same for a call.
+cmd: edit src/report.rs 16:9
+menu: Refactor > Inline Variable
+wait-idle: 3 15
+pause: 2.5
+feature: cmd.refactor.inline-variable
+cmd: exec Refactor Preview: Apply
+wait-idle: 2 10
+pause: 1.5
+menu: Refactor > Undo Last Refactoring
+wait-idle: 2 10
+cmd: edit src/main.rs 9:14
+menu: Refactor > Inline Function
+wait-idle: 3 15
+pause: 2.5
+feature: cmd.refactor.inline-function
+cmd: exec Refactor Preview: Discard
+sync:
+say: Move to Module or File, Safe Delete, Change Signature, Introduce Parameter and Convert Between Forms are offered where the server supports them. Otherwise the status bar says that nothing was found at the caret.
+cmd: edit src/report.rs 15:8
+cmd: exec Refactor: Move to Module or File
+wait-idle: 2 10
+pause: 2
+feature: cmd.refactor.move-to-module-or-file
+cmd: edit src/account.rs 18:12
+cmd: exec Refactor: Safe Delete
+wait-idle: 2 10
+pause: 2
+snap: safedelete
+feature: cmd.refactor.safe-delete
+key: Escape
+cmd: exec Refactor: Change Signature
+wait-idle: 1.5 10
+pause: 2
+feature: cmd.refactor.change-signature
+cmd: exec Refactor: Introduce Parameter
+wait-idle: 1.5 10
+pause: 2
+feature: cmd.refactor.introduce-parameter
+cmd: edit src/report.rs 22:6
+cmd: exec Refactor: Convert Between Forms
+wait-idle: 2 10
+pause: 2
+snap: convert
+feature: cmd.refactor.convert-between-forms
+sync:
+say: Generate offers code the server can write for you, and Surround With wraps the selection in a block. Refactor This collects every refactoring that fits the caret in one list.
+cmd: edit src/account.rs 8:6
+cmd: exec Refactor: Generate
+wait-idle: 2 10
+pause: 2.5
+snap: generate
+feature: cmd.refactor.generate
+cmd: exec Refactor Preview: Discard
+key: Escape
+cmd: edit src/main.rs 8:1
+key: shift+End
+cmd: exec Refactor: Surround With
+wait-idle: 2 10
+pause: 2.5
+snap: surround
+feature: cmd.refactor.surround-with
+key: Escape
+cmd: edit src/main.rs 8:1
+cmd: exec Refactor: Refactor This
+wait-idle: 2 10
+pause: 2.5
+snap: refthis
+feature: cmd.refactor.refactor-this
+key: Escape
+sync:
+say: Rename or Move File renames a file and updates the module declarations that name it, with the same preview.
+cmd: edit src/report.rs 1
+cmd: exec Refactor: Rename or Move File
+wait-idle: 2 10
+pause: 2.5
+snap: renamefile
+feature: cmd.refactor.rename-or-move-file
+key: Escape
+sync:
+say: Organize Imports sorts the use lines and removes the unused ones. Here two imports were added at the top, and one is not used.
+cmd: edit src/main.rs 1:1
+type: use std::fmt;
+key: Return
+type: use std::collections::HashMap;
+key: Return
+cmd: edit src/main.rs 1
+wait-idle: 2 10
+menu: Refactor > Organize Imports
+wait-idle: 2 10
+pause: 2.5
+feature: cmd.refactor.organize-imports
+cmd: exec Refactor Preview: Apply
+wait-idle: 2 10
+pause: 1.5
+sync:
+say: Fix All Problems applies every automatic fix of the server to the file, when the server offers one. Craw, Organize Imports does the same for Craw files only.
+menu: Refactor > Fix All Problems
+wait-idle: 2 10
+pause: 2.5
+feature: cmd.refactor.fix-all-problems
+cmd: exec Refactor: Craw: Organize Imports
+wait-idle: 1 5
+pause: 2
+feature: cmd.refactor.craw-organize-imports
+sync:
+say: The same server works on manifests. In Cargo dot toml, a version hint at the end of a dependency line shows the newest version. A quick fix, on Control plus 1, updates it. The hint needs a network lookup.
+cmd: edit Cargo.toml 6
+key: End
+key: Return
+type: [dependencies]
+key: Return
+type: rand = "0.7.0"
+wait-idle: 3 20
+pause: 3
+key: ctrl+1
+wait-idle: 2 10
+zoom: 345 100 1030 300 for 5
+snap: crates
+feature: guide.editor-features.crates-and-manifests
+sync:
+zoom: out
+say: Refactoring is limited to what the language server supports, so a refactoring that rust-analyzer lacks does nothing here.
+pause: 1.5
+sync:
+say: In summary, a refactoring asks the server for the edits and shows a preview, so you apply them knowing what will change.
+sync:

@@ -1,0 +1,215 @@
+# Lesson 20: Capstone: a text-mode Snake
+# ======================================
+#
+# Everything from the tour in one small program: data classes (lesson 08), a
+# component with events (10), pattern matching (07), a generator (13),
+# comprehensions and pipelines (04, 14), closures (05), and exercises.
+#
+# The game is deterministic, so that it can be tested: the "keyboard" is a
+# script of moves ("R" right, "L" left, "U" up, "D" down) fed to the game by
+# a generator, and the food appears at spots taken from a fixed list. The
+# board is 8 wide and 6 high; the snake starts three cells long at the top
+# left, heading right. It grows by one cell for every food it eats and dies
+# when it leaves the board or bites itself.
+#
+# Your job: write the four small rule functions (marked TODO) and the game
+# comes alive. Until then the lesson only reports [SKIPPED].
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+data Point(x, y)
+
+# ---------------------------------------------------------------------------
+# The rules: small, pure functions (these are the exercises)
+# ---------------------------------------------------------------------------
+
+def next_head(head, direction):
+    # TODO 1: the cell one step from `head` (a Point) in `direction`: "R" is
+    # x + 1, "L" is x - 1, "D" is y + 1 (rows count downwards) and "U" is
+    # y - 1. Use match on the direction string and return a new Point.
+    return None
+
+def off_board(p, width, height):
+    # TODO 2: True when the Point is outside a board of width x height
+    # cells (valid x is 0..width-1, valid y is 0..height-1).
+    return None
+
+def bites_itself(head, body):
+    # TODO 3: True when `head` is one of the Points of the list `body`.
+    # Data classes compare by value, so `head in body` works.
+    return None
+
+def opposite(a, b):
+    # TODO 4: True when the directions a and b are opposite ("R"/"L" or
+    # "U"/"D"); a snake may not reverse onto itself.
+    return None
+
+# ---------------------------------------------------------------------------
+# Input and food: generators
+# ---------------------------------------------------------------------------
+gen keyboard(script):
+    for key in script:
+        yield key
+
+gen food_spots():
+    spots = [Point(4, 0), Point(4, 2), Point(1, 2), Point(1, 4)]
+    i = 0
+    while True:
+        yield spots[i % len(spots)]
+        i += 1
+
+foods = food_spots()       # one supply of food for the whole program
+
+# ---------------------------------------------------------------------------
+# The game: a component with events
+# ---------------------------------------------------------------------------
+component Game:
+    width = 8
+    height = 6
+    snake = None               # the cells, head first
+    direction = "R"
+    food = None
+    score = 0
+    alive = True
+    death = ""
+    event Ate(sender, score)
+    event Died(sender, reason)
+
+    def init(self):
+        self.snake = [Point(2, 0), Point(1, 0), Point(0, 0)]
+        self.food = next(foods)
+
+    def steer(self, key):
+        if not opposite(self.direction, key):
+            self.direction = key
+
+    def step(self):
+        head = next_head(self.snake[0], self.direction)
+        if off_board(head, self.width, self.height):
+            self.die("hit the wall")
+            return None
+        if bites_itself(head, self.snake):
+            self.die("bit itself")
+            return None
+        self.snake.insert(0, head)          # the new head
+        if head == self.food:
+            self.score += 1
+            self.food = next(foods)
+            self.Ate(self, self.score)
+        else:
+            self.snake.pop()                    # the tail moves
+
+    def die(self, reason):
+        self.alive = False
+        self.death = reason
+        self.Died(self, reason)
+
+    def render(self):
+        rows = []
+        for y in range(self.height):
+            cells = []
+            for x in range(self.width):
+                p = Point(x, y)
+                if p == self.snake[0]:
+                    cells.append("@")
+                else:
+                    if p in self.snake:
+                        cells.append("o")
+                    else:
+                        if p == self.food:
+                            cells.append("*")
+                        else:
+                            cells.append(".")
+            rows.append("".join(cells))
+        return rows
+
+
+# ---------------------------------------------------------------------------
+# Running it
+# ---------------------------------------------------------------------------
+def rules_solved():
+    answers = [next_head(Point(1, 1), "R"), off_board(Point(1, 1), 8, 6), bites_itself(Point(1, 1), []), opposite("R", "L")]
+    for a in answers:
+        if a is None:
+            return False
+    return True
+
+# R R eats the first food at (4, 0); D D eats the second at (4, 2); L L L
+# eats the third at (1, 2); D D eats the fourth at (1, 4); then seven R run
+# the snake into the right wall.
+script = "RRDDLLLDDRRRRRRR"
+game = None
+log = []
+
+print("== the game ==")
+if rules_solved():
+    game = Game()
+    game.Ate += (g, score) => print("  the snake ate food #" + str(score))
+    game.Died += (g, reason) => print("  the snake died: " + reason)
+    shown = 0
+    for key in keyboard(script):
+        if not game.alive:
+            break
+        game.steer(key)
+        game.step()
+        if key == "D" and shown < 1:
+            print("after", key)
+            print("\n".join(game.render()))
+            shown += 1
+    print("score:", game.score, "length:", len(game.snake), "alive:", game.alive)
+    print("the last board:")
+    print("\n".join(game.render()))
+else:
+    print("Solve the four rule functions (TODO 1 to 4) and the game will run.")
+
+# ---------------------------------------------------------------------------
+# Examples and exercises as checks
+# ---------------------------------------------------------------------------
+def test_exercises():
+    h = next_head(Point(3, 3), "R")
+    check("exercise: next_head right", None if h is None else h, Point(4, 3))
+    h = next_head(Point(3, 3), "U")
+    check("exercise: next_head up", None if h is None else h, Point(3, 2))
+    h = next_head(Point(3, 3), "D")
+    check("exercise: next_head down", None if h is None else h, Point(3, 4))
+    h = next_head(Point(3, 3), "L")
+    check("exercise: next_head left", None if h is None else h, Point(2, 3))
+    check("exercise: off_board inside", off_board(Point(7, 5), 8, 6), False)
+    check("exercise: off_board right", off_board(Point(8, 0), 8, 6), True)
+    check("exercise: off_board above", off_board(Point(0, -1), 8, 6), True)
+    check("exercise: bites_itself yes", bites_itself(Point(1, 1), [Point(2, 1), Point(1, 1)]), True)
+    check("exercise: bites_itself no", bites_itself(Point(0, 1), [Point(2, 1), Point(1, 1)]), False)
+    check("exercise: opposite", opposite("U", "D"), True)
+    check("exercise: not opposite", opposite("U", "L"), False)
+    if rules_solved():
+        check("the snake ate four foods", game.score, 4)
+        check("the snake grew to length 7", len(game.snake), 7)
+        check("the snake hit the wall", game.death, "hit the wall")
+    else:
+        check("the game runs", None, True)
+
+print()
+test_exercises()
+finish("lesson20")

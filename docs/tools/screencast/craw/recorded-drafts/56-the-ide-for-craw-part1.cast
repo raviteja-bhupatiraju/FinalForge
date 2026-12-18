@@ -1,0 +1,129 @@
+# Craw chapter 56: the language server and the debug adapter, shown in the real IDE (recorded).  Craw: settings.toml [craw] bin.
+title: The IDE for Craw (part 1 of 2)
+goal: A language server and a debug adapter give Craw completion, navigation, refactoring and a debugger in the editor.
+project: craw/samples/tooling
+covers: language server, debug adapter, component, property, event, completion, hover, definition, references, rename, refactoring, runtime error, breakpoint, debugger
+setup: edit main.craw 1
+
+say: After this chapter you will be able to use the language server and the debug adapter for Craw in the editor.
+sync:
+say: A young language has little tooling. Without a language server an editor shows plain text, and you learn about a mistake only when the program runs.
+sync:
+say: Craw answers with two small programs that speak open protocols. The language server reads your code and answers questions. The debug adapter runs it under a debugger.
+slide: diagram for 13
+  title: Two programs behind the editor
+  flow: Final Forge -[questions]-> craw lsp -> completion, hover, rename
+  flow: Final Forge -[commands]-> craw dap -> breakpoints, steps, variables
+sync:
+say: The server understands Craw's object model. A component is a class the designer can use, and a published property is one the Object Inspector shows.
+say: An event can have many handlers, and the plain property is for code only. The server knows both kinds, so it can complete them and check them.
+slide: code for 22
+  title: The object model the server understands
+  lang: craw
+  run: yes
+  highlight: 1-4
+  > component Counter:
+  >     event Changed(sender)
+  >     published property label = "Count"
+  >     property total = 0
+  >
+  > c = Counter()
+  > print(properties(c))
+  > print(events(c))
+feature: ide.object-model
+sync:
+say: Here is the sample project. Rest the pointer on a method name, and the hover popup shows its signature and the class it belongs to.
+move: 437 495
+pause: 2.5
+zoom: 330 380 520 120 for 4
+sync:
+say: Type the name of an object and a dot, and the completion list offers its properties, its events and its methods, with the declaration beside each.
+click: 700 600
+key: ctrl+End
+type: c.
+pause: 3
+zoom: 330 480 560 380 for 5
+feature: ide.lsp-completion-hover
+sync:
+key: Escape
+key: BackSpace BackSpace
+zoom: out
+say: Press F 12 on a call, and the editor jumps to the definition. Find All References lists every use of a name, and you open one by double-clicking it.
+click: 437 495
+key: F12
+pause: 1.5
+highlight: 410 305 330 22 3
+click: 463 415
+key: shift+ctrl+g
+pause: 2
+feature: ide.lsp-definition-references
+sync:
+say: The server reaches beyond your own files. A library file, ui dot craw, defines the standard components, such as a form, a button, a label and an edit box.
+say: Because they are components with published properties, the designer reads its palette and the Object Inspector reads its rows from this one file.
+slide: code for 23
+  title: The standard components are Craw code
+  lang: craw
+  run: yes
+  > from ui import *
+  > names = [p["name"] for p in class_info("Button")["properties"]]
+  > print(names[:8])
+  > print(is_a(Button(), "Control"))
+feature: ide.standard-components
+sync:
+say: Rename is the refactoring to trust. Place the caret on the method name, choose Refactor, then Rename Symbol with Preview, and type the new name.
+click: 487 315
+click: 212 20
+pause: 0.7
+click: 304 68
+pause: 1.5
+type: plus
+key: Return
+pause: 2
+sync:
+say: The rename preview lists each place that changes, and you can clear a checkbox to skip one. Apply makes all the checked changes as one undoable step.
+click: 383 716
+pause: 1.5
+split: 400 280 700 300 | 400 280 700 300 "Before" "After" at -9 for 5
+feature: ide.refactoring
+sync:
+say: A rename that cannot tell which class a variable belongs to does not guess. The server lists those uses as skipped, and leaves them unchanged.
+sync:
+say: When a program fails, the error appears where it happens. Choose Run, then Run Without Compiling, and the interpreter runs the file.
+click: 266 20
+pause: 0.7
+click: 375 252
+pause: 5
+highlight: 360 690 900 24 4
+feature: ide.runtime-errors
+sync:
+say: The Messages pane shows the error as a headline, and the call stack as notes under it. The editor marks the failing line and shows the message beside it.
+zoom: 330 540 1000 170 for 5
+sync:
+zoom: out
+say: To stop before the failure, click a line and press F 5 to set a breakpoint. Choose Debug, then Start Debugging, and the debugger runs the file.
+click: 540 335
+key: F5
+pause: 1
+click: 315 20
+pause: 0.7
+click: 370 44
+pause: 9
+pause: 1
+feature: ide.debugging-dap
+sync:
+say: The debugger stops on the marked line. The values of the local variables appear in the Locals pane and beside the line, and an instance expands into its properties.
+zoom: 330 590 900 200 for 5
+sync:
+zoom: out
+say: Step Over runs one line and stops at the next. Continue runs on to the next breakpoint or to the end of the program.
+click: 315 20
+pause: 0.7
+click: 349 207
+pause: 2
+sync:
+say: The debugger runs the interpreter, so it does not debug the compiled program. A breakpoint inside a generator is not hit, and pause and setting a variable are not supported.
+key: shift+F5
+pause: 1
+sync:
+say: In summary, a language server and a debug adapter give Craw completion, navigation, rename, error reports and a debugger, within the limits they state.
+sync:

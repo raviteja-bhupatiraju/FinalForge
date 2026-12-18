@@ -1,0 +1,131 @@
+# Chapter 8: theme, density, UI size, animations and the check that every IDE control has a name.
+title: Themes, density and accessibility
+goal: Change the theme, density and size of the IDE, and check that every control has a name.
+project: samples/todo
+covers: theme, density, UI size, animations, accessible name, screen reader, command palette, Messages pane, Compact, Comfortable
+theme: light
+
+say: After this chapter you will be able to adapt the Final Forge window to your eyes and check that a screen reader can read it.
+sync:
+say: One fixed theme suits few people. Some work in a dark room, some need larger text, and some read the screen with a program that speaks it.
+slide: bullets for 9
+  title: What you can change
+  - Theme: light, dark, high contrast or the system's
+  - Density: how much space each row and pane takes
+  - UI size: the size of text and icons
+  - Animations: on, or off for less motion
+  - Accessible names: what a screen reader says
+sync:
+say: Start with the theme. Choose View, then Theme, then Dark. The whole window changes at once, and the choice is remembered.
+menu: View > Theme > Dark
+wait-idle: 1.2 10
+snap: dark
+pause: 1.5
+sync:
+say: The same menu offers High Contrast Dark and High Contrast Light, and Follow System, which tracks the theme of your operating system.
+menu: View > Theme > High Contrast Dark
+wait-idle: 1.2 10
+snap: hcdark
+pause: 1.5
+menu: View > Theme > Light
+wait-idle: 1.2 10
+snap: light
+sync:
+say: Density sets how tight the rows and panes are. Compact is the default. Run Appearance, Comfortable density from the command palette to give the rows more room.
+lower: "Appearance: Comfortable density" "Command palette" for 5
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Comfortable density
+pause: 0.8
+key: Return
+wait-idle: 1.2 10
+feature: cmd.appearance.comfortable-density
+snap: comfortable
+pause: 1.5
+sync:
+say: Appearance, Compact density returns to the tight default and fits more on the screen.
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Compact density
+pause: 0.8
+key: Return
+wait-idle: 1.2 10
+feature: cmd.appearance.compact-density
+snap: compact
+pause: 1.5
+sync:
+say: The same two choices are in View, then Appearance, then Density. Choose Comfortable there, and the rows get their room back.
+menu: View > Appearance > Density
+snap: densitymenu
+click: text "Comfortable" in 470 250 360 170
+wait-idle: 1.2 10
+feature: cmd.view.density-comfortable
+snap: comfortmenu
+pause: 1.5
+sync:
+say: Increase UI Size makes the text and icons larger in steps. The status bar reports the new size.
+lower: "Accessibility: Increase UI Size" "Command palette" for 4
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Increase UI Size
+pause: 0.8
+key: Return
+wait-idle: 1.5 10
+feature: cmd.accessibility.increase-ui-size
+snap: uisize
+zoom: 0 856 700 34 for 3
+sync:
+say: Decrease UI Size steps back down, and the IDE stops at its smallest and largest size.
+zoom: out
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Decrease UI Size
+pause: 0.8
+key: Return
+wait-idle: 1.5 10
+feature: cmd.accessibility.decrease-ui-size
+pause: 1
+sync:
+say: Reset UI Size removes your choice, and the IDE follows the text size of the system again.
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Reset UI Size
+pause: 0.8
+key: Return
+wait-idle: 1.5 10
+feature: cmd.accessibility.reset-ui-size-follow-the-system-text-size
+pause: 1
+sync:
+say: Toggle animations switches off the fades and slides of the window, for people who find motion distracting. The setting follows the system's reduced motion choice by default.
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Toggle animations
+pause: 0.8
+key: Return
+wait-idle: 1.2 10
+feature: cmd.appearance.toggle-animations
+pause: 1
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Toggle animations
+pause: 0.8
+key: Return
+wait-idle: 1 10
+sync:
+say: A screen reader needs a name for every control. Run Accessibility, Check the IDE's Controls Have Names, and the Messages pane reports the result.
+key: ctrl+shift+p
+wait-idle: 0.8 6
+type: Check the IDE's Controls
+pause: 0.8
+key: Return
+wait-idle: 1.5 10
+feature: cmd.accessibility.check-the-ide-s-controls-have-names guide.newer-features.accessibility-and-localization
+highlight: 345 680 1030 190 4
+sync:
+say: The status bar reports how many controls have no accessible name, and here it is none. The Messages pane lists the controls whose name was only guessed from their type.
+move: 860 790
+sync:
+say: These theme and density settings change the IDE window itself. The custom styles of the Style Designer apply to the forms you build, not to the IDE.
+sync:
+say: In summary, theme, density, size and motion are settings of the IDE, and a check tells you whether a screen reader can name its controls.
+sync:

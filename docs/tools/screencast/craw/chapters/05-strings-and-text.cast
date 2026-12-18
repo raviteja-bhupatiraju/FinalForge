@@ -1,0 +1,137 @@
+# Craw chapter 5: one string type with methods and f-strings; the byte-length and format-spec limits.  Slide-only, real output.
+# Features: str.fstring, str.triple-quoted, str.concat-repeat, str.format-spec-limit, str.len-bytes, str.methods, str.chars-bytes.
+title: Strings and text
+goal: Build, change and measure text with one string type, and know its two limits.
+mode: slides
+covers: string, text, fstring, interpolation, triple quoted, concat, repeat, format spec, len, bytes, characters, UTF-8, methods, split, join, replace, strip, upper, lower, startswith, chars
+
+say: After this chapter you will be able to build and change text in Craw, and know the two places where strings surprise you.
+slide: bullets
+  title: The problem: text handling needs ownership thought
+  - Rust has two string types: owned and borrowed
+  - Each conversion between them is written by hand
+  - A script that only formats a report should not need it
+say: In Rust, text comes in two main types, an owned String and a borrowed str. Every function that takes text must choose one.
+next:
+say: Moving between the two types is explicit, and the compiler checks each step. That is right for a long-lived program, where text ownership matters.
+next:
+say: For a script that builds a report, the choice is noise. Craw has one string type, and the compiler of Rust handles the rest.
+slide: code
+  title: f-strings put values into text
+  lang: craw
+  run: yes
+  stages: 1-2, 3, 4, output
+  > x = 21
+  > name = "Craw"
+  > print(f"result is {x * 2}")
+  > print(f"hello {name}")
+say: An f-string starts with the letter f before the quote. Inside the text, braces hold an expression. The first two lines define a number and a name.
+next:
+say: The first f-string computes x times 2 inside the braces. The value of the whole expression becomes part of the text.
+next:
+say: The second f-string inserts the variable name as it is. This is interpolation, and it replaces the joining of pieces by hand.
+next:
+say: The output shows the interpolated text: result is 42, and hello Craw.
+feature: str.fstring
+slide: code
+  title: Joining and repeating
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > print("a" + "b")
+  > print("hi" * 2)
+say: The plus operator joins two strings, and a star repeats a string a number of times.
+next:
+say: Joining a with b gives ab, and repeating hi twice gives hihi. These are concat and repeat, and they work on any string.
+feature: str.concat-repeat
+slide: code
+  title: Triple quotes keep the text as written
+  lang: craw
+  run: yes
+  stages: 1-4, 5, output
+  > msg = """
+  > hello
+  > world
+  > """
+  > print(msg)
+say: Triple quotes open a string that spans several lines. Everything between the quotes belongs to the string, including line breaks.
+next:
+say: The triple quoted text is kept verbatim. That includes the first newline after the opening quotes and the last one before the closing quotes.
+next:
+say: The triple quoted output starts with an empty line, then hello and world. The last newline is there too, but an empty line at the end is not visible. Craw does no dedenting, so indentation inside the quotes stays.
+feature: str.triple-quoted
+slide: code
+  title: Methods on strings
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, 5-6, 7, output
+  > s = "  Craw Language  "
+  > print(s.strip().upper())
+  > print(s.lower().strip())
+  > print(s.replace("Craw", "Rust").strip())
+  > print("a,b,c".split(","))
+  > print(s.strip().startswith("Craw"))
+  > print(", ".join(["x", "y", "z"]))
+say: Text work uses methods, which you call with a dot. The variable s holds a string with spaces around it. The strip method removes them, and upper makes the letters capital.
+next:
+say: The lower method makes the letters small, and the replace method takes two strings and swaps the first for the second, here Craw for Rust.
+next:
+say: The split method cuts a string at a separator and returns a list, and the startswith method returns a Bool.
+next:
+say: The join method works the other way around. You call it on the separator, and it joins the elements of a list.
+next:
+say: Each method returns a new string, and the original s does not change, as the output of all six lines shows.
+feature: str.methods
+slide: table
+  title: String methods
+  reveal: rows
+  cols: Method | What it does | Example | Result
+  row: .strip() | removes spaces at both ends | " hi ".strip() | @
+  row: .upper() | capital letters | "hi".upper() | @
+  row: .lower() | small letters | "HI".lower() | @
+  row: .replace(a, b) | swaps a for b | "cat".replace("c", "b") | @
+  row: .split(sep) | cuts into a list | "a-b".split("-") | @
+  row: .startswith(p) | tests the beginning | "craw".startswith("cr") | @
+say: The table collects the methods with real results. Strip, upper and lower change one string into another. Replace swaps text. Split returns a list, and startswith returns True or False.
+slide: code
+  title: Characters and bytes
+  lang: craw
+  run: yes
+  stages: 1-2, 3, output
+  > for ch in "hé".chars():
+  >     print(ch)
+  > print("hé".bytes())
+say: Text is stored as UTF-8, and a character can take more than one byte. The chars method gives you one string for each character.
+next:
+say: The loop prints h and e acute, as two characters. The bytes method returns the UTF-8 bytes as a list of integers.
+next:
+say: The letter h is one byte, 104. The letter e acute takes two bytes, 195 and 169.
+feature: str.chars-bytes
+slide: code
+  title: The limit: len counts bytes
+  lang: craw
+  run: yes
+  stages: 1-4, output
+  > s = "héllo"
+  > print(len(s))
+  > print(s[1])
+  > print(s[::-1])
+say: The first limit comes from that storage. The len function counts bytes, not characters. The word hello with an accent has 5 characters, but len says 6.
+next:
+say: Indexing and slicing work per character. The index 1 gives the accented letter, and a reversed slice reverses all five characters. The two views of a string are not the same, so use chars when you need to count characters.
+feature: str.len-bytes
+slide: code
+  title: The limit: no format specs
+  lang: craw
+  run: yes
+  > x = 3.14159
+  > print(f"{x:.2f}")
+say: The second limit is formatting, because an f-string does not support format specs. The text after the colon is not a rounding instruction, so the output is the literal text x colon dot 2 f. Count characters with chars, and treat f-strings as plain interpolation.
+feature: str.format-spec-limit
+slide: bullets
+  title: What to keep
+  - f"..{expr}.." puts any expression into text
+  - + joins, * repeats, """ keeps the text verbatim
+  - len counts bytes, indexing counts characters
+  - Format specs such as :.2f do not work
+say: In summary, Craw has one string type with methods and f-strings, and its limits are that len counts bytes and f-strings take no format specs.

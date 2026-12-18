@@ -1,0 +1,8 @@
+style = "expert"           # the audience knows Rust and Python: see NARRATION.md; a chapter opts in with `style: expert` once rewritten
+title = "Craw: the ideas behind the language"
+subtitle = "Why it exists, how it is shaped, and where it is not the right tool"
+blurb = "Craw is a high-level language that becomes Rust. These chapters explain the design choices, show each one running, and say honestly what they cost."
+
+[settings.voice]
+name = "af_heart"
+speed = 0.8

@@ -1,0 +1,133 @@
+object command_page: Form
+    caption = "Command Panels"
+    width = 1150
+    height = 690
+    object command_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 90
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object command_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "Command Panels"
+            anchors = "left,top,right"
+        object command_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 16
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "Panels of commands: a button group, category buttons, the buttons a dialog needs, and a panel that holds another form."
+            anchors = "left,top,right"
+        object command_page_classes: Label
+            left = 16
+            top = 53
+            width = 1118
+            height = 14
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            caption = "ButtonGroup, ButtonPanel, CategoryButtons, EmbeddedFormPanel"
+            anchors = "left,top,right"
+    object command_top_row: Panel
+        left = 0
+        top = 90
+        width = 1150
+        height = 116
+        tab_order = 1
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object button_group_group: GroupBox
+            left = 16
+            top = 0
+            width = 416
+            height = 100
+            tab_order = 0
+            caption = "Button group"
+            anchors = "left,top,bottom"
+            object button_group1: ButtonGroup
+                left = 10
+                top = 6
+                width = 392
+                height = 64
+                tab_order = 0
+                items = ["Cut", "Copy", "Paste", "Undo", "Redo", "Delete", "Select all", "Find"]
+                button_width = 96
+                button_height = 30
+                on ButtonClicked = button_group1_button_clicked
+        object button_panel_group: GroupBox
+            left = 448
+            top = 0
+            width = 686
+            height = 100
+            tab_order = 1
+            caption = "Button panel (a dialog's buttons)"
+            anchors = "left,top,right,bottom"
+            object button_panel_label: Label
+                left = 10
+                top = 6
+                width = 315
+                height = 16
+                tab_order = 0
+                caption = "The buttons a dialog needs, in the platform's order:"
+            object button_panel1: ButtonPanel
+                left = 0
+                top = 42
+                width = 310
+                height = 38
+                tab_order = 1
+                on ButtonClick = button_panel1_button_click
+                align = "none"
+    object command_bottom_row: Panel
+        left = 0
+        top = 206
+        width = 1150
+        height = 484
+        tab_order = 2
+        bevel_outer = "none"
+        anchors = "left,top,right,bottom"
+        object category_buttons_group: GroupBox
+            left = 16
+            top = 0
+            width = 416
+            height = 468
+            tab_order = 0
+            caption = "Category buttons"
+            anchors = "left,top,bottom"
+            object category_buttons1: CategoryButtons
+                left = 8
+                top = 6
+                width = 396
+                height = 434
+                tab_order = 0
+                categories = ["Files", "  New", "  Open", "  Save", "Edit", "  Find", "  Replace", "View", "  Zoom in", "  Zoom out"]
+                button_width = 368
+                on ButtonClicked = category_buttons1_button_clicked
+                anchors = "left,top,right,bottom"
+        object embedded_group: GroupBox
+            left = 448
+            top = 0
+            width = 686
+            height = 468
+            tab_order = 1
+            caption = "Embedded form panel"
+            anchors = "left,top,right,bottom"
+            object embedded_form_panel1: EmbeddedFormPanel
+                left = 8
+                top = 6
+                width = 666
+                height = 434
+                tab_order = 0
+                caption = "A form is shown here at run time (EmbeddedFormPanel.Form)"
+                anchors = "left,top,right,bottom"

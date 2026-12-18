@@ -1,0 +1,169 @@
+# Chapter 47: the SQL editor: run, explain, results, history and snippets.
+title: The SQL editor
+goal: Statements run inside the IDE, with plans, history, snippets and results that you can compare.
+project: samples/todo
+covers: SQL editor, Ask the Assistant, assistant, script, statement, result, query plan, Explain, history, snippet, connection, Run, transaction, Commit, Rollback, Harbor Foods, grid
+setup: exec Add Sample Database
+theme: light
+
+say: After this chapter you will be able to run statements in the SQL editor, read a query plan, and reuse your work from the history and from snippets.
+sync:
+say: A query tool in a separate window means copying names between it and your code. In Final Forge a SQL script is an editor tab with a SQL page below it. The connection, the results and the plans stay beside the code.
+slide: diagram for 10
+  title: A script, a connection and its results
+  flow: Script tab -> Connection -> Result tabs
+sync:
+say: Choose File, then New SQL Script. The SQL page asks for a connection, and the command Choose the Connection of the Script picks it.
+lower: "File > New SQL Script" "Choose the Connection of the Script" for 5
+menu: File > New SQL Script
+wait-idle: 1.5 10
+cmd: exec SQL: Choose the Connection
+wait-idle: 1.5 8
+type: Harbor
+key: Return
+wait-idle: 1.5 8
+feature: cmd.sql.choose-the-connection-of-the-script guide.sql-database.the-sql-editor
+sync:
+say: Type a statement. Format the Script lays it out, and Make Keywords Upper Case writes select, from and group in capitals.
+click: 800 250
+type: select country, count(*) as customers from customers group by country order by customers desc;
+wait-idle: 0.8 5
+cmd: exec SQL: Format the Script
+wait-idle: 1 5
+feature: cmd.sql.format-the-script
+cmd: exec SQL: Make Keywords Upper Case
+wait-idle: 1 5
+feature: cmd.sql.make-keywords-upper-case
+sync:
+say: Press Control Alt Enter to run the statement at the caret. Each result set gets its own tab, with the time and the number of rows below.
+key: ctrl+alt+Return
+wait-idle: 2 15
+highlight: 345 590 1030 270 3
+sync:
+say: Explain the Statement shows the plan the database chose, as a tree with the costly steps in red. Explain with Analyze also runs the statement where the engine can time it. SQLite cannot, so it shows the plan again.
+cmd: exec SQL: Explain the Statement
+wait-window: "Query Plan" 10
+pause: 3
+feature: cmd.sql.explain-the-statement
+snap: plan1
+key: Escape
+wait-idle: 1 5
+snap: plan1closed
+cmd: exec SQL: Explain with Analyze
+wait-idle: 2 10
+pause: 2.5
+feature: cmd.sql.explain-with-analyze-runs-the-statement
+sync:
+say: Plans can be saved and compared. Open a Saved Query Plan loads one from a file, and Compare Two Query Plans shows two of them side by side.
+wait-idle: 0.8 5
+cmd: exec SQL: Open a Saved Query Plan
+wait-idle: 1.5 8
+pause: 2
+feature: cmd.sql.open-a-saved-query-plan
+key: Escape
+wait-idle: 0.8 5
+cmd: exec SQL: Compare Two Query Plans
+wait-idle: 1.5 8
+pause: 2
+feature: cmd.sql.compare-two-query-plans
+key: Escape
+sync:
+say: Mark the Result for Comparing keeps this result. Change the statement, run it again, and Compare the Result with the Marked One shows the rows that differ.
+wait-idle: 0.8 5
+cmd: exec SQL: Mark the Result for Comparing
+pause: 1
+feature: cmd.sql.mark-the-result-for-comparing
+click: 800 250
+key: ctrl+End
+type: select 1 where 1 = 0
+cmd: exec SQL: Compare the Result with the Marked One
+wait-idle: 2 10
+pause: 2
+feature: cmd.sql.compare-the-result-with-the-marked-one
+sync:
+say: The grid copies and exports its rows. Copy the Result As offers CSV, JSON, Markdown and INSERT statements, and Export the Result writes a file.
+cmd: exec SQL: Copy the Result As
+wait-idle: 1.2 8
+pause: 1.5
+feature: cmd.sql.copy-the-result-as
+key: Escape
+cmd: exec SQL: Export the Result
+wait-idle: 1.5 8
+type: /tmp/Projects/todo/result.csv
+pause: 1
+feature: cmd.sql.export-the-result
+key: Escape
+sync:
+say: A long result is fetched in pages. Fetch More Rows reads the next page of orders when the first page is full.
+click: 800 250
+key: ctrl+a
+type: select * from orders;
+key: ctrl+alt+Return
+wait-idle: 2 15
+cmd: exec SQL: Fetch More Rows
+wait-idle: 1.5 8
+pause: 1
+feature: cmd.sql.fetch-more-rows
+sync:
+say: A result of one table is editable. Add a Row, Delete the Selected Row and Apply the Changes write back to the table, and Revert the Changes drops the pending edits.
+click: 800 250
+key: ctrl+a
+type: select * from regions;
+key: ctrl+alt+Return
+wait-idle: 2 15
+cmd: exec SQL: Add a Row to the Result
+wait-idle: 1 5
+feature: cmd.sql.add-a-row-to-the-result
+cmd: exec SQL: Delete the Selected Row of the Result
+wait-idle: 1 5
+feature: cmd.sql.delete-the-selected-row-of-the-result
+cmd: exec SQL: Apply the Changes to the Result
+wait-idle: 1.5 8
+feature: cmd.sql.apply-the-changes-to-the-result-s-table
+cmd: exec SQL: Revert the Changes to the Result
+wait-idle: 1 5
+feature: cmd.sql.revert-the-changes-to-the-result
+sync:
+say: With Auto-commit off, Commit and Rollback end the transaction yourself. Here Rollback discards what the script wrote.
+cmd: exec SQL: Rollback
+wait-idle: 1 5
+feature: cmd.sql.rollback
+cmd: exec SQL: Commit
+wait-idle: 1 5
+feature: cmd.sql.commit
+sync:
+say: Save the Statement as a Snippet keeps it under a name, and Insert a Snippet puts it back into any script. Query History lists every statement you ran.
+cmd: exec SQL: Save the Statement as a Snippet
+wait-idle: 1.5 8
+type: regions
+key: Return
+wait-idle: 1 5
+feature: cmd.sql.save-the-statement-as-a-snippet
+cmd: exec SQL: Insert a Snippet
+wait-idle: 1.5 8
+pause: 1.5
+feature: cmd.sql.insert-a-snippet
+key: Escape
+cmd: exec SQL: Query History
+wait-idle: 1.5 8
+pause: 2.5
+feature: cmd.sql.query-history
+key: Escape
+sync:
+say: Cancel the Running Script stops a slow statement between statements, and Disconnect the Script detaches it from its connection.
+cmd: exec SQL: Cancel the Running Script
+wait-idle: 1 5
+feature: cmd.sql.cancel-the-running-script
+cmd: exec SQL: Ask the Assistant
+wait-idle: 2 10
+pause: 1.5
+feature: cmd.sql.ask-the-assistant-about-this-statement
+key: Escape
+cmd: exec SQL: Disconnect the Script
+wait-idle: 1 5
+feature: cmd.sql.disconnect-the-script
+sync:
+say: Ask the Assistant needs a provider key for the assistant, which this recording does not have. Final Forge has no debugger for server-side code.
+sync:
+say: In summary, the SQL editor runs statements beside your code and keeps plans, history, snippets and results at hand.
+sync:

@@ -1,0 +1,134 @@
+# Craw chapter 23: view and string patterns.  Slide-only; every output is produced by the real craw at render time.
+# Features: match.view-pattern, match.string-split, match.qualified.
+# match.qualified needs two files; the slide builds them with a shell snippet (via: shell), because a code slide runs one file.
+title: View and string patterns
+goal: Match a computed value with a view pattern and a string prefix with a split pattern.
+mode: slides
+covers: view pattern, function, string, number, call, default, prefix, split, rest, qualified, module, import, pattern, match, guard
+
+say: After this chapter you will be able to match a computed value with a view pattern, and match the start of a string with a split pattern.
+slide: code
+  title: The problem: a test before the real test
+  lang: craw
+  run: yes
+  stages: 1, 2-4, 5-8, 9-10, output
+  > def check(n):
+  >     if abs(n) < 1e-9:
+  >         return "near zero"
+  >     return "not zero"
+  > def parse(s):
+  >     if s.startswith("id:"):
+  >         return s.replace("id:", "")
+  >     return "none"
+  > print(check(0.0), check(-5))
+  > print(parse("id:42"), parse("name:x"))
+say: Patterns compare a value with a shape, but two common tests do not fit that. One compares a computed value, and the other examines the start of a string.
+next:
+say: In the first function, the condition needs the absolute value of the number, so the test calls a function before it can compare.
+next:
+say: In the second function, a string should start with id and a colon, and the rest is the answer. The code tests the prefix and then removes it with replace.
+next:
+say: The two calls pass a number and then a string.
+next:
+say: The output is right. The replace is a workaround, because it would also change a second prefix that appears later in the string.
+slide: diagram
+  title: The idea: run a function first, then match the result
+  flow: The value n -[apply abs]-> abs(n) -[match the result]-> m if m is small
+say: A view pattern puts a function in front of a pattern. The matcher first applies the function to the value.
+next:
+say: The result of the function then goes through the pattern after the arrow.
+next:
+say: The sub-pattern can bind a name and carry a guard, like any other case.
+slide: code
+  title: A view pattern
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, 5-6, 7, output
+  caption: The syntax is (function) -> pattern, not function(pattern)
+  > def check(n):
+  >     match n:
+  >         case (abs) -> m if m < 1e-9:
+  >             return "near zero"
+  >         case _:
+  >             return "not zero"
+  > print(check(0.0), check(-5))
+say: Here the function is a match on the number n.
+next:
+say: The function abs is written in round brackets, then an arrow. The name m is bound to the absolute value, and the guard tests it against a small limit.
+next:
+say: Any other number fails the pattern and reaches the default case.
+next:
+say: The call passes zero and minus five to the function.
+next:
+say: The output is near zero for the first and not zero for the second. The value n itself is unchanged. Only the matcher sees the result of abs.
+feature: match.view-pattern
+slide: code
+  title: A string split pattern
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, 5-8, 9, output
+  > def parse(s):
+  >     match s:
+  >         case "id:" + rest:
+  >             return rest
+  >         case "name:" + rest:
+  >             return "name is " + rest
+  >         case _:
+  >             return "none"
+  > print(parse("id:42"), parse("name:x"), parse("zzz"))
+say: A split pattern matches a string by its beginning. Here the function matches on a string s.
+next:
+say: The pattern is a text literal, a plus, and a name. The string must start with that prefix, and the rest of the string is bound to the name.
+next:
+say: A second case handles another prefix, and the default case returns the word none.
+next:
+say: The calls pass three different strings.
+next:
+say: The first prints the number after the colon, the second says name is x, and the third has no prefix, so it prints none.
+feature: match.string-split
+slide: code
+  title: The limit: the prefix comes first
+  lang: craw
+  run: yes
+  expect: error "error"
+  caption: A split pattern is prefix + name; a name + suffix pattern is a parse error
+  > def parse(s):
+  >     match s:
+  >         case rest + ":end":
+  >             return rest
+  >         case _:
+  >             return "none"
+say: A split pattern works from the start of the string only. A pattern with the name first and the text after it is not accepted.
+say: Craw reports a parse error at the plus sign. A suffix has to be tested with a method such as endswith, outside the pattern.
+slide: code
+  title: Qualified patterns across modules
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-2, 3-8, 9, output
+  caption: The slide writes the two files with a shell snippet and runs the second one
+  > printf 'data Point(x, y)\n' > geometry.craw
+  > cat > main.craw <<'EOF'
+  > import geometry
+  > p = geometry.Point(1, 2)
+  > match p:
+  >     case geometry.Point(x, y):
+  >         print(x, y)
+  > EOF
+  > craw repl main.craw
+say: Records often live in another module. This first line writes a module named geometry that holds the record Point.
+next:
+say: The main file imports geometry and builds a point with the qualified name geometry dot Point.
+say: A constructor pattern uses the same qualified name. The module name before the dot says where the record comes from.
+next:
+say: The last line runs the main module.
+next:
+say: The output is 1 and 2. The pattern bound x and y from a record that another module defines.
+feature: match.qualified
+slide: bullets
+  title: What to keep
+  - (function) -> pattern: run a function, then match the result
+  - "prefix" + name: match the start of a string
+  - module.Record(...): a qualified constructor pattern
+  - A split pattern checks the prefix only
+say: In summary, a view pattern matches the result of a function, and a split pattern matches the start of a string.

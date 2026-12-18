@@ -1,0 +1,177 @@
+object MainForm: Form
+  Left = 200
+  Top = 100
+  Width = 920
+  Height = 640
+  Caption = 'Polyglot: Rust + Zig + Nim'
+  ClientWidth = 920
+  ClientHeight = 640
+  Position = poScreenCenter
+  OnCreate = form_create
+  object StatusBar1: StatusBar
+    TabOrder = 0
+    SimplePanel = True
+  end
+  object Pages: PageControl
+    Align = alClient
+    TabOrder = 1
+    ActivePage = PixelsPage
+    object PixelsPage: TabSheet
+      TabOrder = 0
+      Caption = 'Pixels (Zig)'
+      object PixelsTools: Panel
+        Height = 44
+        Align = alTop
+        TabOrder = 0
+        BevelOuter = bvNone
+        object GrayButton: Button
+          Left = 8
+          Top = 9
+          Width = 96
+          TabOrder = 0
+          OnClick = gray_button_click
+          Caption = '&Grayscale'
+        end
+        object InvertButton: Button
+          Left = 112
+          Top = 9
+          Width = 96
+          TabOrder = 1
+          OnClick = invert_button_click
+          Caption = '&Invert'
+        end
+        object BlurButton: Button
+          Left = 216
+          Top = 9
+          Width = 96
+          TabOrder = 2
+          OnClick = blur_button_click
+          Caption = '&Blur'
+        end
+        object RadiusLabel: Label
+          Left = 324
+          Top = 14
+          Width = 44
+          Height = 15
+          TabOrder = 3
+          Caption = 'Radius 4:'
+        end
+        object RadiusBar: TrackBar
+          Left = 372
+          Top = 8
+          Width = 150
+          Height = 28
+          TabOrder = 4
+          Min = 1
+          Max = 16
+          Position = 4
+          OnChange = radius_bar_change
+        end
+        object ResetButton: Button
+          Left = 536
+          Top = 9
+          Width = 96
+          TabOrder = 5
+          OnClick = reset_button_click
+          Caption = '&Reset'
+        end
+      end
+      object PixelsInfo: Panel
+        Height = 52
+        Align = alBottom
+        TabOrder = 1
+        BevelOuter = bvNone
+        object ChecksumLabel: Label
+          Left = 8
+          Top = 6
+          Width = 600
+          Height = 15
+          TabOrder = 0
+          Caption = 'CRC-32: -'
+        end
+        object ProgressBar1: ProgressBar
+          Left = 8
+          Top = 28
+          Width = 600
+          TabOrder = 1
+        end
+      end
+      object Picture: Image
+        Align = alClient
+        TabOrder = 2
+        Center = True
+        Proportional = True
+        Stretch = True
+      end
+    end
+    object TextPage: TabSheet
+      TabOrder = 1
+      Caption = 'Text (Nim)'
+      object TextTools: Panel
+        Height = 44
+        Align = alTop
+        TabOrder = 0
+        BevelOuter = bvNone
+        object AnalyzeButton: Button
+          Left = 8
+          Top = 9
+          Width = 110
+          TabOrder = 0
+          OnClick = analyze_button_click
+          Caption = '&Analyze'
+        end
+        object RenderButton: Button
+          Left = 126
+          Top = 9
+          Width = 110
+          TabOrder = 1
+          OnClick = render_button_click
+          Caption = 'Render &HTML'
+        end
+        object TextHintLabel: Label
+          Left = 250
+          Top = 14
+          Width = 500
+          Height = 15
+          TabOrder = 2
+          Caption = 'Type Markdown on the left: # headings, - lists, **bold**, *italic*, `code`, ``` blocks.'
+        end
+      end
+      object InputMemo: Memo
+        Width = 420
+        Align = alLeft
+        TabOrder = 1
+        ScrollBars = ssBoth
+      end
+      object TextSplitter: Splitter
+        Left = 420
+        Width = 5
+        Align = alLeft
+      end
+      object ResultsPanel: Panel
+        Align = alClient
+        TabOrder = 2
+        BevelOuter = bvNone
+        object StatsLabel: Label
+          Height = 48
+          Align = alTop
+          TabOrder = 0
+          AutoSize = False
+          WordWrap = True
+          Caption = 'Analyze counts the words, lines and sentences (Nim), and lists the most frequent words (Nim calls Rust back for each).'
+        end
+        object TopWordsList: ListBox
+          Height = 150
+          Align = alTop
+          TabOrder = 1
+        end
+        object OutputMemo: Memo
+          Align = alClient
+          TabOrder = 2
+          ReadOnly = True
+          ScrollBars = ssBoth
+        end
+      end
+    end
+  end
+end

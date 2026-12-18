@@ -1,0 +1,46 @@
+object TourForm: Form
+  Caption = 'CCL methods from Nim'
+  ClientWidth = 520
+  ClientHeight = 300
+  OnCloseQuery = FormCloseQuery
+  object TreeView1: TreeView
+    Left = 8
+    Top = 8
+    Width = 160
+    Height = 180
+    OnChanging = TreeView1Changing
+    OnChange = TreeView1Change
+  end
+  object PaintBox1: PaintBox
+    Left = 180
+    Top = 8
+    Width = 160
+    Height = 80
+    OnPaint = PaintBox1Paint
+  end
+  object ListBox1: ListBox
+    Left = 352
+    Top = 8
+    Width = 160
+    Height = 180
+  end
+  object StringGrid1: StringGrid
+    Left = 180
+    Top = 96
+    Width = 160
+    Height = 92
+    ColCount = 3
+    RowCount = 3
+  end
+  object Memo1: Memo
+    Left = 8
+    Top = 196
+    Width = 332
+    Height = 96
+  end
+  object Label1: Label
+    Left = 352
+    Top = 200
+    Caption = 'Pick a node.'
+  end
+end

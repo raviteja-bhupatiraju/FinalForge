@@ -1,0 +1,21 @@
+[workspace]
+
+[package]
+name = "gallery"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ccl = { path = "../../../crates/ccl", default-features = false, features = [
+    "layout-core", "skia", "material", "icons", "per-control-styles",
+    "ext-all",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

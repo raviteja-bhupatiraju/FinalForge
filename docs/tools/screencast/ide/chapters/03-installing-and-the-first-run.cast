@@ -1,0 +1,145 @@
+# Chapter 3: installing and the first run.  Fresh profile; the machine really lacks Nim, Go, Haskell and OCaml, so Check Environment shows real gaps.
+# Tool paths on screen are neutral: PATH points at symlinks in /tmp/ffcast/nbin, made by the `before:` lines below.
+title: Installing and the first run
+goal: Start Final Forge for the first time, see which toolchains it found and fix what is missing.
+project: none
+env: PATH=/tmp/ffcast/nbin:/usr/local/bin:/usr/bin:/bin
+env: CRAW_CCL_LIB=/tmp/ffcast/nbin/libccl.so
+before: mkdir -p /tmp/ffcast/nbin
+before: for t in cargo rustc rustup rustdoc rustfmt rust-analyzer cargo-clippy clippy-driver rust-gdb; do ln -sfn $HOME/.cargo/bin/$t /tmp/ffcast/nbin/$t; done
+before: for t in uv zig; do ln -sfn $HOME/.local/bin/$t /tmp/ffcast/nbin/$t; done; ln -sfn $HOME/.pixi/bin/pixi /tmp/ffcast/nbin/pixi
+before: for t in craw craw-lsp craw-dap crawler; do ln -sfn $HOME/screencast/bin/tools/craw /tmp/ffcast/nbin/$t; done; ln -sfn $HOME/screencast/bin/tools/libccl.so /tmp/ffcast/nbin/libccl.so
+covers: Rust, Cargo, rust-analyzer, toolchain, Start page, Get started, product tour, Check Environment, wrench, F1, Search Everywhere, installer, troubleshooting, FAQ, sample database, language server
+
+say: After this chapter you will be able to start Final Forge for the first time, check which toolchains it found, and fix what is missing.
+sync:
+say: A new IDE does nothing useful until the compilers and language servers behind it are installed. Final Forge looks for them, says what is missing, and offers to install it.
+sync:
+say: You need Windows 10 or 11, or Linux with GTK 3, and Rust with its build tool, Cargo. The rust-analyzer component adds completion, and a C compiler is optional.
+slide: bullets for 14
+  title: What you need
+  - Windows 10 or 11, or Linux with GTK 3
+  - Rust and Cargo
+  - rust-analyzer, for completion and go to definition
+  - Optional: a C or C++ compiler
+feature: guide.getting-started.what-you-need guide.faq.general
+sync:
+say: From a copy of the sources, you start Final Forge with one script. Give it a project folder, and that project opens instead of the Start page.
+slide: code for 11
+  title: Start Final Forge
+  lang: text
+  stages: 1, 2
+  > scripts\final-forge.cmd
+  > scripts\final-forge.cmd C:\code\myapp
+feature: guide.getting-started.start-final-forge
+sync:
+say: To hand the IDE to someone else, the installer script builds it in four steps and packs a setup program. It needs Rust and Inno Setup.
+slide: diagram for 11
+  title: Building an installer
+  flow: build-ide -> build-data -> stage -> installer
+feature: guide.getting-started.building-an-installer
+sync:
+say: Without a project, Final Forge opens on the Start page. The left column starts work: a template, a folder, a file or a database.
+highlight: 370 160 340 185 4
+move: 540 250
+sync:
+say: The right column is the Get started checklist. Each circle becomes a check mark when you do the step, and the count is kept in your settings.
+highlight: 868 160 440 360 5
+move: 1080 340
+feature: guide.first-run.the-start-page-and-get-started guide.faq.getting-started
+sync:
+say: Further down, the Start page lists each toolchain it found. A check mark means found, and a cross says what to install. On this machine Nim, Haskell and OCaml are missing.
+move: 900 500
+scroll: 12
+pause: 1
+snap: tool
+sync:
+say: The product tour is the first step. It walks through the window in about a minute, and a frame marks the part it describes.
+scroll: -20
+click: 953 236
+wait-window: "Tour" 10
+pause: 2.5
+sync:
+say: Next goes on, Back goes back, and Stop ends the product tour at any time.
+click: 651 294
+wait-idle: 1.5 10
+click: 52 274
+wait-idle: 1.5 10
+pause: 1
+click: 1224 310
+wait-idle: 1.5 10
+pause: 1
+click: 86 274
+wait-idle: 1 10
+feature: guide.first-run.the-product-tour
+sync:
+say: Help, then Check Environment, looks for every program the IDE works with. Rust and Git are required, and the rest are optional.
+menu: Help > Check Environment => "Environment"
+wait-idle: 2 20
+highlight: 462 78 690 135 5
+feature: guide.first-run.check-environment
+snap: checkenv
+sync:
+say: In Check Environment, Check Again repeats the test after you install something, and Copy Report puts the result on the clipboard for an issue.
+callout: 1 "Check Again and Copy Report" @ 487 32 for 6
+pause: 5
+sync:
+say: A wrench button at the end of a row fixes it. It shows the exact commands and where they install, and runs nothing until you agree.
+click: 1104 236
+wait-idle: 2 20
+snap: wrench
+feature: guide.troubleshooting.installing-tools
+sync:
+say: For Python, Git and Docker, the wrench only opens a download page, because the IDE cannot install them for you.
+pause: 3
+click: 933 615
+wait-idle: 1 5
+sync:
+say: If rust-analyzer is missing, the status bar says so, and Check Environment reports it as found but does not work. Run this command, then restart the analyzer.
+slide: code for 13
+  title: When rust-analyzer is missing
+  lang: bash
+  stages: 1
+  > rustup component add rust-analyzer
+feature: guide.getting-started.if-rust-analyzer-is-missing-or-your-rust-is-too-old guide.troubleshooting.the-language-server
+sync:
+say: F1 opens the help for whatever has the focus. Search Everywhere, on Control Q, finds commands, files, settings and help topics, and a question mark lists its prefixes.
+key: ctrl+q
+wait-idle: 1 10
+type: ?
+wait-idle: 1 10
+feature: guide.first-run.finding-help-from-inside-the-ide guide.faq.help
+sync:
+say: Help, then Sample Database Walkthrough, adds the Harbor Foods database and walks you through the Database Explorer.
+key: Escape
+wait-idle: 1 5
+menu: Help > Sample Database Walkthrough
+wait-window: "Tour" 20
+wait-idle: 2 20
+snap: walk
+feature: guide.first-run.the-sample-database-walkthrough guide.faq.databases
+sync:
+say: When something goes wrong, the troubleshooting guide lists the usual causes by area. Check Environment is always the first step.
+slide: compare for 10
+  title: Troubleshooting
+  left: Tools and builds | The language server | Installing tools | Building and running | The designer
+  right: Everything else | Dialogs on the terminal | Databases | Help | The terminal IDE | Settings and layout
+feature: guide.troubleshooting.building-and-running guide.troubleshooting.the-designer guide.troubleshooting.dialogs-on-the-terminal guide.troubleshooting.databases guide.troubleshooting.help guide.troubleshooting.the-terminal-ide guide.troubleshooting.settings-and-layout
+sync:
+say: The FAQ answers the first questions: which languages get forms, why a new project starts in a temporary folder, and where to turn when you are still stuck.
+slide: compare for 13
+  title: Frequently asked questions
+  left: Languages and projects | Forms work in Rust, Nim and Zig | A new project starts in a temporary folder
+  right: Still stuck? | The troubleshooting guide lists causes | Help, then Report an Issue prepares a report
+feature: guide.faq.languages guide.faq.building-and-running guide.faq.still-stuck
+sync:
+say: Next, replay the product tour from the Help menu, then read the form designer guide and the templates and samples guide.
+slide: bullets for 9
+  title: Where to go next
+  - A tour of the IDE: what every pane is for
+  - The form designer: alignment, anchors, sizing
+  - Templates and samples: start from a working program
+feature: guide.getting-started.where-to-go-next
+sync:
+say: In summary, Final Forge finds your toolchains, shows what is missing, and fixes it with your agreement.
+sync:

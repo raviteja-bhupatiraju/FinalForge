@@ -1,0 +1,48 @@
+╭─ Projection ─────────────────────────────╮
+│ Projections:                             │
+│ __internal_decompress_string(#0), #1, #2 │
+│ ~3 rows                                  │
+╰─────────────────────┬────────────────────╯
+╭─ Order By ──────────┴────────────────────╮
+│ Order By: count_star() DESC              │
+│ ~3 rows                                  │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections:                             │
+│ __internal_compress_string_uinteger(#0), │
+│ #1, #2                                   │
+│ ~3 rows                                  │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections:                             │
+│ __internal_decompress_string(#0), #1, #2 │
+│ ~3 rows                                  │
+╰─────────────────────┬────────────────────╯
+╭─ Hash Group By ─────┴────────────────────╮
+│ Groups: #0                               │
+│ Aggregates: count_star(), sum(#1)        │
+│ ~3 rows                                  │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections: country, total              │
+│ ~2,796 rows                              │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections:                             │
+│ #0,                                      │
+│ __internal_compress_string_uinteger(#1)  │
+│ ~2,796 rows                              │
+╰─────────────────────┬────────────────────╯
+╭─ Hash Join ─────────┴────────────────────╮
+│ Join Type: INNER                         │
+│ Conditions: cust_id = id                 │
+│ ~2,796 rows                              │
+╰─────────────────────┬────────────────────╯
+                      ├────────────────────────────────────╮
+╭─ Seq Scan ──────────┴────────────────────╮  ╭─ Seq Scan ─┴────────────╮
+│ Table: memory.main.ord                   │  │ Table: memory.main.cust │
+│ Type: Sequential Scan                    │  │ Type: Sequential Scan   │
+│ Projections: cust_id, total              │  │ Projections: id,        │
+│ Filters: total > 100                     │  │              country    │
+│ ~4,000 rows                              │  │ ~2,000 rows             │
+╰──────────────────────────────────────────╯  ╰─────────────────────────╯

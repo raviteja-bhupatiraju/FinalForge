@@ -1,0 +1,113 @@
+# Chapter 60: build, run, debug and sync conflicts on the remote.  Real session to the throwaway sshd (host dev-box); the project is greeter.
+title: Hosts, builds and files on the remote
+goal: Build, run and debug on the remote machine while you edit locally, and settle a file that changed on both sides.
+project: none
+covers: remote, build, run, debug, test, sync, conflict, mirror, Messages, Output, Locals, breakpoint
+env: PATH=/tmp/ffcast/bin:/usr/local/bin:/usr/bin:/bin
+env: XDG_CACHE_HOME=/tmp/ffcast/home-ide-60/.cache
+settings: feature.trust.folder.remote=/tmp/ffcast
+shell: $HERE/ide/batch7/mkgreeter.sh && $HERE/ide/batch7/setup-remote.sh 60 && $SC_HOME/ssh/sshd.sh start
+
+say: After this chapter you will be able to build, run and debug a project on the remote machine, and to settle a file that changed on both sides.
+sync:
+say: A build on your own computer uses your compiler, your libraries and your cores. The project may need the ones on the server.
+slide: bullets for 9
+  title: The problem
+  - Your computer has the editor
+  - The server has the compiler, the libraries and the cores
+  - The program has to run where it belongs
+sync:
+say: In a remote workspace, building and running happen on the target. Changed files are sent first, and the messages come back with the paths of your mirrored files.
+sync:
+say: Connect to the host as in the last chapter, and open the same folder. The first copy of the project runs a little faster here.
+click: 676 21
+pause: 0.8
+click: 709 161
+pause: 0.8
+click: 1155 161
+pause: 2
+click: 503 716
+pause: 3
+click: 420 742
+click: 363 716
+pause: 3
+key: ctrl+a
+type: ~/greeter
+key: Return
+pause: 4
+click: 667 549
+fast: 6
+wait-text: "Opened" 90
+fast: off
+pause: 1
+sync:
+say: Open the command bar and run Remote: Build on the Remote. Final Forge sends the changed files and runs cargo on the target. Messages shows the compiler output.
+key: ctrl+shift+p
+type: remote: build on the remote
+pause: 1
+key: Return
+sync:
+fast: 8
+wait-text: "Built on" 120
+fast: off
+zoom: 345 675 1030 195 5
+feature: cmd.remote.build-on-the-remote
+pause: 2
+sync:
+zoom: out
+say: Remote: Build and Run on the Remote also starts the program there. Output shows its text, and the folder it prints is the folder on the target.
+key: ctrl+shift+p
+type: remote: build and run
+pause: 1
+key: Return
+sync:
+fast: 8
+wait-text: "Process exited" 120
+fast: off
+zoom: 345 675 1030 195 5
+feature: cmd.remote.build-and-run-on-the-remote
+pause: 2
+sync:
+zoom: out
+say: Remote: Build and Debug on the Remote starts gdb on the target. Click the gutter to set a breakpoint first. The program stops there, and Locals shows its variables.
+click: 358 275
+pause: 1
+key: ctrl+shift+p
+type: remote: build and debug
+pause: 1
+key: Return
+sync:
+fast: 8
+wait-text: "Paused" 180
+fast: off
+pause: 2
+snap: g1
+feature: cmd.remote.build-and-debug-on-the-remote
+sync:
+say: The mirror is synced in both directions every few seconds. If the same file changed on both sides, that is a conflict, and Final Forge leaves it alone.
+key: F5
+pause: 4
+shell: echo '// edited on the target' >> /tmp/ffremote/greeter/src/main.rs; echo '// edited here' >> /tmp/ffcast/home-ide-60/.cache/final-forge/remote/ssh-dev-box/greeter-4179bd43/src/main.rs
+pause: 6
+sync:
+say: Remote: Show Sync Conflicts lists the files that are waiting for you. Pick the file, and Final Forge offers three choices: keep your version, take the remote one, or open yours.
+key: ctrl+shift+p
+type: show sync conflicts
+pause: 1
+key: Return
+pause: 3
+snap: g2
+feature: cmd.remote.show-sync-conflicts
+key: Return
+pause: 3
+snap: g3
+sync:
+say: Keep my version overwrites the remote file, and the copy continues in both directions.
+key: Return
+pause: 4
+snap: g4
+sync:
+say: The first copy of a large folder can take a while. Build output such as target, and files over 5 megabytes, stay on the remote side.
+sync:
+say: In summary, you edit on your computer, and Final Forge builds, runs, tests and debugs on the target and settles any file that changed on both sides.
+sync:

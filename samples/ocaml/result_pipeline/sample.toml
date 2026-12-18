@@ -1,0 +1,3 @@
+title = "Orders: Option, Result and let*"
+pitch = "Validate a Harbor Foods order with Option and Result pipelines, the let* binding operator, and an applicative that collects every error."
+open = "lib/order.ml"

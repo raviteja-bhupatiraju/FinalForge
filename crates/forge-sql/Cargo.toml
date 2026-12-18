@@ -1,0 +1,24 @@
+[package]
+name = "forge-sql"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+authors = ["Ravi Teja Bhupatiraju"]
+description = "SQL tools for Final Forge (a crate below the designer)"
+license = "MIT"
+publish = false
+
+[dependencies]
+ccl = { path = "../ccl", default-features = false, features = ["code-editor", "code-editor-nim", "db", "db-classes", "db-batchmove", "db-localsql-component", "db-macros", "db-storedproc", "db-array-dml", "db-metainfo", "db-events", "db-updatesql", "db-delta", "db-trace", "db-reconnect", "db-login", "db-async", "db-fetch", "db-pool", "db-decimal", "db-datetime", "gtk", "ext-all", "images", "image-svg", "terminal", "validation", "accessibility", "prop-meta", "binding", "property-grid", "commands", "undo", "native-notifications", "settings", "app-lifecycle", "log-view", "viewbox", "uniform-grid", "graph-view", "grid-extras", "domainupdown", "animation", "help-provider", "i18n", "print-document", "styles-bundled", "image-webp", "lottie", "media-player", "material"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+zip = { workspace = true }
+toml_edit = { workspace = true }
+encoding_rs = { workspace = true }
+
+[dev-dependencies]
+ccl = { path = "../ccl", default-features = false, features = ["db-sqlite", "db-postgres", "db-mysql"] }
+
+[lib]
+name = "forge_sql"
+path = "src/lib.rs"

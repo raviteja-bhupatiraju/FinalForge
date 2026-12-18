@@ -1,0 +1,88 @@
+# CCL (crates/ccl and its helper crates) and Final Forge (crates/final-forge and the forge-* crates).  `cargo run` starts
+# Final Forge, its only binary; the component packages (packages/) are workspaces of their own.
+[workspace]
+resolver = "3"
+members = ["crates/ccl", "crates/ccl-macros", "crates/tree-sitter-nim", "crates/final-forge", "crates/final-forge-tui", "crates/forge-core", "crates/forge-kit", "crates/forge-l10n", "crates/forge-vsctheme", "crates/forge-pkg", "crates/forge-sql", "crates/forge-shell", "crates/forge-feat-tools", "crates/forge-feat-db", "crates/forge-lang-cpp", "crates/forge-lang-craw", "crates/forge-lang-go", "crates/forge-lang-haskell", "crates/forge-lang-nim", "crates/forge-lang-ocaml", "crates/forge-lang-python", "crates/forge-lang-rust", "crates/forge-lang-web", "crates/forge-lang-zig"]
+# `cargo build`, `test` and `run` at the root cover both.
+default-members = ["crates/ccl", "crates/ccl-macros", "crates/tree-sitter-nim", "crates/final-forge", "crates/final-forge-tui", "crates/forge-core", "crates/forge-kit", "crates/forge-pkg", "crates/forge-l10n", "crates/forge-vsctheme", "crates/forge-sql", "crates/forge-shell", "crates/forge-feat-tools", "crates/forge-feat-db", "crates/forge-lang-cpp", "crates/forge-lang-craw", "crates/forge-lang-go", "crates/forge-lang-haskell", "crates/forge-lang-nim", "crates/forge-lang-ocaml", "crates/forge-lang-python", "crates/forge-lang-rust", "crates/forge-lang-web", "crates/forge-lang-zig"]
+
+# One place for the versions of the dependencies both members name; each member still chooses its own features
+# (and `optional`).  The package fields (edition, license...) stay in each manifest: tools read them as plain text
+# (the IDE's project credits read `license` from ccl's manifest, the installer scripts read `version`).
+[workspace.dependencies]
+aes-gcm = "0.10"
+cargo_metadata = "0.23"
+encoding_rs = "0.8"
+flate2 = "1"
+globset = "0.4"
+ignore = "0.4"
+lsp-server = "0.10"
+lsp-types = "0.97"
+pbkdf2 = "0.12"
+rpm = { version = "0.30", default-features = false, features = ["gzip-compression", "payload"] }
+semver = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+sha2 = "0.10"
+getrandom = { version = "0.3", default-features = false }
+tar = { version = "0.4", default-features = false }
+toml_edit = { version = "0.25", features = ["serde"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+libloading = "0.9"
+nucleo-matcher = "0.3"
+png = "0.18"
+regex = "1"
+ropey = { version = "1.6", default-features = false, features = ["simd"] }
+tree-sitter = "0.27"
+tree-sitter-rust = "0.24"
+
+# Debug builds keep line tables only (backtraces still name file and
+# line): full debug info makes every link of a test binary take gigabytes.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# The UML view's first code-model read parses every file with tree-sitter:
+# optimized even in debug builds, it is fast.
+[profile.dev.package.tree-sitter]
+opt-level = 3
+
+[profile.dev.package.tree-sitter-rust]
+opt-level = 3
+
+[profile.dev.package.tree-sitter-language]
+opt-level = 3
+
+# Final Forge's release build: fast (all crates optimized together, one
+# codegen unit) and small (no symbols).  Panics keep unwinding: worker
+# thread panics become exceptions.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+# For iterating on an optimized Final Forge (`cargo build --profile fastrel`):
+# the release settings without link-time optimization, so an edit rebuilds in
+# under a minute, not the ten or so minutes the fat-LTO release takes.  The installer
+# and releases use `--release`.
+[profile.fastrel]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+
+# The FAST Windows installer for test installs (`scripts/build-windows-on-dn1.sh --fast`): release without LTO,
+# parallel code generation, a low opt-level, no symbols.  Panic strategy is release's (unwind), so behavior
+# matches; only speed and size differ.  Never for a real release.
+[profile.release-fast]
+inherits = "release"
+opt-level = 1
+lto = false
+codegen-units = 32
+incremental = true
+debug = 0
+strip = true

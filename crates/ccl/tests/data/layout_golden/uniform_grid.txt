@@ -1,0 +1,307 @@
+== form 400x300 client 400x300 ==
+Ug0 0 0 190 140
+  Ug0C0 95 0 95 46
+  Ug0C1 0 46 95 47
+  Ug0C2 95 46 95 47
+  Ug0C3 0 93 95 47
+  Ug0C4 95 93 95 47
+Ug1 195 0 190 140
+  Ug1C0 0 0 38 140
+  Ug1C1 38 0 38 140
+  Ug1C2 76 0 38 140
+  Ug1C3 114 0 38 140
+  Ug1C4 152 0 38 140
+Ug2 0 145 190 140
+  Ug2C0 0 0 63 70
+  Ug2C1 63 0 63 70
+  Ug2C2 126 0 64 70
+  Ug2C3 0 70 63 70
+  Ug2C4 63 70 63 70
+Ug3 195 145 190 140
+  Ug3C0 0 0 63 46
+  Ug3C1 63 0 63 46
+  Ug3C2 126 0 64 46
+  Ug3C3 0 46 63 47
+  Ug3C4 63 46 63 47
+== form 640x480 client 640x480 ==
+Ug0 0 0 190 140
+  Ug0C0 95 0 95 46
+  Ug0C1 0 46 95 47
+  Ug0C2 95 46 95 47
+  Ug0C3 0 93 95 47
+  Ug0C4 95 93 95 47
+Ug1 195 0 190 140
+  Ug1C0 0 0 38 140
+  Ug1C1 38 0 38 140
+  Ug1C2 76 0 38 140
+  Ug1C3 114 0 38 140
+  Ug1C4 152 0 38 140
+Ug2 0 145 190 140
+  Ug2C0 0 0 63 70
+  Ug2C1 63 0 63 70
+  Ug2C2 126 0 64 70
+  Ug2C3 0 70 63 70
+  Ug2C4 63 70 63 70
+Ug3 195 145 190 140
+  Ug3C0 0 0 63 46
+  Ug3C1 63 0 63 46
+  Ug3C2 126 0 64 46
+  Ug3C3 0 46 63 47
+  Ug3C4 63 46 63 47
+== form 320x240 client 320x240 ==
+Ug0 0 0 190 140
+  Ug0C0 95 0 95 46
+  Ug0C1 0 46 95 47
+  Ug0C2 95 46 95 47
+  Ug0C3 0 93 95 47
+  Ug0C4 95 93 95 47
+Ug1 195 0 190 140
+  Ug1C0 0 0 38 140
+  Ug1C1 38 0 38 140
+  Ug1C2 76 0 38 140
+  Ug1C3 114 0 38 140
+  Ug1C4 152 0 38 140
+Ug2 0 145 190 140
+  Ug2C0 0 0 63 70
+  Ug2C1 63 0 63 70
+  Ug2C2 126 0 64 70
+  Ug2C3 0 70 63 70
+  Ug2C4 63 70 63 70
+Ug3 195 145 190 140
+  Ug3C0 0 0 63 46
+  Ug3C1 63 0 63 46
+  Ug3C2 126 0 64 46
+  Ug3C3 0 46 63 47
+  Ug3C4 63 46 63 47
+== form 1024x768 client 1024x768 ==
+Ug0 0 0 190 140
+  Ug0C0 95 0 95 46
+  Ug0C1 0 46 95 47
+  Ug0C2 95 46 95 47
+  Ug0C3 0 93 95 47
+  Ug0C4 95 93 95 47
+Ug1 195 0 190 140
+  Ug1C0 0 0 38 140
+  Ug1C1 38 0 38 140
+  Ug1C2 76 0 38 140
+  Ug1C3 114 0 38 140
+  Ug1C4 152 0 38 140
+Ug2 0 145 190 140
+  Ug2C0 0 0 63 70
+  Ug2C1 63 0 63 70
+  Ug2C2 126 0 64 70
+  Ug2C3 0 70 63 70
+  Ug2C4 63 70 63 70
+Ug3 195 145 190 140
+  Ug3C0 0 0 63 46
+  Ug3C1 63 0 63 46
+  Ug3C2 126 0 64 46
+  Ug3C3 0 46 63 47
+  Ug3C4 63 46 63 47
+== form 640x480 client 640x480 ==
+Ug0 0 0 190 140
+  Ug0C0 95 0 95 46
+  Ug0C1 0 46 95 47
+  Ug0C2 95 46 95 47
+  Ug0C3 0 93 95 47
+  Ug0C4 95 93 95 47
+Ug1 195 0 190 140
+  Ug1C0 0 0 38 140
+  Ug1C1 38 0 38 140
+  Ug1C2 76 0 38 140
+  Ug1C3 114 0 38 140
+  Ug1C4 152 0 38 140
+Ug2 0 145 190 140
+  Ug2C0 0 0 63 70
+  Ug2C1 63 0 63 70
+  Ug2C2 126 0 64 70
+  Ug2C3 0 70 63 70
+  Ug2C4 63 70 63 70
+Ug3 195 145 190 140
+  Ug3C0 0 0 63 46
+  Ug3C1 63 0 63 46
+  Ug3C2 126 0 64 46
+  Ug3C3 0 46 63 47
+  Ug3C4 63 46 63 47
+== stream ==
+object F: Form
+  Width = 640
+  Height = 480
+  Visible = True
+  ClientWidth = 640
+  ClientHeight = 480
+  object Ug0: UniformGrid
+    Width = 190
+    Height = 140
+    TabOrder = 0
+    BevelOuter = bvNone
+    Columns = 2
+    FirstColumn = 1
+    object Ug0C0: Panel
+      Left = 95
+      Width = 95
+      Height = 46
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object Ug0C1: Panel
+      Top = 46
+      Width = 95
+      Height = 47
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object Ug0C2: Panel
+      Left = 95
+      Top = 46
+      Width = 95
+      Height = 47
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+    object Ug0C3: Panel
+      Top = 93
+      Width = 95
+      Height = 47
+      TabOrder = 3
+      BevelOuter = bvNone
+    end
+    object Ug0C4: Panel
+      Left = 95
+      Top = 93
+      Width = 95
+      Height = 47
+      TabOrder = 4
+      BevelOuter = bvNone
+    end
+  end
+  object Ug1: UniformGrid
+    Left = 195
+    Width = 190
+    Height = 140
+    TabOrder = 1
+    BevelOuter = bvNone
+    Rows = 1
+    object Ug1C0: Panel
+      Width = 38
+      Height = 140
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object Ug1C1: Panel
+      Left = 38
+      Width = 38
+      Height = 140
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object Ug1C2: Panel
+      Left = 76
+      Width = 38
+      Height = 140
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+    object Ug1C3: Panel
+      Left = 114
+      Width = 38
+      Height = 140
+      TabOrder = 3
+      BevelOuter = bvNone
+    end
+    object Ug1C4: Panel
+      Left = 152
+      Width = 38
+      Height = 140
+      TabOrder = 4
+      BevelOuter = bvNone
+    end
+  end
+  object Ug2: UniformGrid
+    Top = 145
+    Width = 190
+    Height = 140
+    TabOrder = 2
+    BevelOuter = bvNone
+    object Ug2C0: Panel
+      Width = 63
+      Height = 70
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object Ug2C1: Panel
+      Left = 63
+      Width = 63
+      Height = 70
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object Ug2C2: Panel
+      Left = 126
+      Width = 64
+      Height = 70
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+    object Ug2C3: Panel
+      Top = 70
+      Width = 63
+      Height = 70
+      TabOrder = 3
+      BevelOuter = bvNone
+    end
+    object Ug2C4: Panel
+      Left = 63
+      Top = 70
+      Width = 63
+      Height = 70
+      TabOrder = 4
+      BevelOuter = bvNone
+    end
+  end
+  object Ug3: UniformGrid
+    Left = 195
+    Top = 145
+    Width = 190
+    Height = 140
+    TabOrder = 3
+    BevelOuter = bvNone
+    Rows = 3
+    Columns = 3
+    object Ug3C0: Panel
+      Width = 63
+      Height = 46
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object Ug3C1: Panel
+      Left = 63
+      Width = 63
+      Height = 46
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object Ug3C2: Panel
+      Left = 126
+      Width = 64
+      Height = 46
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+    object Ug3C3: Panel
+      Top = 46
+      Width = 63
+      Height = 47
+      TabOrder = 3
+      BevelOuter = bvNone
+    end
+    object Ug3C4: Panel
+      Left = 63
+      Top = 46
+      Width = 63
+      Height = 47
+      TabOrder = 4
+      BevelOuter = bvNone
+    end
+  end
+end

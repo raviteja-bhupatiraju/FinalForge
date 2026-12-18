@@ -1,0 +1,3 @@
+key = "reader_writer"
+title = "Reader and Writer from Scratch"
+pitch = "Two more monads without the mystery: Reader (a value everyone can see, without passing it) and Writer (a log that builds itself). Harbor Foods invoices, no libraries."

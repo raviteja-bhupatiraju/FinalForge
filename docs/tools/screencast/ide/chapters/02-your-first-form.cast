@@ -1,0 +1,69 @@
+# Chapter 2: a complete first program.  Primitives shown: lower, callout, zoom in and out, split (before and after), keys (automatic for
+# key: steps), typed handler line, freeze.
+title: Your first form
+goal: A form is a button, a label and one line of your own code.
+project: none
+covers: form, component, New Items, Tool Palette, Button, Label, Object Inspector, Caption, handler, F9, cargo
+
+say: After this chapter you will be able to build a small program by drawing a form and writing one line of code.
+sync:
+say: A form is a window you design visually. Each control on it is a component, and the form is saved as a text file.
+sync:
+say: Choose File, then New Items, because every new project, file and form starts in this dialog.
+lower: "File > New Items" "Shift+Ctrl+N" for 4
+menu: File > New Items... => "New Items"
+feature: cmd.file.new-items
+sync:
+say: Select Application, the Rust one, and click OK, and the project opens with one empty form and three files.
+click: text "Application [Rust]" in 390 206 820 480
+sync:
+click: text "OK" in 390 206 820 480
+wait-idle: 1.5 30
+highlight: 1385 100 205 100 4
+say: The file `main.rs` starts the program. The form is saved as `unit1.rfm`, and your code for the form is in `unit1.rs`.
+sync:
+say: The Tool Palette on the right holds the components. Click Button, then click the form to place it. Do the same with Label.
+callout: "Click a component" @ 1441 436 for 3
+click: 1441 436
+click: 483 203
+click: 1437 457
+click: 483 300
+feature: pane.palette guide.form-designer.placing-components
+sync:
+say: With the button selected, the Object Inspector shows its properties. The Caption property is the text on the button.
+click: 520 215
+zoom: 0 370 340 120 for 4.5
+sync:
+say: Click the Caption name, click its value, and type Say hello. Press Enter to apply it.
+click: 40 411
+pause: 0.5
+click: 300 411
+type: Say hello
+key: Return
+sync:
+split: 371 139 480 360 | 371 139 480 360 "Before" "After" at -8 for 4
+zoom: out
+say: Double-click the button, and Final Forge creates an empty click handler and puts the cursor inside it.
+dblclick: 520 215
+wait-idle: 1.5 30
+sync:
+say: The handler runs when the user clicks the button. This one line sets the caption of the label.
+type: self.label1().set_caption("Hello from Final Forge!");
+sync:
+say: Press F9. Final Forge saves the files, builds the project with cargo, and starts the program. The first build also compiles the component library, so this part is sped up.
+key: F9
+fast: 10
+wait-window: "=Form1 - set by OnCreate" 240
+fast: off
+pause: 1
+sync:
+say: Click the button in the running program. The handler runs and the label shows the new text.
+click: text "Say hello" in 200 120 480 370
+pause: 1.2
+feature: cmd.run.run guide.getting-started.your-first-program-in-five-minutes
+sync:
+say: The first cargo build on a new machine takes about a minute, and later builds take seconds.
+freeze: 3
+key: alt+F4
+say: In summary, you draw the form, double-click a component to write its handler, and press F9 to run it.
+sync:

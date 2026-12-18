@@ -1,0 +1,183 @@
+eventbus::core::bus::AsyncEventBus <<class>> : EventBus
+  + loop: 
+  + queue: Vec<Event>
+  + __init__(loop: Option<AbstractEventLoop>, **kw)
+  + publish_async(event: Event): int async
+  + drain(): Vec<Event> async
+eventbus::core::bus::BusError <<class>> : Exception
+eventbus::core::bus::DeadEvent <<class>> : Event
+eventbus::core::bus::EventBus <<class>>
+  + name: str
+  # _subs: HashMap<EventKind, Vec<Subscription>>
+  # _lock: RLock
+  + transport: Option<&Transport>
+  + registry: Option<&HandlerRegistry>
+  + dead: Vec<DeadEvent>
+  + __init__(name: str, transport: Option<Transport>)
+  + subscribe(kind: EventKind, fn: Callback, filter: Option<Filter>): Subscription
+  + publish(event: Event): int
+  # _snapshot(kind: EventKind): Vec<Subscription>
+  + default(): EventBus static
+  + version(): str static
+eventbus::core::events::Cancellable <<class>>
+  + cancelled: bool
+  + __init__()
+  + cancel()
+eventbus::core::events::CancellableEvent <<class>> : Event, Cancellable
+eventbus::core::events::Event <<dataclass>> <P>
+  + kind: &EventKind
+  + payload: &P
+  + source: Option<&EventSource>
+  + id: str
+  + created: float
+  + meta: HashMap<str, Any>
+  + with_meta(kw: Any): Event<P>
+eventbus::core::events::EventKind <<enum>>
+  + is_mutation: bool
+  variant CREATED
+  variant UPDATED
+  variant DELETED
+eventbus::core::events::EventSource <<class>>
+  + name: str
+  # _last: Option<&Event>
+  + __init__(name: str)
+  + emit(bus: EventBus, kind: EventKind, payload: Any): Event
+eventbus::core::subscription::AndFilter <<class>>
+  + left: &Filter
+  + right: &Filter
+  + __init__(left: Filter, right: Filter)
+  + matches(event: Event): bool
+  impl Filter
+eventbus::core::subscription::Filter <<protocol>>
+  + matches(event: Event): bool
+eventbus::core::subscription::FunctionSubscription <<class>> : Subscription
+  # _fn: &Callback
+  + __init__(fn: Callback, **kw)
+  + deliver(event: Event)
+eventbus::core::subscription::KindFilter <<class>>
+  + kinds: 
+  + __init__(kinds: EventKind)
+  + matches(event: Event): bool
+  impl Filter
+eventbus::core::subscription::Subscription <<abstract class>> abstract
+  + priority: int
+  + filter: Option<&Filter>
+  + once: bool
+  # _active: bool
+  + active: bool
+  + __init__(filter: Option<Filter>, once: bool)
+  + close()
+  + deliver(event: Event) abstract
+  + __enter__(): Subscription
+  + __exit__(*exc)
+  + __lt__(other: Subscription): bool
+eventbus::core::subscription::WeakMethodSubscription <<class>> : Subscription
+  # _ref: WeakMethod
+  + __init__(method, **kw)
+  + deliver(event: Event)
+eventbus::handlers::registry::Handler <<class>>
+  + kinds: Vec<EventKind>
+  + bus: &EventBus
+  + subscriptions: Vec<Subscription>
+  + __init__(bus: EventBus)
+  + attach()
+  + handle(event: Event)
+  + detach()
+eventbus::handlers::registry::HandlerRegistry <<class>>
+  # _instance: Option<&HandlerRegistry>
+  + bus: &EventBus
+  + handlers: HashMap<str, Handler>
+  + factories: HashMap<str, Callable>
+  + __init__(bus: EventBus)
+  + register(name: str, cls: Type<H>): Type<H>
+  + create(name: str): Handler
+  + instance(bus: EventBus): HandlerRegistry static
+eventbus::handlers::registry::LoggingHandler <<class>> : Handler
+  + kinds: 
+  + handle(event: Event)
+eventbus::transport::base::BufferedTransport <<class>> : Transport
+  + inner: &Transport
+  + buffer: Vec<Event>
+  + capacity: int
+  + __init__(inner: Transport, capacity: int)
+  + send(event: Event)
+  + flush()
+  + close()
+eventbus::transport::base::NullTransport <<class>> : Transport
+  + send(event: Event)
+  + close()
+eventbus::transport::base::SocketTransport <<class>> : Transport
+  + sock: Option<socket>
+  + addr: (str, int)
+  # _sent: int
+  + __init__(host: str, port: int)
+  + send(event: Event)
+  + close()
+eventbus::transport::base::Transport <<abstract class>> abstract
+  + send(event: Event) abstract
+  + close() abstract
+  + encode(event: Event): bytes
+--
+eventbus::core::bus::AsyncEventBus -Composition-> eventbus::core::events::Event .queue [*]
+eventbus::core::bus::AsyncEventBus -Generalization-> eventbus::core::bus::EventBus
+eventbus::core::bus::DeadEvent -Generalization-> eventbus::core::events::Event
+eventbus::core::bus::EventBus -Association-> eventbus::core::events::EventKind ._subs [*]
+eventbus::core::bus::EventBus -Association-> eventbus::handlers::registry::HandlerRegistry .registry [0..1]
+eventbus::core::bus::EventBus -Association-> eventbus::transport::base::Transport .transport [0..1]
+eventbus::core::bus::EventBus -Composition-> eventbus::core::bus::DeadEvent .dead [*]
+eventbus::core::bus::EventBus -Composition-> eventbus::core::subscription::Subscription ._subs [*]
+eventbus::core::bus::EventBus -Dependency-> eventbus::core::events::Event
+eventbus::core::bus::EventBus -Dependency-> eventbus::core::subscription::Filter
+eventbus::core::events::CancellableEvent -Generalization-> eventbus::core::events::Cancellable
+eventbus::core::events::CancellableEvent -Generalization-> eventbus::core::events::Event
+eventbus::core::events::Event -Association-> eventbus::core::events::EventKind .kind [1]
+eventbus::core::events::Event -Association-> eventbus::core::events::EventSource .source [0..1]
+eventbus::core::events::EventSource -Association-> eventbus::core::events::Event ._last [0..1]
+eventbus::core::events::EventSource -Dependency-> eventbus::core::bus::EventBus
+eventbus::core::events::EventSource -Dependency-> eventbus::core::events::EventKind
+eventbus::core::subscription::AndFilter -Association-> eventbus::core::subscription::Filter .left [1]
+eventbus::core::subscription::AndFilter -Association-> eventbus::core::subscription::Filter .right [1]
+eventbus::core::subscription::AndFilter -Dependency-> eventbus::core::events::Event
+eventbus::core::subscription::AndFilter -Realization-> eventbus::core::subscription::Filter
+eventbus::core::subscription::Filter -Dependency-> eventbus::core::events::Event
+eventbus::core::subscription::FunctionSubscription -Dependency-> eventbus::core::events::Event
+eventbus::core::subscription::FunctionSubscription -Generalization-> eventbus::core::subscription::Subscription
+eventbus::core::subscription::KindFilter -Dependency-> eventbus::core::events::Event
+eventbus::core::subscription::KindFilter -Dependency-> eventbus::core::events::EventKind
+eventbus::core::subscription::KindFilter -Realization-> eventbus::core::subscription::Filter
+eventbus::core::subscription::Subscription -Association-> eventbus::core::subscription::Filter .filter [0..1]
+eventbus::core::subscription::Subscription -Dependency-> eventbus::core::events::Event
+eventbus::core::subscription::WeakMethodSubscription -Dependency-> eventbus::core::events::Event
+eventbus::core::subscription::WeakMethodSubscription -Generalization-> eventbus::core::subscription::Subscription
+eventbus::handlers::registry::Handler -Association-> eventbus::core::bus::EventBus .bus [1]
+eventbus::handlers::registry::Handler -Composition-> eventbus::core::events::EventKind .kinds [*]
+eventbus::handlers::registry::Handler -Composition-> eventbus::core::subscription::Subscription .subscriptions [*]
+eventbus::handlers::registry::Handler -Dependency-> eventbus::core::events::Event
+eventbus::handlers::registry::HandlerRegistry -Association-> eventbus::core::bus::EventBus .bus [1]
+eventbus::handlers::registry::HandlerRegistry -Association-> eventbus::handlers::registry::HandlerRegistry ._instance [0..1]
+eventbus::handlers::registry::HandlerRegistry -Composition-> eventbus::handlers::registry::Handler .handlers [*]
+eventbus::handlers::registry::LoggingHandler -Dependency-> eventbus::core::events::Event
+eventbus::handlers::registry::LoggingHandler -Generalization-> eventbus::handlers::registry::Handler
+eventbus::transport::base::BufferedTransport -Association-> eventbus::transport::base::Transport .inner [1]
+eventbus::transport::base::BufferedTransport -Composition-> eventbus::core::events::Event .buffer [*]
+eventbus::transport::base::BufferedTransport -Generalization-> eventbus::transport::base::Transport
+eventbus::transport::base::NullTransport -Dependency-> eventbus::core::events::Event
+eventbus::transport::base::NullTransport -Generalization-> eventbus::transport::base::Transport
+eventbus::transport::base::SocketTransport -Dependency-> eventbus::core::events::Event
+eventbus::transport::base::SocketTransport -Generalization-> eventbus::transport::base::Transport
+eventbus::transport::base::Transport -Dependency-> eventbus::core::events::Event
+--
+eventbus => eventbus::core::bus
+eventbus => eventbus::core::events
+eventbus => eventbus::core::subscription
+eventbus::core::bus => eventbus::core::events
+eventbus::core::bus => eventbus::core::subscription
+eventbus::core::bus => eventbus::handlers::registry
+eventbus::core::bus => eventbus::transport::base
+eventbus::core::events => eventbus::core::bus
+eventbus::core::subscription => eventbus::core::events
+eventbus::handlers::registry => eventbus::core::bus
+eventbus::handlers::registry => eventbus::core::events
+eventbus::handlers::registry => eventbus::core::subscription
+eventbus::transport => eventbus::transport::base
+eventbus::transport::base => eventbus::core::events

@@ -1,0 +1,30 @@
+title: Scratch ide two c
+goal: Exploring.
+project: samples/todo
+covers: form
+say: After this chapter you will be able to see the form.
+wait-idle: 2 10
+menu: Tools > Style Designer... => "Style"
+wait-idle: 2 10
+click: 300 50
+wait-idle: 1 10
+snap: t0
+key: Escape
+click: 300 148
+click: 352 716
+key: ctrl+a
+type: #FFF4E0
+key: Return
+wait-idle: 1 10
+snap: t1
+click: 368 93
+wait-idle: 1 10
+snap: t2
+click: 276 93
+wait-idle: 1 10
+snap: t3
+click: 777 95
+click: 995 95
+wait-idle: 1.5 10
+snap: t4
+sync:

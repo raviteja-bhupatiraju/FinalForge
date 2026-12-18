@@ -1,0 +1,26 @@
+object ScoresForm: Form
+    caption = "Scores"
+    width = 420
+    height = 150
+    position = "screen_center"
+
+    object HintLabel: Label
+        caption = "Press the button to add up the passing scores."
+        left = 20
+        top = 18
+        width = 380
+        height = 17
+
+    object TotalButton: Button
+        caption = "Total"
+        left = 20
+        top = 54
+        width = 100
+        height = 28
+        on Click = total_click
+
+    object ResultLabel: Label
+        left = 20
+        top = 102
+        width = 380
+        height = 17

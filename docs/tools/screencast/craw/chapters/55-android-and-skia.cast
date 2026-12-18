@@ -1,0 +1,166 @@
+# Craw chapter 55: Android and Skia.  Slide-only, and the narration says where something is explained rather than run: dn1 has no Skia build of the CCL library, no Android SDK and no device.
+# Real output on this server: the Android project that `craw build --target android --no-build` writes, and the honest errors of the Skia/Material calls on a library built without them.
+# Features: cli.build-android, cli.widgetset-skia, ui.material-android, ui.theme-snackbars, guide.craw.android-and-skia.
+title: Android and Skia
+goal: Run one Craw program in a Skia window and on Android, and know what each target needs.
+mode: slides
+covers: build android, widgetset skia, material android, theme snackbars, craw.android and skia, Android, Skia, Material, widgetset, snackbar, theme, APK, target, phone, device, template, program, CCL, controls, control, bar, build, flag, project, class, library
+
+say: After this chapter you will be able to explain how one Craw program runs in a Skia window and on Android, and what each target needs.
+slide: diagram
+  title: One program, three targets
+  flow: Craw program and form files -> ui library -> CCL library
+  flow: CCL library -> Desktop window
+  flow: CCL library -> Skia window
+  flow: CCL library -> Android app
+say: Rewriting the interface for each platform is slow, and the copies drift apart. A phone has a touch screen and its own look, so a desktop program does not carry over.
+next:
+next:
+say: Craw keeps one program and one set of form files. The ui library reaches CCL, and CCL decides what draws the window.
+next:
+next:
+next:
+next:
+next:
+next:
+say: The default is the native window of the desktop. The Skia widgetset draws every control itself, and an Android build uses it inside a phone app.
+slide: code
+  title: The Skia widgetset
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-4, output
+  > printf 'import ui\nf = ui.Form()\n' > md.craw
+  > printf 'f.add_child(ui.MdButton())\nf.show()\n' >> md.craw
+  > craw run --widgetset=skia md.craw 2>&1 |
+  >   grep -o "no widgetset .skia.\|not registered"
+say: The flag widgetset equals skia asks for the Skia widgetset in a Craw run. Setting CCL_WIDGETSET, or Craw's own CRAW_UI_WIDGETSET, does the same.
+next:
+say: The library on this server was built without Skia, and the output says so. A library built with the Skia and Material features opens a Skia window instead. The video does not show that window.
+feature: cli.widgetset-skia
+slide: table
+  title: The Material controls
+  reveal: rows
+  cols: Class | Used for | Main properties
+  row: MdAppBar | the bar at the top | caption, actions, Nav and Action events
+  row: MdNavBar | navigation at the bottom | items such as home:Home
+  row: MdButton, MdFab | buttons | kind, caption, icon_name
+  row: MdSwitch, MdCheck, MdSlider | settings | on, Change event
+  row: MdCard, MdListTile | content | kind, caption
+say: The Material controls are classes of the ui library. The app bar and the navigation bar frame the screen.
+next:
+say: The navigation bar takes its items as one text, with an icon name and a label for each.
+next:
+say: A button has a kind, such as filled, tonal, outlined, text or elevated, and a floating action button has its own class.
+next:
+say: Switches, check boxes and sliders raise a change event like the controls of the earlier chapters.
+next:
+say: Cards and list tiles hold the content. The documentation lists fifteen Material classes in all.
+slide: code
+  title: Material controls on a library without Material
+  lang: craw
+  run: yes
+  expect: error "not registered"
+  stages: 1-4, 5-8, output
+  > import ui
+  > form = ui.Form()
+  > bar = ui.MdAppBar()
+  > bar.caption = "Notes"
+  > bar.align = "top"
+  > form.add_child(bar)
+  > form.show()
+  > print("shown")
+say: This code builds a screen with an app bar. The app bar is aligned to the top, like any control.
+next:
+next:
+say: Showing the form makes the window from its text, and a library without the Material feature does not know the class. The error names it.
+feature: ui.material-android
+slide: code
+  title: Theme, snackbars and sheets
+  lang: craw
+  run: yes
+  expect: error "material feature"
+  stages: 1-3, 4, output
+  > import ui
+  > print(ui.dark())
+  > print(ui.snackbar("Saved", "Undo", None))
+  > ui.set_dark(True)
+say: Material also has a theme, and snackbars. The dark function says whether the dark theme is on, and a snackbar is a short message at the bottom.
+next:
+next:
+say: Without Material functions in the library, the snackbar function returns false. Switching the dark theme stops with an error that names the missing feature.
+feature: ui.theme-snackbars
+slide: code
+  title: The Material look from Craw
+  lang: craw
+  stages: 1-2, 3-4, 5-7
+  > import ui
+  > ui.set_dark(True)
+  > ui.snackbar("Archived", "Undo", on_undo)
+  > i = ui.sheet("Share", ["Mail", "Copy link"])
+  > d = ui.pick_date()
+  > t = ui.pick_time(9, 30)
+  > m = ui.menu(["Open", "Rename", "-", "Delete"])
+say: This listing is not run, because it needs a Skia window. The set dark function switches the theme, and every window repaints.
+next:
+say: A snackbar can carry an action, and its handler runs when the user taps it. A bottom sheet returns the index that was chosen.
+next:
+say: The pickers of the Material theme return a date or a time, or none when the user cancels. A popup menu returns the chosen index.
+slide: bullets
+  title: Building for Android
+  - craw build --target android app.craw
+  - --abi: x86_64 or arm64-v8a
+  - --serial: the emulator or device from adb
+  - --run: install and start the app
+  - --no-build: write the project only
+say: For Android the command is craw build with the target android. It builds an APK of a program that uses the ui library.
+next:
+say: The abi flag chooses the processor, and the serial flag chooses the emulator or the device that the debug bridge lists.
+next:
+next:
+next:
+say: The run flag installs the app on that device and starts it. With the no build flag, craw writes the project and stops.
+slide: code
+  title: The Android project that craw writes
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-3, output
+  > printf 'import ui\nui.run(ui.Form())\n' > main.craw
+  > craw build --target android --no-build main.craw
+  > cd .craw/android && find . -type f | sort
+say: This script runs the build with the no build flag, because there is no Android SDK on this server. It writes a Cargo project, and the listing shows its files.
+next:
+say: The library file is the same Rust that a desktop build compiles, as a shared library for the app. The two build scripts and the manifest turn it into an APK.
+feature: cli.build-android
+slide: bullets
+  title: What an Android build needs
+  - Rust targets for x86_64 and arm64 Android, and cargo-ndk
+  - The Android SDK and an NDK
+  - The CCL library for each ABI, built with Skia and Material
+  - A phone or an emulator, visible to adb
+say: The first limit is the toolchain. Craw compiles with its own compiler, but the Android project is a Cargo project, so the build needs cargo and the Android tools.
+next:
+say: It also needs CCL's C library built for each processor, with the Skia and Material features. None of this exists on this server, so the video does not build an APK.
+next:
+next:
+say: The interpreter cannot run on a phone, because Android runs the compiled program. The notes also list a real Skia window and a device as not yet run for Craw.
+slide: bullets
+  title: In the IDE
+  - Templates: Craw Android App, Craw Android Gallery
+  - Template: Craw Skia Material Gallery
+  - Run target in the tool bar: native, Skia window, device
+  - F9 builds and starts the chosen target
+say: Final Forge has Craw templates for this. The Android app has an app bar, a navigation bar, cards, switches and a text field, designed in the form designer.
+feature: guide.craw.android-and-skia
+next:
+say: The Skia gallery template is one form with the Material, modern and classic controls, and a project file that asks for the Skia widgetset.
+next:
+next:
+say: The run target box in the tool bar picks the native window, the Skia window or a device, and F9 does the rest. This chapter shows these as slides, not as a recording.
+slide: bullets
+  title: What to keep
+  - One program and its form files, three targets
+  - Skia draws every control; Material is its look
+  - Android needs the SDK, an NDK and a device
+say: In summary, one Craw program can run in a native window, a Skia window and on Android, when CCL and the Android tools are there.

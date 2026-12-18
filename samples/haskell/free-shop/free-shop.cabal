@@ -1,0 +1,28 @@
+cabal-version:      2.4
+name:               free-shop
+version:            0.1.0.0
+synopsis:           A free monad: programs as data with several interpreters
+build-type:         Simple
+
+common shared
+    default-language: Haskell2010
+    ghc-options:      -Wall
+
+library
+    import:           shared
+    exposed-modules:  Free, Shop
+    hs-source-dirs:   src
+    build-depends:    base >=4.14 && <5
+
+executable free-shop
+    import:           shared
+    main-is:          Main.hs
+    hs-source-dirs:   app
+    build-depends:    base >=4.14 && <5, free-shop
+
+test-suite free-shop-test
+    import:           shared
+    type:             exitcode-stdio-1.0
+    main-is:          Spec.hs
+    hs-source-dirs:   test
+    build-depends:    base >=4.14 && <5, free-shop, tasty, tasty-hunit

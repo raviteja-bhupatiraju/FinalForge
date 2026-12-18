@@ -1,0 +1,14 @@
+# The plugin host (this package) and its plugins, one workspace: `cargo
+# build` builds them all into target/<profile>, where the host finds them.
+
+[package]
+name = "$NAME"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+libloading = "0.9"
+
+[workspace]
+members = ["plugins/greeter"]
+default-members = [".", "plugins/greeter"]

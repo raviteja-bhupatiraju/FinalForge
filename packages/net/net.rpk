@@ -1,0 +1,4 @@
+# A Final Forge package (Delphi's .dpk).  Component > Install Package
+# builds it into the IDE; programs use the crate beside it.
+description = "Service components: REST client and more."
+palette = "Net"

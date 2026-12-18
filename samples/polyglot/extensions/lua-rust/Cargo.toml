@@ -1,0 +1,26 @@
+[package]
+name = "lua-rust"
+version = "0.1.0"
+edition = "2024"
+
+# A Lua module is a dynamic library Lua loads with `require`: cargo builds
+# liblua_rust.so (lua_rust.dll on Windows), which Lua finds as lua_rust.so.  The rlib
+# makes `cargo test` build the library too (tests/lua.rs loads it in Lua).
+[lib]
+name = "lua_rust"
+crate-type = ["cdylib", "rlib"]
+
+# `module`: the library takes Lua's functions from the interpreter that
+# loads it instead of linking a Lua of its own.
+[dependencies]
+mlua = { version = "0.12", features = ["module"] }
+
+# The Lua the module is for: 5.4 (the default) or 5.5, one of them:
+#   cargo build --no-default-features --features lua55
+[features]
+default = ["lua54"]
+lua54 = ["mlua/lua54"]
+lua55 = ["mlua/lua55"]
+
+# A project of its own, even when made inside another workspace.
+[workspace]

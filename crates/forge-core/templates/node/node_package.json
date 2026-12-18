@@ -1,0 +1,21 @@
+{
+  "name": "$NAME",
+  "version": "0.1.0",
+  "description": "A native Node.js module written in Rust",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "napi": {
+    "binaryName": "$ID"
+  },
+  "scripts": {
+    "build": "napi build --platform --release",
+    "build:debug": "napi build --platform",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "^3.0.0"
+  },
+  "engines": {
+    "node": ">= 18"
+  }
+}

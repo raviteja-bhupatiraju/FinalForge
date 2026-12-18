@@ -1,0 +1,314 @@
+[OpenDialog]
+use = "The system's dialog for choosing one or more existing files. Use it behind an Open menu item or a Browse button when the user must pick a file. Filter limits the file types offered, and the Options set controls multi-select and whether the file must exist."
+avoid = "Not for choosing a file name to write to (use `SaveDialog`) or for picking a folder (use `SelectDirectoryDialog`)."
+start = "Filter, Title, InitialDir, Options, DefaultExt, FileName"
+events = "OnCanClose, OnSelectionChange, OnFolderChange"
+usage = "Set Filter in the form 'Text files|*.txt|All files|*.*' and, if needed, ofAllowMultiSelect or ofFileMustExist in Options. Run the dialog from a handler and read FileName after it was accepted."
+
+[SaveDialog]
+use = "The system's dialog for choosing the name and location of a file to save. Use it for Save As commands and exports. It shares all properties of `OpenDialog`; ofOverwritePrompt in Options asks before replacing an existing file."
+avoid = "Not for choosing an existing file to read (use `OpenDialog`) or a folder (use `SelectDirectoryDialog`)."
+start = "Filter, DefaultExt, FileName, InitialDir, Title, Options"
+events = "OnCanClose, OnClose"
+usage = "Set Filter and DefaultExt so a name typed without an extension gets one, add ofOverwritePrompt to Options, run it from a handler, and save to FileName when accepted."
+
+[SelectDirectoryDialog]
+use = "The system's dialog for choosing a folder, with an address bar to type or paste a path, favorites and recent folders. Use it for output folders, project roots or backup locations. The chosen folder is in FileName after the dialog was accepted."
+avoid = "Not for choosing files (use `OpenDialog` or `SaveDialog`)."
+start = "Title, InitialDir, FileName, Purpose, Places, Options"
+events = "OnClose"
+usage = "Set InitialDir to the folder to show first, give Purpose a short name (\"export\") so the dialog opens on the last folder chosen for it, add project folders to Places, run the dialog from a handler, and read FileName for the chosen folder. Every folder chosen is remembered as a recent one."
+
+[ColorDialog]
+use = "The system's dialog for choosing a color. Use it for user-configurable colors such as a highlight, a series color or a background. Color is the initial color before the dialog runs and the chosen one afterward."
+avoid = "Not for a color picker that sits permanently on a form; use `ColorBox` or `ColorButton` for that."
+start = "Color, Title, Options, CustomColors"
+events = "OnClose"
+usage = "Assign Color from the current setting, run the dialog from a handler, and when it was accepted copy Color to the target property."
+
+[FontDialog]
+use = "A dialog for choosing a font with its style, size and color. Use it for a Font command in an editor or for letting the user pick a display font. Font is the initial font before the dialog runs and the chosen one afterward."
+avoid = "Not for picking a color alone (use `ColorDialog`)."
+start = "Font, Title, Options, MinFontSize, MaxFontSize, PreviewText"
+events = "OnApplyClicked, OnClose"
+usage = "Set Font from the current control, run the dialog from a handler, and assign the chosen Font back when accepted. Add fdApplyButton to Options and handle OnApplyClicked for live preview."
+
+[FindDialog]
+use = "A modeless Find dialog that tells your code what to look for. It does not search by itself: your handlers receive the request and search the text. Use it for Find commands in editors and viewers."
+avoid = "Not for find and replace (use `ReplaceDialog`) or for a one-off input prompt."
+start = "FindText, Options, Title, Left, Top"
+events = "OnFind, OnClose"
+usage = "Show the dialog from a Find menu item, then in OnFind read FindText and the frDown, frMatchCase and frWholeWord flags in Options and search the target text."
+
+[ReplaceDialog]
+use = "A modeless Find and Replace dialog. Like `FindDialog` it only reports what the user asked for; your handlers do the searching and replacing. Use it in editors that support Replace and Replace All."
+avoid = "Not for plain searching (use `FindDialog`)."
+start = "FindText, ReplaceText, Options, Title, Left, Top"
+events = "OnFind, OnReplace, OnClose"
+usage = "Show it from a Replace menu item. In OnFind search for FindText; in OnReplace check frReplace or frReplaceAll in Options and replace using ReplaceText."
+
+[PrintDialog]
+use = "The print dialog: printer, number of copies, page range and collation. Use it before printing a document so the user can choose what to print. The page range properties limit what the dialog offers and carry the user's choice back."
+avoid = "Not for paper size, orientation and margins (use `PrinterSetupDialog` or `PageSetupDialog`) and not for viewing pages on screen (use `PrintPreview`)."
+start = "Copies, PrintRange, FromPage, ToPage, MinPage, MaxPage, Options"
+events = ""
+usage = "Set MinPage and MaxPage for the document, add poPageNums to Options to offer a page range, run the dialog from a handler, and when accepted read Copies, PrintRange, FromPage and ToPage."
+
+[PrinterSetupDialog]
+use = "A dialog for setting up the printer, the paper and the orientation. Use it from a Printer Setup menu item or a button next to a print command."
+avoid = "Not for margins (use `PageSetupDialog`) or for choosing copies and page ranges (use `PrintDialog`)."
+start = "Title"
+events = ""
+usage = "Drop it on the form, optionally set Title, and run it from a handler. The settings are chosen in the system dialog itself."
+
+[PageSetupDialog]
+use = "A dialog for page setup: paper, orientation and margins. Use it when a program prints formatted documents and the user needs to set the margins. Units picks millimeters or inches, and the Min margin properties bound what can be entered."
+avoid = "Not for choosing the printer and copies (use `PrintDialog`) or only the printer (use `PrinterSetupDialog`)."
+start = "MarginLeft, MarginTop, MarginRight, MarginBottom, Units, Options, Title"
+events = ""
+usage = "Set the margins and Units, run the dialog from a handler, and when accepted read the four margin properties to lay out the printout."
+
+[PrintPreview]
+use = "A control that shows the pages a program prints before they are printed. Use it on a preview form with zoom and page navigation controls. ZoomMode picks fit page, fit width or a custom percent, and Columns and Rows show several pages at once."
+avoid = "Not for editing a document or for showing a general report; use it only to preview printed output."
+start = "ZoomMode, Zoom, Columns, Rows, Align"
+events = "OnPageChange, OnZoomChange"
+usage = "Place it on a form with Align set to alClient, set ZoomMode to zmFitPage or zmFitWidth, and use OnPageChange and OnZoomChange to keep a page counter or zoom display in step."
+
+[TaskDialog]
+use = "A rich message dialog with a main instruction, details, a footer, custom buttons, command links, radio buttons and a verification check box. Use it where a plain message box is too limited, for example to offer several clearly worded choices. CommonButtons picks the standard buttons and Flags switches features such as hyperlinks and a progress bar."
+avoid = "Not for simple notices (use a message box) or for a message the user can silence permanently (use `DSADialog`)."
+start = "Title, Text, MainIcon, CommonButtons, Caption, Buttons, Flags"
+events = "OnButtonClicked, OnVerificationClicked, OnHyperlinkClicked"
+usage = "Set Title (the main instruction), Text and CommonButtons, or add entries to Buttons, then run it from a handler. Use OnButtonClicked to react to the chosen button."
+
+[CalendarDialog]
+use = "A modal month calendar with OK and Cancel for picking a date. Use it behind a button or menu command when a date is needed without a date field. MinDate and MaxDate limit what can be picked."
+avoid = "Not for a date field on a form; use `DateEdit` or `DateTimePicker` for that."
+start = "Date, Title, MinDate, MaxDate"
+events = "OnClose"
+usage = "Set Date to the starting date, run the dialog from a handler, and read Date back when it was accepted."
+
+[CalculatorDialog]
+use = "A modal calculator that returns its result. Use it where the user needs to work out a number to enter, for example next to a numeric field. Value is the starting value and, after the dialog, the result."
+avoid = "Not for an inline calculator field (use `CalcEdit`)."
+start = "Value, Precision, Title"
+events = "OnClose"
+usage = "Set Value from the current field, run the dialog from a handler, and copy Value back when it was accepted."
+
+[ProgressDialog]
+use = "A dialog that shows the progress of a long task, with a Cancel button. Use it for work longer than a second or two that the user may want to stop. Set Min and Max and update Position as the task advances."
+avoid = "Not for progress inside a form (use `ProgressBar`) or for work you run on a worker (a `Thread` can show it through its ThreadDialog property)."
+start = "Caption, Text, Min, Max, Position, ShowCancel, Interval"
+events = "OnProgress, OnCancel"
+usage = "Set Caption, Text, Min and Max, then run the task from a handler and update Position and Text as it advances. Handle OnCancel to stop the task."
+
+[DSADialog]
+use = "A message dialog with a 'Do not show this message again' check box that remembers the answer. Use it for confirmations and tips that become annoying when repeated. The answer is kept under DialogID in the AppStorage you connect."
+avoid = "Not for messages that must always be shown or that need custom buttons and details (use `TaskDialog`)."
+start = "Text, DlgType, Buttons, DialogID, AppStorage, AppStoragePath, CheckText, Caption"
+events = "OnClose"
+usage = "Set Text, DlgType and Buttons, give it a unique DialogID and connect AppStorage so the choice persists, then run it from a handler."
+
+[LoginDialog]
+use = "A dialog asking for a user name and password. Use it at program start or before a protected action. OnCheck lets your code validate the entry, and MaxPasswordAttempts limits the number of tries."
+avoid = "Not for secure authentication by itself: it only collects the entry and asks your handler to check it."
+start = "Caption, UserName, MaxPasswordAttempts, AllowEmptyPassword, InvalidMessage, AppStorage"
+events = "OnCheck, OnCancel"
+usage = "Set UserName to propose a name, handle OnCheck to accept or refuse the user name and password, and run the dialog from a handler."
+
+[DualListDialog]
+use = "A dialog with two lists and buttons to move items between them. Use it to let the user choose a subset from a larger set, such as columns to show or items to include. List1 holds the available items and List2 the chosen ones."
+avoid = "Not for a short list of choices (use `CheckListBox`) or for a selection that stays on a form."
+start = "List1, List2, Title, Label1Caption, Label2Caption, Sorted"
+events = "OnClose"
+usage = "Fill List1 with the available items and List2 with those already chosen, run the dialog from a handler, and read List2 back when it was accepted."
+
+[Timer]
+use = "Fires OnTimer at a fixed interval on the user-interface thread. Use it for clocks, polling, delayed actions and periodic refresh. Interval is in milliseconds and Enabled turns it on or off."
+avoid = "Not for work that takes long, since the handler runs on the user interface thread; use `Thread`. For reacting to user inactivity use `IdleTimer`."
+start = "Interval, Enabled"
+events = "OnTimer"
+usage = "Set Interval and write an OnTimer handler. Set Enabled to false at design time to start it later from code."
+
+[IdleTimer]
+use = "Fires when the user has been idle, with no mouse or keyboard input, for a while. Use it for auto lock, auto save after inactivity or to start background housekeeping. AutoEnabled makes Enabled follow idleness, and AutoStartEvent and AutoEndEvent pick the trigger."
+avoid = "Not for a plain periodic action (use `Timer`)."
+start = "Interval, Enabled, AutoEnabled, AutoStartEvent, AutoEndEvent"
+events = "OnTimer, OnStartTimer, OnStopTimer"
+usage = "Set Interval to the idle time in milliseconds, write an OnTimer handler, and keep the default settings unless you need AutoEnabled behavior."
+
+[TrayIcon]
+use = "An icon in the notification area (system tray) with a hint, a popup menu and balloon messages. Use it for programs that keep running in the background or minimize to the tray. Visible shows the icon and Icons with Animate can cycle it."
+avoid = "Not for notifications that need to be seen at once or stay on screen; use `DesktopAlert` or `PopupNotifier`."
+start = "Visible, Icon, Hint, PopupMenu, BalloonTitle, BalloonHint, BalloonFlags"
+events = "OnClick, OnDblClick, OnBalloonClick"
+usage = "Set Icon, Hint and PopupMenu and turn Visible on. For a balloon set BalloonTitle, BalloonHint and BalloonFlags, then show it from code."
+
+[BalloonHint]
+use = "Shows a title and text in a balloon next to a control. Use it for validation hints, tips and short explanations that point at a specific control. Style picks a balloon with a stem or a plain box, and HideAfter sets how long it stays."
+avoid = "Not for ordinary tooltips (use the Hint property of the control) or for system-wide notifications (use `DesktopAlert`)."
+start = "Title, Description, Icon, Style, HideAfter, ShowCloseButton, MaxWidth"
+events = "OnClose"
+usage = "Set Title and Description and show the balloon from a handler next to the control it refers to."
+
+[DesktopAlert]
+use = "A notification (toast) that slides into a corner of the screen. Use it to tell the user about an event when the window may be in the background, for example a finished download or a new message. Location picks the corner, DisplayDuration how long it stays, and Buttons adds action buttons."
+avoid = "Not for questions that need an answer before the program goes on (use `TaskDialog`) or for a notice in the tray (use `TrayIcon`)."
+start = "HeaderText, MessageText, Location, DisplayDuration, Icon, Buttons, Transition"
+events = "OnMessageClick, OnButtonClick, OnClose"
+usage = "Set HeaderText, MessageText and Location, then show the alert from a handler. Use OnButtonClick for the Buttons you defined, and AutoFree for alerts created at run time."
+
+[PopupNotifier]
+use = "A small notification window with a title, text, icon and close box. Use it for lightweight messages inside your program, such as a background task's result. HideAfter closes it by itself and Transition adds a fade or slide."
+avoid = "Not for notices placed in a screen corner with buttons (use `DesktopAlert`) or for balloons next to a control (use `BalloonHint`)."
+start = "Title, Text, Icon, Color, Width, HideAfter, Visible"
+events = "OnClose"
+usage = "Set Title and Text, optionally HideAfter, and set Visible to true to show it."
+
+[ApplicationEvents]
+use = "Exposes the application's events (activate, idle, exception, hints, dropped files and more) on a form so the designer can bind handlers to them. Use it for a global error handler, an idle task or a status bar hint. One per application is typical."
+avoid = "Not for settings such as the application title or hint timing (use `ApplicationProperties`), or for events of one control."
+start = "OnException, OnIdle, OnHint, OnActivate, OnDeactivate, OnDropFiles"
+events = "OnException, OnIdle, OnHint, OnDropFiles"
+usage = "Drop it on the main form and write handlers for the events you need, for example OnException to log or show unhandled errors."
+
+[ApplicationProperties]
+use = "Combines all of the application events of `ApplicationEvents` with settings such as the application title and the hint behavior. Use it on the main form to set Title and the hint delays at design time."
+avoid = "It is not needed in addition to `ApplicationEvents` on the same form, as it already includes those events."
+start = "Title, ShowHint, HintColor, HintPause, HintHidePause, HintShortCuts"
+events = "OnException, OnIdle, OnHint"
+usage = "Set Title and the hint properties in the Object Inspector and write handlers for the events you need."
+
+[ClipboardMonitor]
+use = "Fires OnChange when the content of the system clipboard changes. Use it for clipboard managers, paste helpers or tools that react to copied text. Enabled turns the watching on or off."
+avoid = "Not for reading or writing the clipboard itself; it only reports that the content changed."
+start = "Enabled"
+events = "OnChange"
+usage = "Write an OnChange handler that inspects the clipboard, and set Enabled to false when the form does not need updates."
+
+[Thread]
+use = "Runs work on a background thread and reports back to the user interface safely. Use it for long operations such as downloads or calculations that would freeze the window. OnBegin, OnFinish and OnFinishAll mark the worker lifecycle."
+avoid = "Not for short periodic jobs (use `Timer`) or for running other programs (use `Process`)."
+start = "Exclusive, ThreadDialog"
+events = "OnBegin, OnFinish, OnFinishAll, OnException"
+usage = "Set Exclusive to refuse a second worker while one runs, and ThreadDialog to a `ProgressDialog` if you want one shown. Handle OnFinish to show results on the user interface."
+
+[Process]
+use = "Runs another program with its input and output connected to your code. Use it to start command line tools and read their output, or to launch helper programs. Parameters has one argument per line and Options controls pipes and waiting."
+avoid = "Not for opening a document or URL in its default application; use `BrowseURL` for web addresses."
+start = "Executable, Parameters, CurrentDirectory, Environment, Options"
+events = "OnReadData, OnTerminate"
+usage = "Set Executable and Parameters, keep poUsePipes in Options to capture output, and handle OnReadData and OnTerminate."
+
+[ChangeNotify]
+use = "Watches folders and fires an event when files in them change. Use it to refresh a file list, reload a configuration or pick up files dropped into a folder. Each item of Notifications describes one watched folder."
+avoid = "Not for listing existing files (use `SearchFiles`)."
+start = "Notifications, Active, CheckInterval"
+events = "OnChangeNotify"
+usage = "Add the folders to Notifications, set Active to true, and handle OnChangeNotify to react to changes."
+
+[Animator]
+use = "Animates a property of a component from one value to another over time. Use it for fades, slides and size changes on a form without writing timer code. Target and PropertyName pick what is animated, From, To and Duration define the motion, and Easing shapes it."
+avoid = "Not for animating many values from custom data or for frame based drawing; use a `Timer` and your own drawing."
+start = "Target, PropertyName, From, To, Duration, Easing, Active"
+events = "OnFinished, OnProcess"
+usage = "Set Target and PropertyName (a path such as Font.Size is allowed) and the From and To values, then set Active to true from code to run it."
+
+[AppInstances]
+use = "Keeps a program to one running instance, or to a set number, and passes the command line of a rejected copy to the first one. Use it for document based programs that should open files in the already running window. MaxInstances sets the number of copies allowed."
+avoid = "Not needed for programs that may run many times at once."
+start = "Active, MaxInstances, AppID, AutoTerminate, BringToFront"
+events = "OnCmdLineReceived, OnRejected"
+usage = "Drop it on the main form, set AppID if the executable name is not unique enough, and handle OnCmdLineReceived to open files sent by another copy."
+
+[MRUManager]
+use = "Keeps a most recently used list, such as recent files, and shows it in a menu. Use it for the Recent Files entry of a File menu. Capacity limits the list and AppStorage saves it between runs."
+avoid = "Not for general history lists of an edit field (use the HistoryList of a combo box or a dialog)."
+start = "RecentMenu, Capacity, AppStorage, AppStoragePath, ShowAccelerators, MaxCaptionWidth"
+events = "OnRecentFile, OnChange"
+usage = "Set RecentMenu to the menu item that should hold the list and connect AppStorage. Handle OnRecentFile to open the chosen file, and add files to the list after opening or saving."
+
+[SearchFiles]
+use = "Searches folders for files matching masks and reports each file found. Use it for file finders, batch tools and import scans. FileMask accepts several masks such as *.txt;*.md and Options controls subfolders and hidden items."
+avoid = "Not for watching a folder for changes (use `ChangeNotify`) or for choosing a file (use `OpenDialog`)."
+start = "RootDirectory, FileMask, SearchType, Options, MaxFiles"
+events = "OnFindFile, OnFindDirectory, OnProgress"
+usage = "Set RootDirectory, FileMask and Options, start the search from code, and handle OnFindFile to process each match."
+
+[StrHolder]
+use = "Holds one list of strings inside the form, such as SQL text, templates or messages, for your code to read. It keeps long texts out of source files and editable in the Object Inspector."
+avoid = "Not for several named lists (use `MultiStringHolder`) or for user input (use `Memo`)."
+start = "Strings"
+events = "OnChange"
+usage = "Enter the lines in the Strings property in the Object Inspector and read them from code when needed."
+
+[MultiStringHolder]
+use = "Holds several named lists of strings in the form. Use it when you have several texts, such as a set of SQL statements or templates, and want to keep them together in one component."
+avoid = "Not for a single list (use `StrHolder`)."
+start = "MultipleStrings"
+events = ""
+usage = "Add an item to MultipleStrings for each list, give it a name and its lines in the Object Inspector, and look the lists up by name from code."
+
+[KpiCard]
+use = "A dashboard card with a key figure: a title, a big value, the change with an up or down arrow, a history sparkline and an icon. Use it in the top row of a dashboard for revenue, users or error counts. HigherIsBetter decides whether a rise is shown as good."
+avoid = "Not for detailed data (use a grid) or for charting many values (use `Chart` or `Sparkline`)."
+start = "Title, Value, ValueFormat, Delta, DeltaFormat, HigherIsBetter, Values, IconName"
+events = "OnClick"
+usage = "Set Title, Value and Delta in the Object Inspector or from code, choose ValueFormat such as $#,##0, and fill Values for the sparkline."
+
+[Sparkline]
+use = "A small wordless chart (line, area, bars or win/loss) of a list of numbers. Use it inside table-like layouts, dashboards and cards to show a trend in little space. Markers can show the first, last, lowest and highest points."
+avoid = "Not for charts that need axes, labels or several series (use `Chart`)."
+start = "Values, Kind, LineColor, FillColor, ShowLastMarker, ShowReferenceLine, ReferenceValue"
+events = "OnClick"
+usage = "Fill Values with the numbers, pick Kind, and leave AutoRange on unless the scale must be fixed with Min and Max."
+
+[RadialGauge]
+use = "Shows a value in a range on a dial, as a progress ring or a needle, with colored bands. Use it for speed, load, temperature or any measure with good and bad zones. Value changes animate over AnimationMs."
+avoid = "Not for a plain progress of a task (use `ProgressBar`), or a straight scale (use `LinearGauge`)."
+start = "Min, Max, Value, Style, Bands, Title, Units, ValueFormat"
+events = "OnChange"
+usage = "Set Min, Max and Value, define Bands for the colored zones, and update Value from code. Turn ReadOnly off to let the user change the value, then handle OnChange."
+
+[LinearGauge]
+use = "Shows a value in a range on a horizontal or vertical bar with colored bands. Use it where a straight scale fits better than a dial, such as a fill level or quota. Value changes animate over AnimationMs."
+avoid = "Not for a dial (use `RadialGauge`) or a task progress bar (use `ProgressBar`)."
+start = "Min, Max, Value, Style, Orientation, Bands, Title, Units"
+events = "OnChange"
+usage = "Set Min, Max and Value, pick Orientation and Style, and define Bands. Turn ReadOnly off to use it as a slider and handle OnChange."
+
+[HeatMap]
+use = "A grid of values colored by a sequential or diverging scale, with row and column labels, a legend and hover read-outs. Use it for correlations, schedules, activity by day and hour, or any table of numbers where patterns matter. Cells can be selected."
+avoid = "Not for a few values (use `Sparkline` or `Chart`) or for editing numbers (use a grid)."
+start = "RowLabels, ColumnLabels, Values, ColorScale, ValueFormat, Legend, AutoRange"
+events = "OnCellClick, OnSelectCell"
+usage = "Fill RowLabels, ColumnLabels and Values in the Object Inspector, choose ColorScale (and Midpoint for a diverging scale), and handle OnCellClick for drill down."
+
+[Gantt]
+use = "Shows tasks on a timeline with progress, milestones, dependency arrows and zoom; bars can be dragged to move or resize them. Use it for project plans and schedules. Zoom switches between day, week and month."
+avoid = "Not for general charts of measurements (use `Chart`) or calendar views of events."
+start = "Tasks, Zoom, ReadOnly, TaskColumnWidth, ShowToday, ShowDependencies, RowHeight"
+events = "OnTaskChange, OnTaskClick"
+usage = "Add the tasks to the Tasks collection in the Object Inspector, set Zoom, and turn ReadOnly on if the plan must not be edited. Handle OnTaskChange when a bar is moved or resized."
+
+[GraphView]
+use = "Draws node and edge diagrams: boxes with a title and rows, edges with heads and labels that attach to rows, pan and zoom, selection, dragging, automatic layered, tree, force or grid layout, an optional minimap and export to SVG and PNG. Use it for class and data diagrams, query plans, flow charts and dependency graphs."
+avoid = "Not for hierarchies the user edits as text (use `TreeView`) or for charts of measurements (use `Chart`)."
+start = "Nodes, Edges, Routing, LayoutKind, LayoutDirection, SnapToGrid, ShowMinimap, ReadOnly"
+events = "OnSelect, OnNodeMove, OnNodeDblClick, OnNodeClick"
+usage = "Fill the Nodes and Edges collections (or add them from code), call auto_layout to place the boxes, and handle OnSelect and OnNodeDblClick. Handle OnNodeMove to refuse or adjust a drag."
+
+[Chart]
+use = "A chart for scientific, finance and business data with panes, axes, line, scatter, area, bar, error bar, band, histogram and pie series, tools and export. Use it for any chart that needs axes, a legend and interaction. Series can read their data from the DataSource."
+avoid = "Not for a tiny trend inside a card or table (use `Sparkline`) or for single values (use `RadialGauge` or `LinearGauge`)."
+start = "Series, Title, LeftAxisTitle, BottomAxisTitle, Legend, LegendPosition, Toolset, DataSource"
+events = "OnPointClick, OnClickSeries, OnExtentChanged, OnCursorMoved"
+usage = "Add series to the Series collection in the Object Inspector and set the axis titles. Add a `ChartToolset` and assign it to Toolset for zoom, pan and hints; handle OnPointClick for drill down."
+
+[ChartToolset]
+use = "Holds the interaction tools of a `Chart`: zoom, pan, hints, a crosshair, data cursors and selection. Use it to make a chart interactive without code. A toolset is assigned to a chart through the chart's Toolset property."
+avoid = "Not useful without a `Chart` to point at; it has no display of its own."
+start = "Tools"
+events = ""
+usage = "Add the tools you want to the Tools collection in the Object Inspector, then set the Toolset property of the chart to this component."

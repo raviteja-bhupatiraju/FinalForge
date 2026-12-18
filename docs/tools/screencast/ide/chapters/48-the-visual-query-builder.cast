@@ -1,0 +1,172 @@
+# Chapter 48: the visual Query Builder (the Query Editor): tables, joins, criteria, parts, run and export.
+title: The visual Query Builder
+goal: Tables and joins are drawn, the SQL is generated, and the SQL can be edited and read back.
+project: samples/todo
+covers: Query Builder, Query Editor, table, join, field, criteria, SQL, canvas, Run, Harbor Foods, UNION, WITH query, derived table, subquery, DISTINCT, export, dataset
+setup: exec Add Sample Database
+theme: light
+
+say: After this chapter you will be able to draw a query with tables and joins, run it, and take the generated SQL into the SQL editor.
+cmd: exec Database Explorer
+wait-idle: 1.2 20
+sync:
+say: Writing a join from memory means remembering which column links which table. The Query Builder draws the tables as boxes, joins them along their foreign keys, and writes the SQL for you, and the SQL stays editable.
+slide: diagram for 11
+  title: Draw it, read the SQL
+  flow: Tables and joins -> Generated SQL -> Result grid
+sync:
+say: Choose Tools, then Database, then Query Editor. The canvas is on top, the field grid below it, and the SQL and the result below that.
+lower: "Tools > Database > Query Editor" for 4
+menu: Tools > Database > Query Editor...
+wait-idle: 2 15
+feature: guide.sql-database.the-query-editor
+sync:
+say: Add a Table opens a list of the tables of the connection. Pick customers, then add orders. The join is drawn from the foreign key.
+cmd: exec Query Builder: Add a Table
+wait-window: "Add a Table" 8
+type: customers
+key: Return
+wait-idle: 1.5 8
+feature: cmd.query-builder.add-a-table
+cmd: exec Query Builder: Add a Table
+wait-window: "Add a Table" 8
+type: orders
+key: Return
+wait-idle: 1.5 8
+sync:
+say: Arrange the Tables places the boxes without overlaps. Fit the Diagram scales the drawing to the window. Reset the Column Order restores table order.
+cmd: exec Query Builder: Arrange the Tables Automatically
+wait-idle: 1.2 8
+feature: cmd.query-builder.arrange-the-tables-automatically
+cmd: exec Query Builder: Fit the Diagram to the Window
+wait-idle: 1.2 8
+feature: cmd.query-builder.fit-the-diagram-to-the-window
+cmd: exec Query Builder: Reset the Column Order of the Tables
+wait-idle: 1.2 8
+feature: cmd.query-builder.reset-the-column-order-of-the-tables
+sync:
+say: The ticks in each box choose the columns, and the grid below lists them with an alias, a sort, totals and criteria.
+zoom: 345 400 1030 280 for 4
+pause: 1
+zoom: out
+sync:
+say: Type a criterion into the Criteria cell of the country column. The generated SQL gets a WHERE clause as you type.
+click: text "country" in 345 560 560 120
+click: 1000 745
+type: 'Italy'
+key: Return
+wait-idle: 1.5 8
+sync:
+say: Run the Query sends the statement to the database on its own thread, and the first rows appear in the grid. Cancel the Running Query stops a slow one.
+cmd: exec Query Builder: Run the Query
+wait-idle: 2.5 15
+feature: cmd.query-builder.run-the-query
+cmd: exec Query Builder: Cancel the Running Query
+wait-idle: 1 5
+feature: cmd.query-builder.cancel-the-running-query
+sync:
+say: Toggle DISTINCT removes duplicate rows. Undo and Redo walk back and forward through your changes to the query.
+cmd: exec Query Builder: Toggle DISTINCT
+wait-idle: 1 5
+cmd: exec Query Builder: Undo
+wait-idle: 1 5
+cmd: exec Query Builder: Redo
+wait-idle: 1 5
+feature: cmd.query-builder.redo
+sync:
+say: Format the SQL tidies the text, and Copy the SQL puts it on the clipboard. Explain the Query shows the plan.
+cmd: exec Query Builder: Format the SQL
+wait-idle: 1 5
+feature: cmd.query-builder.format-the-sql
+cmd: exec Query Builder: Copy the SQL
+pause: 0.8
+feature: cmd.query-builder.copy-the-sql
+cmd: exec Query Builder: Explain the Query
+wait-window: "Query Plan" 10
+pause: 2.5
+feature: cmd.query-builder.explain-the-query-show-the-plan
+shell: wmctrl -c "Query Plan" || true
+wait-idle: 1 5
+sync:
+say: Copy the Selected Tables and Paste Tables move boxes between queries. Delete removes the selected tables or the join, and Remove the Selected Field takes a column out of the grid.
+wait-idle: 0.8 5
+cmd: exec Query Builder: Copy the Selected Tables
+cmd: exec Query Builder: Paste Tables
+wait-idle: 1 5
+feature: cmd.query-builder.copy-the-selected-tables cmd.query-builder.paste-tables
+cmd: exec Query Builder: Remove the Selected Field
+wait-idle: 1 5
+feature: cmd.query-builder.remove-the-selected-field
+cmd: exec Query Builder: Delete the Selected Tables or Join
+wait-idle: 1 5
+feature: cmd.query-builder.delete-the-selected-tables-or-join
+sync:
+say: Join the Two Selected Tables draws a join between two boxes when no foreign key does it for you.
+cmd: exec Query Builder: Join the Two Selected Tables
+wait-idle: 1 5
+feature: cmd.query-builder.join-the-two-selected-tables
+sync:
+say: More holds the larger structures. Add a Derived Table uses a query as a table, and Add a WITH Query names a subquery. Add a Set Operation combines two queries with union, intersect or except.
+click: 978 106
+wait-idle: 1.2 5
+feature: cmd.query-builder.more-set-operations-subqueries-layout
+key: Escape
+cmd: exec Query Builder: Add a Derived Table
+wait-idle: 1.5 8
+pause: 1.5
+feature: cmd.query-builder.add-a-derived-table-a-query-as-a-table
+key: Escape
+cmd: exec Query Builder: Add a WITH Query
+wait-idle: 1.5 8
+pause: 1.5
+feature: cmd.query-builder.add-a-with-query
+key: Escape
+cmd: exec Query Builder: Add a Set Operation
+wait-idle: 1.5 8
+pause: 1.5
+feature: cmd.query-builder.add-a-set-operation-union-intersect-except
+key: Escape
+sync:
+say: Edit or Remove a Part changes one of those parts, and Back to the Enclosing Query leaves a subquery you have opened.
+cmd: exec Query Builder: Edit or Remove a Part
+wait-idle: 1.5 8
+pause: 1.5
+feature: cmd.query-builder.edit-or-remove-a-part-union-with-subquery
+key: Escape
+cmd: exec Query Builder: Back to the Enclosing Query
+wait-idle: 1 5
+feature: cmd.query-builder.back-to-the-enclosing-query
+sync:
+say: Export the Result as CSV or JSON writes the rows to a file. Open the SQL in the SQL Editor continues the work as plain SQL, and Run the Selected SQL runs only the text you select.
+cmd: exec Query Builder: Export the Result as CSV
+wait-idle: 1.5 8
+pause: 1.5
+feature: cmd.query-builder.export-the-result-as-csv
+key: Escape
+cmd: exec Query Builder: Export the Result as JSON
+wait-idle: 1.5 8
+pause: 1.5
+feature: cmd.query-builder.export-the-result-as-json
+key: Escape
+cmd: exec Query Builder: Run the Selected SQL
+wait-idle: 2 10
+feature: cmd.query-builder.run-the-selected-sql
+cmd: exec Query Builder: Open the SQL in the SQL Editor
+wait-idle: 2.5 15
+feature: cmd.query-builder.open-the-sql-in-the-sql-editor
+sync:
+say: Create or Update the Dataset's Fields turns the query into the fields of a dataset on a form. A designed form takes its columns from the query that way.
+cmd: exec Query Builder: Create or Update the Dataset
+wait-idle: 1.5 8
+pause: 1.5
+feature: cmd.query-builder.create-or-update-the-dataset-s-fields-from-the-query
+sync:
+say: Clear the Query starts again from an empty canvas.
+cmd: exec Query Builder: Clear the Query
+wait-idle: 1 5
+feature: cmd.query-builder.clear-the-query
+sync:
+say: A drawing suits joins, filters and totals. A query with many nested parts is easier to type, and the Query Builder reads the SQL back only when the designer can draw it.
+sync:
+say: In summary, the Query Builder draws tables and joins and writes the SQL, and it hands over to the SQL editor when typing is quicker.
+sync:

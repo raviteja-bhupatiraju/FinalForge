@@ -1,0 +1,3 @@
+key = "type_checker"
+title = "Tiny Type Checker"
+pitch = "How Haskell figures out types: Hindley-Milner inference for a small lambda calculus (unification, let-polymorphism, occurs check), with a parser and an evaluator. Type your own expressions and read the inferred types."

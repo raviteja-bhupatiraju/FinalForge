@@ -1,0 +1,19 @@
+name = "demo"
+authors = ["Ada", "Grace"]
+build-timeout = 90
+
+[[steps]]
+type = "run"
+command = "cargo"
+args = ["build", "--release"]
+
+[[steps]]
+type = "test"
+
+[[steps]]
+type = "copy"
+from = "target/release/demo"
+to = "dist/"
+
+[env]
+RUST_LOG = "info"

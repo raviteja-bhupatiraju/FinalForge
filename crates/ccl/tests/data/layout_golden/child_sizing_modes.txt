@@ -1,0 +1,336 @@
+== form 400x300 client 400x300 ==
+CsAnchor 0 0 380 64
+  CsAnchorB0 5 3 30 14
+  CsAnchorB1 71 3 40 20
+  CsAnchorB2 147 3 50 26
+  CsAnchorB3 5 33 60 14
+  CsAnchorB4 71 33 70 20
+CsScale 0 70 380 64
+  CsScaleB0 0 0 202 19
+  CsScaleB1 206 0 173 19
+  CsScaleB2 0 19 202 25
+  CsScaleB3 206 19 173 25
+  CsScaleB4 0 44 202 19
+CsHomog 0 140 380 64
+  CsHomogB0 0 0 110 35
+  CsHomogB1 0 35 110 29
+  CsHomogB2 110 0 130 35
+  CsHomogB3 110 35 130 29
+  CsHomogB4 240 0 140 35
+CsSame 0 210 380 64
+  CsSameB0 0 0 125 31
+  CsSameB1 127 0 125 31
+  CsSameB2 254 0 125 31
+  CsSameB3 0 33 125 31
+  CsSameB4 127 33 125 31
+== form 640x480 client 640x480 ==
+CsAnchor 0 0 620 64
+  CsAnchorB0 5 3 30 14
+  CsAnchorB1 71 3 40 20
+  CsAnchorB2 147 3 50 26
+  CsAnchorB3 5 33 60 14
+  CsAnchorB4 71 33 70 20
+CsScale 0 70 620 64
+  CsScaleB0 0 0 331 19
+  CsScaleB1 335 0 284 19
+  CsScaleB2 0 19 331 25
+  CsScaleB3 335 19 284 25
+  CsScaleB4 0 44 331 19
+CsHomog 0 140 620 64
+  CsHomogB0 0 0 190 35
+  CsHomogB1 0 35 190 29
+  CsHomogB2 190 0 210 35
+  CsHomogB3 190 35 210 29
+  CsHomogB4 400 0 220 35
+CsSame 0 210 620 64
+  CsSameB0 0 0 205 31
+  CsSameB1 207 0 205 31
+  CsSameB2 414 0 205 31
+  CsSameB3 0 33 205 31
+  CsSameB4 207 33 205 31
+== form 320x240 client 320x240 ==
+CsAnchor 0 0 300 64
+  CsAnchorB0 5 3 30 14
+  CsAnchorB1 71 3 40 20
+  CsAnchorB2 147 3 50 26
+  CsAnchorB3 5 33 60 14
+  CsAnchorB4 71 33 70 20
+CsScale 0 70 300 64
+  CsScaleB0 0 0 159 19
+  CsScaleB1 163 0 136 19
+  CsScaleB2 0 19 159 25
+  CsScaleB3 163 19 136 25
+  CsScaleB4 0 44 159 19
+CsHomog 0 140 300 64
+  CsHomogB0 0 0 84 35
+  CsHomogB1 0 35 84 29
+  CsHomogB2 84 0 104 35
+  CsHomogB3 84 35 104 29
+  CsHomogB4 188 0 114 35
+CsSame 0 210 300 64
+  CsSameB0 0 0 98 31
+  CsSameB1 100 0 98 31
+  CsSameB2 200 0 98 31
+  CsSameB3 0 33 98 31
+  CsSameB4 100 33 98 31
+== form 1024x768 client 1024x768 ==
+CsAnchor 0 0 1004 64
+  CsAnchorB0 5 3 30 14
+  CsAnchorB1 71 3 40 20
+  CsAnchorB2 147 3 50 26
+  CsAnchorB3 5 33 60 14
+  CsAnchorB4 71 33 70 20
+CsScale 0 70 1004 64
+  CsScaleB0 0 0 538 19
+  CsScaleB1 542 0 461 19
+  CsScaleB2 0 19 538 25
+  CsScaleB3 542 19 461 25
+  CsScaleB4 0 44 538 19
+CsHomog 0 140 1004 64
+  CsHomogB0 0 0 318 35
+  CsHomogB1 0 35 318 29
+  CsHomogB2 318 0 338 35
+  CsHomogB3 318 35 338 29
+  CsHomogB4 656 0 348 35
+CsSame 0 210 1004 64
+  CsSameB0 0 0 333 31
+  CsSameB1 335 0 333 31
+  CsSameB2 670 0 333 31
+  CsSameB3 0 33 333 31
+  CsSameB4 335 33 333 31
+== form 640x480 client 640x480 ==
+CsAnchor 0 0 620 64
+  CsAnchorB0 5 3 30 14
+  CsAnchorB1 71 3 40 20
+  CsAnchorB2 147 3 50 26
+  CsAnchorB3 5 33 60 14
+  CsAnchorB4 71 33 70 20
+CsScale 0 70 620 64
+  CsScaleB0 0 0 331 19
+  CsScaleB1 335 0 284 19
+  CsScaleB2 0 19 331 25
+  CsScaleB3 335 19 284 25
+  CsScaleB4 0 44 331 19
+CsHomog 0 140 620 64
+  CsHomogB0 0 0 190 35
+  CsHomogB1 0 35 190 29
+  CsHomogB2 190 0 210 35
+  CsHomogB3 190 35 210 29
+  CsHomogB4 400 0 220 35
+CsSame 0 210 620 64
+  CsSameB0 0 0 205 31
+  CsSameB1 207 0 205 31
+  CsSameB2 414 0 205 31
+  CsSameB3 0 33 205 31
+  CsSameB4 207 33 205 31
+== stream ==
+object F: Form
+  Width = 640
+  Height = 480
+  Visible = True
+  ClientWidth = 640
+  ClientHeight = 480
+  object CsAnchor: Panel
+    Width = 620
+    Height = 64
+    Anchors = [akTop, akLeft, akRight]
+    ChildSizing.LeftRightSpacing = 5
+    ChildSizing.TopBottomSpacing = 3
+    ChildSizing.HorizontalSpacing = 6
+    ChildSizing.VerticalSpacing = 4
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 3
+    TabOrder = 0
+    BevelOuter = bvNone
+    object CsAnchorB0: Panel
+      Left = 5
+      Top = 3
+      Width = 30
+      Height = 14
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object CsAnchorB1: Panel
+      Left = 71
+      Top = 3
+      Width = 40
+      Height = 20
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object CsAnchorB2: Panel
+      Left = 147
+      Top = 3
+      Width = 50
+      Height = 26
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+    object CsAnchorB3: Panel
+      Left = 5
+      Top = 33
+      Width = 60
+      Height = 14
+      TabOrder = 3
+      BevelOuter = bvNone
+    end
+    object CsAnchorB4: Panel
+      Left = 71
+      Top = 33
+      Width = 70
+      Height = 20
+      TabOrder = 4
+      BevelOuter = bvNone
+    end
+  end
+  object CsScale: Panel
+    Top = 70
+    Width = 620
+    Height = 64
+    Anchors = [akTop, akLeft, akRight]
+    ChildSizing.HorizontalSpacing = 4
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 2
+    ChildSizing.EnlargeHorizontal = crsScaleChildsToParent
+    ChildSizing.EnlargeVertical = crsScaleChildsToParent
+    ChildSizing.ShrinkHorizontal = crsScaleChildsToParent
+    ChildSizing.ShrinkVertical = crsScaleChildsToParent
+    TabOrder = 1
+    BevelOuter = bvNone
+    object CsScaleB0: Panel
+      Width = 331
+      Height = 19
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object CsScaleB1: Panel
+      Left = 335
+      Width = 284
+      Height = 19
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object CsScaleB2: Panel
+      Top = 19
+      Width = 331
+      Height = 25
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+    object CsScaleB3: Panel
+      Left = 335
+      Top = 19
+      Width = 284
+      Height = 25
+      TabOrder = 3
+      BevelOuter = bvNone
+    end
+    object CsScaleB4: Panel
+      Top = 44
+      Width = 331
+      Height = 19
+      TabOrder = 4
+      BevelOuter = bvNone
+    end
+  end
+  object CsHomog: Panel
+    Top = 140
+    Width = 620
+    Height = 64
+    Anchors = [akTop, akLeft, akRight]
+    ChildSizing.Layout = cclTopToBottomThenLeftToRight
+    ChildSizing.ControlsPerLine = 2
+    ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
+    ChildSizing.EnlargeVertical = crsHomogenousChildResize
+    ChildSizing.ShrinkHorizontal = crsHomogenousChildResize
+    ChildSizing.ShrinkVertical = crsHomogenousChildResize
+    TabOrder = 2
+    BevelOuter = bvNone
+    object CsHomogB0: Panel
+      Width = 190
+      Height = 35
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object CsHomogB1: Panel
+      Top = 35
+      Width = 190
+      Height = 29
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object CsHomogB2: Panel
+      Left = 190
+      Width = 210
+      Height = 35
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+    object CsHomogB3: Panel
+      Left = 190
+      Top = 35
+      Width = 210
+      Height = 29
+      TabOrder = 3
+      BevelOuter = bvNone
+    end
+    object CsHomogB4: Panel
+      Left = 400
+      Width = 220
+      Height = 35
+      TabOrder = 4
+      BevelOuter = bvNone
+    end
+  end
+  object CsSame: Panel
+    Top = 210
+    Width = 620
+    Height = 64
+    Anchors = [akTop, akLeft, akRight]
+    ChildSizing.HorizontalSpacing = 2
+    ChildSizing.VerticalSpacing = 2
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 3
+    ChildSizing.EnlargeHorizontal = crsSameSize
+    ChildSizing.EnlargeVertical = crsSameSize
+    ChildSizing.ShrinkHorizontal = crsSameSize
+    ChildSizing.ShrinkVertical = crsSameSize
+    TabOrder = 3
+    BevelOuter = bvNone
+    object CsSameB0: Panel
+      Width = 205
+      Height = 31
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object CsSameB1: Panel
+      Left = 207
+      Width = 205
+      Height = 31
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object CsSameB2: Panel
+      Left = 414
+      Width = 205
+      Height = 31
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+    object CsSameB3: Panel
+      Top = 33
+      Width = 205
+      Height = 31
+      TabOrder = 3
+      BevelOuter = bvNone
+    end
+    object CsSameB4: Panel
+      Left = 207
+      Top = 33
+      Width = 205
+      Height = 31
+      TabOrder = 4
+      BevelOuter = bvNone
+    end
+  end
+end

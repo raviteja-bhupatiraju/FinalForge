@@ -1,0 +1,121 @@
+# Craw chapter 3: power, str conversion, the arithmetic operators and the one precedence rule that differs from Python.  Slide-only.
+# Features: scalar.power, scalar.str-conversion, op.arithmetic, op.power-precedence.
+title: Numbers you can count on (part 2 of 2)
+goal: Use power and conversion, and read ** the way Craw does.
+mode: slides
+covers: power, str, conversion, arithmetic, operator, precedence, associates, Python, Rust, parentheses, String, Int, Float, expression, result, number, grouping
+
+say: After this chapter you will be able to use the power operator, convert a number to text, and read a mixed arithmetic expression the way Craw does.
+slide: bullets
+  title: The problem: two ways to combine numbers
+  - Arithmetic needs the four operators and a power
+  - Text needs numbers turned into text
+  - A power operator can bind in two different ways
+say: Arithmetic has two jobs beyond the four basic operators. One is raising a number to a power, and the other is putting a number into text.
+next:
+say: A third question hides in the first one. When a power operator is chained, it can group from the left or from the right, and languages differ.
+next:
+say: Craw keeps the rules small. It has one power operator, one conversion function, and a precedence rule you can state in a sentence.
+slide: table
+  title: The arithmetic operators
+  reveal: rows
+  cols: Operator | Meaning | Example | Result
+  row: + | add | 2 + 3 | @
+  row: - | subtract | 5 - 8 | @
+  row: * | multiply | 4 * 6 | @
+  row: / | divide, always a Float | 9 / 4 | @
+  row: ** | power | 2 ** 10 | @
+say: The table lists the arithmetic operators with their real results. The plus operator adds, and 2 plus 3 gives 5.
+next:
+say: The minus operator subtracts. Five minus 8 gives minus 3, because Int values can be negative.
+next:
+say: The star operator multiplies. Four times 6 gives the result 24.
+next:
+say: The slash divides and always returns a Float, so 9 divided by 4 gives 2.25.
+next:
+say: The double star raises a number to a power. Two to the power 10 gives 1024.
+slide: code
+  title: Several operators on one line
+  lang: craw
+  run: yes
+  highlight: 1
+  > print(2 + 3, 5 - 8, 4 * 6, 9 / 4)
+say: You can put several results on one line. The print function takes the four expressions from the table and writes the four results, separated by spaces.
+feature: op.arithmetic
+slide: code
+  title: Power on whole numbers
+  lang: craw
+  run: yes
+  stages: 1, output
+  > print(2 ** 10)
+say: The power operator works on whole numbers directly. The expression 2 to the power 10 is an Int, and it is exact.
+next:
+say: Craw runs the line and prints the result 1024. There is no separate power function to learn.
+feature: scalar.power
+slide: code
+  title: Numbers into text with str
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > print("n = " + str(5))
+  > print(str(2.5) + "!")
+say: To put a number into text, call str on the number, then add the pieces together as a String.
+next:
+say: The first line builds the text n equals 5. The second converts a Float and adds an exclamation mark.
+feature: scalar.str-conversion
+slide: bullets
+  title: str is the only conversion function
+  - str(5) gives "5"
+  - There is no int(): use // to get a whole number
+  - There is no float(): use / to get a decimal
+say: The str function is the only conversion function in Craw. There is no int and no float. You get a whole number from a division with the double slash, and you get a decimal with the slash.
+slide: code
+  title: Chained power groups from the left
+  lang: craw
+  run: yes
+  highlight: 1
+  stages: 1, 2, output
+  > print(2 ** 3 ** 2)
+  > print(2 * 3 ** 2)
+say: The precedence rule is the surprise. In Python, a chained power groups from the right, so 2 to the 3 to the 2 is 512. Craw groups it from the left.
+next:
+say: In Craw, the power operator has the same precedence as the star, and both associate to the left. The first line is 2 to the 3, which is 8, then to the 2, which gives 64.
+next:
+say: The second line multiplies 2 by 3 first, because the two operators share a level, and then raises 6 to the power 2. The result is 36.
+feature: op.power-precedence
+slide: steps
+  title: How 2 ** 3 ** 2 unfolds
+  step: 2 ** 3 | the left pair binds first | @
+  step: 8 ** 2 | the result meets the next power | @
+  step: 2 ** 3 ** 2 | the whole expression | @
+say: The steps slide shows the grouping. The left pair binds first, so 2 to the power 3 becomes 8.
+next:
+say: The result, 8, meets the next power. The whole expression gives 64.
+next:
+say: A real run of the whole expression agrees, so the grouping is not a display choice.
+slide: code
+  title: Unary minus and parentheses
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, output
+  > print(-2 ** 2)
+  > print(2 ** (3 ** 2))
+  > print((-2) ** 2)
+  > print((2 * 3) ** 2)
+say: The same rule affects a leading minus. Minus 2 to the power 2 groups as the number minus 2 first, so it prints 4, not minus 4.
+next:
+say: Parentheses put the grouping in your hands. With them, 2 to the power of the parenthesized 3 squared is 512, the Python answer.
+next:
+say: Write the parentheses even when the default is what you want, because anyone who knows Python will read the expression the other way.
+slide: bullets
+  title: The limit
+  - ** associates left, unlike Python
+  - ** has the level of *, so 2 * 3 ** 2 is 36
+  - A port from Python needs checks wherever ** is chained
+say: This is the main surprise in the arithmetic of Craw. A chained power differs from Python, and the result is a different number, not an error. Port Python code with care.
+slide: bullets
+  title: What to keep
+  - Five operators: + - * / **
+  - str is the only conversion function
+  - ** groups from the left: parenthesize
+say: In summary, the power operator groups from the left like the star, str is the one conversion function, and parentheses make any grouping explicit.

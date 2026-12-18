@@ -1,0 +1,120 @@
+# Chapter 35: the integrated terminal on the greeter sample (a console program that reads a name).
+title: The integrated terminal
+goal: Run commands in a terminal inside the IDE, in the project folder.
+project: ide/batch4/greeter
+covers: Terminal, shell, tab, split, Select Default Shell, New Terminal, Clear Terminal, Kill Terminal, Restart Terminal, Run in Terminal, Run Selected Text, Focus Next Terminal, scroll back, Options
+cmd: edit README.txt 1
+
+say: After this chapter you will be able to run commands in a terminal inside the IDE, in your project folder.
+slide: bullets for 9
+  title: Switching windows to run a command
+  - Leave the editor, open a terminal, change folder
+  - Find the right toolchain on the path
+  - Switch back to the editor
+sync:
+say: Final Forge has a terminal built in. Choose View, then Tool Windows, then Terminal, or press Control plus backtick, and a shell opens in a tab of the bottom pane.
+key: ctrl+grave
+pause: 2
+drag: 800 677 -> 800 380
+pause: 1
+feature: guide.terminal.opening-a-terminal pane.terminal
+sync:
+say: The terminal starts in the project folder, and the toolchains that Final Forge builds with are on the path. Type cargo build, and the project builds as it does with F9.
+type: cargo build
+key: Return
+pause: 5
+feature: guide.terminal.working-in-the-terminal
+sync:
+say: New Terminal, in the Terminal menu, or Shift plus Control plus backtick, opens another shell in another tab.
+key: shift+ctrl+grave
+pause: 3
+feature: cmd.terminal.new-terminal
+sync:
+say: Split Terminal puts a second shell beside the first one in the same tab.
+key: shift+ctrl+5
+pause: 3
+feature: cmd.terminal.split-terminal
+sync:
+say: Focus Next Terminal, in the command palette, moves the keyboard to the next shell, without the mouse.
+key: ctrl+shift+p
+type: focus next terminal
+pause: 1.2
+key: Return
+pause: 2
+feature: cmd.terminal.focus-next-terminal
+sync:
+say: New Terminal in Root starts a shell in another root folder of the workspace. The list above the terminals picks the shell for new terminals, and Select Default Shell sets it for good. New Terminal With Shell starts one other shell, once.
+menu: Terminal > Select Default Shell...
+pause: 2.5
+snap: shell
+feature: cmd.terminal.select-default-shell guide.terminal.choosing-the-shell
+sync:
+key: Escape
+pause: 1
+key: ctrl+shift+p
+type: new terminal with shell
+pause: 1
+key: Return
+pause: 2
+snap: withshell
+feature: cmd.terminal.new-terminal-with-shell
+key: Escape
+pause: 1
+key: ctrl+shift+p
+type: new terminal in root
+pause: 1
+key: Return
+pause: 2
+snap: inroot
+feature: cmd.terminal.new-terminal-in-root
+key: Escape
+pause: 1
+say: Clear Terminal clears the screen and the history of the focused terminal.
+menu: Terminal > Clear Terminal
+pause: 2
+feature: cmd.terminal.clear-terminal
+sync:
+say: Restart Terminal starts the shell again in the same place, and Kill Terminal closes it.
+menu: Terminal > Restart Terminal
+pause: 3
+feature: cmd.terminal.restart-terminal
+menu: Terminal > Kill Terminal
+pause: 2
+feature: cmd.terminal.kill-terminal
+sync:
+say: Run Selected Text types the selection of the editor, or its line, into the terminal. Select a command in the README, and choose it.
+cmd: edit README.txt 2
+key: ctrl+grave
+pause: 1
+menu: Terminal > New Terminal
+pause: 2
+cmd: edit README.txt 2
+key: Home
+key: shift+End
+menu: Terminal > Run Selected Text
+pause: 5
+feature: cmd.terminal.run-selected-text
+sync:
+say: Run in Terminal, in the Run menu, builds the project and runs it in a terminal tab of its own. Use it for programs that read the keyboard, such as this one.
+menu: Run > Run in Terminal
+pause: 8
+type: Ana
+key: Return
+pause: 2
+feature: guide.terminal.running-your-program-in-a-terminal
+sync:
+say: Tools, Options, Terminal holds the shell for new terminals, the lines of history to keep, and copy on select.
+zoom: 242 250 100 100
+menu: Tools > Options...
+wait-window: "Options" 10
+click: 445 226
+pause: 1
+zoom: out
+pause: 2.5
+feature: guide.terminal.options
+sync:
+key: Escape
+say: The terminal is not a full emulator for every program, and a program that needs a special terminal may not draw correctly.
+sync:
+say: In summary, the terminal gives you your shell in the project folder, in a tab, with the same toolchains as the build.
+sync:

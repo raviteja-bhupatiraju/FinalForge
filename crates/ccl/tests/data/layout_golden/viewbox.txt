@@ -1,0 +1,127 @@
+== form 400x300 client 400x300 ==
+Vb0 0 0 200 90
+  Vb0P 0 5 200 80
+    Vb0B 20 20 80 40
+Vb1 0 95 200 90
+  Vb1P 0 0 200 90
+    Vb1B 20 23 80 45
+Vb2 0 190 200 90
+  Vb2P 50 25 100 40
+    Vb2B 10 10 40 20
+== form 640x480 client 640x480 ==
+Vb0 0 0 200 90
+  Vb0P 0 5 200 80
+    Vb0B 20 20 80 40
+Vb1 0 95 200 90
+  Vb1P 0 0 200 90
+    Vb1B 20 23 80 45
+Vb2 0 190 200 90
+  Vb2P 50 25 100 40
+    Vb2B 10 10 40 20
+== form 320x240 client 320x240 ==
+Vb0 0 0 200 90
+  Vb0P 0 5 200 80
+    Vb0B 20 20 80 40
+Vb1 0 95 200 90
+  Vb1P 0 0 200 90
+    Vb1B 20 23 80 45
+Vb2 0 190 200 90
+  Vb2P 50 25 100 40
+    Vb2B 10 10 40 20
+== form 1024x768 client 1024x768 ==
+Vb0 0 0 200 90
+  Vb0P 0 5 200 80
+    Vb0B 20 20 80 40
+Vb1 0 95 200 90
+  Vb1P 0 0 200 90
+    Vb1B 20 23 80 45
+Vb2 0 190 200 90
+  Vb2P 50 25 100 40
+    Vb2B 10 10 40 20
+== form 640x480 client 640x480 ==
+Vb0 0 0 200 90
+  Vb0P 0 5 200 80
+    Vb0B 20 20 80 40
+Vb1 0 95 200 90
+  Vb1P 0 0 200 90
+    Vb1B 20 23 80 45
+Vb2 0 190 200 90
+  Vb2P 50 25 100 40
+    Vb2B 10 10 40 20
+== stream ==
+object F: Form
+  Width = 640
+  Height = 480
+  Visible = True
+  ClientWidth = 640
+  ClientHeight = 480
+  ActiveControl = Vb0B
+  object Vb0: Viewbox
+    Width = 200
+    Height = 90
+    TabOrder = 0
+    BevelOuter = bvNone
+    object Vb0P: Panel
+      Top = 5
+      Width = 200
+      Height = 80
+      Font.Size = 18
+      ParentFont = False
+      TabOrder = 0
+      BevelOuter = bvNone
+      object Vb0B: Button
+        Left = 20
+        Top = 20
+        Width = 80
+        Height = 40
+        TabOrder = 0
+      end
+    end
+  end
+  object Vb1: Viewbox
+    Top = 95
+    Width = 200
+    Height = 90
+    TabOrder = 1
+    Stretch = smFill
+    BevelOuter = bvNone
+    object Vb1P: Panel
+      Width = 200
+      Height = 90
+      Font.Size = 18
+      ParentFont = False
+      TabOrder = 0
+      BevelOuter = bvNone
+      object Vb1B: Button
+        Left = 20
+        Top = 23
+        Width = 80
+        Height = 45
+        TabOrder = 0
+      end
+    end
+  end
+  object Vb2: Viewbox
+    Top = 190
+    Width = 200
+    Height = 90
+    TabOrder = 2
+    Stretch = smNone
+    BevelOuter = bvNone
+    object Vb2P: Panel
+      Left = 50
+      Top = 25
+      Width = 100
+      Height = 40
+      TabOrder = 0
+      BevelOuter = bvNone
+      object Vb2B: Button
+        Left = 10
+        Top = 10
+        Width = 40
+        Height = 20
+        TabOrder = 0
+      end
+    end
+  end
+end

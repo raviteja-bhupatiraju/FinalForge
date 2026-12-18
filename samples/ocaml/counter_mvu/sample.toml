@@ -1,0 +1,3 @@
+title = "Counter (Model, View, Update)"
+pitch = "A form driven the Elm way: an immutable model, a variant of messages and a pure update function in a library with its tests, a view that sets the controls, and handlers that only send messages."
+open = "bin/unit1.ml"

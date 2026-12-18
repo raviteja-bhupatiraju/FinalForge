@@ -1,0 +1,8 @@
+/zig-out
+/.zig-cache
+*.so
+*.dll
+*.lib
+/examples/c/demo
+/examples/c/demo.exe
+__pycache__/

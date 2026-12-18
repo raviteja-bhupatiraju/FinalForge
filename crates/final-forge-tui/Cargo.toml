@@ -1,0 +1,11 @@
+[package]
+name = "final-forge-tui"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+authors = ["Ravi Teja Bhupatiraju"]
+description = "Starts Final Forge in the terminal: a launcher for the sibling final-forge with --widgetset=tui"
+license = "MIT"
+publish = false
+
+[dependencies]

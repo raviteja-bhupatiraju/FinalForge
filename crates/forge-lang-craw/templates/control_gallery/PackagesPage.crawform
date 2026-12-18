@@ -1,0 +1,75 @@
+object packages_page: Form
+    caption = "Network and Python"
+    width = 1150
+    height = 690
+    object packages_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 105
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object packages_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "Network and Python"
+            anchors = "left,top,right"
+        object packages_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 16
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "Component packages add classes to the palette. The Net and Python4Rust packages are not part of this gallery's build; install them to try the classes."
+            anchors = "left,top,right"
+        object packages_page_classes: Label
+            left = 16
+            top = 53
+            width = 1118
+            height = 14
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            caption = "ListView"
+            anchors = "left,top,right"
+    object package_how_group: GroupBox
+        left = 16
+        top = 604
+        width = 1118
+        height = 70
+        tab_order = 1
+        caption = "Using a package"
+        anchors = "left,right,bottom"
+        object package_how_label: Label
+            left = 8
+            top = 6
+            width = 1098
+            height = 36
+            tab_order = 0
+            anchors = "left,top,right,bottom"
+            caption = "Component > Install Package builds a package into Final Forge: its classes join the palette (Net, Python) and the form designer. A form that uses one gets the package as a dependency in its\nCargo.toml when it is saved."
+    object package_classes_group: GroupBox
+        left = 16
+        top = 105
+        width = 1118
+        height = 483
+        tab_order = 2
+        caption = "Classes of the Net and Python4Rust packages"
+        anchors = "left,top,right,bottom"
+        object package_classes_list: ListView
+            left = 8
+            top = 6
+            width = 1098
+            height = 449
+            tab_order = 0
+            items = ["RestClient\tNet\tCalls a REST service: requests, parameters, JSON responses, authentication", "AuthProvider\tNet\tBasic, bearer and OAuth2 authentication for a RestClient", "Scheduler\tNet\tRuns work at times and intervals (cron-like schedules)", "MailSender\tNet\tSends mail over SMTP", "SocketClient\tNet\tA TCP client with events for the data that arrives", "SocketServer\tNet\tA TCP server that accepts connections", "WebSocketClient\tNet\tA WebSocket connection with message events", "MessageQueue\tNet\tA queue of messages between threads or programs", "PythonEngine\tPython4Rust\tAn embedded Python interpreter: run scripts, evaluate expressions", "PythonInputOutput\tPython4Rust\tConnects Python's print and input to a Rust memo or console", "PythonGUIInputOutput\tPython4Rust\tPython's output in a form's memo", "PythonModule\tPython4Rust\tA Python module made from Rust code", "PythonFunction\tPython4Rust\tA Rust event as a function Python can call", "PythonRustVar\tPython4Rust\tA variable shared between Rust and Python", "PyRustWrapper\tPython4Rust\tExposes a form's components to Python scripts", "PythonScript\tPython4Rust\tA script kept in the form, run on demand"]
+            row_select = True
+            anchors = "left,top,right,bottom"

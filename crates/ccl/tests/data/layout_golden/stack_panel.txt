@@ -1,0 +1,265 @@
+== form 400x300 client 400x300 ==
+Sp0 0 0 124 130
+  Sp0C0 0 0 30 16
+  Sp0C1 0 19 42 24
+  Sp0C2 0 46 54 32
+Sp1 130 0 124 130
+  Sp1C0 47 0 30 16
+  Sp1C1 41 19 42 24
+  Sp1C2 35 46 54 32
+Sp2 260 0 124 130
+  Sp2C0 0 0 124 16
+  Sp2C1 0 19 124 24
+  Sp2C2 0 46 124 32
+Sp3 0 140 124 130
+  Sp3C0 0 114 30 16
+  Sp3C1 33 106 42 24
+  Sp3C2 78 98 54 32
+Sp4 130 140 124 130
+  Sp4C0 0 0 30 130
+  Sp4C1 33 0 42 130
+  Sp4C2 78 0 54 130
+== form 640x480 client 640x480 ==
+Sp0 0 0 124 130
+  Sp0C0 0 0 30 16
+  Sp0C1 0 19 42 24
+  Sp0C2 0 46 54 32
+Sp1 130 0 124 130
+  Sp1C0 47 0 30 16
+  Sp1C1 41 19 42 24
+  Sp1C2 35 46 54 32
+Sp2 260 0 124 130
+  Sp2C0 0 0 124 16
+  Sp2C1 0 19 124 24
+  Sp2C2 0 46 124 32
+Sp3 0 140 124 130
+  Sp3C0 0 114 30 16
+  Sp3C1 33 106 42 24
+  Sp3C2 78 98 54 32
+Sp4 130 140 124 130
+  Sp4C0 0 0 30 130
+  Sp4C1 33 0 42 130
+  Sp4C2 78 0 54 130
+== form 320x240 client 320x240 ==
+Sp0 0 0 124 130
+  Sp0C0 0 0 30 16
+  Sp0C1 0 19 42 24
+  Sp0C2 0 46 54 32
+Sp1 130 0 124 130
+  Sp1C0 47 0 30 16
+  Sp1C1 41 19 42 24
+  Sp1C2 35 46 54 32
+Sp2 260 0 124 130
+  Sp2C0 0 0 124 16
+  Sp2C1 0 19 124 24
+  Sp2C2 0 46 124 32
+Sp3 0 140 124 130
+  Sp3C0 0 114 30 16
+  Sp3C1 33 106 42 24
+  Sp3C2 78 98 54 32
+Sp4 130 140 124 130
+  Sp4C0 0 0 30 130
+  Sp4C1 33 0 42 130
+  Sp4C2 78 0 54 130
+== form 1024x768 client 1024x768 ==
+Sp0 0 0 124 130
+  Sp0C0 0 0 30 16
+  Sp0C1 0 19 42 24
+  Sp0C2 0 46 54 32
+Sp1 130 0 124 130
+  Sp1C0 47 0 30 16
+  Sp1C1 41 19 42 24
+  Sp1C2 35 46 54 32
+Sp2 260 0 124 130
+  Sp2C0 0 0 124 16
+  Sp2C1 0 19 124 24
+  Sp2C2 0 46 124 32
+Sp3 0 140 124 130
+  Sp3C0 0 114 30 16
+  Sp3C1 33 106 42 24
+  Sp3C2 78 98 54 32
+Sp4 130 140 124 130
+  Sp4C0 0 0 30 130
+  Sp4C1 33 0 42 130
+  Sp4C2 78 0 54 130
+== form 640x480 client 640x480 ==
+Sp0 0 0 124 130
+  Sp0C0 0 0 30 16
+  Sp0C1 0 19 42 24
+  Sp0C2 0 46 54 32
+Sp1 130 0 124 130
+  Sp1C0 47 0 30 16
+  Sp1C1 41 19 42 24
+  Sp1C2 35 46 54 32
+Sp2 260 0 124 130
+  Sp2C0 0 0 124 16
+  Sp2C1 0 19 124 24
+  Sp2C2 0 46 124 32
+Sp3 0 140 124 130
+  Sp3C0 0 114 30 16
+  Sp3C1 33 106 42 24
+  Sp3C2 78 98 54 32
+Sp4 130 140 124 130
+  Sp4C0 0 0 30 130
+  Sp4C1 33 0 42 130
+  Sp4C2 78 0 54 130
+== stream ==
+object F: Form
+  Width = 640
+  Height = 480
+  Visible = True
+  ClientWidth = 640
+  ClientHeight = 480
+  object Sp0: StackPanel
+    Width = 124
+    Height = 130
+    TabOrder = 0
+    BevelOuter = bvNone
+    Spacing = 3
+    object Sp0C0: Panel
+      Width = 30
+      Height = 16
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object Sp0C1: Panel
+      Top = 19
+      Width = 42
+      Height = 24
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object Sp0C2: Panel
+      Top = 46
+      Width = 54
+      Height = 32
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+  end
+  object Sp1: StackPanel
+    Left = 130
+    Width = 124
+    Height = 130
+    TabOrder = 1
+    BevelOuter = bvNone
+    Spacing = 3
+    HorizontalPositioning = sphpCenter
+    object Sp1C0: Panel
+      Left = 47
+      Width = 30
+      Height = 16
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object Sp1C1: Panel
+      Left = 41
+      Top = 19
+      Width = 42
+      Height = 24
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object Sp1C2: Panel
+      Left = 35
+      Top = 46
+      Width = 54
+      Height = 32
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+  end
+  object Sp2: StackPanel
+    Left = 260
+    Width = 124
+    Height = 130
+    TabOrder = 2
+    BevelOuter = bvNone
+    Spacing = 3
+    HorizontalPositioning = sphpFill
+    object Sp2C0: Panel
+      Width = 124
+      Height = 16
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object Sp2C1: Panel
+      Top = 19
+      Width = 124
+      Height = 24
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object Sp2C2: Panel
+      Top = 46
+      Width = 124
+      Height = 32
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+  end
+  object Sp3: StackPanel
+    Top = 140
+    Width = 124
+    Height = 130
+    TabOrder = 3
+    BevelOuter = bvNone
+    Orientation = spoHorizontal
+    Spacing = 3
+    VerticalPositioning = spvpBottom
+    object Sp3C0: Panel
+      Top = 114
+      Width = 30
+      Height = 16
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object Sp3C1: Panel
+      Left = 33
+      Top = 106
+      Width = 42
+      Height = 24
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object Sp3C2: Panel
+      Left = 78
+      Top = 98
+      Width = 54
+      Height = 32
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+  end
+  object Sp4: StackPanel
+    Left = 130
+    Top = 140
+    Width = 124
+    Height = 130
+    TabOrder = 4
+    BevelOuter = bvNone
+    Orientation = spoHorizontal
+    Spacing = 3
+    VerticalPositioning = spvpFill
+    object Sp4C0: Panel
+      Width = 30
+      Height = 130
+      TabOrder = 0
+      BevelOuter = bvNone
+    end
+    object Sp4C1: Panel
+      Left = 33
+      Width = 42
+      Height = 130
+      TabOrder = 1
+      BevelOuter = bvNone
+    end
+    object Sp4C2: Panel
+      Left = 78
+      Width = 54
+      Height = 130
+      TabOrder = 2
+      BevelOuter = bvNone
+    end
+  end
+end

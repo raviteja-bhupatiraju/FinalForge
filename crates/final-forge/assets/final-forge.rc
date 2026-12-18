@@ -1,0 +1,2 @@
+// Final Forge's icon (drawn by assets/make_forge_icon.py); the windows load resource 1.
+1 ICON "assets/final-forge.ico"

@@ -1,0 +1,6 @@
+EXTRA_MANIFESTS=(packages/data/Cargo.toml packages/net/Cargo.toml)
+#REMOTE_RELEASE_SRC=code/RustStudio-winbuild
+#REMOTE_RELEASE_TARGET='$HOME/code/targets/winbuild-x86_64-msvc'
+
+# Check and dev builds on dn1 use nightly with the parallel frontend, pinned to one socket (see dn1-build).
+FAST_DEV=1

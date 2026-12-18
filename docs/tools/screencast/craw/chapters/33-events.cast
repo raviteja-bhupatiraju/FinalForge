@@ -1,0 +1,222 @@
+# Craw chapter 33, slide-only: events (declare, raise, multicast, unsubscribe, assignment replaces) and how import ui forms use them.
+# Every output is produced by the real craw at render time (run: yes).  Craw build: settings.toml [craw], with CRAW_UI_WIDGETSET=nogui for the ui slides.
+# Features: evt.declare-raise, evt.multicast, evt.unsubscribe, evt.assign-replaces, evt.with-properties.
+title: Events and handlers
+goal: Declare an event, raise it, subscribe and unsubscribe several handlers, and see how ui forms use events.
+mode: slides
+covers: declare raise, multicast, unsubscribe, assign replaces, with properties, event, handler, subscribe, raise, Click, sender, form, component, property
+
+say: After this chapter you will be able to declare an event, subscribe handlers to it, remove them again, and read a UI form in terms of events.
+slide: code
+  title: The problem: an object must tell others
+  lang: craw
+  run: yes
+  stages: 1-2, 3-6, output
+  > def show_message():
+  >     print("clicked")
+  > class Button:
+  >     def press(self):
+  >         show_message()
+  > Button().press()
+say: An object often needs to announce an event, such as a button being pressed, so that other parts of the program can react.
+next:
+say: The direct way is to call a handler function by name inside the class. This Button calls show message in its press method.
+next:
+say: The output shows the call working, but the Button now knows its handler. A second listener means editing the class, and a class from a library cannot be edited at all.
+slide: code
+  title: The idea: declare an event, raise it, subscribe to it
+  lang: craw
+  run: yes
+  stages: 1-2, 3-4, 5-6, 7, output
+  > class Button:
+  >     event Click(sender)
+  >     def press(self):
+  >         self.Click(self)
+  > b = Button()
+  > b.Click += (s) => print("clicked")
+  > b.press()
+say: The design idea is that the class only announces, and listeners subscribe from outside. The keyword event declares one, here named Click, with a parameter for the sender.
+next:
+say: The method press raises the event by calling it. The class does not know who is listening, or whether anyone is.
+next:
+say: Outside the class, the plus equals operator subscribes a handler. The handler is a function that receives the sender.
+next:
+say: Pressing the button raises Click, and every subscribed handler runs.
+next:
+say: The output shows the handler running. The class never names it, so the declare and raise code stays small.
+feature: evt.declare-raise
+slide: code
+  title: An event is multicast
+  lang: craw
+  run: yes
+  stages: 1-4, 5-7, 8, output
+  > class Button:
+  >     event Click(sender)
+  >     def press(self):
+  >         self.Click(self)
+  > b = Button()
+  > b.Click += (s) => print("first")
+  > b.Click += (s) => print("second")
+  > b.press()
+say: An event can have many handlers. This is what multicast means, and it is why the classes need not know their listeners.
+next:
+say: Each plus equals adds one more handler to the list, and nothing is replaced. The two handlers print different words.
+next:
+say: Pressing the button raises the event, and both handlers run.
+next:
+say: The output shows first and then second, the order in which the handlers subscribed.
+feature: evt.multicast
+slide: code
+  title: Events carry arguments
+  lang: craw
+  run: yes
+  stages: 1-6, 7-9, output
+  > class Slider:
+  >     event Change(sender, value)
+  >     property position = 0
+  >     def move(self, v):
+  >         self.position = v
+  >         self.Change(self, v)
+  > s = Slider()
+  > s.Change += (x, v) => print("moved to", v)
+  > s.move(7)
+say: An event can pass more than the sender. This Slider declares the event Change with a sender and a value.
+next:
+say: The handler lists the same parameters, so it receives the new value. Moving the slider to 7 raises the event with that number.
+next:
+say: The output shows the handler reading the value that the raising code gave it. The handler parameters match the declaration.
+slide: code
+  title: Unsubscribing with minus equals
+  lang: craw
+  run: yes
+  stages: 1-5, 6-8, 9-11, output
+  > class Button:
+  >     event Click(sender)
+  >     def press(self):
+  >         self.Click(self)
+  > def h(s) = print("h")
+  > b = Button()
+  > b.Click += h
+  > b.press()
+  > b.Click -= h
+  > b.press()
+  > print("done")
+say: To unsubscribe, the handler must have a name, because you remove the same function that you added. This function h prints one letter.
+next:
+say: The first press raises the event and runs the handler.
+next:
+say: Minus equals removes h from the event. The second press raises the event with no handlers, and nothing happens.
+next:
+say: The output shows h once, then the word done. Raising an event with no handler is not an error.
+feature: evt.unsubscribe
+slide: code
+  title: Events with properties: a component
+  lang: craw
+  run: yes
+  stages: 1-5, 6-7, 8-11, output
+  > component Control:
+  >     event Click(sender)
+  >     published property caption = ""
+  >     def press(self):
+  >         self.Click(self)
+  > class Button extends Control:
+  >     pass
+  > b = Button()
+  > b.caption = "OK"
+  > b.Click += (s) => print("clicked", s.caption)
+  > b.press()
+say: Real controls combine events with properties, so here is a Control, the pattern the UI library uses. It declares an event, a published property and a method that raises the event.
+next:
+say: The class Button extends Control and inherits the event, the property and the method.
+next:
+say: A button is created, its caption property is set, and a handler subscribes. The handler reads the sender, so it can use any property of the component that raised the event.
+next:
+say: The output shows clicked and the caption OK. The sender argument is how a handler finds out which component fired.
+feature: evt.with-properties
+slide: code
+  title: How a ui form uses events
+  lang: craw
+  run: yes
+  stages: 1-5, 6-8, 9, 10-11, output
+  > import ui
+  > form = ui.Form()
+  > button = ui.Button()
+  > button.caption = "Greet"
+  > form.add_child(button)
+  > def on_click(sender):
+  >     print("clicked", sender.caption)
+  > button.Click += on_click
+  > button.Click += (s) => print("second handler")
+  > form.show()
+  > button.click()
+say: Every control of the UI library declares its events the same way. A Button declares Click, and an Edit declares Change. The code builds a form with one button.
+next:
+say: The handler is an ordinary function that receives the sender, and plus equals subscribes it to Click.
+next:
+say: A second handler subscribes to the same event, because UI events are multicast, as in the plain class.
+next:
+say: A real program calls UI dot run and waits for the user. This example shows the form and calls click, so the events run without a window loop.
+next:
+say: The output shows both handlers, in the order they subscribed. A user pressing the button in a window raises the same event.
+slide: code
+  title: A form file names its handlers
+  lang: craw
+  run: yes
+  stages: 1-4, 5-12, 13-14, output
+  > import ui
+  > def greet(sender):
+  >     name = sender.form().find("NameEdit").text
+  >     print("Hello,", name)
+  > form = ui.load_form_text("""
+  > object Main: Form
+  >     object NameEdit: Edit
+  >         text = "Amy"
+  >     object GoButton: Button
+  >         caption = "Greet"
+  >         on Click = greet
+  > """, {"greet": greet})
+  > form.show()
+  > form.find("GoButton").click()
+say: A handler is an ordinary function. This greet function finds the edit control through the form of the sender, and prints its text.
+next:
+say: A form designed in the IDE is saved as a text file. The line on Click equals greet binds the event Click to the function with that name.
+next:
+say: Loading the form creates each component, sets its properties and subscribes the function. Here the function is passed in a dictionary, because the form text comes from a string.
+next:
+say: The output shows the handler reading the text of the edit and greeting Amy. A designed form and a form built in code use the same events.
+slide: code
+  title: The limit: assignment replaces all handlers
+  lang: craw
+  run: yes
+  stages: 1-4, 5-8, 9-10, 11-13, output
+  > class Button:
+  >     event Click(sender)
+  >     def press(self):
+  >         self.Click(self)
+  > def h1(s) = print("one")
+  > def h2(s) = print("two")
+  > b = Button()
+  > b.Click += h1
+  > b.Click = h2
+  > b.press()
+  > b.Click = None
+  > b.press()
+  > print("cleared")
+say: Plus equals adds a handler, but a plain equals sign assigns the whole handler list. That is the limit to remember.
+next:
+say: Two handler functions are defined, the first is subscribed with plus equals, and the object is created.
+next:
+say: The assignment of the second function replaces the first one. Only the second handler runs when the button is pressed.
+next:
+say: Assigning None clears every handler, so the next press runs nothing.
+next:
+say: The output shows two, then cleared. Use plus equals to listen, and keep the equals sign for code that owns the event and wants to start over.
+feature: evt.assign-replaces
+slide: bullets
+  title: What to keep
+  - event declares it, and calling it raises it
+  - += subscribes a handler, -= removes it
+  - Many handlers run in the order they subscribed
+  - = replaces every handler, and None clears them
+  - A ui form binds its events with on Click
+say: In summary, an event announces without knowing its listeners, plus equals and minus equals add and remove handlers, and a plain assignment replaces them all.

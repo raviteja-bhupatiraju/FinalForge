@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made by Final Forge (Project > Deployment). -->
+<component type="desktop-application">
+  <id>com.example.todo_app</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Todo App</name>
+  <summary>Tasks, done</summary>
+  <description>
+    <p>Tasks, done.</p>
+  </description>
+  <developer id="com.example">
+    <name>Example Ltd</name>
+  </developer>
+  <launchable type="desktop-id">com.example.todo_app.desktop</launchable>
+  <url type="homepage">https://example.com/todo</url>
+  <provides>
+    <binary>todo-app</binary>
+  </provides>
+  <releases>
+    <release version="1.2.0"/>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

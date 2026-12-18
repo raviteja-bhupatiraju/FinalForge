@@ -1,0 +1,192 @@
+# Text for the ear.  Applied to every narration line before synthesis, in this order: [[rules]] (regular expressions, in
+# file order), [words] (whole words, case-sensitive, longest key first), then snake_case and CamelCase identifiers are split
+# into words.  A series may add its own pronounce.toml.  The cache key uses the converted text, so changing an entry
+# re-synthesizes only the lines it touches.  lint-narration.py rejects any symbol, extension, key chord or identifier that
+# still looks unpronounceable after this conversion.
+
+# ---- key chords and function keys: "Ctrl+Shift+N" -> "Control Shift N", "F9" -> "F 9"
+[[rules]]
+pattern = '\b(Ctrl|Alt|Shift|Win)\+'
+replace = '\1 '
+[[rules]]
+pattern = '\bF(\d{1,2})\b'
+replace = 'F \1'
+# ---- menu paths and arrows: "File > New Items" -> "File, then New Items"; "=>" and "->"
+[[rules]]
+pattern = '\s>\s'
+replace = ', then '
+[[rules]]
+pattern = '\s=>\s'
+replace = ' leads to '
+[[rules]]
+pattern = '\s->\s'
+replace = ' to '
+[[rules]]
+pattern = '\s\|>\s'
+replace = ' pipe '
+# ---- file extensions: "main.rs" -> "main dot R S"
+[[rules]]
+pattern = '(?<=\w)\.(rs|rfm|toml|json|md|py|so|dll|exe|cast|craw|crawform|cpp|go|hs|ml|nim|zig|js|css|html|txt|sql|yml|yaml|vtt|srt|mp4|png|ini|lock)\b'
+replace = ' dot \1'
+# ---- numbers with units
+[[rules]]
+pattern = '\b(\d+)\s?MB\b'
+replace = '\1 megabytes'
+[[rules]]
+pattern = '\b(\d+)\s?ms\b'
+replace = '\1 milliseconds'
+
+[words]
+"unit1" = "unit one"
+"main" = "main"
+"rs" = "R S"
+"rfm" = "R F M"
+"CCL" = "C C L"
+"MDI" = "M D I"
+"TUI" = "T U I"
+"GTK" = "G T K"
+"GTK3" = "G T K 3"
+"IDE" = "I D E"
+"IDEs" = "I D Es"
+"MCP" = "M C P"
+"LSP" = "L S P"
+"DAP" = "D A P"
+"SQL" = "sequel"
+"SQLite" = "sequel lite"
+"UML" = "U M L"
+"ERD" = "E R D"
+"UI" = "U I"
+"API" = "A P I"
+"CLI" = "C L I"
+"JSON" = "jason"
+"TOML" = "tom L"
+"toml" = "tom L"
+"json" = "jason"
+"WSL" = "W S L"
+"CPU" = "C P U"
+"GPU" = "G P U"
+"MP4" = "M P 4"
+"PNG" = "P N G"
+"SSH" = "S S H"
+"HTML" = "H T M L"
+"CSS" = "C S S"
+"PDF" = "P D F"
+"URL" = "U R L"
+"ABI" = "A B I"
+"APK" = "A P K"
+"MSI" = "M S I"
+"AppImage" = "App Image"
+"rustc" = "rust C"
+"cargo" = "cargo"
+"Cargo" = "Cargo"
+"crawform" = "craw form"
+"Crawform" = "Craw form"
+"OCaml" = "O Caml"
+"Nim" = "Nim"
+"Zig" = "Zig"
+"gopls" = "go P L S"
+"clangd" = "clang D"
+"rust-analyzer" = "rust analyzer"
+"uv" = "U V"
+"Pixi" = "Pixi"
+"Skia" = "Skia"
+"PyO3" = "Pie O 3"
+"VS" = "V S"
+"Git" = "Git"
+"Win32" = "Win 32"
+"x86" = "x 86"
+"OK" = "okay"
+"F9" = "F 9"
+"F12" = "F 12"
+"Ctrl" = "Control"
+"Esc" = "Escape"
+"Enter" = "Enter"
+"Button1" = "Button 1"
+"Label1" = "Label 1"
+"Form1" = "Form 1"
+"Edit1" = "Edit 1"
+"button1" = "button 1"
+"label1" = "label 1"
+"Button1Click" = "Button 1 Click"
+"OnClick" = "on click"
+"OnCreate" = "on create"
+"Harbor" = "Harbor"
+"lufs" = "loudness"
+"README" = "read me"
+"notin" = "not in"
+"CRAWPATH" = "craw path"
+"add1" = "add one"
+"REPL" = "reppel"
+"i64" = "i 64"
+"i32" = "i 32"
+"f64" = "f 64"
+"UFCS" = "U F C S"
+"GUI" = "G U I"
+"nogui" = "no G U I"
+"libccl" = "lib C C L"
+"ccl" = "C C L"
+"dlopen" = "D L open"
+"CRAW_CCL_LIB" = "craw C C L lib"
+"CRAW_UI_WIDGETSET" = "craw U I widgetset"
+"CCL_WIDGETSET" = "C C L widgetset"
+"CRAW_UI_ALL" = "craw U I all"
+"CRAW_HOME" = "craw home"
+"SDK" = "S D K"
+"NDK" = "N D K"
+"ADB" = "A D B"
+"adb" = "A D B"
+"IEEE" = "I triple E"
+"PostgreSQL" = "post gress Q L"
+"MySQL" = "my sequel"
+"MariaDB" = "maria D B"
+"ODBC" = "O D B C"
+"DDL" = "D D L"
+"ER" = "E R"
+"DBeaver" = "D Beaver"
+"CSV" = "C S V"
+"SVG" = "S V G"
+"UNION" = "union"
+"JOIN" = "join"
+"SELECT" = "select"
+"NULL" = "null"
+"ALTER" = "alter"
+"CREATE" = "create"
+"INSERT" = "insert"
+"TABLE" = "table"
+"DELETE" = "delete"
+"UPDATE" = "update"
+"DROP" = "drop"
+"TRUNCATE" = "truncate"
+"WHERE" = "where"
+"GROUP" = "group"
+"ORDER" = "order"
+"FROM" = "from"
+"HAVING" = "having"
+"EXISTS" = "exists"
+"INTERSECT" = "intersect"
+"EXCEPT" = "except"
+"WITH" = "with"
+"DISTINCT" = "distinct"
+"COUNT" = "count"
+"LIMIT" = "limit"
+"VIEW" = "view"
+"INDEX" = "index"
+"OpenSSH" = "open S S H"
+"CR" = "C R"
+"CRLF" = "C R L F"
+"LF" = "L F"
+"FIXME" = "fix me"
+"HACK" = "hack"
+"DONE" = "done"
+"IntelliJ" = "intelli jay"
+"IDEA" = "eye dee ah"
+"TODO" = "to do"
+"REST" = "rest"
+"FAQ" = "F A Q"
+"CodeLLDB" = "code L L D B"
+"lldb-dap" = "L L D B D A P"
+"GDB" = "G D B"
+"crates.io" = "crates dot I O"
+
+# Phoneme hints (IPA, as espeak/Kokoro read it) for the few words the model says wrongly.  Used as [word](/ipa/) markup.
+[phonemes]

@@ -1,0 +1,170 @@
+# Craw chapter 14: pipelines.  Slide-only.
+# Features: pipe.forward, pipe.none-aware, pipe.splat, pipe.backward, pipe.into-partial, pipe.fusion, op.pipes-table.
+title: Pipelines
+goal: Write a chain of steps in the order you think it, and know the four pipe operators and how stages are fused.
+mode: slides
+covers: pipe, pipeline, forward, none-aware, splat, backward, partial, fusion, stage, element, filter, map
+
+say: After this chapter you will be able to write a chain of steps in reading order with the pipe operators, and know what each of the four does.
+slide: code
+  title: The problem: nested calls read inside out
+  lang: craw
+  run: yes
+  stages: 1-4, output
+  > def over_18(p) = p[1] > 18
+  > def get_name(p) = p[0]
+  > people = [["Ann", 20], ["Bo", 15], ["Cy", 30]]
+  > print(map(get_name, filter(over_18, people)))
+say: Take a list of people, keep the adults, and collect their names. With nested calls, the first stage you perform is the innermost call, filter.
+next:
+say: The reader has to start in the middle of the line and work outward. The map call is written first and runs last.
+slide: code
+  title: The idea: a forward pipe
+  lang: craw
+  run: yes
+  highlight: 4
+  stages: 1-3, 4, output
+  > def over_18(p) = p[1] > 18
+  > def get_name(p) = p[0]
+  > people = [["Ann", 20], ["Bo", 15], ["Cy", 30]]
+  > print(people |> filter(over_18) |> map(get_name))
+say: The forward pipe passes the value on its left as the last argument of the function on its right.
+next:
+say: Read the highlighted pipeline from left to right. Start with people, filter the ones over 18, then map to the names.
+next:
+say: The result is the list of names Ann and Cy. Each stage is a call, and the order on the page is the order of the work.
+feature: pipe.forward
+slide: code
+  title: How a pipeline unfolds, stage by stage
+  lang: craw
+  run: yes
+  stages: 1-3, 4, 5, 6-7, output
+  > def over_18(p) = p[1] > 18
+  > def get_name(p) = p[0]
+  > people = [["Ann", 20], ["Bo", 15], ["Cy", 30]]
+  > adults = people |> filter(over_18)
+  > names = adults |> map(get_name)
+  > print(adults)
+  > print(names)
+say: A pipeline starts with a value. Here the value is the list of three people.
+next:
+say: The filter stage keeps the people for whom the test returns true, which removes Bo.
+next:
+say: The map stage replaces each remaining person by a name. Each stage receives the result of the stage before it.
+next:
+say: Two print lines let you look at the intermediate list of each pipeline stage.
+next:
+say: The first list holds Ann and Cy with their ages, and the second holds only the names of the pipeline.
+slide: code
+  title: A none-aware pipe skips missing values
+  lang: craw
+  run: yes
+  highlight: 3, 5
+  stages: 1-3, 4-5, output
+  > def transform(x) = x * 2
+  > maybe = None
+  > print(maybe |?> transform)
+  > maybe = 4
+  > print(maybe |?> transform)
+say: A value is sometimes missing, and None stands for that. A normal pipe would pass None to the function, which usually fails.
+next:
+say: The none-aware pipe checks first. When the left side is None, it skips the function and the result stays None.
+next:
+say: With the value 4 on the left, the pipe calls the function and the result is 8. The two pipelines print None and then 8.
+feature: pipe.none-aware
+slide: code
+  title: A splat pipe spreads a list into arguments
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > def add(a, b) = a + b
+  > print([1, 2] |*> add)
+say: Sometimes the data arrives as a list but the function takes separate arguments. The splat pipe unpacks the list into the arguments of the call.
+next:
+say: The list of 1 and 2 becomes the two arguments of add, and the pipe prints 3. The splat pipe needs a list on the left, and a tuple is an error.
+feature: pipe.splat
+slide: code
+  title: A backward pipe puts the function first
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > def sq(x) = x * x
+  > print(sq <| 4)
+say: The backward pipe points the other way. The function is on the left and the argument on the right.
+next:
+say: Applying sq to 4 with the backward pipe prints 16. This form reads like an ordinary call, without the parentheses.
+feature: pipe.backward
+slide: code
+  title: Pipe into a partial application
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > def add(a, b) = a + b
+  > print(1 |> add$(_, 10))
+say: A function with two arguments cannot take a single piped value alone. A partial application fixes the other argument first, and the underscore marks where the piped value goes.
+next:
+say: The value 1 fills the hole of the partial, so the call is add of 1 and 10, and the result is 11.
+feature: pipe.into-partial
+slide: code
+  title: The four pipe operators
+  lang: craw
+  run: yes
+  stages: 1-4, 5, 6, 7, 8, output
+  > def add(a, b) = a + b
+  > def transform(x) = x * 2
+  > def sq(x) = x * x
+  > print(3 |> sq)
+  > print(None |?> transform)
+  > print([1, 2] |*> add)
+  > print(sq <| 4)
+  > print(3 |> add$(1, _))
+say: The four pipe operators form one family, shown here on one function each. The forward pipe passes a value on to a function.
+next:
+say: The none-aware pipe skips the function when the value is None.
+next:
+say: The splat pipe spreads a list into several arguments.
+next:
+say: The backward pipe writes the function first and the argument second.
+next:
+say: A partial application in a pipe decides where the value goes. With the hole second, the call is add of 1 and 3.
+next:
+say: The five pipe results are 9, None, 3, 16 and 4, one for each print line in the order written.
+feature: op.pipes-table
+slide: code
+  title: The limit: stages are fused per element
+  lang: craw
+  run: yes
+  highlight: 7
+  stages: 1-6, 7, output
+  > def keep(x):
+  >     print("filter", x)
+  >     return x % 2 == 0
+  > def scale(x):
+  >     print("map", x)
+  >     return x * 10
+  > print([1, 2, 3, 4] |> filter(keep) |> map(scale))
+say: Adjacent filter and map stages in one pipe are fused. These two functions print a label each time they run.
+next:
+say: You might expect filter to finish the whole list before map starts. The fusion runs each element through the whole chain instead.
+next:
+say: The output shows filter and map alternating, one element at a time. Only the even numbers reach map, and the result is the list 20 and 40.
+feature: pipe.fusion
+slide: code
+  title: Stage by stage, when the order matters
+  lang: craw
+  run: yes
+  stages: 1-3, output
+  > def keep(x) = x % 2 == 0
+  > evens = [1, 2, 3, 4] |> filter(keep)
+  > print(evens |> map((_ * 10)))
+say: When a callback has side effects and you need one complete stage at a time, assign each stage to its own variable.
+next:
+say: The first variable holds the finished filter result, and the map stage starts from it. The final result is the same, with no interleaving.
+slide: bullets
+  title: What to keep
+  - The forward pipe reads left to right
+  - The none-aware pipe skips None
+  - The splat pipe spreads a list into arguments
+  - The backward pipe puts the function first
+  - Adjacent filter and map stages run per element
+say: In summary, the pipe operators let a chain of steps read in the order you think it, and adjacent stages run element by element.

@@ -1,0 +1,187 @@
+# Lesson 05: Functions: def, parameters, closures and where
+# =========================================================
+#
+# * `def name(params):` with an indented body, and `return`;
+# * one-line functions: `def add(a, b) = a + b`;
+# * default parameters, varargs `*xs`, spreading `*list`;
+# * recursion; nested functions that capture variables (closures);
+# * `global` and `nonlocal`;
+# * the `where` clause for local bindings.
+#
+# Craw functions are dynamically typed: parameters have no annotations.
+# (A return annotation `-> Int` is allowed but optional.) A multi-line body
+# needs an explicit `return`: there is no implicit last-expression value.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+def add(a, b) = a + b                    # one-line form: = expression
+
+def greet(name, greeting="Hello"):       # a default value
+    return greeting + ", " + name + "!"
+
+def fact(n):                             # recursion
+    if n <= 1:
+        return 1
+    return n * fact(n - 1)
+
+def total(*xs):                          # varargs: xs is a list
+    result = 0
+    for x in xs:
+        result += x
+    return result
+
+print("== calling ==")
+print(add(2, 3), greet("Craw"), greet("Craw", "Hi"), fact(10))
+print(total(), total(1, 2, 3), total(*[4, 5, 6]))     # *list spreads a list
+
+# Functions are values: pass them around, store them in lists.
+def twice(f, x):
+    return f(f(x))
+
+def inc(x) = x + 1
+print(twice(inc, 5), [f(1) for f in [inc, fact]])
+
+# A function without a return statement returns None.
+def nothing():
+    x = 1
+print(nothing())
+
+# THERE ARE NO KEYWORD ARGUMENTS: `greet(name="Ann")` is a syntax error
+# ("keyword arguments are not supported"). Pass the value by position, in
+# declaration order.
+print(greet("Ann"))
+
+# ---------------------------------------------------------------------------
+# Closures
+# ---------------------------------------------------------------------------
+# A nested function sees the variables of the function around it.
+def make_adder(n):
+    def adder(x):
+        return x + n
+    return adder
+
+add5 = make_adder(5)
+print("== closures ==")
+print(add5(1), make_adder(10)(1))
+
+# `nonlocal` lets the inner function REBIND a variable of the outer one.
+def make_counter():
+    count = 0
+    def bump():
+        nonlocal count
+        count = count + 1
+        return count
+    return bump
+
+c = make_counter()
+print(c())
+print(c())
+print(c())
+
+# `global` does the same for a module-level variable.
+hits = 0
+def hit():
+    global hits
+    hits = hits + 1
+hit(); hit()
+print("hits:", hits)
+
+# ---------------------------------------------------------------------------
+# where
+# ---------------------------------------------------------------------------
+# `expr where:` binds names for the expression, in order; later bindings may
+# use earlier ones.
+def hypotenuse(a, b):
+    return sqrt(sq_a + sq_b) where:
+        sq_a = a * a
+        sq_b = b * b
+print("== where ==")
+print(hypotenuse(3, 4))
+area = w * h where:
+    w = 6
+    h = w - 1
+print(area)
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("one-line def", add(2, 3), 5)
+check("default parameter", greet("Craw"), "Hello, Craw!")
+check("varargs", total(1, 2, 3), 6)
+check("closure", add5(1), 6)
+check("where", area, 30)
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+
+def fib(n):
+    # TODO 1: the n-th Fibonacci number: fib(0) is 0, fib(1) is 1, and every
+    # other one is the sum of the two before it. Use recursion.
+    if n < 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+def power(base, exponent=2):
+    # TODO 2: base raised to exponent, with a default exponent of 2:
+    # power(3) is 9 and power(2, 10) is 1024. Use the ** operator.
+    return base ** exponent
+
+def make_multiplier(factor):
+    # TODO 3: return a function that multiplies its argument by `factor`:
+    # make_multiplier(3)(4) is 12. Define a nested def and return it (a
+    # lambda is the subject of the next lesson).
+    def multiply(x):
+        return x * factor
+    return multiply
+
+def call_counter():
+    # TODO 4: return a function that returns 1 the first time it is called,
+    # 2 the second time and so on (see make_counter above).
+    calls = 0
+    def next_call():
+        nonlocal calls
+        calls = calls + 1
+        return calls
+    return next_call
+
+def test_exercises():
+    fibs = [fib(i) for i in range(8)]
+    check("exercise: fib", None if fibs[0] is None else fibs, [0, 1, 1, 2, 3, 5, 8, 13])
+    check("exercise: power default", power(3), 9)
+    check("exercise: power", power(2, 10), 1024)
+    m = make_multiplier(3)
+    check("exercise: make_multiplier", None if m is None else m(4), 12)
+    k = call_counter()
+    if k is None:
+        check("exercise: call_counter", None, 3)
+    else:
+        k()
+        k()
+        check("exercise: call_counter", k(), 3)
+
+print()
+test_exercises()
+finish("lesson05")

@@ -1,0 +1,134 @@
+# Craw chapter 48 (batch 6): Craw functions as a shared library with a C ABI and as a Python extension (PyO3).
+# Features: guide.craw.a-shared-library-c-abi, guide.craw.a-python-extension-pyo3.
+# The two shell slides build the real Final Forge project templates on dn1 and call the result from Python.
+title: Craw as a library
+goal: Build Craw functions into a library that C and other languages call, or into a native Python module.
+mode: slides
+covers: library, shared library, C ABI, Python extension, PyO3, export, status, handle, template, thread, experimental, build, dist
+
+say: After this chapter you will be able to build Craw functions into a shared library, or into a native Python module, and call them from another language.
+slide: diagram
+  title: From Craw functions to a library
+  flow: Craw functions -[craw build]-> Generated Rust -[rustc, as a cdylib]-> Library or module
+say: A Craw program is a program, and other languages cannot call into it as a library. Sharing the code means rewriting it, or running a second process.
+next:
+say: Craw has a third way. The build writes the Rust for your functions, as it does for any program.
+next:
+say: A Rust compiler step then builds that Rust as a shared library, and not as a program. Other languages load the result, in one of two forms.
+slide: table
+  title: Two library targets in Final Forge
+  reveal: rows
+  cols: Template | Output | Called from
+  row: Craw: Shared Library (C ABI) | libmathlib.so or mathlib.dll | C, C++, Rust, Python, C#
+  row: Craw: Python Extension (PyO3) | craw_ext.so or craw_ext.pyd | import craw_ext in Python
+say: Final Forge has a project template for each form. The first makes a shared library with a C ABI.
+next:
+say: The second makes a Python extension, a native module built with the PyO3 crate.
+slide: code
+  title: The Craw side: plain functions and one export list
+  lang: craw
+  highlight: 8-9
+  > def add(a, b):
+  >     return a + b
+  >
+  > def shout(text):
+  >     return text.upper() + "!"
+  >
+  > # the list of functions that the library publishes
+  > rust:
+  >     c_api::export!(add, fib, is_prime, dot, shout)
+say: The library code is plain Craw. The functions know nothing about C. A rust block at the end of the file lists the functions to export. A Rust file of the project turns each listed function into a C function.
+slide: code
+  title: Build the C ABI library and call it from Python
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-2, 3-4, 5, 6, output
+  > T=~/code/FinalForge-sc/crates/forge-lang-craw/templates
+  > cp -r $T/shared_library lib && cd lib
+  > grep -o 'export!([a-z_, ]*)' src/mathlib.craw \
+  >   | fold -s -w 44
+  > bash scripts/build.sh > /dev/null && ls dist
+  > python3 examples/python/use.py | head -4
+say: This shell session copies the template project of the shared library. It is the project that Final Forge creates for you.
+next:
+say: The export list is in the Craw file, on one line.
+next:
+say: The build script runs craw build and then the Rust compiler, which writes the library into the dist folder.
+next:
+say: A Python script loads the library with ctypes, which is a C interface in the Python standard library.
+next:
+say: The listing shows the library file. The script calls the Craw functions from Python, and the results are right: the sum, a Fibonacci number, a primality test.
+feature: guide.craw.a-shared-library-c-abi
+slide: table
+  title: The rules of the C interface
+  reveal: rows
+  cols: Item | In C
+  row: every function | returns a status: 0 is ok, 1 failed
+  row: results | written through an out pointer
+  row: integers and floats | int64_t and double
+  row: text | NUL-terminated UTF-8, freed by the library
+  row: arrays | a pointer and a length
+  row: state | an opaque handle and a free function
+say: The interface has a few fixed rules. Every function returns a status, where zero means success, and the library keeps the last error message.
+next:
+say: A C function in the library writes its result through an out pointer that the caller passes.
+next:
+say: In the C ABI, integers are sixty four bit integers, and floats are doubles.
+next:
+say: Text is UTF-8 with a terminating zero. The library allocates the text it returns, so the library frees it too.
+next:
+say: An array in the C ABI is a pointer and a length.
+next:
+say: State, such as a counter, is an opaque handle with its own free function.
+slide: code
+  title: Build the Python extension and import it
+  lang: sh
+  run: yes
+  via: shell
+  stages: 1-6, 7, 8-13, output
+  > T=~/code/FinalForge-sc/crates/forge-lang-craw/templates
+  > cp -r $T/python_extension_pyo3 ext && cd ext
+  > cat > craw.toml <<'EOF'
+  > [dependencies]
+  > pyo3 = { version = "0.30", features = ["extension-module", "abi3-py39"] }
+  > EOF
+  > bash scripts/build.sh > /dev/null 2>&1 && ls dist
+  > cd dist && python3 - <<'EOF'
+  > import craw_ext as m
+  > c = m.Counter(10, 5)
+  > c.increment()
+  > print(m.word_count('a b a'), m.stats([1.0, 2.0, 3.0])['mean'], c.value)
+  > EOF
+say: The Python extension works in the same way. The template project is copied, and its manifest names the PyO3 crate as a dependency.
+next:
+say: The build script compiles the Craw program and the PyO3 layer into one module, and writes it to the dist folder.
+next:
+say: Python imports the extension by name and calls it. The Counter class is written in Craw as well.
+next:
+say: The output has the word count, the mean of a list, and the value of a counter. The Python extension returns the same results as the Craw code.
+feature: guide.craw.a-python-extension-pyo3
+slide: bullets
+  title: How errors cross
+  - A Craw error becomes a Python RuntimeError
+  - Err("message") becomes a Python ValueError
+  - A C function returns status 1 and keeps the message
+say: Errors cross the boundary as well. In the Python extension, a runtime error in Craw becomes a runtime error in Python.
+next:
+say: A Craw function that returns Err with a message becomes a value error in the Python extension.
+next:
+say: In the C ABI, the function returns the status one, and the caller asks the library for the last error message.
+slide: bullets
+  title: The limit: experimental, and not for threads
+  - Experimental: craw build has no library mode, so a script builds the library
+  - Each thread gets its own copy of the Craw program
+  - A handle works only on the thread that created it
+  - The build needs a Rust toolchain; the extension needs Python 3.9 or newer
+say: Both library forms are experimental. The command build has no library mode, so a script builds the library in two steps.
+next:
+say: Craw values are not safe to share between threads. Each thread that calls the library gets its own copy of the program.
+next:
+say: A handle works only on the thread that created it.
+next:
+say: The build needs a Rust toolchain installed, and the Python extension needs Python 3.9 or newer.
+say: In summary, the Craw build can make a shared library or a Python module from plain Craw functions, with an experimental build script and a thread limit.

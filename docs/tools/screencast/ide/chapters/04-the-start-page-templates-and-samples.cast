@@ -1,0 +1,197 @@
+# Chapter 4: templates and samples.  Works in the To Do sample so that items are added to a real (not temporary) project.
+title: The Start page, templates and samples
+goal: Start from a template, a sample or a single new file instead of an empty folder.
+project: samples/todo
+covers: Start page, New Items, template, sample, Application, Console Application, Library, Files, Splash Screen, About Box, Modern Wizard Dialog, Settings Dialog, Modern Main Window, form, data module, frame, SQL script, scratch file, workspace, Tidy on Save
+
+say: After this chapter you will be able to start new work from a template. You will also add forms, data modules and files to a project.
+menu: View > Start Page
+wait-idle: 1.5 20
+sync:
+say: An empty folder is a poor start. Before you write a line of your own, you must decide the layout, the entry point, the first form and where tests go.
+slide: bullets for 10
+  title: The problem: a blank folder
+  - Which files does a program need?
+  - Where does the first form go?
+  - How do the build and the tests hook in?
+sync:
+say: Final Forge answers with starting points. The Start page lists the first few templates, and its top button opens the whole gallery, called New Items.
+highlight: 370 405 440 270 4
+pause: 3.5
+click: 538 202
+wait-window: "New Items" 10
+feature: cmd.file.new-project
+sync:
+say: Every language has the same four starting points, in the same order. They are Application, Button and Event Demo, Console Application and Library.
+click: 455 291
+highlight: 587 245 330 80 4
+pause: 2.5
+click: 453 310
+pause: 2
+click: 450 386
+pause: 2
+feature: guide.templates-samples.the-same-starting-points-in-every-language
+sync:
+say: Below them, the Rust category lists complete applications, such as a text editor, a spreadsheet and a file explorer. Select one, and the pane at the right describes it.
+click: 455 291
+move: 750 450
+click: text "Text Editor" in 587 245 330 385
+pause: 2.5
+feature: guide.templates-samples.applications
+sync:
+say: Further down are templates without a form, such as a REST server or a command-line tool, and samples such as the To Do app that teach the product.
+scroll: 6
+pause: 2
+scroll: 20
+click: text "Sample: To Do App" in 587 245 330 385
+pause: 2.5
+feature: guide.templates-samples.templates guide.templates-samples.samples
+sync:
+say: The Files category holds items that you add to the open project: a form, an inherited form, a data module and a frame.
+click: 455 462
+pause: 3
+feature: guide.templates-samples.files
+sync:
+say: The professional templates make the forms most programs need. Search for splash, and Splash Screen is added to the open project.
+click: 800 222
+type: splash
+wait-idle: 1 10
+highlight: 587 245 330 30 3
+pause: 1.5
+click: ui "OK"
+wait-idle: 3 60
+feature: guide.professional-templates.splash-screen
+sync:
+say: Search for modern wizard, and the Modern Wizard Dialog adds a steps rail, sliding pages and Back, Next and Finish buttons.
+key: ctrl+shift+n
+wait-window: "New Items" 10
+click: 800 222
+type: modern wizard
+wait-idle: 1 10
+click: ui "OK"
+wait-idle: 3 60
+feature: guide.professional-templates.modern-wizard-dialog
+sync:
+say: The About Box and the Settings Dialog are added the same way. Each is an ordinary form with its code already written, so you change it in the designer.
+key: ctrl+shift+n
+wait-window: "New Items" 10
+click: 800 222
+type: about box
+wait-idle: 1 10
+click: ui "OK"
+wait-idle: 3 60
+feature: guide.professional-templates.about-box
+key: ctrl+shift+n
+wait-window: "New Items" 10
+click: 800 222
+type: settings dialog
+wait-idle: 1 10
+click: ui "OK"
+wait-idle: 3 60
+highlight: 1380 58 210 260 3
+feature: guide.professional-templates.settings-dialog
+sync:
+say: The File menu adds the rest. New Form adds a form, New Data Module a container for shared components, and New Frame a reusable piece of a form.
+click: 30 21
+wait-idle: 0.6 4
+move: 30 67
+click: 100 67
+wait-idle: 2 20
+feature: cmd.file.new-form
+click: 30 21
+wait-idle: 0.6 4
+move: 30 90
+click: 100 90
+wait-idle: 2 20
+feature: cmd.file.new-data-module
+click: 30 21
+wait-idle: 0.6 4
+move: 30 159
+click: 100 159
+wait-idle: 2 20
+feature: cmd.file.new-frame-user-component
+sync:
+say: New Database Data Module starts a wizard that reads a database, and New SQL Script opens an editor for queries.
+click: 30 21
+wait-idle: 0.6 4
+move: 30 113
+click: 100 113
+wait-idle: 2 20
+feature: cmd.file.new-database-data-module
+pause: 2
+key: Escape
+wait-idle: 1 5
+click: 30 21
+wait-idle: 0.6 4
+move: 30 557
+click: 100 557
+wait-idle: 2 20
+feature: cmd.file.new-sql-script
+sync:
+say: A scratch file is a throwaway file outside the project. Press Control Shift Alt Insert and choose its type.
+key: ctrl+shift+alt+Insert
+wait-idle: 2 20
+feature: cmd.file.new-scratch-file
+pause: 2
+key: Escape
+wait-idle: 1 5
+sync:
+say: Database, then New Connection, opens a wizard for a database connection. Workspace, then New Project in Workspace, adds another project beside this one.
+click: 30 21
+wait-idle: 0.6 4
+click: 62 322
+wait-idle: 0.8 5
+click: text "New Connection" in 330 290 500 80
+wait-idle: 2 20
+feature: cmd.file.database-new-connection
+pause: 2
+key: Escape
+wait-idle: 1 5
+click: 30 21
+wait-idle: 0.6 4
+click: 66 298
+wait-idle: 0.8 5
+click: text "New Project in" in 330 290 500 120
+wait-idle: 2 20
+feature: cmd.file.workspace-new-project-in-workspace
+pause: 2
+key: Escape
+wait-idle: 1 5
+sync:
+say: Under Save Behavior, Tidy on Save can insert a final newline and trim extra ones every time you save.
+click: 30 21
+wait-idle: 0.6 4
+click: 76 509
+wait-idle: 0.8 5
+click: 399 532
+wait-idle: 0.8 5
+snap: tidy
+click: text "Insert Final Newline" in 400 480 600 200
+feature: cmd.file.save-behavior-tidy-on-save-insert-final-newline
+click: 30 21
+wait-idle: 0.6 4
+click: 76 509
+wait-idle: 0.8 5
+click: 399 532
+wait-idle: 0.8 5
+click: text "Trim Final Newlines" in 400 480 600 200
+feature: cmd.file.save-behavior-tidy-on-save-trim-final-newlines
+sync:
+say: The Modern Main Window is different, because it makes a whole new project, with a navigation pane, a command bar and a status bar.
+key: ctrl+shift+s
+wait-idle: 2 20
+key: ctrl+shift+n
+wait-window: "New Items" 10
+click: 800 222
+type: modern main
+wait-idle: 1 10
+click: ui "OK"
+wait-window: "Open Project" 30
+key: Return
+wait-idle: 3 60
+feature: guide.professional-templates.modern-main-window
+sync:
+say: A template is a starting point, not a finished program. It gives you a working skeleton, and the rest of the application is yours to write.
+sync:
+say: In summary, the Start page and New Items give every language the same four starting points, and the File menu adds forms and files to a project.
+sync:

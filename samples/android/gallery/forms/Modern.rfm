@@ -1,0 +1,376 @@
+object ModernPage: Form
+  Width = 360
+  Height = 1250
+  StyleName = 'Material Light'
+  Caption = 'Modern'
+  ClientWidth = 360
+  ClientHeight = 1250
+  object Section1: Panel
+    Width = 360
+    Height = 116
+    TabOrder = 0
+    BevelOuter = bvNone
+    object MdText1001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Chips'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Chip1: Chip
+      Left = 16
+      Top = 36
+      Height = 32
+      TabOrder = 1
+      Caption = 'Design'
+      IconName = 'palette'
+    end
+    object Chip2: Chip
+      Left = 142
+      Top = 36
+      Height = 32
+      TabOrder = 2
+      Caption = 'Code'
+      IconName = 'code'
+      Variant = cvOutlined
+    end
+    object Chip3: Chip
+      Left = 16
+      Top = 76
+      Height = 32
+      TabOrder = 3
+      Caption = 'Removable'
+      Closable = True
+    end
+    object Chip4: Chip
+      Left = 164
+      Top = 76
+      Height = 32
+      TabOrder = 4
+      Caption = 'Filter'
+      Selectable = True
+      Checked = True
+    end
+  end
+  object Section2: Panel
+    Top = 128
+    Width = 360
+    Height = 184
+    TabOrder = 1
+    BevelOuter = bvNone
+    object MdText2001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Badges'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object InboxButton: MdButton
+      Left = 16
+      Top = 36
+      TabOrder = 1
+      Caption = 'Inbox'
+      Kind = mbkTonal
+      IconName = 'inbox'
+    end
+    object Badge1: Badge
+      Left = 120
+      Top = 40
+      Width = 24
+      Height = 20
+      TabOrder = 2
+      Count = 3
+      Attached = InboxButton
+    end
+    object MdText2002: MdText
+      Left = 16
+      Top = 92
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      Caption = 'Avatars'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Avatar0: Avatar
+      Left = 16
+      Top = 124
+      Width = 52
+      Height = 52
+      TabOrder = 4
+      Caption = 'Ada Lovelace'
+      Status = astOnline
+    end
+    object Avatar1: Avatar
+      Left = 80
+      Top = 124
+      Width = 52
+      Height = 52
+      TabOrder = 5
+      Caption = 'Grace Hopper'
+      Status = astAway
+    end
+    object Avatar2: Avatar
+      Left = 144
+      Top = 124
+      Width = 52
+      Height = 52
+      TabOrder = 6
+      Caption = 'Alan Turing'
+      Status = astBusy
+    end
+    object Avatar3: Avatar
+      Left = 208
+      Top = 124
+      Width = 52
+      Height = 52
+      TabOrder = 7
+      Caption = 'Margaret Hamilton'
+      Status = astOffline
+    end
+  end
+  object Section3: Panel
+    Top = 324
+    Width = 360
+    Height = 182
+    TabOrder = 2
+    BevelOuter = bvNone
+    object MdText3001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Rating'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Rating3002: Rating
+      Left = 16
+      Top = 36
+      Width = 166
+      Height = 48
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      AllowHalf = True
+      Value = 4.0
+      StarSize = 28
+    end
+    object MdText3003: MdText
+      Left = 16
+      Top = 94
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'Breadcrumb'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Breadcrumb3004: Breadcrumb
+      Left = 16
+      Top = 126
+      Width = 328
+      Height = 48
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      Items = <
+        item
+          Caption = 'Home'
+          Hint = ''
+          Tag = 0
+        end
+        item
+          Caption = 'Projects'
+          Hint = ''
+          Tag = 0
+        end
+        item
+          Caption = 'CCL'
+          Hint = ''
+          Tag = 0
+        end
+        item
+          Caption = 'Gallery'
+          Hint = ''
+          Tag = 0
+        end
+      >
+      Path = 'Home/Projects/CCL/Gallery'
+    end
+  end
+  object Section4: Panel
+    Top = 518
+    Width = 360
+    Height = 236
+    TabOrder = 3
+    BevelOuter = bvNone
+    object MdText4001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Stepper'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object Stepper4002: Stepper
+      Left = 16
+      Top = 36
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Steps = <
+        item
+          Caption = 'Cart'
+          Description = ''
+          State = ssAuto
+          Hint = ''
+        end
+        item
+          Caption = 'Address'
+          Description = ''
+          State = ssAuto
+          Hint = ''
+        end
+        item
+          Caption = 'Payment'
+          Description = ''
+          State = ssAuto
+          Hint = ''
+        end
+      >
+      CurrentStep = 1
+    end
+    object MdText4003: MdText
+      Left = 16
+      Top = 116
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'Skeleton placeholders'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object MdCard4004: MdCard
+      Left = 16
+      Top = 148
+      Width = 328
+      Height = 76
+      Anchors = [akTop, akLeft, akRight]
+      Color = clForm
+      ParentColor = False
+      TabOrder = 3
+      Kind = mckOutlined
+      object Skel1: Skeleton
+        Top = 12
+        Width = 52
+        Height = 52
+        TabOrder = 0
+        Shape = sksCircle
+      end
+      object Skel2: Skeleton
+        Left = 64
+        Top = 12
+        Height = 52
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 1
+      end
+    end
+  end
+  object Section5: Panel
+    Top = 766
+    Width = 360
+    Height = 262
+    TabOrder = 4
+    BevelOuter = bvNone
+    object MdText5001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Empty state'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object MdCard5002: MdCard
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 214
+      Anchors = [akTop, akLeft, akRight]
+      Color = clBtnFace
+      ParentColor = False
+      TabOrder = 1
+      object EmptyState500201: EmptyState
+        Left = 16
+        Top = 12
+        Width = 296
+        Height = 190
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 0
+        Title = 'No messages'
+        Text = 'New messages will show up here.'
+        ActionCaption = 'Refresh'
+      end
+    end
+  end
+  object Section6: Panel
+    Top = 1040
+    Width = 360
+    Height = 260
+    TabOrder = 5
+    BevelOuter = bvNone
+    object MdText6001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Switch, spinner, search, number'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object ToggleSwitch6002: ToggleSwitch
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 48
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+    end
+    object Busy1: ActivityIndicator
+      Left = 16
+      Top = 92
+      Width = 40
+      Height = 40
+      TabOrder = 2
+      Animate = True
+    end
+    object SearchBox6003: SearchBox
+      Left = 16
+      Top = 140
+      Width = 328
+      Height = 56
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      TextHint = 'Search the gallery'
+    end
+    object NumberBox6004: NumberBox
+      Left = 16
+      Top = 204
+      Width = 328
+      Height = 48
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      Value = 12.0
+    end
+  end
+end

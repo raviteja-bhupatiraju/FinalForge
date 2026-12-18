@@ -1,0 +1,149 @@
+# Craw chapter 29, slide-only: slices, negative steps, masks, gathers, field masks and the double dot.  Every output is produced by the real craw (run: yes, or @ in a table).
+# Craw build: settings.toml [craw] bin.  Features: idx.slice, idx.negative-step, idx.mask-gather, idx.field-mask, rec.gather-field, op.gather-mask-table.
+title: Indexing, gathering and masks
+goal: Pick elements from a list or from records with one bracket expression instead of a loop.
+mode: slides
+covers: slice, negative step, mask gather, field mask, gather field, gather mask table, index, list, record, mask, gather, field, table, step, string
+
+say: After this chapter you will be able to pick elements from a list, or fields from records, with one expression instead of a loop.
+slide: code
+  title: The problem: a loop to pick elements
+  lang: craw
+  run: yes
+  stages: 1-2, 3-5, output
+  > vals = [10, 20, 30, 40, 50]
+  > picked = []
+  > for i in range(1, 3):
+  >     picked.append(vals[i])
+  > print(picked)
+say: Selecting part of a list normally needs a loop. You start with an empty result list and a counter.
+next:
+say: The loop visits the positions one and two, and appends each item to the new list. Three lines of bookkeeping express one idea.
+next:
+say: The output is the second and third item. A slice says the same thing in one expression.
+slide: bullets
+  title: The idea: the brackets do the selecting
+  - A slice takes a range of positions
+  - A negative step walks backwards
+  - A mask or a gather picks items by flag or by position
+  - A field mask and a double dot work on records
+say: The design idea is that the index brackets describe which elements you want, and Craw does the walk. A slice takes a range of positions.
+next:
+say: A negative index or a negative step counts from the end.
+next:
+say: A mask or a gather picks items by a flag or by a position.
+next:
+say: A field mask and a gather field work on records. Each one replaces a loop.
+slide: code
+  title: A slice takes a range
+  lang: craw
+  run: yes
+  stages: 1, 2, 3, output
+  > vals = [10, 20, 30, 40, 50]
+  > print(vals[1:3])
+  > print("hello"[1:3])
+say: The list has five numbers. A slice puts a colon between a start and an end position.
+next:
+say: The slice from one to three starts at position one and stops before position three, so it gives the second and third item. Positions start at zero.
+next:
+say: A string slices the same way, and the slice of hello gives the two letters from position one.
+next:
+say: The output shows a list for the list slice and a string for the string slice.
+feature: idx.slice
+slide: table
+  title: Counting from the end, and steps
+  reveal: rows
+  cols: Expression | Meaning | Result
+  > vals = [10, 20, 30, 40, 50]
+  row: vals[-1] | a negative index counts from the end | @
+  row: vals[-2:] | a slice with no end goes to the end | @
+  row: vals[::2] | a step of two takes every second item | @
+  row: vals[::-1] | a negative step walks backwards | @
+say: The list is the same as before. A negative index counts from the end, so minus one is the last item.
+next:
+say: A slice may leave out its start or its end. Minus two with no end gives the last two items.
+next:
+say: A third number after a second colon is the step. A step of two gives every second item.
+next:
+say: A negative step walks backwards, and the step of minus one reverses the whole list.
+feature: idx.negative-step
+slide: code
+  title: A mask or a gather picks items
+  lang: craw
+  run: yes
+  stages: 1, 2, 3, output
+  > vals = [10, 20, 30, 40, 50]
+  > print(vals[[True, False, True, False, True]])
+  > print(vals[[0, 2, 4]])
+say: A list inside the brackets selects by a rule you write yourself. A list of booleans is a mask, with one flag per item.
+next:
+say: The items with True are kept. Here the first, third and fifth items of the list stay in the mask result.
+next:
+say: A list of integers is a gather. Each integer is a position, and the result lists the items at those positions, in the order you give.
+next:
+say: Both forms give the same three items here. The mask picks by flag, and the gather picks by position.
+feature: idx.mask-gather
+slide: code
+  title: A field mask keeps the records that pass
+  lang: craw
+  run: yes
+  stages: 1-6, 7, output
+  > data Player(name, height)
+  > players = [
+  >     Player("a", 170),
+  >     Player("b", 190),
+  >     Player("c", 185),
+  > ]
+  > print(players[.height > 180])
+say: Records add a better mask. Each Player has a name and a height, and the list holds three of them.
+next:
+say: In the brackets, the leading dot refers to the field of each record in turn. The test on height is applied to every player.
+next:
+say: The records that pass are kept, whole. The result has players b and c, and player a is filtered out.
+feature: idx.field-mask
+slide: code
+  title: A double dot gathers one field
+  lang: craw
+  run: yes
+  stages: 1-2, 3, output
+  > data Reading(t, value)
+  > readings = [Reading(1, 10.0), Reading(2, 20.0)]
+  > print(readings..value)
+say: Sometimes you want one field from every record. Each Reading here has a time and a value.
+next:
+say: Two dots followed by a field name gather that field across the whole list.
+next:
+say: The result is a plain list of the values, ready for sum or any other function that takes a list.
+feature: rec.gather-field
+slide: table
+  title: Gather and mask together
+  reveal: rows
+  cols: Operator | Meaning | Example | Result
+  > data R(v)
+  > rs = [R(1), R(5), R(9)]
+  row: ..v | gather a field from every record | rs..v | @
+  row: [.v > 2] | keep the records whose field passes | rs[.v > 2] | @
+  row: both | filter first, then gather the field | rs[.v > 2]..v | @
+say: The two forms are separate operators, and the table shows them on three small records. The double dot gathers a field.
+next:
+say: The field mask keeps whole records, so its result is still a list of records.
+next:
+say: You can chain the two. The field mask filters the records first, and the gather field then pulls out the numbers you want.
+feature: op.gather-mask-table
+slide: code
+  title: The limit: a field mask needs records
+  lang: craw
+  run: yes
+  expect: error "TypeError"
+  > xs = [1, 2, 3]
+  > print(xs[.height > 1])
+say: A field mask looks up a field name, so it needs records that have that field. A list of plain numbers has no field called height.
+next:
+say: Craw reports a type error, and the message says the attribute is not found. A plain mask list of booleans works on any list.
+slide: bullets
+  title: What to keep
+  - A slice takes a range, and a negative step walks backwards
+  - A list of booleans is a mask, a list of integers is a gather
+  - A leading dot in the brackets masks by a field
+  - A double dot gathers a field from every record
+say: In summary, the index brackets select by range, by flag or by position, and on records a field mask and a double dot select and gather by field.

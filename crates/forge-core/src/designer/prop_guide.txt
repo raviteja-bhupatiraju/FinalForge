@@ -1,0 +1,515 @@
+# Property guide pages for the Object Inspector (design time only; nothing here reaches the programs you build).
+#
+# [Class, Class]            starts a page for those classes (case does not matter); [*] holds help shared by every class.
+# intro: text               one line on what the class is and what to do first.
+# * Prop | help | next      essential: set these first, in this order (shown under "Essentials").
+# + Prop | help | next      common: often changed (shown first under "Common").
+# . Prop | help | next      help only: just the tooltip and description line.
+# `help` is one plain sentence; `next` says how to set it or what to wire up.  Events (OnClick...) work the same way:
+# put them in the page and they lead the Events tab.  Every name must be a property of the class: a test checks it.
+# Lines starting with # are comments.  To add a class, copy a page below and change it.
+
+[*]
+. Name | How your code refers to this component. | Type a short word such as SaveButton; it must be unique on the form.
+. Caption | The text people read on the component. | Type it here; put & before a letter to make an Alt shortcut.
+. Text | The text inside the box. | Type it here, or set it from code at run time.
+. Left | Distance from the left edge of its container, in pixels. | Easier to drag the component on the form.
+. Top | Distance from the top edge of its container, in pixels. | Easier to drag the component on the form.
+. Width | How wide it is, in pixels. | Drag a handle on the form, or type a number.
+. Height | How tall it is, in pixels. | Drag a handle on the form, or type a number.
+. Align | Docks it to a side of its container, or fills it. | Pick alClient to fill, alTop or alBottom for bars; alNone leaves it where you put it.
+. Anchors | Which edges stay fixed when the form is resized. | Tick Right and Bottom to follow those edges; tick Left and Right to stretch.
+. Enabled | Whether people can use it. | Untick it to gray it out; turn it on again from code.
+. Visible | Whether it shows at run time. | Untick it to hide it until your code shows it.
+. Color | The background color. | Pick a name such as clWhite, or click ... for a color dialog.
+. Font | Typeface, size and style of its text. | Click + to open Size, Name and Style.
+. TabOrder | The order Tab moves between controls. | Lower numbers come first.
+. TabStop | Whether Tab stops on it. | Untick it for controls that people only click.
+. Hint | The tip shown when the mouse rests on it. | Type the tip, then turn ShowHint on.
+. ShowHint | Whether the Hint is shown. | Turn it on after typing a Hint.
+. PopupMenu | The right-click menu. | Pick a PopupMenu you added to the form.
+. Cursor | The mouse pointer over it. | Pick one, such as crHandPoint for a link.
+
+[Form]
+intro: The window. Give it a title, a size and a place on the screen, then put controls on it.
+* Caption | The title shown in the title bar. | Type the title people should see.
+* Position | Where the window opens. | poScreenCenter centers it on the screen.
+* BorderStyle | Whether people can resize it. | bsSingle for a fixed window, bsSizeable for a normal one, bsDialog for a dialog.
+* OnCreate | Runs once when the form is built. | Double-click to create the handler: load settings or fill lists here.
++ WindowState | Opens normal, minimized or maximized. | Pick wsMaximized to fill the screen.
++ OnShow | Runs each time the form is shown. | Double-click to create the handler.
++ OnClose | Runs when the form closes. | Double-click to create the handler: save settings here.
++ OnCloseQuery | Lets you stop the form from closing. | Double-click, then set CanClose to false to ask first.
++ KeyPreview | Lets the form see keys before the control that has focus. | Turn it on to add shortcuts in OnKeyDown.
++ Icon | The icon in the title bar and taskbar. | Click ... to load an .ico or .png.
+. FormStyle | Normal window or one that stays on top. | Pick fsStayOnTop to float above other windows.
+
+[Button]
+intro: A push button. Give it a caption, then make its OnClick handler do the work.
+* Caption | The text on the button. | Type it, e.g. &Save.
+* OnClick | Runs when the button is pressed. | Double-click to create the handler, then write what should happen.
+* Enabled | Whether the button can be pressed. | Turn it off until the form is ready for it.
++ Default | The button Enter presses. | Turn it on for the main button of a dialog.
++ Cancel | The button Esc presses. | Turn it on for the Cancel button of a dialog.
++ ModalResult | Closes a dialog with this answer when pressed. | Pick mrOk or mrCancel; no handler is needed.
+. Images | The image list the button draws its icon from. | Pick an ImageList on the form, then set ImageIndex.
+. ImageIndex | Which picture of the image list to show. | A number from 0; -1 shows none.
+
+[BitBtn]
+intro: A button with a picture. Pick a Kind for a ready-made OK, Cancel or Help button.
+* Kind | A ready-made button: caption, picture and result. | Pick bkOK, bkCancel and so on, or bkCustom to design it.
+* Caption | The text on the button. | Type it; Kind may have filled it in.
+* OnClick | Runs when the button is pressed. | Double-click to create the handler.
++ Glyph | The picture on the button. | Click ... to load a small picture.
++ ModalResult | Closes a dialog with this answer. | Pick mrOk or mrCancel.
+
+[SpeedButton, ToolButton]
+intro: A flat button for tool bars. It shows a picture and does not take focus.
+* Caption | The text, if you want any. | Leave it empty for a picture-only button.
+* ImageIndex | Which picture of the image list to show. | Set the Images list first, then a number from 0.
+* OnClick | Runs when the button is pressed. | Double-click to create the handler.
++ Down | Whether it shows as pressed. | Turn it on for a toggle button that starts pressed.
++ AllowAllUp | Lets a group of buttons all be up. | Turn it on for toggle buttons that may all be off.
+
+[Label, StaticText]
+intro: Text people read but cannot edit. Often placed next to an edit box.
+* Caption | The text to show. | Type it; end with a colon for a field label.
+* FocusControl | The control that gets focus when the label's Alt letter is pressed. | Put & before a letter in Caption, then pick the Edit.
++ AutoSize | Makes the label fit its text. | Turn it off and set Width to wrap long text.
++ Alignment | Left, center or right text. | Pick taCenter to center it.
+. Transparent | Lets what is behind show through. | On by default.
+
+[Edit, LabeledEdit]
+intro: A one-line text box. Set what it starts with, then read Text in your code.
+* Text | What the box holds. | Type a starting value, or leave it empty and read it from code.
+* TextHint | Gray help text shown while the box is empty. | Type a short prompt such as Search...
+* OnChange | Runs whenever the text changes. | Double-click to create the handler: validate or filter as people type.
++ MaxLength | The most characters people can type. | A number; 0 means no limit.
++ ReadOnly | Shows the text but blocks editing. | Turn it on for results people may copy.
++ PasswordChar | Shows this character instead of what is typed. | Type * to hide a password.
++ NumbersOnly | Accepts only digits. | Turn it on for counts and ids.
+. CharCase | Forces upper or lower case. | Pick ecUpperCase to shout.
+
+[MaskEdit]
+intro: A text box that only accepts a fixed pattern, such as a phone number or a date.
+* EditMask | The pattern people must follow. | Type a mask, e.g. 000-0000 for seven digits.
+* Text | What the box holds. | Leave empty to start blank.
+* OnChange | Runs whenever the text changes. | Double-click to create the handler.
++ TextHint | Gray help text shown while empty. | Type the format, e.g. 555-1234.
+
+[Memo]
+intro: A box for several lines of text. Fill Lines, or read and write it from code.
+* Lines | The text, one line per row. | Click ... and type, or load it from code.
+* ScrollBars | Which scroll bars appear. | Pick ssVertical for long text.
+* WordWrap | Wraps lines at the right edge. | Turn it on for prose, off for code or logs.
+* OnChange | Runs whenever the text changes. | Double-click to create the handler.
++ ReadOnly | Shows the text but blocks editing. | Turn it on for a log or a report.
++ MaxLength | The most characters allowed. | A number; 0 means no limit.
++ WantTabs | Lets Tab type a tab. | Turn it on for code; off keeps Tab moving between controls.
+
+[RichView]
+intro: Shows a rich-text (RTF) document, read-only, with links, lists, tables and pictures. Set Rtf, or load a file from code.
+* Rtf | The document as RTF text. | Paste RTF here, or call LoadFromFile("report.rtf") / LoadRtf(text) from code.
+* OnLinkClick | Runs when a hyperlink is clicked. | Double-click to create the handler; args.url is the target, open it in your browser.
++ Zoom | Scales the text, in percent. | 100 is normal; 150 makes it bigger.
++ WordWrap | Wraps lines at the right edge. | Turn it off for wide tables and code.
++ Text | The document as plain text. | Set it to show plain text; formatting is dropped.
+
+[MarkdownView]
+intro: Shows Markdown as formatted text: headings, lists, tables, code blocks and links. Fill Lines, or call SetMarkdown from code.
+* Lines | The Markdown source, one line per row. | Click ... and type, or load it from code with LoadFromFile.
+* OnLinkClick | Runs when a link is clicked. | Double-click to create the handler; args.url is the target and args.kind says web, file, anchor or blocked.
++ BasePath | The folder relative file links start from. | Set it to the document's folder; LoadFromFile sets it for you.
++ WrapCode | Wraps long lines of code blocks. | Turn it off to scroll code sideways.
++ OnSelectionChange | Runs when the selected text changes. | Double-click to create the handler.
+
+[CheckBox]
+intro: A tick box for a yes or no choice. Read Checked in your code.
+* Caption | The text beside the box. | Type what the choice means.
+* Checked | Whether it starts ticked. | Tick it to start on.
+* OnChange | Runs when the tick changes. | Double-click to create the handler.
++ State | Unchecked, checked or grayed. | Needs AllowGrayed for the third state.
++ AllowGrayed | Adds an in-between state. | Turn it on for "some of them".
+
+[RadioButton]
+intro: One choice of several. Radio buttons in the same container exclude each other.
+* Caption | The text beside the button. | Type the choice.
+* Checked | Whether this one starts selected. | Tick exactly one in each group.
+* OnChange | Runs when the selection changes. | Double-click to create the handler.
+
+[RadioGroup]
+intro: A framed set of radio buttons made from a list. Read ItemIndex for the choice.
+* Caption | The title of the frame. | Type it, e.g. Size.
+* Items | The choices, one per line. | Click ... and type one line per choice.
+* ItemIndex | Which choice starts selected. | A number from 0; -1 means none.
+* OnSelectionChanged | Runs when the choice changes. | Double-click to create the handler.
++ Columns | How many columns to lay the buttons in. | A number; 1 stacks them.
+
+[GroupBox]
+intro: A framed area with a title that holds related controls.
+* Caption | The title on the frame. | Type it, e.g. Options.
++ Align | Docks it to a side of the form. | Pick alTop to make a header section.
++ Anchors | Which edges stay fixed on resize. | Tick Left and Right to stretch with the form.
+
+[Panel]
+intro: A container to group and place controls. Use Align to dock it.
+* Align | Docks it to a side or fills the form. | alTop for a header, alBottom for a footer, alClient to fill.
+* Caption | Text shown on the panel. | Clear it for a plain container.
+* BevelOuter | The edge style. | bvNone for flat, bvRaised or bvLowered for a frame.
++ Color | The background color. | Pick a name such as clWhite.
++ ShowCaption | Whether Caption is drawn. | Turn it off for a plain container.
++ BorderWidth | Space between the edge and its controls. | A number of pixels.
+
+[ListBox, CheckListBox]
+intro: A list people pick from. Fill Items, read ItemIndex.
+* Items | The entries, one per line. | Click ... and type, or fill the list from code.
+* ItemIndex | The selected entry, from 0. | -1 means nothing selected.
+* OnSelectionChange | Runs when the selection changes. | Double-click to create the handler.
++ MultiSelect | Lets people pick several entries. | Turn it on, then read the selection in code.
++ Sorted | Keeps the list in alphabetical order. | Turn it on for names.
+
+[ComboBox]
+intro: A drop-down list, with or without free typing. Fill Items and read Text or ItemIndex.
+* Items | The entries, one per line. | Click ... and type.
+* ItemIndex | The selected entry, from 0. | -1 means nothing selected.
+* OnChange | Runs when the selection or text changes. | Double-click to create the handler.
++ Text | The text shown in the box. | Set a starting value.
++ DropDownCount | How many entries show before scrolling. | A number such as 8.
++ Sorted | Keeps the list in alphabetical order. | Turn it on for names.
+
+[ListView]
+intro: A list with columns and icons. Add Columns first, then fill Items or use a data source.
+* Columns | The column headings and widths. | Click ... and add one entry per column.
+* ViewStyle | Icons, a list or a table with columns. | Pick vsReport for a table.
+* Items | The rows. | Click ... to add rows, or fill them from code.
+* OnSelectItem | Runs when a row is selected. | Double-click to create the handler.
++ MultiSelect | Lets people pick several rows. | Turn it on for batch actions.
++ GridLines | Draws lines between rows and columns. | Turn it on in table views.
++ ReadOnly | Blocks editing of captions. | Turn it on if rows must not be renamed.
++ SmallImages | The image list for the row icons. | Pick an ImageList, then set each item's ImageIndex.
+
+[TreeView]
+intro: A tree of expandable nodes. Fill Items with indented lines, and react to OnChange.
+* Items | The nodes, one per line; indent a line to make it a child. | Click ... and type the tree.
+* OnChange | Runs when the selected node changes. | Double-click to create the handler.
++ ShowLines | Draws lines linking the nodes. | Turn it off for a cleaner look.
++ ReadOnly | Blocks renaming nodes. | Turn it on if nodes must not be edited.
++ Images | The image list for the node icons. | Pick an ImageList on the form.
+
+[StringGrid, DrawGrid]
+intro: A table of cells. Set the number of rows and columns, then fill the cells from code.
+* ColCount | How many columns. | A number; include the fixed header column.
+* RowCount | How many rows. | A number; include the fixed header row.
+* FixedRows | Header rows that stay in place. | 1 for a heading row, 0 for none.
+* FixedCols | Header columns that stay in place. | 0 or 1.
++ Options | Behaviors: editing, selecting whole rows, lines. | Click + and tick goEditing to let people type in cells.
++ OnSelectCell | Runs when another cell is chosen. | Double-click to create the handler.
++ DefaultColWidth | The width of each column. | A number of pixels.
++ DefaultRowHeight | The height of each row. | A number of pixels.
+
+[PageControl]
+intro: Tabs over a stack of pages. Right-click it to add pages (TabSheets), then put controls on each.
+* ActivePage | The page shown now. | Pick a TabSheet, or click its tab on the form.
+* TabPosition | Tabs at the top, bottom, left or right. | Pick tpTop for the usual look.
+* OnChange | Runs when another tab is chosen. | Double-click to create the handler.
++ MultiLine | Wraps the tabs onto more rows. | Turn it on when there are many tabs.
++ ShowCloseButtons | Adds a close button to each tab. | Turn it on for document tabs.
+
+[TabSheet]
+intro: One page of a PageControl. Its Caption is the tab text.
+* Caption | The text on the tab. | Type the page name.
++ TabVisible | Whether the tab shows. | Untick it to hide the page for now.
++ ImageIndex | A small picture on the tab. | Set the PageControl's Images first.
++ OnShow | Runs when the page is shown. | Double-click to create the handler.
+
+[TabControl]
+intro: A row of tabs that only switches what you show; you fill the area yourself.
+* Tabs | The tab captions, one per line. | Click ... and type.
+* TabIndex | The tab selected now. | A number from 0.
+* OnChange | Runs when another tab is chosen. | Double-click to create the handler, then show the right content.
+
+[Image]
+intro: Shows a picture. Load it into Picture, then choose how it fits.
+* Picture | The image to show. | Click ... to load a PNG, JPG, BMP or ICO file.
+* Stretch | Scales the picture to the box. | Turn it on to fill the area.
+* Proportional | Keeps the shape when it scales. | Turn it on with Stretch to avoid distortion.
++ Center | Centers a picture smaller than the box. | Turn it on for icons.
++ Transparent | Lets what is behind show through. | Turn it on for pictures with transparent areas.
+
+[Timer]
+intro: Runs your code again and again. Not visible at run time.
+* Interval | Milliseconds between ticks. | 1000 is one second.
+* Enabled | Whether it is running. | Turn it on to start ticking, or turn it on from code.
+* OnTimer | Runs on every tick. | Double-click to create the handler and write what repeats.
+
+[MainMenu, PopupMenu]
+intro: The menu bar or a right-click menu. Double-click it to open the Menu Designer.
+* Images | The image list for the item icons. | Pick an ImageList on the form.
++ AutoHotkeys | Picks the Alt letters for you. | Leave it on automatic.
+
+[MenuItem]
+intro: One menu entry. Make them in the Menu Designer.
+* Caption | The text of the entry. | Type it; put & before the Alt letter; a single - makes a separator.
+* OnClick | Runs when the entry is chosen. | Double-click to create the handler.
++ ShortCut | The key that triggers it. | Pick one such as Ctrl+S.
++ Checked | Shows a tick. | Turn it on for options that can be on or off.
++ Enabled | Whether it can be chosen. | Turn it off to gray it out.
+
+[ToolBar]
+intro: A bar of buttons. Set its Images, then add buttons and give each an ImageIndex.
+* Images | The image list the buttons draw from. | Pick an ImageList on the form.
+* ShowCaptions | Shows text under the pictures. | Turn it on for clearer buttons.
++ Flat | Hides button borders until the mouse is over them. | Turn it on for a modern look.
++ ButtonHeight | The height of each button. | A number of pixels.
+
+[StatusBar]
+intro: A bar at the bottom of the form for short messages.
+* SimplePanel | One message across the bar, or several panels. | Turn it on for a single text, off for panels.
+* SimpleText | The message in the one-panel mode. | Type it, or set it from code.
+* Panels | The separate parts of the bar. | Click ... and add a panel for each part with its Width.
++ SizeGrip | The grip to resize the window. | Leave on.
+
+[ProgressBar]
+intro: Shows how far a task has got. Set Min and Max, then move Position from your code.
+* Min | The value at the empty end. | Usually 0.
+* Max | The value at the full end. | Usually 100.
+* Position | How far along it is now. | Set it from your code as work proceeds.
++ Step | How much StepIt adds. | A number.
++ Orientation | Horizontal or vertical. | Pick pbHorizontal for the usual look.
+
+[TrackBar]
+intro: A slider. Set the range, then react to OnChange.
+* Min | The smallest value. | A number, usually 0.
+* Max | The largest value. | A number such as 100.
+* Position | The slider's value now. | Set a starting value, or read it from code.
+* OnChange | Runs when the slider moves. | Double-click to create the handler.
++ Orientation | Horizontal or vertical. | Pick trVertical for tall sliders.
++ Frequency | Distance between tick marks. | A number.
+
+[SpinEdit]
+intro: A number box with arrows. Set the range and read Value.
+* Value | The number now. | A starting value.
+* MinValue | The smallest allowed. | A number.
+* MaxValue | The largest allowed. | A number.
+* OnChange | Runs when the number changes. | Double-click to create the handler.
++ Increment | How much each arrow click adds. | A number.
+
+[DateTimePicker]
+intro: Picks a date or a time from a drop-down calendar.
+* Kind | Date or time. | Pick dtkDate or dtkTime.
+* Date | The date now. | Type a starting date.
+* OnChange | Runs when the date changes. | Double-click to create the handler.
++ MinDate | The earliest date allowed. | Type a date.
++ MaxDate | The latest date allowed. | Type a date.
+
+[OpenDialog, SaveDialog]
+intro: A file chooser. Not visible; your code shows it with Execute.
+* Filter | The file types offered. | Type Text files|*.txt|All files|*.*.
+* Title | The text in the dialog's title bar. | Type it, e.g. Open a file.
+* InitialDir | The folder it opens in. | Type a folder, or leave empty for the last one.
++ FileName | The file chosen. | Read it after Execute.
++ DefaultExt | The extension added when none is typed. | Type txt (no dot).
+
+[ActionList]
+intro: A set of actions that menus, toolbars and buttons share. Double-click it to add actions.
++ Images | The image list the actions draw icons from. | Pick an ImageList on the form.
+* OnExecute | Runs when an action has no handler of its own. | Double-click to create the handler.
+
+[Action]
+intro: One command shared by a menu entry, a toolbar button and a shortcut. Link controls through their Action.
+* Caption | The text controls using it show. | Type it, e.g. &Save.
+* OnExecute | Runs when it is triggered. | Double-click to create the handler: write the command once here.
++ ShortCut | The key that triggers it. | Pick one such as Ctrl+S.
++ ImageIndex | The icon. | Set the ActionList's Images first.
++ Checked | Shows it as on. | Turn it on for toggle commands.
+
+[ImageList]
+intro: A set of small pictures that menus, toolbars, trees and lists share by number.
+* Icons | The pictures. | Click ... and add images; their order is the ImageIndex.
++ Names | Names for the pictures. | Optional.
+
+[PaintBox]
+intro: A blank area that your OnPaint handler draws on.
+* OnPaint | Runs to draw it. | Double-click to create the handler and draw on the canvas.
+
+[Shape]
+intro: A ready-made shape: rectangle, circle, line.
+* Shape | The kind of shape. | Pick stCircle, stRectangle and so on.
++ BrushColor | The fill color. | Pick a name such as clBlue.
++ PenColor | The outline color. | Pick a name such as clBlack.
+
+[Splitter]
+intro: A bar people drag to resize the panel beside it. Place it right after that panel with the same Align.
+* Align | The side it sits on. | Use the same side as the panel it resizes.
++ MinSize | The smallest the panel may become. | A number of pixels.
++ ResizeStyle | How the drag looks. | rsUpdate resizes while dragging.
+
+[ScrollBox]
+intro: A container that scrolls when its controls do not fit.
+* Align | Docks it to a side or fills the form. | alClient to fill.
++ AutoScroll | Adds scroll bars when needed. | Leave on.
+
+[DataSource]
+intro: The link between a dataset and data controls. Point DataSet at a table or query, then point grids and edits at this DataSource.
+* DataSet | The table or query it hands to the controls. | Pick a table or query component on the form or data module.
++ AutoEdit | Lets the controls edit without pressing Edit first. | Leave on for forms people type into.
++ OnDataChange | Runs when the current record changes. | Double-click to create the handler.
+
+[DBGrid]
+intro: A table of a dataset's records. Pick a DataSource and the columns appear when the dataset is open.
+* DataSource | Where the records come from. | Pick a DataSource on the form.
+* Columns | Which fields show and how. | Click ... to choose columns; empty shows all.
++ Options | Behaviors: lines, editing, row select. | Click + to tick them.
++ SortOnTitleClick | Sorts by a column when its title is clicked. | Turn it on.
++ OnCellClick | Runs when a cell is clicked. | Double-click to create the handler.
+
+[DBNavigator]
+intro: First, Prior, Next, Last, Insert, Delete, Post buttons for a dataset. Pick a DataSource.
+* DataSource | The dataset to move through. | Pick a DataSource on the form.
++ ConfirmDelete | Asks before deleting a record. | Leave on.
++ Flat | Hides button borders. | Turn it on for a modern look.
+
+[MemDataSet]
+intro: A table held in memory. Define FieldDefs, fill it from code, and set Active.
+* FieldDefs | The columns. | Click ... and add a name and type for each.
+* Active | Whether the table is open. | Turn it on after defining FieldDefs.
++ FileName | A file to load it from. | Type a path to a CSV or a saved file.
++ Filter | Shows only matching records. | Type a condition, then set Filtered.
++ ReadOnly | Blocks changes. | Turn it on for lookups.
++ AfterScroll | Runs after another record becomes current. | Double-click to create the handler.
+
+[SQLiteConnection]
+intro: A connection to an SQLite file. Point DatabaseName at the file, set Connected, then link tables and queries to it.
+* DatabaseName | The path of the database file. | Type a path; a new file is created if it does not exist.
+* Connected | Whether the connection is open. | Turn it on to test it.
++ LoginPrompt | Asks for a user and password. | Leave off for SQLite files.
++ AfterConnect | Runs after the connection opens. | Double-click to create the handler.
+
+[SQLiteTable]
+intro: One table of a connection, editable. Pick the Connection and the TableName, then set Active.
+* Connection | The connection to use. | Pick a connection component.
+* TableName | The table to open. | Pick or type the table name.
+* Active | Whether the table is open. | Turn it on to see its data.
++ Filter | Shows only matching records. | Type a condition, then set Filtered.
++ ReadOnly | Blocks changes. | Turn it on for lookups.
++ IndexFieldNames | Sorts by these fields. | Type field names separated by semicolons.
+
+[SQLiteQuery]
+intro: The result of an SQL SELECT. Pick the Connection, write the SQL, then set Active.
+* Connection | The connection to use. | Pick a connection component.
+* Active | Whether the query has run. | Turn it on to run it.
++ DataSource | A master dataset whose current record supplies parameters. | Pick one for master-detail.
++ IndexFieldNames | Sorts by these fields. | Type field names separated by semicolons.
+
+[Binding]
+intro: Keeps one property in step with another. Pick a Source and SourcePath, then a Target and TargetProperty.
+* Source | The component that has the value. | Pick a component on the form.
+* SourcePath | The property or field to read. | Type its name, e.g. Text.
+* Target | The component that shows it. | Pick a component on the form.
+* TargetProperty | The property to keep updated. | Type its name, e.g. Caption.
++ Mode | One way or two way. | Pick TwoWay to write edits back.
++ FormatString | How to turn the value into text. | Type a format such as 0.00.
+
+[Chart]
+intro: A chart. Add series (Series), give each its data, then set a Title and the axes.
+* Series | The data lines, bars or pies. | Click ... and add a series; pick its kind.
+* DataSource | A dataset the series read their XField and YField from. | Pick a DataSource, then set each series' XField and YField.
+* Title | The heading above the chart. | Type it.
++ BottomAxis | The horizontal axis. | Click + to set its Title and range.
++ LeftAxis | The vertical axis. | Click + to set its Title and range.
++ Legend | Shows what each series is. | Turn it on when there are several series.
++ Toolset | Zoom, pan and hint tools. | Pick a ChartToolset on the form.
++ OnPointClick | Runs when a data point is clicked. | Double-click to create the handler.
+. Theme | Light, dark or follow the control. | Pick one.
+. LiveWindow | For live data: how much of the x range to show. | A number; 0 shows all.
+
+[KpiCard]
+intro: A big number with a caption and a trend. Set Title and Value.
+* Title | The heading of the card. | Type it, e.g. Revenue.
+* Value | The number. | Type it, or set it from code.
++ Delta | The change since before. | A number; it shows as an arrow.
++ ValueFormat | How the number is written. | Type a format such as 0.0.
+
+[Sparkline]
+intro: A tiny trend line. Give it Values.
+* Values | The numbers, separated by spaces or commas. | Type them, or set them from code.
++ Kind | Line, bars or area. | Pick one.
++ LineColor | The line's color. | Pick a name such as clBlue.
+
+[MdButton]
+intro: A Material button: filled, tonal, outlined, text or elevated. Set Caption and Kind.
+* Caption | The label. | Type it.
+* Kind | Which of the five Material button looks it has. | Pick one from the list.
++ IconName | A bundled icon shown before the label. | Click ... and pick one in the Icon Picker.
+. OnClick | Runs when the button is tapped. | Double-click to write the handler.
+
+[MdFab]
+intro: A floating action button: a round icon button, or an extended one with a label.
+* IconName | The icon. | Click ... and pick one in the Icon Picker.
++ Extended | Shows the Caption beside the icon. | Turn it on, then widen the control.
+
+[MdSwitch, MdCheck, MdRadio]
+intro: A Material on/off control with a label.
+* Caption | The label beside it. | Type it.
++ OnChange | Runs when it is switched. | Double-click to write the handler.
+
+[MdSlider]
+intro: A Material slider between Min and Max.
+* Value | The current position. | Type a number between Min and Max.
++ Min | The smallest value. | Type a number.
++ Max | The largest value. | Type a number.
++ Step | The size of one step; 0 is continuous. | Type a number.
+
+[MdProgress]
+intro: A bar or a circle that shows progress.
+* Kind | A bar or a circle. | Pick one from the list.
++ Value | Progress from 0 to 1; leave it unset for a busy indicator. | Type a number.
+
+[MdTextField]
+intro: A Material text field with a floating label.
+* Label | The label that floats above the text. | Type it.
++ Supporting | The small help text under the field. | Type it.
++ LeadingIcon | An icon before the text. | Click ... and pick one in the Icon Picker.
++ Error | Shows the field in the error color. | Turn it on when the text is wrong.
+
+[MdCard]
+intro: A Material card: a rounded surface that other controls sit on.
+* Kind | Elevated, filled or outlined. | Pick one from the list.
++ Radius | The corner radius in dp. | Type a number.
+
+[MdListTile]
+intro: One row of a list: Leading, Caption, Subtitle, Trailing.
+* Caption | The first line. | Type it.
++ Subtitle | The second line. | Type it.
++ Leading | An icon name, or one or two letters in a circle. | Type it, e.g. wifi or AL.
++ Trailing | Text, or an icon name, at the right. | Type it, e.g. chevron-right.
++ Selected | Shows the row as chosen. | Turn it on.
+
+[MdAppBar]
+intro: The bar at the top of a screen: a title, a navigation icon and action icons.
+* Caption | The title. | Type it.
++ NavIcon | The icon at the left. | Click ... and pick one in the Icon Picker.
++ Actions | Icons at the right, separated by |. | Type icon names, e.g. search|moon.
++ OnAction | Runs when an action icon is tapped; the argument is its number. | Double-click to write the handler.
+
+[MdNavBar]
+intro: The navigation bar at the bottom of a phone screen, or a rail at the side of a wide one.
+* Items | The destinations as icon:label, separated by |. | Type them, e.g. home:Home|search:Search.
++ Rail | Draws it as a rail (set Align to alLeft and give it a Width). | Turn it on for landscape and tablets.
++ OnSelect | Runs when a destination is tapped; the argument is its number. | Double-click to write the handler.
+
+[MdSegmented]
+intro: A row of segmented buttons: choose one.
+* Items | The segments, separated by |. | Type them, e.g. Day|Week|Month.
++ Selected | The number of the chosen segment, from 0. | Type a number.
++ OnSelect | Runs when a segment is tapped. | Double-click to write the handler.
+
+[MdText]
+intro: Text in a Material type role.
+* Caption | The text. | Type it.
++ Role | Which Material type size it uses. | Pick one from the list.
++ Secondary | Draws it in the softer secondary color. | Turn it on.
+
+[MdDivider]
+intro: A thin line between groups.
+* Color | The line's color. | Pick a name such as clWindowFrame.

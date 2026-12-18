@@ -1,0 +1,127 @@
+# Chapter 61: ports and health.  Real session to the throwaway sshd (host dev-box).  The sshd is stopped for a few seconds to show reconnecting.
+title: Ports and health
+goal: Reach a server that runs on the remote machine, and tell whether the connection is healthy.
+project: none
+covers: port, forward, ssh, Ports page, health, reconnect, status bar, remote, server, terminal
+env: PATH=/tmp/ffcast/bin:/usr/local/bin:/usr/bin:/bin
+env: XDG_CACHE_HOME=/tmp/ffcast/home-ide-61/.cache
+settings: feature.trust.folder.remote=/tmp/ffcast
+shell: $HERE/ide/batch7/mkgreeter.sh && $HERE/ide/batch7/setup-remote.sh 61 && $SC_HOME/ssh/sshd.sh start; pkill -f 'http[.]server 8088'; true
+
+say: After this chapter you will be able to reach a server that runs on the remote machine, and to tell whether the connection to it is healthy.
+sync:
+say: You start a web server on the target. It listens on the target's own localhost, so a browser on your computer cannot reach it.
+slide: bullets for 9
+  title: The problem
+  - A server runs on the remote machine
+  - It listens on the remote's localhost only
+  - Your browser is on your computer
+sync:
+say: Final Forge lists the ports that the target is listening on, and forwards one of them to your computer over ssh. Each forward runs over ssh, and you can stop it.
+sync:
+say: Connect to the host and open a terminal on the remote, as in the earlier chapters.
+click: 676 21
+pause: 0.8
+click: 709 161
+pause: 0.8
+click: 1155 161
+pause: 2
+click: 503 716
+pause: 3
+click: 420 742
+click: 363 716
+pause: 3
+key: ctrl+a
+type: ~/greeter
+key: Return
+pause: 4
+click: 667 549
+fast: 6
+wait-text: "Opened" 90
+fast: off
+click: 578 716
+pause: 4
+sync:
+say: Start a small web server in that terminal. It serves the project folder on port 8088 of the target.
+type: python3 -m http.server 8088 --bind 127.0.0.1 &
+key: Return
+pause: 3
+snap: p1
+sync:
+say: Choose Tools, then Remote, then Show Forwarded Ports. The Ports page opens next to the Remote page. Detect Ports lists what the target is listening on.
+click: 676 21
+pause: 0.8
+click: 709 161
+pause: 0.8
+move: 1155 161
+click: 1155 184
+pause: 2
+click: 363 716
+pause: 4
+snap: p2
+zoom: 345 675 1030 200 5
+feature: guide.remote-development.ports pane.remote-ports cmd.remote.detect-listening-ports
+sync:
+zoom: out
+say: Select the server and choose Forward a Port. Final Forge asks for the remote port, and the list then shows an arrow from a port on your computer to the port on the target.
+click: 420 742
+pause: 0.5
+click: 384 716
+pause: 2
+snap: p3
+key: Return
+pause: 5
+snap: p4
+zoom: 345 675 1030 200 5
+feature: cmd.remote.forward-a-port
+sync:
+zoom: out
+say: Open the Selected Port in the Browser opens the forwarded address in your browser. The page is the folder that the web server on the target serves.
+click: 420 742
+pause: 0.5
+click: 428 716
+wait-text: "Directory listing" 60
+pause: 3
+snap: p5
+feature: cmd.remote.open-the-selected-port-in-the-browser
+sync:
+shell: for p in $(pgrep -u $(id -u) -f 'fire[f]ox'); do tr '\0' '\n' < /proc/$p/environ 2>/dev/null | grep -qx "DISPLAY=$DISPLAY" && kill $p; done; true
+pause: 3
+say: Stop Forwarding the Selected Port cancels that forward, and the port on your computer closes.
+click: 420 742
+pause: 0.5
+click: 406 716
+pause: 3
+snap: p6
+feature: cmd.remote.stop-forwarding-the-selected-port
+sync:
+say: The status bar shows the connection: SSH, the name of the host, and a dot while the link is up. Final Forge checks the link every few seconds.
+zoom: 700 862 500 34 4
+sync:
+zoom: out
+say: To show a failure, this recording now stops the ssh server for a few seconds. The status bar says reconnecting, and the number counts the attempts.
+shell: $SC_HOME/ssh/sshd.sh stop
+pause: 8
+zoom: 700 862 500 34 4
+snap: h1
+sync:
+zoom: out
+say: When the server is back, Final Forge reconnects by itself and restarts the language server. Reconnect Now, in the Tools, Remote menu, tries again at once.
+shell: $SC_HOME/ssh/sshd.sh start
+pause: 2
+click: 676 21
+pause: 0.8
+click: 709 161
+pause: 0.8
+move: 1155 161
+click: 1155 254
+pause: 6
+zoom: 700 862 500 34 4
+snap: h2
+sync:
+zoom: out
+say: A forward is carried by ssh, by the IDE's shared connection when there is one, so it lasts as long as the connection. With a dev container the ports are published when it starts, and WSL shares localhost.
+sync:
+say: In summary, the Ports page detects what the remote listens on and forwards it to your computer, and the status bar shows whether the link is healthy.
+shell: pkill -f 'http[.]server 8088'; true
+sync:

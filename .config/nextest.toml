@@ -1,0 +1,36 @@
+# Tests that use the IDE's one shared scratch project folder ($TMPDIR/FinalForge/project1) must not run at
+# the same time: nextest runs every test in its own process, so they would empty each other's folder.
+[test-groups.scratch-project]
+max-threads = 1
+
+[[profile.default.overrides]]
+filter = 'test(/ide_code::.*scratch/) | test(/ide_files::/)'
+test-group = 'scratch-project'
+
+# Each of these starts real tools (a 400 MB debug `craw`, or a file watcher). With one test per core they
+# time out or run out of inotify instances; a few at a time they pass (39 of 39 at 6 threads alone on dn1;
+# next to the whole suite 6 at a time still timed out, 2 at a time passes the suite's copies).
+[test-groups.craw-tools]
+max-threads = 2
+
+[test-groups.vscode-watch]
+max-threads = 2
+
+[[profile.default.overrides]]
+filter = 'binary(suite) & (test(craw_forms) | test(craw_lsp) | test(ed_crates::the_real_craw_server)) | package(forge-lang-craw) & test(craw_real)'
+test-group = 'craw-tools'
+
+[[profile.default.overrides]]
+filter = 'test(ide_vscode::)'
+test-group = 'vscode-watch'
+
+# These two still timed out (30 to 64 s, against 16 to 19 s alone) next to the rest of the suite: run them alone.
+[[profile.default.overrides]]
+filter = 'test(craw_forms::designing_a_form_edits_its_text_and_undo_takes_it_back) | test(craw_forms::interop_project_form_opened_right_after_the_project)'
+threads-required = 'num-test-threads'
+
+# `tests/craw_forms.rs` only re-includes `suite/craw_forms.rs` so it can be run alone; in the default run the
+# 12 tests would run twice and the second copy times out under load. Run it alone with
+# `cargo nextest run -p final-forge --test craw_forms --ignore-default-filter`.
+[profile.default]
+default-filter = 'not binary(craw_forms)'

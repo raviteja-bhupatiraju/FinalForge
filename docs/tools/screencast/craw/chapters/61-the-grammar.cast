@@ -1,0 +1,126 @@
+# Craw chapter 61: the published grammar (docs/ebnf.md), slide-only.  The EBNF is shown as text, each form is followed by a real run.
+# Craw build: settings.toml [craw] bin.  Features: ebnf.lexical, ebnf.statements, ebnf.expressions-patterns.
+title: The grammar on one page
+goal: The published EBNF says exactly what Craw can parse, and everything else is left to later checks.
+mode: slides
+covers: multiplication, addition, grammar, EBNF, lexical structure, token, identifier, literal, keyword, statement, expression, pattern, precedence, parser, lexer, operator, string, range, pipe, block, unary, match, name, import, argument
+
+say: After this chapter you will be able to read the Craw grammar, and use it to decide whether a piece of code can be parsed.
+slide: code
+  title: The problem: guessing what is valid
+  lang: craw
+  run: yes
+  expect: error "expected expression"
+  stages: 1, output
+  > total = 3 +
+say: Learning a language from examples leaves gaps in your picture of the grammar. You cannot tell whether a form you have not seen is allowed, or whether you made an error.
+next:
+say: The parser reports a syntax error, but it cannot show you the rule that was broken. A written grammar can.
+slide: diagram
+  title: A grammar in three layers
+  flow: Text -[lexer]-> Tokens -[parser]-> Statements
+say: Craw publishes its grammar in Extended Backus-Naur Form, in the file ebnf dot md. It starts with the text of a program.
+next:
+say: The lexer cuts the text into tokens, and the parser reads the tokens.
+next:
+say: The parser builds statements, and each statement contains expressions and patterns. The grammar names every one of these forms.
+slide: table
+  title: Lexical structure: the tokens
+  reveal: rows
+  cols: Token | Pattern | Example
+  row: IDENT | letters, digits and underscore, not starting with a digit | total_2
+  row: NUMBER | digits | 42
+  row: FLOAT | digits, a dot, digits | 3.14
+  row: STRING | text between double quotes | "hello"
+  row: FSTRING | an f before the quotes, with braces | f"{n} items"
+  row: SHELL | text between backticks | `ls`
+say: The lexical part lists the tokens. An identifier is made of letters, digits and underscores. A number is digits, and a float has digits on both sides of the dot.
+feature: ebnf.lexical
+say: A string is text between double quotes, and an f string may hold expressions in braces. Text between backticks runs as a shell command.
+say: The operator token is the open one. It is a Unicode symbol or a sequence of standard operator characters, so a program can define its own.
+slide: code
+  title: Literals and keywords in use
+  lang: craw
+  run: yes
+  stages: 1-2, 3-5, output
+  > n = 42
+  > ratio = 0.5 + 1
+  > print(f"{n} items at {ratio}")
+  > for i in 1 to 3:
+  >     print(i)
+say: This program uses an identifier, a number, a float and an f string. The words for, in and to are keywords, and the grammar reserves every one of them.
+next:
+say: The loop uses the range from one to three, and the output panel shows the real result.
+next:
+say: A keyword cannot be used as a name. The list has about fifty entries, such as def, class, match, from, import and yield.
+slide: code
+  title: Statements: block forms
+  lang: ebnf
+  > if_stmt = "if" expr ":" block ;
+  > while_stmt = "while" expr ":" block ;
+  > for_stmt = "for" pattern "in" expr ":" block ;
+  > match_stmt = "match" expr ":" NEWLINE INDENT { case_clause } DEDENT ;
+say: The grammar starts with the program, a list of statements. A statement is one of about twenty-five forms, listed from return and break to class and data definitions. The first group is the block forms.
+feature: ebnf.statements
+say: Quoted words are keywords and symbols that must appear, braces mean repeat, and a name in lower case is another rule.
+slide: code
+  title: The block forms in a program
+  lang: craw
+  run: yes
+  stages: 1-2, 3-5, 6-9, output
+  > n = 3
+  > while n > 1:
+  >     n -= 1
+  > if n == 1:
+  >     print("one")
+  > match [1, 2, 3]:
+  >     case [first, *rest]:
+  >         print(first, rest)
+say: Here the while statement follows its rule. The condition is an expression, and the block is the indented line below it.
+next:
+say: The if statement has the same shape. A block is either an indented list of statements or a single statement after the colon.
+next:
+say: The match statement holds case clauses, and each case clause has a pattern.
+next:
+say: Run together, the three statements print the real results, shown in the output panel.
+slide: table
+  title: Expressions: from loosest to tightest
+  reveal: rows
+  cols: Rule | Operators | Example | Result
+  row: logical_or, logical_and | or, and | False or True and False | @
+  row: comparison | ==, <, in | 1 + 1 == 2 | @
+  row: range | to, until | 1 + 1 to 4 | @
+  row: additive | +, - | 1 + 2 * 3 | @
+  row: none_coalesce | ?? | None ?? 5 | @
+  row: unary | - | -2 + 5 | @
+say: An expression is built in layers, and each layer is one rule. The rule that is written first binds the loosest, so or sits at the top and the and rule is inside it.
+feature: ebnf.expressions-patterns
+say: The comparison rule is inside the logical rules, so one plus one is added first and then compared with two. The range rule is inside the comparison, so a sum is made before a range starts.
+say: The multiplication rule is an expression layer inside the addition rule, so the product is computed before the sum. That is why one plus two times three is seven.
+say: The none coalescing rule sits below multiplication, and the unary rule sits close to the bottom. A minus applies to the number next to it, so minus two plus five is three.
+say: The grammar gives the order of the layers, and the result column is the real answer from the build.
+slide: code
+  title: Patterns: the forms a name can take
+  lang: ebnf
+  > pattern = IDENT [ ":" type ]
+  >         | "_"
+  >         | "(" pattern { "," pattern } ")"
+  >         | "[" pattern { "," pattern } "]"
+  >         | "*" IDENT
+  >         | STRING "+" IDENT ;
+say: A pattern is the left side of an assignment, a loop variable, a function parameter, or the head of a case clause. It can be a name, an underscore, a tuple or a list. A star before a name takes the rest of a list, and a string followed by a plus and a name splits a string. The same grammar serves every one of those places.
+slide: code
+  title: The limit: parsed does not mean valid
+  lang: craw
+  run: yes
+  expect: error "NameError"
+  > print(totl)
+say: The grammar says only what can be parsed. This line is a valid call of print, so it parses. Whether the name exists is a later check, which the interpreter reports as a name error.
+slide: bullets
+  title: What the grammar leaves to checks
+  - Names must be defined: a missing name is E0100
+  - Calls must match the definition: the argument count is E0102
+  - A return or break must sit in the right place: E0103 to E0105
+  - Imports must resolve: E0106 to E0110
+say: In the grammar there is no rule for these. Names, argument counts, the place of a return or a break, and imports are all checked after parsing. Craw reports them with the diagnostic codes from the previous chapters.
+say: In summary, the published grammar says exactly what the Craw parser accepts, and the checks that follow decide whether what parsed also makes sense.

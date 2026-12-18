@@ -1,0 +1,325 @@
+object containers_page: Form
+    caption = "Containers"
+    width = 1150
+    height = 690
+    object containers_page_header: Panel
+        left = 0
+        top = 0
+        width = 1150
+        height = 90
+        tab_order = 0
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object containers_page_title: Label
+            left = 16
+            top = 10
+            width = 1118
+            height = 25
+            font_size = 14
+            font_color = "accent"
+            font_bold = True
+            tab_order = 0
+            caption = "Containers"
+            anchors = "left,top,right"
+        object containers_page_info: Label
+            left = 16
+            top = 35
+            width = 1118
+            height = 16
+            font_color = "gray_text"
+            tab_order = 1
+            caption = "Containers that show one card or page at a time, fold away, close, or repeat one template for many rows."
+            anchors = "left,top,right"
+        object containers_page_classes: Label
+            left = 16
+            top = 53
+            width = 1118
+            height = 14
+            font_size = 8
+            font_color = "gray_text"
+            tab_order = 2
+            caption = "SplitView, Button, CardPanel, Notebook, CategoryPanelGroup, CategoryPanel, CheckBox, CaptionPanel, DividerBevel, ControlList"
+            anchors = "left,top,right"
+    object containers_top_row: Panel
+        left = 0
+        top = 90
+        width = 1150
+        height = 197
+        tab_order = 1
+        bevel_outer = "none"
+        anchors = "left,top,right"
+        object split_view_group: GroupBox
+            left = 16
+            top = 0
+            width = 272
+            height = 181
+            tab_order = 0
+            caption = "Split view"
+            anchors = "left,top,bottom"
+            object split_view1: SplitView
+                left = 0
+                top = 0
+                width = 130
+                height = 161
+                color = "#E8F0FA"
+                tab_order = 0
+                opened_width = 130
+                align = "none"
+                object split_label: Label
+                    left = 8
+                    top = 8
+                    width = 63
+                    height = 16
+                    font_color = "#1E1E1E"
+                    tab_order = 0
+                    caption = "The pane"
+            object split_view_button: Button
+                left = 10
+                top = 126
+                width = 140
+                height = 25
+                tab_order = 1
+                on Click = split_view_button_click
+                caption = "&Open or close it"
+        object card_group: GroupBox
+            left = 304
+            top = 0
+            width = 272
+            height = 181
+            tab_order = 1
+            caption = "Card panel"
+            anchors = "left,top,bottom"
+            object card_panel1: CardPanel
+                left = 10
+                top = 6
+                width = 248
+                height = 112
+                tab_order = 0
+                active_card = "card1"
+                on CardChange = card_panel1_card_change
+                object card1: Card
+                    left = 0
+                    top = 0
+                    width = 248
+                    height = 112
+                    color = "#FFF4D6"
+                    tab_order = 0
+                    caption = "First card"
+                    object card_label1: Label
+                        left = 12
+                        top = 12
+                        width = 85
+                        height = 16
+                        font_color = "#1E1E1E"
+                        tab_order = 0
+                        caption = "The first card"
+                object card2: Card
+                    visible = False
+                    color = "#DEF2E4"
+                    tab_order = 1
+                    caption = "Second card"
+                    object card_label2: Label
+                        left = 12
+                        top = 12
+                        width = 224
+                        height = 15
+                        font_color = "#1E1E1E"
+                        tab_order = 0
+                        caption = "The second card"
+            object next_card_button: Button
+                left = 10
+                top = 126
+                width = 140
+                height = 25
+                tab_order = 1
+                on Click = next_card_button_click
+                caption = "Ne&xt card"
+        object notebook_group: GroupBox
+            left = 592
+            top = 0
+            width = 542
+            height = 181
+            tab_order = 2
+            caption = "Notebook"
+            anchors = "left,top,right,bottom"
+            object notebook1: Notebook
+                left = 10
+                top = 6
+                width = 248
+                height = 112
+                tab_order = 0
+                page_index = 0
+                object notebook_page1: Page
+                    left = 0
+                    top = 0
+                    width = 248
+                    height = 112
+                    tab_order = 0
+                    caption = "Page 1"
+                    object notebook_label1: Label
+                        left = 12
+                        top = 12
+                        width = 136
+                        height = 16
+                        tab_order = 0
+                        caption = "Notebook page 1 of 2"
+                object notebook_page2: Page
+                    visible = False
+                    tab_order = 1
+                    caption = "Page 2"
+                    object notebook_label2: Label
+                        left = 12
+                        top = 12
+                        width = 224
+                        height = 15
+                        tab_order = 0
+                        caption = "Notebook page 2 of 2"
+            object next_page_button: Button
+                left = 10
+                top = 126
+                width = 140
+                height = 25
+                tab_order = 1
+                on Click = next_page_button_click
+                caption = "Next &page"
+    object containers_bottom_row: Panel
+        left = 0
+        top = 287
+        width = 1150
+        height = 403
+        tab_order = 2
+        bevel_outer = "none"
+        anchors = "left,top,right,bottom"
+        object category_group: GroupBox
+            left = 16
+            top = 0
+            width = 272
+            height = 387
+            tab_order = 0
+            caption = "Category panels (fold them)"
+            anchors = "left,top,bottom"
+            object category_panel_group1: CategoryPanelGroup
+                left = 8
+                top = 6
+                width = 252
+                height = 353
+                tab_order = 0
+                anchors = "left,top,right,bottom"
+                object category_panel1: CategoryPanel
+                    left = 1
+                    top = 1
+                    width = 250
+                    height = 90
+                    tab_order = 0
+                    caption = "General"
+                    expanded_height = 90
+                    on Expand = category_panel_expand
+                    object category_check1: CheckBox
+                        left = 12
+                        top = 8
+                        width = 113
+                        height = 16
+                        tab_order = 0
+                        caption = "Show the toolbar"
+                        checked = True
+                    object category_check2: CheckBox
+                        left = 12
+                        top = 34
+                        width = 130
+                        height = 16
+                        tab_order = 1
+                        caption = "Show the status bar"
+                object category_panel2: CategoryPanel
+                    left = 1
+                    top = 91
+                    width = 250
+                    height = 90
+                    tab_order = 1
+                    caption = "Advanced"
+                    expanded_height = 90
+                    on Expand = category_panel_expand
+                    object category_check3: CheckBox
+                        left = 12
+                        top = 8
+                        width = 95
+                        height = 16
+                        tab_order = 0
+                        caption = "Use the GPU"
+                        checked = True
+                    object category_check4: CheckBox
+                        left = 12
+                        top = 34
+                        width = 121
+                        height = 16
+                        tab_order = 1
+                        caption = "Log what happens"
+        object caption_group: GroupBox
+            left = 304
+            top = 0
+            width = 272
+            height = 387
+            tab_order = 1
+            caption = "Caption panel and divider bevel"
+            anchors = "left,top,bottom"
+            object caption_panel1: CaptionPanel
+                left = 10
+                top = 6
+                width = 248
+                height = 112
+                tab_order = 0
+                caption = "Caption panel"
+                on ButtonClick = caption_panel1_button_click
+                object caption_label: Label
+                    left = 10
+                    top = 10
+                    width = 224
+                    height = 32
+                    tab_order = 0
+                    caption = "A panel with a title bar. Its close button\nhides it."
+            object show_caption_panel_button: Button
+                left = 10
+                top = 126
+                width = 140
+                height = 25
+                tab_order = 1
+                on Click = show_caption_panel_button_click
+                caption = "&Show it again"
+            object divider_bevel1: DividerBevel
+                left = 10
+                top = 167
+                width = 248
+                height = 17
+                tab_order = 2
+                caption = "A divider bevel"
+            object divider_label: Label
+                left = 10
+                top = 192
+                width = 248
+                height = 32
+                tab_order = 3
+                caption = "A captioned line between the parts of a\nform."
+        object control_list_group: GroupBox
+            left = 592
+            top = 0
+            width = 542
+            height = 387
+            tab_order = 2
+            caption = "Control list (50 rows, one template)"
+            anchors = "left,top,right,bottom"
+            object control_list1: ControlList
+                left = 8
+                top = 6
+                width = 522
+                height = 353
+                tab_order = 0
+                item_count = 50
+                item_height = 28
+                on BeforeDrawItem = control_list1_before_draw_item
+                anchors = "left,top,right,bottom"
+                object item_label: Label
+                    left = 8
+                    top = 6
+                    width = 124
+                    height = 16
+                    tab_order = 0
+                    caption = "Row"

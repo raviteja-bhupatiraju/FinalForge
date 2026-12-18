@@ -1,0 +1,115 @@
+object MainForm: Form
+  Left = 240
+  Top = 140
+  Width = 440
+  Height = 480
+  Caption = 'To Do'
+  ClientWidth = 440
+  ClientHeight = 480
+  Position = poScreenCenter
+  Menu = MainMenu1
+  OnCreate = form_create
+  OnClose = form_close
+  object TopPanel: Panel
+    Height = 40
+    Align = alTop
+    TabOrder = 0
+    BevelOuter = bvNone
+    object TaskEdit: Edit
+      Left = 8
+      Top = 8
+      Width = 320
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      TextHint = 'What needs doing?'
+    end
+    object AddButton: Button
+      Left = 336
+      Top = 7
+      Width = 88
+      Anchors = [akTop, akRight]
+      TabOrder = 1
+      OnClick = add_button_click
+      Caption = '&Add'
+      Default = True
+    end
+  end
+  object StatusBar1: StatusBar
+    TabOrder = 1
+    SimplePanel = True
+  end
+  object BottomPanel: Panel
+    Height = 40
+    Align = alBottom
+    TabOrder = 2
+    BevelOuter = bvNone
+    object DeleteButton: Button
+      Left = 8
+      Top = 7
+      Width = 88
+      TabOrder = 0
+      OnClick = delete_click
+      Caption = '&Delete'
+    end
+    object ClearDoneButton: Button
+      Left = 104
+      Top = 7
+      Width = 128
+      TabOrder = 1
+      OnClick = clear_done_click
+      Caption = '&Clear Completed'
+    end
+  end
+  object TaskList: CheckListBox
+    Align = alClient
+    TabOrder = 3
+    OnClickCheck = task_list_click_check
+  end
+  object MainMenu1: MainMenu
+    object FileMenu: MenuItem
+      Caption = '&File'
+      object ExitItem: MenuItem
+        Caption = 'E&xit'
+        OnClick = exit_item_click
+      end
+    end
+    object TasksMenu: MenuItem
+      Caption = '&Tasks'
+      object DeleteItem: MenuItem
+        Caption = '&Delete'
+        ShortCut = 'Ctrl+D'
+        OnClick = delete_click
+      end
+      object ClearDoneItem: MenuItem
+        Caption = '&Clear Completed'
+        OnClick = clear_done_click
+      end
+    end
+    object HelpMenu: MenuItem
+      Caption = '&Help'
+      object AboutItem: MenuItem
+        Caption = '&About...'
+        OnClick = about_item_click
+      end
+    end
+  end
+  object TrayMenu: PopupMenu
+    object ShowItem: MenuItem
+      Caption = '&Show'
+      OnClick = show_item_click
+    end
+    object TraySeparator: MenuItem
+      Caption = '-'
+    end
+    object QuitItem: MenuItem
+      Caption = '&Quit'
+      OnClick = exit_item_click
+    end
+  end
+  object TrayIcon1: TrayIcon
+    Visible = True
+    Hint = 'To Do'
+    PopupMenu = TrayMenu
+    OnDblClick = show_item_click
+  end
+end

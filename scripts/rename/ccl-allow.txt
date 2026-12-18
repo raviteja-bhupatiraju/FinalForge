@@ -1,0 +1,27 @@
+# Places that keep the old name RCL (Rust Component Library) after the rename to CCL (Common Component Library).
+# Read by scripts/rename/ccl.py and crates/final-forge/tests/suite/ccl_guard.rs.  Text after " #" is the reason.
+#   path/prefix               every file under it keeps the old name
+#   path :: literal           only this text in this file keeps it (checked by the guard; the script renames it)
+#   token=literal             this text keeps it in every file
+changes.md                       # history: existing entries name the old paths; the newest entry explains the rename
+CHANGELOG.md                     # history: released sections are as released; the unreleased section is written by hand
+docs/superpowers/                # history (specs, plans, prompts)
+docs/reports/                    # history (review reports)
+.omo/                            # history (agent evidence)
+.superpowers/                    # history (agent ledgers and backups)
+.codegraph/                      # index of a code tool, rebuilt by the tool
+scripts/rename/                  # the rename tools list the old names (inventory.csv is history)
+docs/tools/screencast/craw/recorded-drafts/  # a record of what was recorded; the videos say the old name until re-recorded
+crates/forge-kit/src/ccl_upgrade.rs          # the project upgrade has to find the old names in v0.1.0 projects
+crates/final-forge/tests/suite/ccl_guard.rs  # the guard lists the old names
+crates/forge-shell/src/designer/ide/ccl_upgrade_ui.rs  # the question about the upgrade names the old library
+docs/src/guides/whats-new.markdown :: named it RCL          # tells users of 0.1.0 what the new name replaces
+docs/src/guides/whats-new.markdown :: rcl-to-ccl-backup     # the folder the project upgrade keeps its copies in
+crates/final-forge/tests/suite/ide_ccl_upgrade.rs  # opens a v0.1.0 project, which names RCL
+installer/FinalForge.iss :: {app}\rcl                    # removes what v0.1.0 installed
+installer/FinalForge.iss :: rcl_design_rcl_             # removes what v0.1.0 installed
+installer/FinalForge.iss :: {app}\craw\rcl.dll           # removes what v0.1.0 installed
+token=RCLI                       # crates/ccl/src/graphics.rs: the id of image data saved in forms: a new id would make v0.1.0 forms unreadable
+token=RCLR                       # crates/ccl/src/picture.rs: the id of a picture resource reference saved in forms (same reason)
+token=RCLDLT1                    # crates/ccl/src/db/delta.rs: the id of saved change logs: a new id would make saved files unreadable
+token=RCLMEM1                    # crates/ccl/src/db/memory.rs: the id of saved in-memory tables (same reason)

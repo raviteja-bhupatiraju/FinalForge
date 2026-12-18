@@ -1,0 +1,54 @@
+# Shared settings of every series.  A series may override any table in <series>/series.toml under [settings.<table>].
+# Changing a value here changes the hash of every chapter: all chapters are re-recorded (narration is re-synthesized
+# only where the voice, speed or text changed).
+
+[voice]                  # the default; each series overrides it in its series.toml under [settings.voice] (one line to switch)
+name = "af_heart"        # a Kokoro voice, or a blend "af_heart:0.6,af_sarah:0.4"; see docs/screencast/voice-samples/README.md
+speed = 0.8              # Kokoro speaks fast (about 190 words per minute at 1.0); 0.8 lands in the 140-155 words per minute target
+estimated_wpm = 150      # used by the linter when a line has not been synthesized yet
+clause_words = 18        # a sentence longer than this is split at a comma into clauses
+# pauses (seconds): period/question 0.5, colon/semicolon 0.3, clause break 0.2, paragraph (`//` in a line) 0.8
+# filter = "..."         # ffmpeg audio chain after synthesis (default: high-pass, de-esser, treble cut, gentle compressor)
+
+[present]
+auto_keys = true         # a key: step also shows its keys as a keycap overlay
+slide_background = "gradient"   # or "flat"
+
+[display]                # the headless X display: logical size, times scale = physical (captured) size
+width = 1600
+height = 900
+cursor_size = 28         # logical pixels (the pointer is drawn by the capture; larger reads better at video size)
+scale = 2                # GDK_SCALE=2: the IDE and CCL's own painting render at twice the pixels
+
+[capture]
+fps = 30
+crf = 12                 # near-lossless intermediate (x264 ultrafast, 4:4:4); the final scaling happens once, at the end
+
+[output]
+width = 1920
+height = 1080
+fps = 30
+crf = 21
+preset = "slow"
+
+[audio]
+lufs = -16               # loudnorm target of every chapter
+
+[pacing]
+lead = 1.0               # seconds of still picture before the first step
+tail = 1.2               # seconds after the last narration line
+speech_gap = 0.45        # silence between two narration lines
+settle = 4               # seconds after the IDE window appears
+
+[ide]
+theme = "light"
+settings = []            # extra lines for the IDE's settings.txt
+
+[craw]                   # the Craw build that slides run snippets with (run:, via:, file:, transpile)
+bin = "~/screencast/craw-bin/craw"   # a hard link to ~/code/targets/Craw-ccl/debug/craw (CCL build of 2026-12-16); CRAW in the environment overrides it
+
+[paths]
+ide_bin = "~/screencast/bin"                   # final-forge and its libraries (see README: Build the IDE)
+repo = "~/code/FinalForge-sc"                  # the source tree that build came from (samples, CCL)
+ccl_path = "~/code/FinalForge-sc/crates/ccl"
+projects = "/tmp/Projects"                     # neutral folder the sample projects are copied to

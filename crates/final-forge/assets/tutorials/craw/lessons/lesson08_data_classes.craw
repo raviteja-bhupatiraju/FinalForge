@@ -1,0 +1,149 @@
+# Lesson 08: Data classes
+# =======================
+#
+# `data Name(field, ...)` declares a record type:
+#
+# * a constructor taking the fields positionally;
+# * field access `p.x` and replacing a record with a new value;
+# * a readable printout, `Point(3, 4)`, and structural equality;
+# * destructuring in `match` (lesson 07);
+# * optional field types and DEFAULTS: `data User(id: Int, name: String = "Guest")`;
+# * two collection operators made for records: gather `xs..field` and the
+#   field mask `xs[.field > value]`.
+#
+# NOTE: field defaults work in compiled programs (`craw run`), but the
+# interpreter currently leaves the defaulted field out when it is omitted
+# (`User(1)` prints `User(1)` instead of `User(1, Guest)`). This lesson
+# gives every field a value so that both backends agree.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+data Point(x, y)
+data Person(name, age)
+data User(id: Int, name: String)       # field types are optional documentation
+
+p = Point(3, 4)
+print("== construction ==")
+print(p, p.x, p.y)
+print(Point(3, 4) == p, Point(1, 1) == p)
+
+p = Point(10, p.y)
+print(p)
+
+u = User(1, "Ann")
+print(u, u.name)
+
+# Data classes are values you can put in lists and dicts:
+people = [Person("ann", 31), Person("bob", 12), Person("cy", 40)]
+print("== collections of records ==")
+print(people[0].name, len(people))
+
+# Gather: `xs..field` is the list of that field of every record.
+print(people..name, people..age)
+
+# Field mask: `xs[.field > v]` keeps the records that pass the test.
+adults = people[.age > 18]
+print(adults..name)
+
+# Everything else is ordinary list code:
+names_of_adults = [p.name for p in people if p.age > 18]
+print(names_of_adults, sum(people..age))
+
+# A function can return several values as a data class or as a tuple:
+data MinMax(low, high)
+
+def min_max(xs):
+    low = xs[0]
+    high = xs[0]
+    for x in xs:
+        if x < low:
+            low = x
+        if x > high:
+            high = x
+    return MinMax(low, high)
+
+mm = min_max([3, 9, 1, 4])
+print("== returning records ==")
+print(mm, mm.low, mm.high)
+
+# Sum types are several data classes matched against each other:
+data Circle(r)
+data Rect(w, h)
+
+def area(shape):
+    match shape:
+        case Circle(r):
+            return 3 * r * r
+        case Rect(w, h):
+            return w * h
+
+print(area(Circle(2)), area(Rect(2, 5)))
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("equality", Point(1, 2) == Point(1, 2), True)
+check("gather", people..age, [31, 12, 40])
+check("mask", adults..name, ["ann", "cy"])
+check("min_max", min_max([3, 9, 1, 4]) == MinMax(1, 9), True)
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+data Item(name, price, quantity)
+
+def total_cost(items):
+    # TODO 1: the sum of price * quantity over a list of Item records.
+    # total_cost([Item("pen", 2, 3), Item("ink", 5, 1)]) is 11.
+    return None
+
+def cheap_names(items, limit):
+    # TODO 2: the names of the items whose price is below `limit`, in order,
+    # using the field mask `items[.price < limit]` or a comprehension.
+    return None
+
+def older(a, b):
+    # TODO 3: return the Person who is older (a if tied).
+    return None
+
+def birthday(person):
+    # TODO 4: return a NEW Person with the same name and age + 1; do not
+    # change the argument.
+    return None
+
+def test_exercises():
+    stock = [Item("pen", 2, 3), Item("ink", 5, 1), Item("pad", 1, 10)]
+    check("exercise: total_cost", total_cost(stock), 21)
+    check("exercise: cheap_names", cheap_names(stock, 3), ["pen", "pad"])
+    winner = older(Person("a", 3), Person("b", 9))
+    check("exercise: older", None if winner is None else winner.name, "b")
+    original = Person("ann", 31)
+    new = birthday(original)
+    check("exercise: birthday", None if new is None else new.age, 32)
+    check("exercise: birthday leaves the original alone", None if new is None else original.age, 31)
+
+print()
+test_exercises()
+finish("lesson08")

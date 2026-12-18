@@ -1,0 +1,112 @@
+# Craw chapter 13: implicit lambdas and partial application.  Slide-only.
+# Features: lam.implicit, lam.partial-dollar, lam.partial-hole, lam.implicit-caveat, op.partial-application.
+title: Implicit lambdas and partial application
+goal: Write a one-placeholder lambda in parentheses, fix some arguments of a function, and avoid the two-placeholder trap.
+mode: slides
+covers: implicit, lambda, placeholder, partial, application, hole, dollar, argument, function, pipe
+
+say: After this chapter you will be able to write a short lambda with a placeholder, fix some arguments of a function, and avoid one trap.
+slide: code
+  title: The problem: naming a lambda just to add one
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > inc = x => x + 1
+  > print([1, 2, 3] |> map(x => x * 10))
+say: Even an arrow lambda repeats a name for its parameter. In a short step such as add one or multiply by ten, the placeholder name carries no information.
+next:
+say: The name x appears twice in each lambda, and the reader has to match the two. A placeholder removes that matching for an implicit lambda.
+slide: code
+  title: The idea: an underscore is the argument
+  lang: craw
+  run: yes
+  highlight: 1
+  stages: 1-2, 3, output
+  > inc = (_ + 1)
+  > print(inc(41))
+  > print([1, 2, 3] |> map((_ * 10)))
+say: An expression in parentheses that contains an underscore is an implicit lambda. The underscore stands for the argument.
+next:
+say: The variable inc holds a function that adds one, and the call with 41 prints 42.
+next:
+say: The same shorthand works as a pipeline stage. Mapping a lambda that multiplies by ten over the list prints 10, 20 and 30.
+feature: lam.implicit
+slide: code
+  title: Partial application with a dollar
+  lang: craw
+  run: yes
+  highlight: 2
+  stages: 1-2, 3, output
+  > def add(a, b) = a + b
+  > add_ten = add$(10)
+  > print(add_ten(5))
+say: A function can also be partly applied. A dollar after its name and some arguments in parentheses fix the first arguments of the function.
+next:
+say: The result is a new function that waits for the remaining arguments. Here add ten waits for one number and adds ten to it.
+next:
+say: The call with 5 prints 15. The partial application fixed one argument and left the other open.
+feature: lam.partial-dollar
+slide: code
+  title: A hole marks the open argument
+  lang: craw
+  run: yes
+  highlight: 2
+  stages: 1-2, 3, output
+  > def add(a, b) = a + b
+  > partial_add = add$(_, 1)
+  > print(partial_add(5))
+say: When the fixed argument is not the first one, an underscore marks the hole. The hole is the argument the caller still has to supply.
+next:
+say: Here the first argument stays open and the second is fixed at 1. The new function adds one to whatever it receives.
+next:
+say: The call with 5 prints 6. The hole decides which position the new argument takes.
+feature: lam.partial-hole
+slide: steps
+  title: How a partial with a hole is called
+  > def add(a, b) = a + b
+  > partial_add = add$(_, 1)
+  step: partial_add(5) | the new argument fills the hole | @
+  step: add(5, 1) | the call that really happens | @
+say: The call to the partial function has one argument, 5.
+next:
+say: That value goes into the hole, so the call that happens is add of 5 and 1.
+slide: code
+  title: A partial can be a pipe target
+  lang: craw
+  run: yes
+  stages: 1-2, output
+  > def add(a, b) = a + b
+  > print(1 |> add$(_, 10))
+say: A partial application is a function, so it can be the target of a pipe. The piped value fills the hole.
+next:
+say: The value 1 flows into the hole of the partial, and the call prints 11.
+feature: op.partial-application
+slide: code
+  title: The trap: only one placeholder
+  lang: craw
+  run: yes
+  highlight: 1
+  stages: 1-2, 3-4, output
+  > f = (_ + _)
+  > print(f(3, 4))
+  > g = (a, b) => a + b
+  > print(g(3, 4))
+say: An implicit lambda supports a single placeholder. When the same expression has two underscores, they are not two positional holes.
+next:
+say: Every underscore refers to the first argument, and further arguments are discarded without an error. The call with 3 and 4 gives 6, not 7.
+next:
+say: For a function of two arguments, use a named lambda. The arrow form with a and b prints 7, as expected.
+feature: lam.implicit-caveat
+slide: compare
+  title: Choosing between the forms
+  left: Short forms | (_ + 1) one placeholder | add$(10) fix leading arguments | add$(_, 1) mark the hole
+  right: Use a full lambda | (a, b) => a + b | more than one input | the name makes it clear
+say: Use the short forms for one input and the full lambda for two or more. A reader should never have to guess which underscore is which.
+slide: bullets
+  title: What to keep
+  - Parentheses with one underscore make a lambda
+  - f$(10) fixes the first argument
+  - f$(_, 1) leaves a hole
+  - Two underscores alias the first argument
+  - Give an implicit lambda its own parentheses
+say: In summary, a placeholder writes a short lambda, a dollar fixes arguments of a function, and a lambda with two inputs needs named parameters.

@@ -1,0 +1,32 @@
+object HelloForm: Form
+  Caption = 'Hello from Nim'
+  ClientWidth = 360
+  ClientHeight = 200
+  OnCloseQuery = FormCloseQuery
+  object Edit1: Edit
+    Left = 16
+    Top = 16
+    Width = 220
+    TextHint = 'your name'
+    OnKeyDown = Edit1KeyDown
+  end
+  object Button1: Button
+    Left = 248
+    Top = 12
+    Width = 96
+    Height = 34
+    Caption = 'Greet'
+    OnClick = Button1Click
+  end
+  object Label1: Label
+    Left = 16
+    Top = 64
+    Caption = 'Type a name and press Greet.'
+  end
+  object ListBox1: ListBox
+    Left = 16
+    Top = 92
+    Width = 328
+    Height = 92
+  end
+end

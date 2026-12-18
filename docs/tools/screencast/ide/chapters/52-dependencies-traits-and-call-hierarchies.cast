@@ -1,0 +1,67 @@
+# Chapter 52: module dependencies, trait implementations and call hierarchies on a small self-contained Rust crate (rust-analyzer ready).
+title: Dependencies, traits and call hierarchies
+goal: Module dependencies, trait implementations and call hierarchies come from the same code model.
+project: none
+settings: analyzer_start=auto
+covers: Module Dependencies, module, import, mutual dependency, Trait Implementations, trait, Call Hierarchy, caller, callee, rust-analyzer, Model menu, folder box
+theme: light
+
+shell: mkdir -p /tmp/Projects/shapes/src && cd /tmp/Projects/shapes && printf '[package]\nname = "shapes"\nversion = "0.1.0"\nedition = "2021"\n' > Cargo.toml && printf 'mod render;\nmod shapes;\nmod util;\n\nfn main() {\n    println!("{}", render::page());\n}\n' > src/main.rs && printf 'pub fn tidy(s: &str) -> String {\n    s.trim().to_string()\n}\n' > src/util.rs && printf 'use crate::shapes::{Circle, Shape, Square};\n\npub fn label(s: &str) -> String {\n    crate::util::tidy(s)\n}\n\npub fn page() -> String {\n    let all: Vec<Box<dyn Shape>> = vec![Box::new(Circle { r: 1.0 }), Box::new(Square { side: 2.0 })];\n    all.iter().map(|s| format!("{} {}", s.name(), s.area())).collect::<Vec<_>>().join("\\n")\n}\n' > src/render.rs && printf 'pub trait Shape {\n    fn area(&self) -> f64;\n    fn name(&self) -> String;\n}\n\npub struct Circle {\n    pub r: f64,\n}\npub struct Square {\n    pub side: f64,\n}\npub struct Rect {\n    pub w: f64,\n    pub h: f64,\n}\n\nimpl Shape for Circle {\n    fn area(&self) -> f64 {\n        3.14 * self.r * self.r\n    }\n    fn name(&self) -> String {\n        crate::render::label("circle")\n    }\n}\nimpl Shape for Square {\n    fn area(&self) -> f64 {\n        self.side * self.side\n    }\n    fn name(&self) -> String {\n        crate::render::label("square")\n    }\n}\nimpl Shape for Rect {\n    fn area(&self) -> f64 {\n        self.w * self.h\n    }\n    fn name(&self) -> String {\n        crate::render::label("rect")\n    }\n}\n' > src/shapes.rs
+cmd: root /tmp/Projects/shapes
+wait-idle: 2 10
+cmd: edit src/shapes.rs 1
+wait-idle: 2 10
+say: After this chapter you will be able to draw the imports between modules, the implementations of a trait, and the callers and callees of a function.
+sync:
+say: Which module depends on which, who implements this trait, and who calls this function are three questions that grepping answers badly. The Model menu answers them from the same code model that draws class diagrams.
+slide: bullets for 11
+  title: Three questions, one model
+  - Module Dependencies: which module imports which
+  - Trait Implementations: every type that implements a trait
+  - Call Hierarchy: the callers and callees of a function
+sync:
+say: Choose Model, then Module Dependencies. Each box is a module, with a summary of what it holds, and each line is an import.
+lower: "Model > Module Dependencies" for 4
+cmd: exec Model: Module Dependencies
+wait-idle: 3 20
+feature: cmd.model.module-dependencies guide.model-views.module-dependencies
+sync:
+say: The shapes module and the render module import each other. Red lines and a red border mark such a mutual dependency. It is not an error, but it shows where two modules are tied together.
+highlight: 345 140 1030 500 4
+pause: 3
+sync:
+say: Place the caret on the shape trait and choose Trait Implementations. The diagram shows the trait, its supertraits and every type that implements it.
+cmd: edit src/shapes.rs 1:12
+wait-idle: 1.5 8
+lower: "Model > Trait Implementations" for 4
+cmd: exec Model: Trait Implementations
+wait-idle: 3 20
+feature: cmd.model.trait-implementations
+pause: 2
+sync:
+say: A dashed line with a hollow triangle is a realization: the type implements the trait. The three shapes appear below the trait that they realize.
+pause: 3
+sync:
+say: Call Hierarchy needs the language server, rust-analyzer here, because it asks the server who calls what. Put the caret on the label function and choose Call Hierarchy.
+cmd: edit src/render.rs 3:8
+wait-idle: 2 10
+lower: "Model > Call Hierarchy" "Shift+Alt+H" for 4
+cmd: exec Model: Call Hierarchy
+wait-idle: 4 30
+feature: cmd.model.call-hierarchy
+sync:
+say: The callers are the name methods of the three shapes. The callee is the tidy function in the util module. Each box takes you to its code with a double-click.
+pause: 4
+sync:
+say: For a project with more than sixty modules, the diagram shows the deepest level with at most sixty boxes. A folder box stands for the modules below it, and the scope line says how many were grouped.
+slide: bullets for 9
+  title: Big diagrams
+  - At most 60 boxes: deeper modules are grouped in a folder box
+  - A compact layout cuts a long strip into columns
+  - The layout is saved, so a refresh never moves a box
+feature: guide.model-views.big-diagrams
+sync:
+say: The call hierarchy sees only calls the language server can resolve. A call through a function pointer or a trait object that is chosen at run time is not shown.
+sync:
+say: In summary, the Model menu shows imports, trait implementations and calls, all read from the code and not drawn by hand.
+sync:

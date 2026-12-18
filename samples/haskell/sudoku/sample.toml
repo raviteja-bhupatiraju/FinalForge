@@ -1,0 +1,3 @@
+key = "sudoku"
+title = "Sudoku Solver"
+pitch = "Backtracking search as the list monad: try each candidate, keep the branches that work. Picks the most constrained cell first, finds all solutions lazily, and solves a famously hard puzzle in a blink."

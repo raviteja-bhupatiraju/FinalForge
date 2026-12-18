@@ -1,0 +1,91 @@
+# A Final Forge language tour. Help > Language Tours lists these lessons;
+# F9 runs the lesson in the active editor, Ctrl+Alt+K checks its exercises.
+#
+# Running and checking a lesson (see README.md):
+#   F9    : craw repl lessons/<lesson>.craw      (run = "craw" lessons: craw run <file>)
+#   Check : the same command; the lesson passes when it exits 0 and prints no
+#           [FAILED] and no [SKIPPED] line.
+title = "Craw Tour"
+language = "craw"
+written_for = "Craw 0.1.0"
+
+[[lesson]]
+file = "lessons/lesson01_hello.craw"
+title = "Hello, Craw: print, comments, values and variables"
+
+[[lesson]]
+file = "lessons/lesson02_strings.craw"
+title = "Strings: literals, methods, slicing and f-strings"
+
+[[lesson]]
+file = "lessons/lesson03_collections.craw"
+title = "Collections: lists, tuples, dicts, sets and multisets"
+
+[[lesson]]
+file = "lessons/lesson04_control_flow.craw"
+title = "Control flow: if, loops, ranges and comprehensions"
+
+[[lesson]]
+file = "lessons/lesson05_functions.craw"
+title = "Functions: def, parameters, closures and where"
+
+[[lesson]]
+file = "lessons/lesson06_lambdas.craw"
+title = "Lambdas, higher-order functions and partial application"
+
+[[lesson]]
+file = "lessons/lesson07_pattern_matching.craw"
+title = "Pattern matching with match and case"
+
+[[lesson]]
+file = "lessons/lesson08_data_classes.craw"
+title = "Data classes"
+
+[[lesson]]
+file = "lessons/lesson09_classes.craw"
+title = "Classes: fields, methods, inheritance and properties"
+
+[[lesson]]
+file = "lessons/lesson10_components_events.craw"
+title = "Components, properties and events"
+
+[[lesson]]
+file = "lessons/lesson11_templates_macros.craw"
+title = "Templates and macros"
+
+[[lesson]]
+file = "lessons/lesson12_modules.craw"
+title = "Modules and packages"
+
+[[lesson]]
+file = "lessons/lesson13_generators.craw"
+title = "Generators: gen, yield and lazy sequences"
+
+[[lesson]]
+file = "lessons/lesson14_pipelines.craw"
+title = "Functional operators: pipes, composition and broadcasting"
+
+[[lesson]]
+file = "lessons/lesson15_errors.craw"
+title = "Optional values and error handling"
+
+[[lesson]]
+file = "lessons/lesson16_arrays.craw"
+title = "Matrices, indexing and numeric work"
+
+[[lesson]]
+file = "lessons/lesson17_interpreter_vs_compiler.craw"
+title = "The interpreter versus the compiler"
+
+[[lesson]]
+file = "lessons/lesson18_rust_interop.craw"
+title = "Rust interop: rust blocks, escapes and shell commands"
+run = "craw"
+
+[[lesson]]
+file = "lessons/lesson19_forms.craw"
+title = "Forms and the designer (.crawform)"
+
+[[lesson]]
+file = "lessons/lesson20_capstone_snake.craw"
+title = "Capstone: a text-mode Snake"

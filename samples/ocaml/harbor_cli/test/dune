@@ -1,0 +1,5 @@
+(test
+ (name test_harbor)
+ (libraries harbor cmdliner alcotest)
+ (preprocess
+  (pps ppx_deriving.show ppx_deriving.eq)))

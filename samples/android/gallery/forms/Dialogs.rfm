@@ -1,0 +1,236 @@
+object DialogsPage: Form
+  Width = 360
+  Height = 720
+  StyleName = 'Material Light'
+  Caption = 'Dialogs'
+  ClientWidth = 360
+  ClientHeight = 720
+  object Section1: Panel
+    Width = 360
+    Height = 260
+    TabOrder = 0
+    BevelOuter = bvNone
+    object MdText1001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Dialogs'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object MdText1002: MdText
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 48
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Caption = 'Drawn by the widgetset, touch-sized; the Back button closes them.'
+      Secondary = True
+    end
+    object DlgInfo: MdButton
+      Left = 16
+      Top = 92
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      OnClick = DlgInfoClick
+      Caption = 'Information'
+      IconName = 'info'
+    end
+    object DlgAsk: MdButton
+      Left = 16
+      Top = 148
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      OnClick = DlgAskClick
+      Caption = 'Confirmation'
+      Kind = mbkTonal
+      IconName = 'circle-help'
+    end
+    object DlgWarn: MdButton
+      Left = 16
+      Top = 204
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      OnClick = DlgWarnClick
+      Caption = 'Warning'
+      Kind = mbkOutlined
+      IconName = 'triangle-alert'
+    end
+  end
+  object Section2: Panel
+    Top = 272
+    Width = 360
+    Height = 152
+    TabOrder = 1
+    BevelOuter = bvNone
+    object MdText2001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Result'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object DlgResult: MdText
+      Left = 16
+      Top = 36
+      Width = 328
+      Height = 28
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      Caption = 'Nothing chosen yet'
+      Role = mtrTitle
+    end
+    object MdText2002: MdText
+      Left = 16
+      Top = 72
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      Caption = 'Snackbar with an action'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object DlgSnack: MdButton
+      Left = 16
+      Top = 104
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      OnClick = DlgSnackClick
+      Caption = 'Show a snackbar'
+      IconName = 'message-square'
+      Kind = mbkText
+    end
+  end
+  object Section3: Panel
+    Top = 436
+    Width = 360
+    Height = 320
+    TabOrder = 2
+    BevelOuter = bvNone
+    object MdText3001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Sheets and pickers'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object DlgSheet: MdButton
+      Left = 16
+      Top = 36
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      OnClick = DlgSheetClick
+      Caption = 'Bottom sheet'
+      IconName = 'layers'
+      Kind = mbkFilled
+    end
+    object DlgDate: MdButton
+      Left = 16
+      Top = 92
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      OnClick = DlgDateClick
+      Caption = 'Date picker'
+      IconName = 'calendar'
+      Kind = mbkOutlined
+    end
+    object DlgTime: MdButton
+      Left = 16
+      Top = 148
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      OnClick = DlgTimeClick
+      Caption = 'Time picker'
+      IconName = 'clock'
+      Kind = mbkOutlined
+    end
+    object DlgColor: MdButton
+      Left = 16
+      Top = 204
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 4
+      OnClick = DlgColorClick
+      Caption = 'Color'
+      IconName = 'palette'
+      Kind = mbkOutlined
+    end
+    object DlgMenu: MdButton
+      Left = 16
+      Top = 260
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 5
+      OnClick = DlgMenuClick
+      Caption = 'Popup menu'
+      IconName = 'menu'
+      Kind = mbkOutlined
+    end
+  end
+  object Section4: Panel
+    Top = 768
+    Width = 360
+    Height = 208
+    TabOrder = 3
+    BevelOuter = bvNone
+    object MdText4001: MdText
+      Left = 16
+      Top = 4
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 0
+      Caption = 'Clipboard and files'
+      Role = mtrLabel
+      Secondary = True
+    end
+    object DlgCopy: MdButton
+      Left = 16
+      Top = 36
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 1
+      OnClick = DlgCopyClick
+      Caption = 'Copy text'
+      IconName = 'copy'
+      Kind = mbkOutlined
+    end
+    object DlgPaste: MdButton
+      Left = 16
+      Top = 92
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 2
+      OnClick = DlgPasteClick
+      Caption = 'Paste text'
+      IconName = 'clipboard'
+      Kind = mbkOutlined
+    end
+    object DlgOpen: MdButton
+      Left = 16
+      Top = 148
+      Width = 328
+      Anchors = [akTop, akLeft, akRight]
+      TabOrder = 3
+      OnClick = DlgOpenClick
+      Caption = 'Open a file'
+      IconName = 'folder-open'
+      Kind = mbkOutlined
+    end
+  end
+end

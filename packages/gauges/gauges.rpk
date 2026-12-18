@@ -1,0 +1,4 @@
+# A Final Forge package (Delphi's .dpk).  Component > Install Package
+# builds it into the IDE; programs use the crate beside it.
+description = "Gauges, a counter, LEDs, a dial and a clock."
+palette = "Gauges"

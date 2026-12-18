@@ -1,0 +1,71 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "217.65"
+    },
+    "ordering_operation": {
+      "using_filesort": true,
+      "grouping_operation": {
+        "using_temporary_table": true,
+        "using_filesort": false,
+        "nested_loop": [
+          {
+            "table": {
+              "table_name": "o",
+              "access_type": "ALL",
+              "possible_keys": [
+                "cust_id"
+              ],
+              "rows_examined_per_scan": 1000,
+              "rows_produced_per_join": 333,
+              "filtered": "33.33",
+              "cost_info": {
+                "read_cost": "67.67",
+                "eval_cost": "33.33",
+                "prefix_cost": "101.00",
+                "data_read_per_join": "7K"
+              },
+              "used_columns": [
+                "id",
+                "cust_id",
+                "total"
+              ],
+              "attached_condition": "((`ccl_test`.`o`.`total` > 100.00) and (`ccl_test`.`o`.`cust_id` is not null))"
+            }
+          },
+          {
+            "table": {
+              "table_name": "c",
+              "access_type": "eq_ref",
+              "possible_keys": [
+                "PRIMARY"
+              ],
+              "key": "PRIMARY",
+              "used_key_parts": [
+                "id"
+              ],
+              "key_length": "4",
+              "ref": [
+                "ccl_test.o.cust_id"
+              ],
+              "rows_examined_per_scan": 1,
+              "rows_produced_per_join": 333,
+              "filtered": "100.00",
+              "cost_info": {
+                "read_cost": "83.32",
+                "eval_cost": "33.33",
+                "prefix_cost": "217.65",
+                "data_read_per_join": "80K"
+              },
+              "used_columns": [
+                "id",
+                "country"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

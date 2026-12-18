@@ -1,0 +1,134 @@
+# Craw chapter 26: results and the question mark.  Slide-only; every output is produced by the real craw at render time.
+# Features: res.ok-err, res.question-propagation (run compiled, craw run), res.question-interpreter-limit.
+title: Results and the question mark
+goal: Return success or failure as a value with Ok and Err, and pass a failure to the caller with the question mark.
+mode: slides
+covers: value, function, number, Result, Ok, Err, match, question mark, error, failure, propagate, compiled, interpreter, craw run, caller
+
+say: After this chapter you will be able to return a success or a failure as a value, and pass a failure to the caller with the question mark.
+slide: code
+  title: The problem: a failure that looks like a number
+  lang: craw
+  run: yes
+  stages: 1-4, 5, 6, output
+  > def half(n):
+  >     if n % 2 == 0:
+  >         return n / 2
+  >     return -1
+  > total = half(7) + 10
+  > print(total)
+say: A function can fail. A common habit is to return a special value for the failure. This function halves an even number and returns minus one for an odd one.
+next:
+say: The caller does not check, and it adds ten to the result of half of 7.
+next:
+say: The last line prints the total number.
+next:
+say: The output is 9, a plausible number. The failure turned into data and nobody noticed, so a wrong answer appears far from where the mistake was made.
+slide: diagram
+  title: The idea: a failure is a value the caller must look at
+  flow: half(n) -[returns]-> Ok(value) or Err(reason) -[the caller matches]-> Decide
+say: Craw has a Result for this. A function returns Ok with the value when it works, and Err with a reason when it fails.
+next:
+say: The two cases are different values, so the number and the failure can never be confused.
+next:
+say: The caller takes the result apart with a match, and decides what to do in each case.
+slide: code
+  title: Ok and Err
+  lang: craw
+  run: yes
+  stages: 1-5, 6-10, 11-15, output
+  > def half(n):
+  >     if n % 2 == 0:
+  >         return Ok(n / 2)
+  >     else:
+  >         return Err("odd number")
+  > match half(10):
+  >     case Ok(v):
+  >         print("ok:", v)
+  >     case Err(e):
+  >         print("err:", e)
+  > match half(7):
+  >     case Ok(v):
+  >         print("ok:", v)
+  >     case Err(e):
+  >         print("err:", e)
+say: The function returns Ok with the halved number for an even input, and Err with the text odd number for an odd input.
+next:
+say: The first match handles the call with 10. The Ok case binds the value to v, and the Err case would bind the reason to e.
+next:
+say: The second match handles the call with 7, and it has the same two cases.
+next:
+say: The first call prints ok with 5.0. The second prints err with the reason. Each caller sees which case it got.
+feature: res.ok-err
+slide: diagram
+  title: The question mark passes a failure upward
+  flow: v = half(n)? -[an Ok]-> v holds the value -[the function goes on]-> Return Ok(v + 1)
+  flow: v = half(n)? -[an Err]-> The function returns that Err -[at once]-> Caller matches it
+say: Matching every result by hand gets long when one function calls several others. The question mark postfix operator shortens it.
+next:
+say: When the result is an Ok, the question mark unwraps the value into the name v.
+next:
+say: The function then goes on with the next line, here returning a new Ok.
+next:
+say: The same call can also give an Err.
+next:
+say: The question mark returns that Err from the current function at once, and the rest of the function does not run.
+next:
+say: The caller receives the same reason that the inner function gave, and decides what to do.
+slide: code
+  title: Propagation with the question mark
+  lang: craw
+  run: yes
+  via: compiled
+  stages: 1-5, 6-8, 9-18, output
+  caption: The question mark propagates under craw run (compiled), not in the interpreter
+  > def half(n):
+  >     if n % 2 == 0:
+  >         return Ok(n / 2)
+  >     else:
+  >         return Err("odd number")
+  > def compute(n):
+  >     v = half(n)?
+  >     return Ok(v + 1)
+  > match compute(10):
+  >     case Ok(v):
+  >         print("ok:", v)
+  >     case Err(e):
+  >         print("err:", e)
+  > match compute(7):
+  >     case Ok(v):
+  >         print("ok:", v)
+  >     case Err(e):
+  >         print("err:", e)
+say: This is the same half function. The slide runs it as a compiled program with craw run.
+next:
+say: The new function compute calls half and puts a question mark after the call. If half fails, compute returns its Err without any code of its own.
+next:
+say: The two matches call compute with 10 and with 7, and they take the results apart as before.
+next:
+say: The output shows ok with 6.0, and then err with the reason from half. The Err traveled up through compute unchanged.
+feature: res.question-propagation
+slide: code
+  title: The limit: the interpreter aborts
+  lang: craw
+  run: yes
+  expect: error "UnwrapError"
+  caption: In the interpreter, a question mark on an Err aborts the whole program
+  > def half(n):
+  >     if n % 2 == 0:
+  >         return Ok(n / 2)
+  >     return Err("odd")
+  > def compute(n):
+  >     v = half(n)?
+  >     return Ok(v + 1)
+  > print(compute(7))
+say: The interpreter does not return the Err from the enclosing function. This program runs in the interpreter, and the question mark meets an Err.
+say: The whole program aborts with an UnwrapError that names the question mark. The same code works when it is compiled.
+feature: res.question-interpreter-limit
+slide: bullets
+  title: What to keep
+  - Ok(value) and Err(reason) make failure a value
+  - match takes a result apart
+  - ? returns an Err to the caller, and unwraps an Ok
+  - ? propagates only when compiled with craw run
+say: In summary, Ok and Err turn a failure into a value that the caller must handle, and the question mark passes it upward in compiled programs.

@@ -1,0 +1,21 @@
+== arrays ==
+[0 5 0] [9 5 0] 3 [x y z]
+== slices ==
+[1 2 3 4 5] 5 [2 3] [1 2] [4 5]
+s after t[0] = 99: [1 99 3 4 5]
+s after append: [1 99 3 100 5]
+1 -1
+[[1 0 0] [0 1 0] [0 0 1]]
+true 0 [1]
+[apple fig pear] true 2
+[3 100 5]
+== maps ==
+0 false 2 31
+[ann cy]
+ann=31 cy=40 
+true 2
+[{bob 25} {ann 31} {cy 40}]
+== exercises ==
+Reverse: [4 3 2 1]
+Unique: [b a c]
+WordCount: and:2 bat:1 cat:1 hat:1 the:3

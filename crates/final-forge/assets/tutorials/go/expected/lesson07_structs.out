@@ -1,0 +1,15 @@
+== structs ==
+3x4 12 true
+6x8 48
+1x8 1x8
+ada 75
+212
+== value or pointer? ==
+[1x1 2x2]
+[10x10 20x20]
+== anonymous structs and printing ==
+{localhost 8080} {Host:localhost Port:8080}
+== exercises ==
+Perimeter: 14
+MakeSquare: 5x5
+Stack: 3 2 **

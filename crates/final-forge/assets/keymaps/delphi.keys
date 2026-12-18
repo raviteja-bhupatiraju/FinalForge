@@ -1,0 +1,82 @@
+# Delphi / RAD Studio: the Default keymapping (Windows), as Final Forge's
+# commands have them.  The IDE layer's default.
+#
+# One `Command = Key` per line; `Command =` means no key; two strokes are a
+# chord (`Shift+Ctrl+K E`).  A command not named keeps Final Forge's own key
+# (most of those are Delphi's already).  F9 runs (Final Forge: without the
+# debugger unless breakpoints are set, see Tools > Options > Debugger).
+@name = Delphi
+
+[ide]
+OpenProject = Ctrl+F11
+Save = Ctrl+S
+SaveAll = Shift+Ctrl+S
+CloseTab = Ctrl+F4
+ToggleInspector = F11
+OpenCode = F12
+ToggleView = Alt+F12
+ViewForms = Shift+F12
+FocusProjects = Ctrl+Alt+F11
+FocusStructure = Shift+Alt+F11
+FocusPalette = Ctrl+Alt+P
+RunApp = F9
+Compile = Ctrl+F9
+ProgramReset = Ctrl+F2
+Debug.StepInto = F7
+Debug.StepOver = F8
+Debug.StepOut = Shift+F8
+Debug.RunToCursor = F4
+Debug.ToggleBreakpoint = F5
+Debug.AddWatch = Ctrl+F5
+Debug.Evaluate = Ctrl+F7
+Debug.ShowBreakpoints = Ctrl+Alt+B
+Debug.ShowCallStack = Ctrl+Alt+S
+Debug.ShowWatches = Ctrl+Alt+W
+Debug.ShowLocals = Ctrl+Alt+L
+Debug.ShowThreads = Ctrl+Alt+T
+Debug.ShowModules = Ctrl+Alt+M
+Debug.ShowMemory = Ctrl+Alt+E
+Debug.ShowDisassembly = Ctrl+Alt+C
+Debug.ExceptionSettings =
+Help.Context = F1
+
+# Final Forge's own: the project, or the file at the caret, in VS Code.
+OpenProjectInVsCode = Shift+Ctrl+Alt+V
+OpenInVsCode = Shift+Alt+V
+SqlEditor.Run = Ctrl+Alt+Enter
+SqlEditor.RunScript = Shift+Ctrl+Alt+Enter
+
+[editor]
+Find = Ctrl+F
+Replace = Ctrl+R
+FindNext = F3
+FindPrevious = Shift+F3
+FindInFiles = Shift+Ctrl+F
+GotoLine = Alt+G
+QuickOpen = Ctrl+F12
+FindReferences = Shift+Ctrl+Enter
+RenameSymbol = Shift+Ctrl+E
+FormatDocument = Ctrl+D
+Nav.GotoDefinition = Alt+Up
+Nav.GotoDeclaration = Shift+Ctrl+Up
+GotoImplementation = Shift+Ctrl+Down
+NavigateBack = Alt+Left
+NavigateForward = Alt+Right
+Editor.TriggerCompletion = Ctrl+Space
+Editor.ParameterHints = Shift+Ctrl+Space
+Editor.InsertSnippet = Ctrl+J
+Editor.ToggleComment = Ctrl+/
+Editor.Indent = Shift+Ctrl+I
+Editor.Outdent = Shift+Ctrl+U
+Editor.DeleteLine = Ctrl+Y
+Editor.GoToBracket = Alt+[
+Editor.UpperCase = Ctrl+K N
+Editor.LowerCase = Ctrl+K O
+Editor.Fold = Shift+Ctrl+K E
+Editor.Unfold = Shift+Ctrl+K U
+Editor.FoldAll = Shift+Ctrl+K M
+Editor.UnfoldAll = Shift+Ctrl+K A
+Editor.NextOccurrence =
+Editor.MoveLineUp =
+Editor.MoveLineDown =
+Editor.InsertLineAbove =

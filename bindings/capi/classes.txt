@@ -1,0 +1,247 @@
+# The component classes the C ABI exports one registration function for
+# (`ccl_register_<Name>`), so a program references only the classes its
+# forms use and the linker drops the rest.  Format: <Name> <rust path>.
+# In a product this list is generated from CCL's ClassRegistry (the IDE
+# already knows every class's type path), not kept by hand.
+Form forms::Form
+DataModule forms::DataModule
+Frame frames::Frame
+ScrollBox forms::ScrollBox
+SpeedButton buttons::SpeedButton
+BitBtn buttons::BitBtn
+ToggleBox buttons::ToggleBox
+StaticText stdctrls::StaticText
+ScrollBar stdctrls::ScrollBar
+CheckListBox checklst::CheckListBox
+SpinEdit spin::SpinEdit
+FloatSpinEdit spin::FloatSpinEdit
+EditButton editbtn::EditButton
+FileNameEdit editbtn::FileNameEdit
+DirectoryEdit editbtn::DirectoryEdit
+Label stdctrls::Label
+Button stdctrls::Button
+Edit stdctrls::Edit
+MaskEdit maskedit::MaskEdit
+MonthCalendar calendar::MonthCalendar
+DateTimePicker calendar::DateTimePicker
+RichEdit richedit::RichEdit
+RichView extra::RichView feature=richtext
+MarkdownView extra::MarkdownView feature=code-editor
+Memo stdctrls::Memo
+CheckBox stdctrls::CheckBox
+RadioButton stdctrls::RadioButton
+ListBox stdctrls::ListBox
+ComboBox stdctrls::ComboBox
+StringGrid grids::StringGrid
+ValueListEditor valedit::ValueListEditor
+ColorBox colorbox::ColorBox
+ColorListBox colorbox::ColorListBox
+WebView webview::WebView
+HeaderControl headerctrl::HeaderControl
+OpenDialog dialogs::OpenDialog
+SaveDialog dialogs::SaveDialog
+ColorDialog dialogs::ColorDialog
+SelectDirectoryDialog dialogs::SelectDirectoryDialog
+FontDialog extdlgs::FontDialog
+FindDialog extdlgs::FindDialog
+ReplaceDialog extdlgs::ReplaceDialog
+PrintDialog extdlgs::PrintDialog
+PrinterSetupDialog extdlgs::PrinterSetupDialog
+PageSetupDialog extdlgs::PageSetupDialog
+TaskDialog extdlgs::TaskDialog
+Panel extctrls::Panel
+FlowPanel panels::FlowPanel
+GridPanel panels::GridPanel
+GroupBox extctrls::GroupBox
+ProgressBar extctrls::ProgressBar
+Timer extctrls::Timer
+Splitter extctrls::Splitter
+RadioGroup extctrls::RadioGroup
+CheckGroup extctrls::CheckGroup
+Bevel extctrls::Bevel
+Shape extctrls::Shape
+ImageControl extctrls::ImageControl
+PaintBox extctrls::PaintBox
+LabeledEdit extctrls::LabeledEdit
+PageControl comctrls::PageControl
+TabSheet comctrls::TabSheet
+TreeView comctrls::TreeView
+ToolBar comctrls::ToolBar
+ToolButton comctrls::ToolButton
+StatusBar comctrls::StatusBar
+TrackBar comctrls::TrackBar
+UpDown comctrls::UpDown
+TabControl comctrls::TabControl
+ListView comctrls::ListView
+ImageList imglist::ImageList
+Action actnlist::Action
+ActionList actnlist::ActionList
+MainMenu menus::MainMenu
+PopupMenu menus::PopupMenu
+TrayIcon trayicon::TrayIcon
+MenuItem menus::MenuItem
+BindingSource binding::BindingSource
+Binding binding::Binding
+ListBinding binding::ListBinding
+Sparkline dashboard::sparkline::Sparkline
+RadialGauge dashboard::gauge::RadialGauge
+LinearGauge dashboard::gauge::LinearGauge
+KpiCard dashboard::kpicard::KpiCard
+HeatMap dashboard::heatmap::HeatMap
+Gantt dashboard::gantt::Gantt
+# Classes below come with a cargo feature of ccl-capi (see Cargo.toml):
+# `feature=NAME` makes build.rs emit the registration only when it is on.
+# `ext` = the extended controls and services, `db` = the data components
+# that need no engine, `db-<engine>` = one storage engine each.
+ActivityIndicator activityindicator::ActivityIndicator feature=ext
+Animator animation::Animator feature=ext
+AppInstances extra::AppInstances feature=ext
+AppLifecycle lifecycle::AppLifecycle feature=ext
+AppSettings settings::AppSettings feature=ext
+AppStorage extra::AppStorage
+ApplicationEvents appevents::components::ApplicationEvents feature=ext
+ApplicationProperties appevents::components::ApplicationProperties feature=ext
+Avatar avatar::Avatar feature=ext
+AvatarGroup avatar::AvatarGroup feature=ext
+Badge badge::Badge feature=ext
+BalloonHint balloonhint::BalloonHint feature=ext
+Breadcrumb breadcrumb::Breadcrumb feature=ext
+ButtonGroup buttongroup::ButtonGroup feature=ext
+ButtonPanel buttonpanel::ButtonPanel feature=ext
+CalcEdit calcedit::CalcEdit feature=ext
+CalculatorDialog calcedit::CalculatorDialog feature=ext
+CalendarDialog dateedit::CalendarDialog feature=ext
+CaptionPanel captionpanel::CaptionPanel feature=ext
+Card cardpanel::Card feature=ext
+CardPanel cardpanel::CardPanel feature=ext
+CategoryButtons buttongroup::CategoryButtons feature=ext
+CategoryPanel categorypanel::CategoryPanel feature=ext
+CategoryPanelGroup categorypanel::CategoryPanelGroup feature=ext
+ChangeNotify extra::ChangeNotify feature=ext
+CheckComboBox comboex::CheckComboBox feature=ext
+Chip chip::Chip feature=ext
+ChipGroup chip::ChipGroup feature=ext
+ClipboardMonitor clipboard::ClipboardMonitor feature=ext
+CodeEdit extra::CodeEdit feature=code-editor
+ColorButton colorbutton::ColorButton feature=ext
+ComboBoxEx comboex::ComboBoxEx feature=ext
+CommandPalette cmdpalette::CommandPalette feature=ext
+CompareValidator extra::CompareValidator
+ControlList controllist::ControlList feature=ext
+ControlsCompareValidator extra::ControlsCompareValidator
+CustomValidator extra::CustomValidator
+DSADialog extra::DSADialog feature=ext
+DateEdit dateedit::DateEdit feature=ext
+DesktopAlert notifier::DesktopAlert feature=ext
+DividerBevel captionpanel::DividerBevel feature=ext
+DomainUpDown domainupdown::DomainUpDown feature=ext
+DualListDialog extra::DualListDialog feature=ext
+EmbeddedFormPanel embeddedform::EmbeddedFormPanel feature=ext
+EmptyState emptystate::EmptyState feature=ext
+ErrorIndicator extra::ErrorIndicator
+FormStorage extra::FormStorage
+HelpProvider helpprovider::HelpProvider feature=ext
+HotKey hotkey::HotKey feature=ext
+IdleTimer extra::IdleTimer feature=ext
+ImageListBox comboex::ImageListBox feature=ext
+IniFileStorage extra::IniFileStorage feature=ext
+JSONStorage extra::JsonStorage feature=ext
+LinkLabel markuplabel::LinkLabel feature=ext
+ListFilterEdit filteredit::ListFilterEdit feature=ext
+ListViewFilterEdit filteredit::ListViewFilterEdit feature=ext
+LogView logview::LogView feature=ext
+LoginDialog extra::LoginDialog feature=ext
+LottieView lottie::LottieView feature=lottie
+MRUManager extra::MRUManager feature=ext
+MarkupLabel markuplabel::MarkupLabel feature=ext
+MediaPlayer media::MediaPlayer feature=media-player
+MultiStringHolder extra::MultiStringHolder feature=ext
+NavigationPane navpane::NavigationPane feature=ext
+Notebook cardpanel::Notebook feature=ext
+NumberBox numberbox::NumberBox feature=ext
+Page cardpanel::Page feature=ext
+PageList pagelist::PageList feature=ext
+PageListTreeView pagelist::PageListTreeView feature=ext
+PairSplitter pairsplitter::PairSplitter feature=ext
+PopupNotifier notifier::PopupNotifier feature=ext
+PrintDocument printdoc::PrintDocument feature=ext
+PrintPreview printpreview::PrintPreview feature=ext
+Process extra::Process feature=ext
+ProgressDialog extra::ProgressDialog feature=ext
+PropertyGrid propgrid::PropertyGrid feature=ext
+RangeValidator extra::RangeValidator
+RegularExpressionValidator extra::RegularExpressionValidator
+RequiredFieldValidator extra::RequiredFieldValidator
+Rating rating::Rating feature=ext
+SearchBox searchbox::SearchBox feature=ext
+SearchFiles extra::SearchFiles feature=ext
+Skeleton skeleton::Skeleton feature=ext
+SkeletonPanel skeleton::SkeletonPanel feature=ext
+SplitView splitview::SplitView feature=ext
+StackPanel pairsplitter::StackPanel feature=ext
+Stepper stepper::Stepper feature=ext
+StrHolder extra::StrHolder feature=ext
+TabBar tabbar::TabBar feature=ext
+TabSet tabbar::TabSet feature=ext
+Thread extra::ThreadComponent
+TimeEdit dateedit::TimeEdit feature=ext
+Toast toast::Toast feature=ext
+ToggleSwitch toggleswitch::ToggleSwitch feature=ext
+TreeFilterEdit filteredit::TreeFilterEdit feature=ext
+UndoStack undo::UndoStack feature=ext
+UniformGrid uniformgrid::UniformGrid feature=ext
+ValidateEdit numberbox::ValidateEdit feature=ext
+ValidationSummary extra::ValidationSummary
+ValidationSummaryList validation::ValidationSummaryList feature=ext
+Validators extra::Validators
+Viewbox viewbox::Viewbox feature=ext
+Wizard wizard::Wizard feature=ext
+XMLStorage extra::XmlStorage feature=ext
+DataSource db::DataSource feature=db
+ObjectDataSet db::ObjectDataSet feature=db
+MemDataSet db::MemDataSet feature=db
+CSVDataSet db::csv::CSVDataSet feature=db
+ParquetDataSet db::parquet::ParquetDataSet feature=db-parquet
+SQLiteConnection db::sqlite::SQLiteConnection feature=db-sqlite
+SQLiteTable db::sqlite::SQLiteTable feature=db-sqlite
+SQLiteQuery db::sqlite::SQLiteQuery feature=db-sqlite
+PostgreSQLConnection db::postgres::PostgreSQLConnection feature=db-postgres
+PostgreSQLTable db::postgres::PostgreSQLTable feature=db-postgres
+PostgreSQLQuery db::postgres::PostgreSQLQuery feature=db-postgres
+MySQLConnection db::mysql::MySQLConnection feature=db-mysql
+MySQLTable db::mysql::MySQLTable feature=db-mysql
+MySQLQuery db::mysql::MySQLQuery feature=db-mysql
+ODBCConnection db::odbc::ODBCConnection feature=db-odbc
+ODBCTable db::odbc::ODBCTable feature=db-odbc
+ODBCQuery db::odbc::ODBCQuery feature=db-odbc
+SQLTransaction db::SQLTransaction feature=db
+SQLScript db::SQLScript feature=db
+StoredProc db::storedproc::StoredProc feature=db
+MetaInfoQuery db::metainfo::MetaInfoQuery feature=db
+EventAlerter db::events::EventAlerter feature=db
+TraceFile db::trace::TraceFile feature=db
+UpdateSQL db::UpdateSQL feature=db
+SchemaAdapter db::SchemaAdapter feature=db
+BatchMove db::batchmove::BatchMove feature=db
+DataSetExporter db::DataSetExporter feature=db
+DBGrid db::DBGrid feature=db
+DBNavigator db::DBNavigator feature=db
+DBLookupComboBox db::DBLookupComboBox feature=db
+DBLookupListBox db::DBLookupListBox feature=db
+DBRadioGroup db::DBRadioGroup feature=db
+# Material controls (cargo feature `material`, with the Skia widgetset)
+MdButton material::MdButton feature=material
+MdFab material::MdFab feature=material
+MdSwitch material::MdSwitch feature=material
+MdCheck material::MdCheck feature=material
+MdRadio material::MdRadio feature=material
+MdSlider material::MdSlider feature=material
+MdProgress material::MdProgress feature=material
+MdText material::MdText feature=material
+MdDivider material::MdDivider feature=material
+MdCard material::MdCard feature=material
+MdTextField material::MdTextField feature=material
+MdListTile material::MdListTile feature=material
+MdAppBar material::MdAppBar feature=material
+MdNavBar material::MdNavBar feature=material
+MdSegmented material::MdSegmented feature=material

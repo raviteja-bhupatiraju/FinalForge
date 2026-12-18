@@ -1,0 +1,142 @@
+# Visual Studio Code (Windows): the default keybindings, as Final Forge's
+# commands have them.
+#
+# One `Command = Key` per line; `Command =` means no key; two strokes are a
+# chord (`Ctrl+K Ctrl+O`).  A command not named keeps Final Forge's own key.
+# F1 stays help (VS Code opens the command palette there; Shift+Ctrl+P does
+# too); the Object Inspector takes F4, which VS Code leaves to search results.
+@name = VS Code
+
+[ide]
+Open = Ctrl+O
+OpenFolder = Ctrl+K Ctrl+O
+CloseProject = Ctrl+K F
+Save = Ctrl+S
+SaveAs = Shift+Ctrl+S
+SaveAll = Ctrl+K S
+CloseTab = Ctrl+W
+CloseAll = Ctrl+K Ctrl+W
+Options = Ctrl+,
+CommandPalette = Shift+Ctrl+P
+Bar.Files =
+NextTab = Ctrl+Tab
+PreviousTab = Shift+Ctrl+Tab
+FocusEditor = Ctrl+1
+Files.FocusGroup2 = Ctrl+2
+Files.FocusGroup3 = Ctrl+3
+Files.FocusGroup4 = Ctrl+4
+FocusProjects = Shift+Ctrl+E
+Nav.RecentLocations = Ctrl+Alt+J
+Git.ShowChanges = Shift+Ctrl+G
+Problems.Show = Shift+Ctrl+M
+FocusOutput = Shift+Ctrl+U
+Debug.ShowConsole = Shift+Ctrl+Y
+ToggleMessages = Ctrl+J
+Terminal.Toggle = Ctrl+`
+SqlEditor.Run = Ctrl+Alt+Enter
+SqlEditor.RunScript = Shift+Ctrl+Alt+Enter
+Files.ReopenClosed = Shift+Ctrl+T
+View.ZenMode = Ctrl+K Z
+Files.OpenKeyboardShortcuts = Ctrl+K Ctrl+S
+Files.KeepOpen = Ctrl+K Enter
+Files.SplitRight = Ctrl+\
+Files.SplitDown = Ctrl+K Ctrl+\
+Files.MoveToNextGroup = Ctrl+K Ctrl+Alt+Right
+Files.MoveToPreviousGroup = Ctrl+K Ctrl+Alt+Left
+Files.FocusPreviousGroup = Ctrl+K Ctrl+Left
+Files.CloseGroup = Ctrl+K W
+Files.FocusOtherGroup = Ctrl+K Ctrl+Right
+Files.PinTab = Ctrl+K Shift+Enter
+Terminal.New = Shift+Ctrl+`
+Terminal.Split = Shift+Ctrl+5
+NextPane = F6
+PreviousPane = Shift+F6
+ToggleInspector = Shift+Ctrl+Alt+I
+Compile = Shift+Ctrl+B
+Run.RunTask =
+RunApp = Ctrl+F5
+Debug.Start = F5
+Debug.Stop = Shift+F5
+Debug.Restart = Shift+Ctrl+F5
+Debug.ToggleBreakpoint = F9
+Debug.StepOver = F10
+Debug.StepInto = F11
+Debug.StepOut = Shift+F11
+Debug.RunToCursor =
+Debug.AddWatch =
+
+# Final Forge's own: the project, or the file at the caret, in VS Code.
+OpenProjectInVsCode = Shift+Ctrl+Alt+V
+OpenInVsCode = Shift+Alt+V
+
+[editor]
+Editor.DeleteLine = Shift+Ctrl+K
+Editor.DuplicateLineDown = Shift+Alt+Down
+Editor.DuplicateLineUp = Shift+Alt+Up
+Editor.MoveLineUp = Alt+Up
+Editor.MoveLineDown = Alt+Down
+Editor.ToggleComment = Ctrl+/
+Editor.ToggleBlockComment = Shift+Alt+A
+Editor.InsertLineBelow = Ctrl+Enter
+Editor.InsertLineAbove = Shift+Ctrl+Enter
+Editor.SelectLine = Ctrl+L
+Editor.Indent = Ctrl+]
+Editor.Outdent = Ctrl+[
+Editor.GoToBracket = Shift+Ctrl+\
+Editor.TriggerCompletion = Ctrl+Space
+Editor.ParameterHints = Shift+Ctrl+Space
+Editor.NextOccurrence = Ctrl+D
+Editor.AllOccurrences = Shift+Ctrl+L
+Editor.CursorAbove = Ctrl+Alt+Up
+Editor.CursorBelow = Ctrl+Alt+Down
+Editor.CursorsLineEnds = Shift+Alt+I
+Editor.Fold = Shift+Ctrl+[
+Editor.Unfold = Shift+Ctrl+]
+Editor.FoldAll = Ctrl+K Ctrl+0
+Editor.UnfoldAll = Ctrl+K Ctrl+J
+Editor.CursorUndo = Ctrl+U
+Editor.DeleteAllLeft = Ctrl+K BkSp
+Editor.DeleteAllRight = Ctrl+K Ctrl+K
+Editor.MoveLastSelection = Ctrl+K Ctrl+D
+Editor.TrimTrailingWhitespace = Ctrl+K Ctrl+X
+Editor.ToggleFold = Ctrl+K Ctrl+L
+Editor.FoldRecursively = Ctrl+K Ctrl+[
+Editor.UnfoldRecursively = Ctrl+K Ctrl+]
+Editor.FoldAllRegions = Ctrl+K Ctrl+8
+Editor.FoldAllComments = Ctrl+K Ctrl+/
+Editor.FoldOther = Ctrl+K Ctrl+-
+Editor.FoldLevel1 = Ctrl+K Ctrl+1
+Editor.FoldLevel2 = Ctrl+K Ctrl+2
+Editor.FoldLevel3 = Ctrl+K Ctrl+3
+Editor.FoldLevel4 = Ctrl+K Ctrl+4
+Editor.FoldLevel5 = Ctrl+K Ctrl+5
+Editor.FoldLevel6 = Ctrl+K Ctrl+6
+Editor.FoldLevel7 = Ctrl+K Ctrl+7
+Editor.WordWrap = Alt+Z
+Editor.ZoomIn = Ctrl+=
+Editor.ZoomOut = Ctrl+-
+Editor.ZoomReset = Ctrl+Num0
+Editor.InsertSnippet =
+FormatDocument = Shift+Alt+F
+QuickFix = Ctrl+.
+RenameSymbol = F2
+Nav.GotoDefinition = F12
+Nav.PeekDefinition = Alt+F12
+GotoImplementation = Ctrl+F12
+FindReferences = Shift+F12
+CallHierarchy = Shift+Alt+H
+QuickOpen = Ctrl+P
+GotoSymbol = Shift+Ctrl+O
+WorkspaceSymbol = Ctrl+T
+GotoLine = Ctrl+G
+Find = Ctrl+F
+Replace = Ctrl+H
+FindNext = F3
+FindPrevious = Shift+F3
+FindInFiles = Shift+Ctrl+F
+NavigateBack = Alt+Left
+NavigateForward = Alt+Right
+Search.NextResult = F4
+Search.PreviousResult = Shift+F4
+Problems.Next = F8
+Problems.Previous = Shift+F8

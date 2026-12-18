@@ -1,0 +1,3 @@
+key = "harbor_json"
+title = "Records and JSON (aeson)"
+pitch = "A small JSON tool with aeson: record types decoded from a Harbor Foods inventory file, optional fields and defaults, custom instances, error messages that point at the bad field, and a computed report."

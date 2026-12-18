@@ -1,0 +1,9 @@
+/nimcache
+*.so
+*.dll
+*.dll.a
+*.lib
+/examples/c/demo
+/examples/c/demo.exe
+__pycache__/
+/tests/test_$ID

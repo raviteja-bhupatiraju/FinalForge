@@ -1,0 +1,139 @@
+# Craw chapter 53: menus, dialogs and the system components.  Slide-only.  The nogui widgetset draws nothing: menus are built and counted, message boxes return at once,
+# file dialogs return "no file".  The narration says that no real dialog is shown here.  Features: ui.menus, ui.message-boxes, ui.file-dialogs, ui.palette-dialogs-system.
+title: Menus, dialogs and timers
+goal: Add menus, message boxes and file dialogs to a window, and know where they block.
+mode: slides
+covers: menus, message boxes, file dialogs, palette dialogs system, menu, message box, dialog, dialogs, file dialog, main menu, menu item, timer, system, palette, open dialog, ask, confirm
+
+say: After this chapter you will be able to add menus, message boxes and file dialogs to a window, and know where they block the program.
+slide: bullets
+  title: The problem: the chrome around a window
+  - A menu bar for commands
+  - A question that needs an answer
+  - A file chosen by the user
+  - Each platform draws these in its own way
+say: A real application needs more than controls. It needs a menu for its commands, a message box for a question, and a dialog to choose a file.
+next:
+next:
+say: Every platform draws menus and dialogs in its own way, and a program should not care which one it runs on.
+next:
+slide: diagram
+  title: The idea: components and functions
+  flow: MainMenu -> MenuItem -> Click handler
+  flow: ui.message / ui.ask -> message box -> answer
+  flow: OpenDialog -> execute -> file name
+say: The ui library offers the same pieces on every platform, as menu components and message functions. Menus are components, and message boxes are functions that return the answer.
+next:
+next:
+next:
+next:
+next:
+say: File dialogs are components with a method named execute, and each of the three returns something your program can use.
+next:
+next:
+next:
+slide: code
+  title: A menu
+  lang: craw
+  run: yes
+  stages: 1-3, 4-8, 9-12, output
+  > import ui
+  > f = ui.Form()
+  > bar = ui.MainMenu()
+  > file_menu = ui.MenuItem()
+  > file_menu.caption = "File"
+  > quit_item = ui.MenuItem()
+  > quit_item.caption = "Quit"
+  > file_menu.add_child(quit_item)
+  > bar.add_child(file_menu)
+  > f.add_child(bar)
+  > f.menu = bar
+  > print(len(bar.children), len(file_menu.children))
+say: A main menu is a component that belongs to the form. It is not a control, so it has no left or top.
+next:
+say: A menu item has a caption, and items nest. The quit item is a child of the file item.
+next:
+say: The file item goes into the menu bar, and the menu bar becomes the menu of the form.
+next:
+say: The bar has one item and the file item has one child. A real window would draw them as the menu bar.
+feature: ui.menus
+slide: code
+  title: Menu items raise a click event
+  lang: craw
+  run: yes
+  > import ui
+  > item = ui.MenuItem()
+  > item.caption = "Quit"
+  > item.shortcut = "Ctrl+Q"
+  > def on_quit(sender):
+  >     print("quit chosen")
+  > item.Click += on_quit
+  > print(item.caption, item.shortcut)
+say: A menu item has a shortcut and a click event, which the handler of the earlier chapter subscribes to in the same way. The video does not fire it, because choosing an item needs a real menu.
+slide: code
+  title: Message boxes
+  lang: craw
+  run: yes
+  stages: 1-2, 3-6, output
+  > import ui
+  > ui.message("Saved", "Notes")
+  > print("after message")
+  > answer = ui.ask("Save changes?", ["yes", "no", "cancel"])
+  > print("answer:", answer)
+  > print(ui.confirm("Quit?"))
+say: The message function shows a text and a title, and it returns when the user closes the box. The ask function shows buttons, and returns the name of the one that was pressed.
+next:
+say: The confirm function asks a yes or no question and returns true or false. On a real screen each call waits for the user.
+next:
+feature: ui.message-boxes
+say: There is no screen here, so the widgetset without a window answers at once. Ask returns the first button, which is what a test needs.
+slide: code
+  title: File dialogs
+  lang: craw
+  run: yes
+  stages: 1-6, output
+  > import ui
+  > d = ui.OpenDialog()
+  > d.title = "Open"
+  > d.filter = "Text|*.txt"
+  > print(d.title, d.filter)
+  > print(d.execute())
+say: A file dialog is a component with a title and a filter. The filter text pairs a name with a pattern, separated by a bar.
+next:
+say: The execute method opens the dialog and returns true when the user picks a file. Here nothing opens, so it returns false.
+feature: ui.file-dialogs
+slide: bullets
+  title: The same without a component
+  - ui.open_file(filter): a file name, or None
+  - ui.save_file(filter): a file name, or None
+  - ui.select_directory(title): a folder, or None
+say: For the common file dialogs there are functions. They open a file, save a file, or select a directory, and they return a path, or none when the user cancels.
+next:
+next:
+say: The open dialog also has an initial folder, a default extension and a file name property, for when you need more control.
+slide: code
+  title: The dialogs and system pages
+  lang: craw
+  run: yes
+  > import ui
+  > for cls in [ui.ColorDialog, ui.FontDialog, ui.TrayIcon, ui.Timer]:
+  >     cls()
+  > print("dialogs and system")
+say: The palette has a dialogs page and a system page of components. The color dialog and the font dialog are created like any other class, and so are the tray icon and the timer.
+feature: ui.palette-dialogs-system
+slide: bullets
+  title: The limits of dialogs
+  - A dialog blocks: the call returns when the user answers
+  - Other windows and handlers wait meanwhile
+  - Only some dialogs have an execute method
+say: The first limit is that a dialog blocks. The call returns when the user answers, and the handlers of the other windows wait for it.
+next:
+next:
+say: The second is that only some dialog classes can be executed from Craw today. The library documentation lists them, and a call on another one fails with a message.
+slide: bullets
+  title: What to keep
+  - Menus are components; items nest
+  - Message boxes are functions that return the answer
+  - File dialogs return a name, or nothing
+  - Dialogs block until the user answers
+say: In summary, menus are components, message boxes and file dialogs return the answer of the user, and every dialog blocks until that answer arrives.

@@ -1,0 +1,3 @@
+title = "Life and Sudoku"
+pitch = "Conway's Game of Life with immutable sets (watch a glider gun fire) and a Sudoku solver that searches lazily with Seq."
+open = "lib/sudoku.ml"

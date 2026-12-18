@@ -1,0 +1,187 @@
+# Lesson 19: Forms and the designer (.crawform)
+# =============================================
+#
+# A `.crawform` file describes a window as a tree of COMPONENTS (lesson 10):
+# which class each is, the values of its `published` properties, and which
+# function handles each event. The IDE designer edits it visually; it is
+# also plain text you can read:
+#
+#   object MainForm: Window            the root: a name and its class
+#       caption = "Counter"            a property (ints, floats, strings,
+#       width = 300                    True/False/None, lists, references)
+#       object AddButton: PushButton   a child component
+#           caption = "Add"
+#           on Click = add_click       event wiring: `add_click` is a function
+#                                      in the PAIRED code file
+#
+# The form lesson19_forms.crawform sits next to this file: a form is paired
+# with the .craw file of the same name, and the language server checks the
+# form against the classes and handler functions it finds there: unknown
+# class, unknown property or event, wrong value type, a handler that does
+# not exist.
+#
+# The designer's "generate code" step turns the form into a Craw function
+# `create_<Root>()` that builds the component tree: it creates the objects,
+# sets the properties, subscribes the handlers (`obj.Click += handler`) and
+# adds every child to its parent with `parent.add_child(child)`. A form
+# container therefore needs an `add_child` method, as `Widget` has below.
+# The function below is exactly what the generator writes for this form.
+#
+# Forms are for the IDE and for programs that load them through the
+# generated function: nothing here needs a window system, so this lesson
+# builds the form and "clicks" its buttons from code.
+
+# ---------------------------------------------------------------------------
+# The test harness (the same in every lesson; you do not need to read it).
+# check() compares what an exercise returned with the expected value. An
+# exercise that still returns None is reported as [SKIPPED] instead.
+tally = [0, 0, 0]          # passed, failed, skipped
+
+def check(name, got, want):
+    if got is None:
+        tally[2] = tally[2] + 1
+        print("[SKIPPED]", name)
+    else:
+        if got == want:
+            tally[0] = tally[0] + 1
+            print("[OK]", name)
+        else:
+            tally[1] = tally[1] + 1
+            print("[FAILED]", name, "- got", got, "but expected", want)
+
+def finish(lesson):
+    print(f"{lesson}: {tally[0]} passed, {tally[1]} failed, {tally[2]} skipped")
+    if tally[1] > 0:
+        exit(1)
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# The component classes the form uses
+# ---------------------------------------------------------------------------
+component Widget:
+    published property caption = ""
+    published property width = 100
+    name = ""
+    children = None
+    event Click(sender)
+    def init(self):
+        self.children = []
+    def add_child(self, child):
+        self.children.append(child)
+    def press(self):
+        self.Click(self)
+
+component Window extends Widget:
+    published property title = ""
+
+component Caption extends Widget:
+    published property align = "left"
+
+component PushButton extends Widget:
+    published property default = False
+
+# ---------------------------------------------------------------------------
+# The program's state and the event handlers named in the form
+# ---------------------------------------------------------------------------
+state = [0]                  # the counter, in a list so handlers can change it
+app = None                   # the window, once it is built
+
+def find(root, name):
+    # Depth-first search for the component called `name`.
+    if root.name == name:
+        return root
+    for child in root.children:
+        found = find(child, name)
+        if found is None:
+            continue
+        return found
+    return None
+
+def show_count():
+    find(app, "CounterLabel").caption = str(state[0])
+
+def add_click(sender):
+    state[0] = state[0] + 1
+    show_count()
+
+def reset_click(sender):
+    # TODO 1: set the counter back to 0 and update the label with
+    # show_count().
+    state[0] = 0
+    show_count()
+
+# ---------------------------------------------------------------------------
+# Generated from MainForm.crawform - do not edit by hand.
+# (Regenerate it in the IDE, or with the craw/formGenerate request.)
+# ---------------------------------------------------------------------------
+def create_MainForm():
+    MainForm = Window()
+    MainForm.name = "MainForm"
+    MainForm.caption = "Counter"
+    MainForm.width = 300
+    CounterLabel = Caption()
+    CounterLabel.name = "CounterLabel"
+    CounterLabel.caption = "0"
+    MainForm.add_child(CounterLabel)
+    AddButton = PushButton()
+    AddButton.name = "AddButton"
+    AddButton.caption = "Add"
+    AddButton.Click += add_click
+    MainForm.add_child(AddButton)
+    ResetButton = PushButton()
+    ResetButton.name = "ResetButton"
+    ResetButton.caption = "Reset"
+    ResetButton.Click += reset_click
+    MainForm.add_child(ResetButton)
+    return MainForm
+
+# ---------------------------------------------------------------------------
+# Running the form
+# ---------------------------------------------------------------------------
+app = create_MainForm()
+print("== the form ==")
+print(app.caption, app.width, len(app.children), "children")
+for child in app.children:
+    print(child.name, "->", child.caption)
+
+print("== clicking ==")
+add_button = find(app, "AddButton")
+add_button.press()
+add_button.press()
+add_button.press()
+print("label:", find(app, "CounterLabel").caption)
+
+# ---------------------------------------------------------------------------
+# Examples as checks
+# ---------------------------------------------------------------------------
+check("three clicks count to 3", find(app, "CounterLabel").caption, "3")
+check("the tree", [c.name for c in app.children], ["CounterLabel", "AddButton", "ResetButton"])
+
+# ---------------------------------------------------------------------------
+# Exercises
+# ---------------------------------------------------------------------------
+# TODO 1 is the reset_click handler above.
+#
+# TODO 2 (designer): add a third button to lesson19_forms.crawform, named
+# `AddTenButton` of class PushButton with the caption "+10", wired with
+# `on Click = add_ten_click`, then write add_ten_click below: it adds ten to
+# the counter and updates the label. The language server reports the form as
+# invalid until the handler exists. (In the IDE: drop a PushButton on the
+# form, set its caption, double-click it to create the handler stub.)
+
+def add_ten_click(sender):
+    state[0] = state[0] + 10
+    show_count()
+
+def test_exercises():
+    state[0] = 7
+    reset_click(None)
+    check("exercise: reset_click", None if state[0] == 7 else state[0], 0)
+    check("exercise: reset updates the label", None if state[0] == 7 else find(app, "CounterLabel").caption, "0")
+    state[0] = 1
+    add_ten_click(None)
+    check("exercise: add_ten_click", None if state[0] == 1 else state[0], 11)
+
+print()
+test_exercises()
+finish("lesson19")

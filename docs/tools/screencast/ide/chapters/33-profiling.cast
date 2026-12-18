@@ -1,0 +1,89 @@
+# Chapter 33: profiling.  The recording server cannot profile (no perf, perf_event_paranoid=3), so the chapter shows the real Run menu and the real dialog that says so, and explains the result pages on slides.
+title: Profiling
+goal: Find where a program spends its time, and know what the profiler needs.
+project: ide/batch4/ledger
+covers: Profile, Profiler, samply, perf, hot function, call tree, flame graph, hot line, Run menu, release
+cmd: edit src/main.rs 1
+
+say: After this chapter you will be able to find where a program spends its time with the profiler, and you will know what it needs.
+slide: bullets for 9
+  title: Guessing where the time goes
+  - The program feels slow
+  - Which function is it?
+  - Guessing means changing the wrong code
+sync:
+say: The profiler samples the running program every few milliseconds and counts where it was. Functions that are often on the stack are the ones that cost the time.
+sync:
+say: Choose Run, then Profile, or press Alt plus F9. Final Forge builds the project optimized, with line tables, runs it, and samples it until it ends.
+click: 266 21
+pause: 1
+move: 330 369
+pause: 3
+feature: guide.profiling.how-it-records
+sync:
+say: A Rust program profiles with the release configuration, but without changing Cargo.toml. The environment variable for line tables is set for that build only.
+sync:
+say: On Linux the recorder is perf, and Profile with samply records with samply and opens the result in a browser. Both are separate programs that must be installed.
+slide: bullets for 12
+  title: What records the samples
+  - Windows: the built-in sampler, nothing to install
+  - Linux, and WSL: perf record
+  - Anywhere: Profile with samply, cargo install samply
+feature: cmd.run.profile-with-samply
+sync:
+say: The recording server has no perf, and its kernel does not allow ordinary users to use it. Choose Profile, and the dialog says what is missing, instead of failing silently.
+click: 330 369
+pause: 4
+snap: perf
+feature: cmd.run.profile
+sync:
+key: Return
+pause: 1
+say: For that reason this video shows the Profiler result pages on slides. They come from the guide, and they are not a recording from this server.
+sync:
+say: The Profiler page lists the hot functions, the call tree and a flame graph. Self time counts samples with the function on top, and total time counts samples with it anywhere on the stack.
+slide: bullets for 14
+  title: The Profiler page
+  - Hot functions: self and total time, project code in bold
+  - Call tree: each call path with its share
+  - Flame graph: callers below, callees above, width is the share
+feature: guide.profiling.the-profiler-page
+sync:
+say: Project code only hides the standard library and dependencies. Double-click a function, a tree node or a flame box, and the editor opens that line.
+sync:
+say: The View, Tool Windows, Profiler command shows the page. Without a profile it is empty.
+key: ctrl+shift+p
+type: analysis windows profiler
+pause: 1.5
+key: Return
+pause: 3
+snap: page
+feature: pane.profiler
+sync:
+say: The editor marks hot lines. A line with at least a half percent of the samples gets a square in the gutter, and lines over two percent show their share at the end.
+slide: bullets for 11
+  title: Hot lines in the editor
+  - Gutter square from yellow to red with the heat
+  - Over 2 percent: the share at the end of the line
+  - Over 5 percent: light orange background
+feature: guide.profiling.hot-lines-in-the-editor
+sync:
+say: The command Profiler, Clear the Hot-Line Marks removes the marks, and the next profile replaces them.
+key: ctrl+shift+p
+type: clear the hot-line
+pause: 1.5
+key: Return
+pause: 2
+feature: cmd.profiler.clear-the-hot-line-marks
+sync:
+say: Profile a run that does representative work and lasts a second or two. A debug build is misleading, so Profile always builds optimized, and waiting time is not counted, because the profiler measures CPU time.
+slide: bullets for 12
+  title: Tips and limits
+  - Run long enough for enough samples
+  - Profile always builds optimized
+  - Sleeping and waiting are not counted
+  - Sampling only: no exact call counts
+feature: guide.profiling.tips
+sync:
+say: In summary, the profiler shows the functions and lines that cost the most time, and it needs perf or samply on Linux.
+sync:

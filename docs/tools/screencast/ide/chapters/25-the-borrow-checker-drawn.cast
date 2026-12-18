@@ -1,0 +1,87 @@
+# Chapter 25: the borrow error explainer and the ownership view (a Rust crate with borrow errors, rust-analyzer ready).
+title: The borrow checker, drawn
+goal: See a borrow error as a story in the code: where the borrow starts, where it ends, and what conflicts.
+project: none
+settings: analyzer_start=auto
+theme: light
+covers: borrow checker, borrow, explainer, ownership view, marker, gutter, error, move, last use, compiler, rust-analyzer, caret, story
+
+shell: $HERE/ide/batch3/mkbroken.sh borrow
+cmd: root /tmp/Projects/ledger
+wait-idle: 2 10
+cmd: edit src/borrow.rs 1
+wait-idle: 2 10
+fast: 8
+wait-text: "analyzer: ready" 120
+fast: off
+say: After this chapter you will be able to read a borrow error as a story in the code instead of a riddle.
+sync:
+say: The compiler says that names cannot be borrowed as mutable because it is also borrowed as immutable. The message is correct, but it does not show where the borrow starts or why it is still alive.
+slide: code for 14
+  title: A borrow error, as the compiler words it
+  lang: rust
+  stages: 1-2, 3, all
+  > let first = &names[0];
+  > names.push(String::from("Cy"));
+  > println!("{first}");
+  output: E0502: cannot borrow `names` as mutable because it is also borrowed as immutable
+sync:
+say: Project analysis runs the compiler over the crate. The Problems pane lists the two borrow errors of this file, with their codes.
+cmd: exec Problems: Analyze Whole Project
+wait-text: "cargo check" 90
+key: ctrl+shift+m
+wait-idle: 2 10
+zoom: 345 560 1030 300 for 5
+snap: problems
+sync:
+zoom: out
+say: Final Forge draws that story in the editor. A question mark in the color of the error replaces the error dot on each line with a borrow error.
+zoom: 345 95 560 300 for 6
+snap: marker
+sync:
+zoom: out
+say: Put the caret on the error line and choose View, then Borrow Checker, then Explain Error at Caret.
+cmd: edit src/borrow.rs 4:5
+wait-idle: 1 5
+menu: View > Borrow Checker > Explain Error at Caret
+wait-idle: 1.5 10
+snap: story
+feature: cmd.view.borrow-checker-explain-error-at-caret
+sync:
+say: The borrow is underlined from where it starts to its last use, and the conflicting use is marked. Above the code, the explainer states the error and a tip, wrapped to the width of the editor.
+zoom: 345 95 900 300 for 8
+feature: guide.code-editor.borrow-errors-and-ownership readme.borrow-checker
+sync:
+zoom: out
+say: The explainer is on by default. Error Explainer in the same menu turns it off, and the question marks become plain error dots.
+menu: View > Borrow Checker > Error Explainer
+wait-idle: 1.5 10
+snap: explaineroff
+feature: cmd.view.borrow-checker-error-explainer
+sync:
+say: Choose it again to bring them back. The story needs a saved file that the compiler has checked, and it goes away while you edit.
+menu: View > Borrow Checker > Error Explainer
+wait-idle: 1.5 10
+snap: explaineron
+sync:
+say: The ownership view is off by default. Turn it on, rest the caret on a variable, and the editor marks where it is live, borrowed, moved, and where a use may conflict.
+menu: View > Borrow Checker > Ownership View (Approximate)
+wait-idle: 1 5
+cmd: edit src/borrow.rs 2:13
+wait-idle: 3 15
+zoom: 345 100 1030 260 for 6
+move: 470 175
+snap: ownership
+pause: 1.5
+snap: ownhover
+feature: cmd.view.borrow-checker-ownership-view-approximate
+sync:
+zoom: out
+say: The ownership view is approximate. It reads the structure of the code and the types the server knows, not the borrow checker, so a mark that says possible is a guess.
+pause: 1.5
+sync:
+say: Very long functions and large files are skipped, and the status bar says so. Both features need rust-analyzer, and they work for Rust only.
+pause: 1.5
+sync:
+say: In summary, the explainer draws a borrow error from its start to its last use, and the ownership view shows guesses that are labeled as guesses.
+sync:

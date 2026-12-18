@@ -1,0 +1,157 @@
+# Chapter 54: changes and diffs.  Real git repository in /tmp/Projects/todo, edits typed in the editor.
+title: Source control: changes and diffs
+goal: See every line you changed in the gutter, in the Source Control pane and in a diff.
+project: samples/todo
+covers: Source Control, Git, Git page, change bars, gutter, diff, inline, tree, Compare with Last Commit, Next Change, Refresh, branch, editor
+shell: $HERE/ide/batch7/mkrepo.sh $PROJ
+cmd: exec Git: Refresh
+
+say: After this chapter you will be able to see every line you changed since the last commit, in the editor, in the Source Control pane and in diffs.
+sync:
+say: You edit for an hour, and then you need to know which lines differ from the last commit. Reading two versions by eye is slow, and a stray edit slips into the commit.
+slide: bullets for 9
+  title: The problem
+  - Several places in several files changed
+  - Which lines differ from the last commit?
+  - A stray edit should not reach the commit
+sync:
+say: Final Forge compares your work with the last commit all the time. It shows the difference in three places: the editor gutter, the Source Control pane and the diff view.
+sync:
+cmd: edit src/main_form.rs 89
+say: This project is a Git repository, and Final Forge uses the git program you already have. Type a new line after the first statement, and a green bar appears in the gutter.
+key: End
+key: Return
+type: // Ignore blank text.
+pause: 1
+highlight: 345 205 60 60 3
+feature: guide.source-control.change-bars-in-the-editor
+sync:
+say: Delete a line, and a red wedge marks the place. Add a comment to the end of a line further down, and a blue bar marks the changed line.
+cmd: edit src/main_form.rs 99
+key: Home
+key: shift+Down
+key: Delete
+pause: 1.5
+cmd: edit src/main_form.rs 154
+key: End
+key: space
+type: // nothing left
+pause: 1
+sync:
+say: The overview ruler beside the scroll bar repeats the marks for the whole file, so you can see changes far from the cursor.
+zoom: 1240 100 110 780 4
+sync:
+say: Choose Git, then Next Change, or press Alt plus F5, to jump from one marked line to the next. Shift plus Alt plus F5 goes back.
+cmd: edit src/main_form.rs 1
+key: alt+F5
+pause: 1.5
+key: alt+F5
+pause: 1.5
+key: shift+alt+F5
+pause: 1.5
+feature: cmd.git.next-change cmd.git.previous-change
+sync:
+say: Choose Git, then Compare with Last Commit. It opens the last commit beside your editor text, including edits you have not saved.
+click: 461 21
+pause: 0.8
+move: 461 393
+click: 520 393
+wait-idle: 1 15
+snap: d1
+feature: cmd.git.compare-with-last-commit guide.source-control.diffs
+sync:
+say: The old text is on the left and the new text on the right. Deleted lines are red, added lines are green and changed lines are blue. Blank rows keep both sides level.
+key: alt+F5
+pause: 2
+zoom: 345 85 1000 700 6
+snap: d2
+sync:
+zoom: out
+say: The arrows at the top of the diff, or Alt plus F5, go to the next change. The status bar says which change you are on.
+click: 390 99
+pause: 1.5
+click: 390 99
+pause: 1.5
+sync:
+say: For small edits, one view with the deleted and added lines together is easier to read. Open the command bar with Control Shift P and choose Toggle Inline Diff.
+key: ctrl+shift+p
+type: toggle inline diff
+key: Return
+pause: 1.5
+key: alt+F5
+pause: 1.5
+snap: d3
+feature: cmd.git.toggle-inline-diff
+sync:
+say: Close the diff tab and save the file. Choose Git, then Source Control, or press Control Shift G, and the Source Control tab opens beside Projects.
+click: 868 70
+key: ctrl+s
+lower: "Git > Source Control" "Shift+Ctrl+G" for 4
+click: 461 21
+pause: 0.8
+move: 461 44
+click: 520 44
+wait-idle: 1 10
+feature: cmd.git.source-control pane.scm guide.source-control.the-source-control-pane
+snap: p1
+sync:
+say: The tab title counts the changed files. The files are grouped: Changes holds edits that are not staged, and Untracked Files holds new files that Git does not track yet. Each file shows a letter, here M for modified and U for untracked.
+zoom: 1380 60 220 260 8
+snap: p2
+sync:
+zoom: out
+say: Double-click a file to open its diff. Toggle Changes as Tree, in the command bar, groups the files by folder.
+dblclick: 1485 200
+wait-idle: 1 10
+key: ctrl+shift+p
+type: toggle changes as tree
+key: Return
+pause: 2
+zoom: 1380 60 220 260 4
+feature: cmd.git.toggle-changes-as-tree
+snap: p3
+sync:
+zoom: out
+say: Final Forge reads the status again every few seconds, so a change made in a terminal shows up by itself. Git, then Refresh, reads it right now.
+shell: echo "Checklist before a release" > $PROJ/CHECKLIST.txt
+click: 461 21
+pause: 0.8
+move: 461 206
+click: 520 206
+pause: 2
+zoom: 1380 60 220 260 4
+feature: cmd.git.refresh
+snap: p4
+sync:
+zoom: out
+say: The output of every Git command goes to the Git page in the bottom pane. Git, then Show Log, opens it with the latest commits.
+click: 461 21
+pause: 0.8
+move: 461 509
+click: 520 509
+pause: 3
+zoom: 345 675 1030 195 5
+snap: g1
+feature: pane.git
+sync:
+zoom: out
+say: To see how a file differs from another branch, open the file, run Compare File with Branch from the command bar, and pick the branch.
+click: 650 70
+pause: 1
+key: ctrl+shift+p
+type: compare file with branch
+key: Return
+pause: 1.5
+type: topic
+pause: 1
+snap: b0
+key: Return
+wait-idle: 1 10
+pause: 1.5
+feature: cmd.git.compare-file-with-branch
+snap: b1
+sync:
+say: Everything here needs the git program on your computer. Without it, the pane says where to get it. A diff tab shows the file as it was when it opened, so run Refresh after you edit by hand.
+sync:
+say: In summary, change bars, the Source Control pane and diffs all compare your work with the last commit, so you always know what you are about to commit.
+sync:

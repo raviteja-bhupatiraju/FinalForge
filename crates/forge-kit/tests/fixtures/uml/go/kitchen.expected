@@ -1,0 +1,132 @@
+cmd::app::app <<struct>>
+  - st: store::Store
+  - cur: shapes::Shape
+internal::store::Cache <<struct>>
+  - mu: sync_Mutex
+  - items: HashMap<string, &entry>
+internal::store::Store <<interface>>
+  + Get(id: int): (shapes::Shape, error) abstract
+  + Put(s: shapes::Shape): error abstract
+internal::store::entry <<struct>>
+  - val: shapes::Shape
+  - ttl: int
+internal::store::memStore <<struct>>
+  - data: HashMap<int, shapes::Shape>
+  - order: Vec<shapes::Shape>
+  - cache: &Cache
+  + Get(id: int): (shapes::Shape, error)
+  + Put(s: shapes::Shape): error
+  - evict(c: &Cache)
+  impl Store
+internal::store::sync_Mutex <<struct>>
+plat::Handle <<struct>>
+  - fd: int
+plat::WinHandle <<struct>>
+  - h: uintptr
+shapes::Alias <<type>> = Point
+shapes::Base <<struct>>
+  + ID: int
+  - name: string
+  + Name(): string
+  impl Named
+shapes::Celsius <<type>> = float64
+shapes::Circle <<struct>> : Base, std::Mutex
+  + Radius: float64
+  + Center: &Point
+  + Tags: Vec<string>
+  + Meta: HashMap<string, &Style>
+  + Done: Chan<struct{}>
+  + Out: Chan<Event>
+  - hooks: Vec<func>
+  - cb: func
+  + Area(): float64
+  + Perimeter(): float64
+  impl Shape
+  impl Named
+shapes::Closer <<interface>> : std::Closer
+  + Flush(): error abstract
+shapes::Event <<struct>>
+  + Kind: string
+  + Src: Shape
+shapes::Handler <<type>> = func(e Event) error
+shapes::Kind <<enum>> = int
+  variant KindA
+  variant KindB
+  variant KindC
+  + String(): string
+shapes::List <<struct>> <T any>
+  - items: Vec<T>
+  - head: &node<T>
+  + Push(v: T)
+  + Each(f: func)
+shapes::Matrix <<type>> = Vec<Vec<float64>>
+shapes::Named <<interface>>
+  + Name(): string abstract
+shapes::NamedShape <<interface>> : Shape, Named, std::Stringer
+shapes::Number <<interface>>
+shapes::Pair <<struct>> <K comparable, V any>
+  + Key: K
+  + Val: V
+  + Swap(): Pair<V, K>
+shapes::Point <<struct>>
+  + X: float64
+  + Y: float64
+shapes::Rect <<struct>> : Base
+  + W: float64
+  + H: float64
+  + Style: Style
+  + Pts: [Point; 4]
+  + Kids: Vec<&Rect>
+  + Area(): float64
+  + Perimeter(): float64
+  + Resize(by: Point): Rect
+  impl Shape
+  impl Named
+shapes::Registry <<type>> = HashMap<string, Shape>
+shapes::Shape <<interface>>
+  + Area(): float64 abstract
+  + Perimeter(): float64 abstract
+shapes::Style <<struct>>
+  + Color: string
+  + Width: int
+  - reset()
+shapes::linuxOnly <<struct>>
+  - fd: int
+shapes::node <<struct>> <T any>
+  - val: T
+  - next: &node<T>
+--
+cmd::app::app -Composition-> internal::store::Store .st [1]
+cmd::app::app -Composition-> shapes::Shape .cur [1]
+internal::store::Cache -Association-> internal::store::entry .items [*]
+internal::store::Cache -Composition-> internal::store::sync_Mutex .mu [1]
+internal::store::Store -Dependency-> shapes::Shape
+internal::store::entry -Composition-> shapes::Shape .val [1]
+internal::store::memStore -Association-> internal::store::Cache .cache [1]
+internal::store::memStore -Composition-> shapes::Shape .data [*]
+internal::store::memStore -Composition-> shapes::Shape .order [*]
+internal::store::memStore -Realization-> internal::store::Store
+shapes::Alias -Dependency-> shapes::Point
+shapes::Base -Realization-> shapes::Named
+shapes::Circle -Association-> shapes::Point .Center [1]
+shapes::Circle -Association-> shapes::Style .Meta [*]
+shapes::Circle -Composition-> shapes::Event .Out [1]
+shapes::Circle -Generalization-> shapes::Base
+shapes::Circle -Realization-> shapes::Named
+shapes::Circle -Realization-> shapes::Shape
+shapes::Event -Composition-> shapes::Shape .Src [1]
+shapes::List -Association-> shapes::node .head [1]
+shapes::NamedShape -Generalization-> shapes::Named
+shapes::NamedShape -Generalization-> shapes::Shape
+shapes::Rect -Association-> shapes::Rect .Kids [*]
+shapes::Rect -Composition-> shapes::Point .Pts [4]
+shapes::Rect -Composition-> shapes::Style .Style [1]
+shapes::Rect -Generalization-> shapes::Base
+shapes::Rect -Realization-> shapes::Named
+shapes::Rect -Realization-> shapes::Shape
+shapes::Registry -Dependency-> shapes::Shape
+shapes::node -Association-> shapes::node .next [1]
+--
+cmd::app => internal::store
+cmd::app => shapes
+internal::store => shapes

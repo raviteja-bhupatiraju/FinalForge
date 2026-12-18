@@ -1,0 +1,81 @@
+# A Final Forge language tour. Help > Language Tours lists these lessons;
+# F9 runs the lesson in the active editor, Ctrl+Alt+K checks its exercises.
+title = "Zig Tour"
+language = "zig"
+written_for = "Zig 0.17.0"
+
+[[lesson]]
+file = "lessons/lesson01_hello.zig"
+title = "Hello, Zig: main, printing and the build"
+[[lesson]]
+file = "lessons/lesson02_values.zig"
+title = "Values: const, var, undefined and literals"
+[[lesson]]
+file = "lessons/lesson03_numbers.zig"
+title = "Integers of any width, floats and overflow"
+[[lesson]]
+file = "lessons/lesson04_control_flow.zig"
+title = "Control flow: if, while, for, switch and labeled blocks"
+[[lesson]]
+file = "lessons/lesson05_functions.zig"
+title = "Functions"
+[[lesson]]
+file = "lessons/lesson06_arrays_slices.zig"
+title = "Arrays, slices and sentinel-terminated data"
+[[lesson]]
+file = "lessons/lesson07_pointers.zig"
+title = "Pointers: single, many-item and C pointers"
+[[lesson]]
+file = "lessons/lesson08_strings.zig"
+title = "Strings, std.mem and formatting"
+[[lesson]]
+file = "lessons/lesson09_structs.zig"
+title = "Structs, methods and anonymous structs"
+[[lesson]]
+file = "lessons/lesson10_enums_unions.zig"
+title = "Enums, unions and tagged unions"
+[[lesson]]
+file = "lessons/lesson11_optionals.zig"
+title = "Optionals"
+[[lesson]]
+file = "lessons/lesson12_errors.zig"
+title = "Errors: error sets, error unions, try and catch"
+[[lesson]]
+file = "lessons/lesson13_defer.zig"
+title = "defer and errdefer"
+[[lesson]]
+file = "lessons/lesson14_comptime.zig"
+title = "comptime: types as values, generics and reflection"
+[[lesson]]
+file = "lessons/lesson15_allocators.zig"
+title = "Allocators and memory ownership"
+[[lesson]]
+file = "lessons/lesson16_containers.zig"
+title = "Containers: ArrayList, HashMap and sorting"
+[[lesson]]
+file = "lessons/lesson17_packed_extern.zig"
+title = "Packed and extern structs, layout and bits"
+[[lesson]]
+file = "lessons/lesson18_builtins.zig"
+title = "A tour of the builtins"
+[[lesson]]
+file = "lessons/lesson19_vectors.zig"
+title = "SIMD vectors"
+[[lesson]]
+file = "lessons/lesson20_c_interop.zig"
+title = "C interop: extern, export and translate-c"
+[[lesson]]
+file = "lessons/lesson21_threads.zig"
+title = "Threads, mutexes and atomics"
+[[lesson]]
+file = "lessons/lesson22_io_async.zig"
+title = "std.Io: files, writers and async"
+[[lesson]]
+file = "lessons/lesson23_testing.zig"
+title = "Testing"
+[[lesson]]
+file = "lessons/lesson24_build_system.zig"
+title = "The build system: build.zig"
+[[lesson]]
+file = "lessons/lesson25_capstone.zig"
+title = "Capstone: a word-frequency tool"

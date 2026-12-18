@@ -1,0 +1,55 @@
+# Material 3 dark: a soft violet primary on dark neutral surfaces.
+name = "Material Dark"
+dark = true
+description = "Material 3 inspired dark theme for the Skia widgetset"
+
+[colors]
+clBtnFace = "#211F26"
+clBtnText = "#E6E0E9"
+clBtnShadow = "#49454F"
+clBtnHighlight = "#36343B"
+clWindow = "#1D1B20"
+clWindowText = "#E6E0E9"
+clHighlight = "#D0BCFF"
+clHighlightText = "#381E72"
+clGrayText = "#CAC4D0"
+clInfoBk = "#E6E0E9"
+clInfoText = "#322F35"
+clForm = "#141218"
+clMenu = "#211F26"
+clMenuText = "#E6E0E9"
+clScrollBar = "#36343B"
+clBackground = "#141218"
+clActiveCaption = "#D0BCFF"
+clInactiveCaption = "#36343B"
+clWindowFrame = "#938F99"
+clCaptionText = "#381E72"
+clActiveBorder = "#49454F"
+clInactiveBorder = "#36343B"
+clAppWorkSpace = "#141218"
+clInactiveCaptionText = "#CAC4D0"
+cl3DDkShadow = "#938F99"
+cl3DLight = "#211F26"
+clHotLight = "#D0BCFF"
+clGradientActiveCaption = "#D0BCFF"
+clGradientInactiveCaption = "#36343B"
+clMenuHighlight = "#4A4458"
+clMenuBar = "#211F26"
+
+[named]
+Accent = "#D0BCFF"
+AccentText = "#381E72"
+Border = "#49454F"
+HoverBackground = "#2B2930"
+SelectedInactive = "#4A4458"
+Link = "#D0BCFF"
+Error = "#F2B8B5"
+Warning = "#FFB951"
+Success = "#7FD99B"
+
+[design]
+Look = "material"
+CornerRadius = 12
+FocusRingWidth = 2
+Padding = 12
+ControlHeight = 48

@@ -1,0 +1,14 @@
+== the form ==
+Counter 300 3 children
+CounterLabel -> 0
+AddButton -> Add
+ResetButton -> Reset
+== clicking ==
+label: 3
+[OK] three clicks count to 3
+[OK] the tree
+
+[OK] exercise: reset_click
+[OK] exercise: reset updates the label
+[OK] exercise: add_ten_click
+lesson19: 5 passed, 0 failed, 0 skipped

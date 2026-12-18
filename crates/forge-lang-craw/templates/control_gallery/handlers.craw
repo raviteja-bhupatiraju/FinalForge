@@ -1,0 +1,408 @@
+
+# The gallery's data, as the Rust gallery's form_create makes it: the files of the data pages (a CSV file, two JSON
+# files, a SQLite file that the seed statements below fill) are written into the temporary folder by this Rust block.
+data_dir = rust:
+    let dir = std::env::temp_dir();
+    std::fs::write(
+        dir.join("ccl-gallery-people.csv"),
+        "Name,Born,Field\nAda Lovelace,1815,Mathematics\nAlan Turing,1912,Computing\nGrace Hopper,1906,Compilers\nNiklaus Wirth,1934,Pascal\nAnders Hejlsberg,1960,Delphi\n",
+    )
+    .ok();
+    std::fs::write(
+        dir.join("ccl-gallery-fields.json"),
+        r#"[{"Field":"Mathematics"},{"Field":"Computing"},{"Field":"Compilers"},{"Field":"Pascal"},{"Field":"Delphi"}]"#,
+    )
+    .ok();
+    std::fs::write(
+        dir.join("ccl-gallery-products.json"),
+        r#"[{"Name":"Keyboard","Price":49.5,"Qty":12,"InStock":true},{"Name":"Mouse","Price":19.25,"Qty":40,"InStock":true},{"Name":"Monitor","Price":219.0,"Qty":0,"InStock":false},{"Name":"Docking station","Price":129.9,"Qty":5,"InStock":true},{"Name":"Webcam","Price":64.75,"Qty":0,"InStock":false}]"#,
+    )
+    .ok();
+    std::fs::remove_file(dir.join("ccl-gallery-orders.db")).ok();
+    dir.display().to_string()
+
+# The clock of the System page: UTC (Craw has no time zone), as "Tuesday, 24 November 2026  09:41:07".
+fn clock_text() -> String {
+    let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs()) as i64;
+    let (days, rest) = (secs.div_euclid(86400), secs.rem_euclid(86400));
+    let z = days + 719468;
+    let era = z.div_euclid(146097);
+    let doe = z.rem_euclid(146097);
+    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let day = doy - (153 * mp + 2) / 5 + 1;
+    let month = if mp < 10 { mp + 3 } else { mp - 9 };
+    let year = yoe + era * 400 + i64::from(month <= 2);
+    let weekdays = ["Thursday", "Friday", "Saturday", "Sunday", "Monday", "Tuesday", "Wednesday"];
+    let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    format!(
+        "{}, {} {} {}  {:02}:{:02}:{:02} UTC",
+        weekdays[days.rem_euclid(7) as usize], day, months[(month - 1) as usize], year, rest / 3600, rest / 60 % 60, rest % 60
+    )
+}
+
+CULTURES = ["en-US", "de-DE", "fr-FR", "es-ES", "ja-JP", "ar-SA"]
+CULTURE_NUMBERS = ["1,234,567.89", "1.234.567,89", "1 234 567,89", "1.234.567,89", "1,234,567.89", "1,234,567.89"]
+CULTURE_MONEY = ["$1,234.50", "1.234,50 EUR", "1 234,50 EUR", "1.234,50 EUR", "JPY 1,235", "SAR 1,234.50"]
+CULTURE_DATES = ["Tuesday, 24 November 2026", "Dienstag, 24. November 2026", "mardi 24 novembre 2026",
+                 "martes, 24 de noviembre de 2026", "2026-11-24", "24 November 2026"]
+GREETINGS = ["Hello, world", "Hallo, Welt", "Bonjour le monde", "Hola, mundo", "Hello, world (ja)", "Hello, world (ar)"]
+MEMO_TEXT = ["A memo holds several lines of plain text.",
+             "Right-click it for its popup menu. The check box below turns word wrapping on and off: a long line like this one then wraps at the edge of the memo, or runs on past it."]
+
+SEED_CREATE = "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer TEXT, product TEXT, total REAL)"
+SEED_INSERT = ("INSERT INTO orders (customer, product, total) VALUES ('Harbor Foods', 'Tea', 42.5), "
+               + "('Bluewater Traders', 'Coffee', 88.0), ('Harbor Foods', 'Sugar', 19.75), ('Cedar Ridge Co', 'Tea', 64.2), "
+               + "('Juniper Supply', 'Cocoa', 31.0), ('Bluewater Traders', 'Tea', 27.4)")
+GRID_DAYS = ["", "Mon", "Tue", "Wed", "Thu", "Fri"]
+EXTRAS = [["Item 1", "1234.5", "rust-lang.org", "10"], ["Item 2", "99", "lazarus-ide.org", "4"],
+          ["Item 3", "15.25", "nim-lang.org", "7"], ["Item 4", "420", "ziglang.org", "2"]]
+LOG_RECORDS = [(2, "gallery", "The gallery started"), (1, "gallery", "Pages built"),
+               (3, "data", "The data page reads a CSV file from the temporary folder"),
+               (4, "demo", "An error record, to show its color")]
+SAMPLE_RTF = "{\\rtf1\\ansi{\\fonttbl{\\f0 Segoe UI;}{\\f1 Consolas;}}{\\colortbl ;\\red200\\green0\\blue0;\\red0\\green100\\blue200;}\\pard\\qc{\\fs28\\b A rich edit}\\par\\pard{\\fs20 Text with }{\\fs20\\b bold}{\\fs20 , }{\\fs20\\i italic}{\\fs20 , }{\\fs20\\ul underlined}{\\fs20  and }{\\fs20\\cf1 colored}{\\fs20  runs,}\\par{\\fs20 in }{\\f1\\fs20 other fonts}{\\fs20 , and paragraphs:}\\par{\\pntext\\'95\\tab}{\\*\\pn\\pnlvlblt{\\pntxtb\\'95}}{\\fs20 bulleted,}\\par\\pard\\qr{\\fs20\\cf2 or aligned to the right.}}"
+
+
+def status(sender, text):
+    sender.form().find("status_text").caption = text
+
+
+def label_of(sender, name):
+    return sender.form().find(name)
+
+
+def plain(text):
+    return text.replace("&", "")
+
+
+def before_show(shell):
+    # The data files and the seed queries (components cannot be added once the window is shown).
+    shell.find("people").file_name = data_dir + "/ccl-gallery-people.csv"
+    shell.find("field_list").file_name = data_dir + "/ccl-gallery-fields.json"
+    shell.find("products").file_name = data_dir + "/ccl-gallery-products.json"
+    shell.find("gallery_db").database_name = data_dir + "/ccl-gallery-orders.db"
+    for name, sql in [("seed_create", SEED_CREATE), ("seed_insert", SEED_INSERT)]:
+        seed = ui.SQLiteQuery()
+        seed.name = name
+        seed.connection = shell.find("gallery_db")
+        seed.sql = [sql]
+        shell.add_child(seed)
+
+
+def open_orders(shell):
+    shell.find("orders_table").active = True
+    shell.find("totals_query").active = True
+
+
+def open_data(shell):
+    for name in ["people", "field_list", "products", "seed_create"]:
+        shell.find(name).active = True
+    ui.process_messages()
+    shell.find("seed_insert").active = True
+    # CCL opens a dataset on its next idle cycle: the table and the query wait until the seeds have run.
+    ui.after(400, lambda: open_orders(shell))
+
+
+
+
+def fill_grids(shell):
+    grid = shell.find("string_grid1")
+    for c in range(6):
+        grid.set_cell(c, 0, GRID_DAYS[c])
+    for r in range(1, 6):
+        grid.set_cell(0, r, "Week " + str(r))
+        for c in range(1, 6):
+            grid.set_cell(c, r, str(r * c * 3))
+    extras = shell.find("string_grid2")
+    for r in range(4):
+        for c in range(4):
+            extras.set_cell(c, r + 1, EXTRAS[r][c])
+
+
+def fill_log(shell):
+    log = shell.find("log_view1")
+    for level, source, text in LOG_RECORDS:
+        log.call("Add", [level, source, text])
+
+
+def fill_lists(shell):
+    for name, columns in COLUMNS:
+        for caption, width in columns:
+            shell.find(name).add_column(caption, width)
+    for name in EXPANDED:
+        shell.find(name).expand_all()
+
+
+def show_culture(shell, i):
+    shell.find("culture_number").caption = CULTURE_NUMBERS[i]
+    shell.find("culture_money").caption = CULTURE_MONEY[i]
+    shell.find("culture_date").caption = CULTURE_DATES[i]
+    shell.find("culture_greeting").caption = GREETINGS[i]
+    shell.find("status_text").caption = "Culture " + CULTURES[i] + ": numbers, money and dates follow its settings."
+
+
+def welcome(shell):
+    # (the media player and the idle timer report once the window is up: the welcome comes after them)
+    shell.find("status_text").caption = "Welcome to the CCL component gallery."
+
+
+def page_changed(sender):
+    shell = sender.form()
+    category = shell.find("pages").active_page
+    pages = shell.find("sub_pages" + category.name[12:])
+    caption = pages.active_page.caption
+    shell.find("status_text").caption = category.caption + " > " + caption
+
+
+def after_show(shell):
+    apply_spacings(shell)
+    fill_lists(shell)
+    fill_grids(shell)
+    fill_log(shell)
+    shell.find("rich_edit1").call("LoadRtf", [SAMPLE_RTF])
+    open_data(shell)
+    shell.find("pages").Change += page_changed
+    for k in range(12):
+        shell.find("sub_pages" + str(k)).Change += page_changed
+    show_culture(shell, 0)
+    ui.after(1500, lambda: welcome(shell))
+
+
+
+
+
+
+def open_button_click(sender):
+    path = ui.open_file("All files|*.*")
+    if path != None:
+        status(sender, "Open: " + path)
+
+
+def save_button_click(sender):
+    path = ui.save_file("All files|*.*")
+    if path != None:
+        status(sender, "Save: " + path)
+
+
+def folder_button_click(sender):
+    path = ui.select_directory("Choose a folder")
+    if path != None:
+        label_of(sender, "dialog_result").caption = "Folder: " + path
+        status(sender, "Folder: " + path)
+
+
+def about_item_click(sender):
+    ui.message("The CCL Component Gallery\n\nEvery component of the Common Component Library on one form, made with Final Forge.")
+
+
+def exit_item_click(sender):
+    ui.quit()
+
+
+def greet_action_execute(sender):
+    name = sender.form().find("name_edit").text
+    ui.message("Hello, " + name + "! (An action, run by a button.)")
+
+
+def clear_memo_item_click(sender):
+    sender.form().find("memo1").text = ""
+    status(sender, "Popup menu: the memo is cleared.")
+
+
+def reset_memo_item_click(sender):
+    sender.form().find("memo1").text = "\n".join(MEMO_TEXT)
+    status(sender, "Popup menu: the memo's text is back.")
+
+
+def toggle_box1_click(sender):
+    if sender.checked:
+        status(sender, "Toggle box: down.")
+    else:
+        status(sender, "Toggle box: up.")
+
+
+def check_box1_click(sender):
+    sender.form().find("memo1").word_wrap = sender.checked
+    if sender.checked:
+        status(sender, "Check box: the memo wraps its lines.")
+    else:
+        status(sender, "Check box: the memo scrolls sideways.")
+
+
+def radio_button_click(sender):
+    status(sender, "Radio button: " + plain(sender.caption))
+
+
+def radio_group1_selection_changed(sender):
+    status(sender, "Radio group: " + sender.items[sender.item_index])
+
+
+def name_edit_change(sender):
+    status(sender, "Edit: " + sender.text)
+
+
+def combo_box1_select(sender):
+    status(sender, "Combo box: " + sender.text)
+
+
+def scroll_bar1_change(sender):
+    text = "Scroll bar: " + str(sender.position)
+    label_of(sender, "scroll_label").caption = text
+    status(sender, text)
+
+
+def list_box1_click(sender):
+    status(sender, "List box: " + sender.items[sender.item_index])
+
+
+def toggle_switch1_change(sender):
+    on = sender.state == "on"
+    label_of(sender, "activity_indicator1").animate = on
+    if on:
+        status(sender, "Toggle switch: on; the indicator spins.")
+    else:
+        status(sender, "Toggle switch: off.")
+
+
+def kind_btn_click(sender):
+    status(sender, "Button kind: " + plain(sender.caption))
+
+
+def state_control_click(sender):
+    status(sender, plain(sender.caption) + ": clicked")
+
+
+def inbox_button_click(sender):
+    badge = label_of(sender, "badge1")
+    badge.count = badge.count + 1
+    status(sender, "Badge: " + str(badge.count) + " unread messages")
+
+
+def rating1_change(sender):
+    status(sender, "Rating: " + str(sender.value))
+
+
+def empty_state1_action(sender):
+    status(sender, "Empty state: write a message.")
+
+
+def step_back_button_click(sender):
+    stepper = label_of(sender, "stepper1")
+    if stepper.current_step > 0:
+        stepper.current_step = stepper.current_step - 1
+
+
+def step_next_button_click(sender):
+    stepper = label_of(sender, "stepper1")
+    if stepper.current_step < 4:
+        stepper.current_step = stepper.current_step + 1
+
+
+def reload_button_click(sender):
+    label_of(sender, "skeleton_panel1").loading = True
+    label_of(sender, "skeleton_timer").enabled = True
+    status(sender, "Loading...")
+
+
+def skeleton_timer_timer(sender):
+    sender.enabled = False
+    label_of(sender, "skeleton_panel1").loading = False
+    status(sender, "Loaded.")
+
+
+def timer1_timer(sender):
+    label_of(sender, "clock_label").caption = clock_text()
+
+
+def idle_timer1_timer(sender):
+    label_of(sender, "idle_label").caption = "The idle timer fired: nothing happened for 3 s."
+
+
+def culture_combo_select(sender):
+    show_culture(sender.form(), sender.item_index)
+
+
+def gallery_search_invoke_search(sender):
+    query = sender.text.strip().lower()
+    for name, classes in FIND_TABLE:
+        if query != "" and query in classes.lower():
+            shell = sender.form()
+            shell.find("pages").active_page = shell.find("category_tab" + str(PAGE_CATEGORY[name]))
+            shell.find("sub_pages" + str(PAGE_CATEGORY[name])).active_page = shell.find(name)
+            status(sender, sender.text + ": on the " + shell.find(name).caption + " page.")
+            return None
+    status(sender, "Nothing in the gallery is called '" + sender.text + "'.")
+
+
+def edit_action(sender, method):
+    # The standard edit actions of CCL work on the focused edit; a tool button never takes the focus, so the memo of the
+    # page stands in for it.
+    sender.form().find("action_memo").call(method)
+    status(sender, plain(sender.caption) + ": done on the memo.")
+
+
+def edit_cut1_click(sender):
+    edit_action(sender, "CutToClipboard")
+
+
+def edit_copy1_click(sender):
+    edit_action(sender, "CopyToClipboard")
+
+
+def edit_paste1_click(sender):
+    edit_action(sender, "PasteFromClipboard")
+
+
+def edit_select_all1_click(sender):
+    edit_action(sender, "SelectAll")
+
+
+def edit_undo1_click(sender):
+    edit_action(sender, "Undo")
+
+
+def edit_delete1_click(sender):
+    edit_action(sender, "ClearSelection")
+
+
+def list_control_select_all1_click(sender):
+    sender.form().find("action_list_box").call("SelectAll")
+    status(sender, "Select all: done on the list.")
+
+
+def list_control_delete_selection1_click(sender):
+    sender.form().find("action_list_box").call("DeleteSelected")
+    status(sender, "Delete: done on the list.")
+
+
+def tab_step(sender, step):
+    tabs = sender.form().find("action_tabs")
+    tabs.select_tab((tabs.tab_index + step) % len(tabs.tabs))
+    status(sender, plain(sender.caption) + ": " + tabs.tabs[tabs.tab_index])
+
+
+def previous_tab1_click(sender):
+    tab_step(sender, -1)
+
+
+def next_tab1_click(sender):
+    tab_step(sender, 1)
+
+
+def file_open1_click(sender):
+    open_button_click(sender)
+
+
+def file_save_as1_click(sender):
+    save_button_click(sender)
+
+
+def say_command_execute(sender):
+    ui.message("hello from a command")
+    status(sender, "Command: hello from a command")
+
+
+def color_box1_change(sender):
+    sender.form().find("color_preview").brush_color = sender.selected
+    status(sender, "Color box: " + sender.selected)

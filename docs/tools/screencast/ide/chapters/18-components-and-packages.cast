@@ -1,0 +1,164 @@
+# Chapter 18: a package adds components to the Tool Palette; the Packages tools search, add and update the crates of a project.
+title: Components and packages
+goal: Add your own component to the Tool Palette with a package, and manage the crates of a project.
+project: none
+covers: package, Tool Palette, component, Dynamic Package, Install Package, Rebuild Packages, Uninstall Package, Reset Packages, Add Package, Cargo.toml, crates.io, registry, manifest, Problems pane, Badge, crate, hint, Quick Fix, completion
+env: RUSTC_WRAPPER=
+settings: data_package=off
+settings: python_package=off
+settings: net_package=off
+settings: charts_package=off
+theme: light
+
+say: After this chapter you will be able to add your own component to the Tool Palette, and to search, add and update the crates of a project.
+sync:
+say: The Tool Palette holds the components that ship with Final Forge. Sooner or later you need a control it lacks. A package adds components to the palette without rebuilding the IDE.
+slide: diagram for 9
+  title: How a component reaches the palette
+  flow: Rust crate with components -> Package file -> Install Package -> Tool Palette page
+sync:
+say: Choose File, then New Items, and pick Dynamic Package. Final Forge creates a crate with a sample component and a package file.
+menu: File > New Items... => "New Items"
+type: package
+click: text "OK" in 390 206 820 480
+wait-idle: 3 60
+feature: guide.component-packages.making-one
+sync:
+say: A component is a struct with a base control and published properties and events. This Badge has a Count, a Label and a color, and the function register_classes lists it.
+zoom: 355 105 760 430 for 7
+sync:
+say: The package file beside it names the palette page where the classes will appear.
+zoom: out
+dblclick: 1473 168
+wait-idle: 2 10
+zoom: 355 85 640 360 for 4
+feature: guide.component-packages.writing-a-component
+sync:
+say: Choose Component, then Install Package, and pick the package file. Final Forge builds a small design-time library around it, and loads it.
+zoom: out
+shell: d=$(dirname $(find /tmp/ffcast/home-ide-18 -name '*.rpk' | head -1)); [ -e /tmp/Projects/badges ] && mv /tmp/Projects/badges /tmp/Projects/old-badges-$$; mkdir -p /tmp/Projects/badges; cp -r $d/. /tmp/Projects/badges/
+lower: "Component > Install Package..." for 4
+menu: Component > Install Package... => "Install Package"
+key: ctrl+l
+type: /tmp/Projects/badges/project1.rpk
+key: Return
+sync:
+say: The first build of the package compiles the whole library, so this part is sped up.
+sync:
+fast: 10
+wait-text: "Installed project1" 900
+fast: off
+say: The Badge now sits on its own page of the Tool Palette, and the IDE itself was not rebuilt.
+click: 1465 351
+type: Badge
+wait-idle: 1 10
+zoom: 1380 335 220 124 4
+feature: cmd.component.install-package guide.component-packages.installing-and-removing
+sync:
+say: Installed packages load again at every start. Rebuild Packages builds them again, for example after you change the code of a component.
+zoom: out
+lower: "Component > Rebuild Packages" for 4
+menu: Component > Rebuild Packages
+sync:
+fast: 10
+wait-idle: 12 400
+fast: off
+feature: cmd.component.rebuild-packages
+say: Uninstall Package lists the installed packages and removes the one you pick, and the Badge leaves the palette.
+lower: "Component > Uninstall Package..." for 4
+menu: Component > Uninstall Package...
+wait-idle: 2 10
+key: Return
+wait-idle: 3 30
+zoom: 1380 335 220 124 4
+feature: cmd.component.uninstall-package
+sync:
+say: Reset Packages to Defaults goes back to the packages that Final Forge ships with. It lists what it will install and asks first.
+zoom: out
+lower: "Component > Reset Packages to Defaults..." for 4
+menu: Component > Reset Packages to Defaults...
+wait-idle: 2 10
+feature: cmd.component.reset-packages-to-defaults
+sync:
+say: Here the answer is No. A package is a Rust crate that is built on your machine, so installing needs a Rust toolchain, and the first build takes a while.
+click: 936 539
+wait-idle: 1 10
+sync:
+say: The same care applies to the crates your own project depends on. Open Cargo.toml, and Final Forge checks it as you type. An unknown key is underlined with a suggestion.
+shell: [ -e /tmp/Projects/tally ] && mv /tmp/Projects/tally /tmp/Projects/old-tally-$$; cp -r $HERE/ide/batch2/pkg-demo /tmp/Projects/tally; true
+cmd: root /tmp/Projects/tally
+wait-idle: 4 30
+cmd: edit Cargo.toml 1
+wait-idle: 5 30
+move: 440 195
+pause: 2.5
+click: 490 690
+wait-idle: 1.5 10
+zoom: 345 100 1030 580 5
+feature: guide.packages.checking-cargo-toml-and-craw-toml
+sync:
+say: At the end of a crate line whose requirement does not allow the newest release, a dimmed hint says so. Amber means a breaking step.
+zoom: out
+move: 600 275
+pause: 3
+feature: guide.packages.newer-version-hints
+sync:
+say: Packages, Update Dependency at Caret, updates the line under the cursor in one undoable edit. Check for Updates Now asks the registry again, and Hide Update Notice hides the notice for the file.
+click: 470 275
+lower: "Packages: Update Dependency at Caret" for 3
+cmd: exec Packages: Update Dependency at Caret
+wait-idle: 2 20
+feature: cmd.packages.update-dependency-at-caret
+key: ctrl+z
+lower: "Packages: Check for Updates Now" for 3
+cmd: exec Packages: Check for Updates Now
+wait-idle: 3 30
+feature: cmd.packages.check-for-updates-now
+lower: "Packages: Hide Update Notice" for 3
+cmd: exec Packages: Hide Update Notice
+wait-idle: 2 20
+feature: cmd.packages.hide-update-notice
+sync:
+say: To add a crate, choose Project, then Add Package. Type a name in Search, pick a result and a version, and read the change to the manifest as a diff before anything is written.
+menu: Project > Add Package... => "Add Package"
+type: anyhow
+wait-idle: 5 30
+pause: 2
+sync:
+say: Add applies the change to the manifest in the editor, and the edit stays unsaved and undoable until you decide.
+click: 1041 730
+wait-idle: 2 10
+feature: guide.packages.add-package
+sync:
+say: Names complete as you type them, with the versions of the registry offered newest first. Press Control plus Space for one letter.
+key: ctrl+End
+type: tok
+key: ctrl+space
+wait-idle: 4 30
+feature: guide.packages.completion-in-manifests
+pause: 2
+sync:
+say: Each registry has its own limits, and the Add Package dialog can only offer what the registry itself provides.
+key: Escape
+key: ctrl+z
+slide: bullets for 14
+  title: What each registry can and cannot do
+  - Rust and Craw: crates.io, full text search
+  - JavaScript: npm, full text search
+  - Python: PyPI has no search service, so names only
+  - Go: the exact module path only
+  - C and C++: vcpkg and Conan Center, by name
+feature: guide.packages.what-each-registry-can-and-cannot-do
+sync:
+say: Some tools are left out on purpose. Nim and Zig keep Manage Dependencies, and Craw has no registry, since its libraries are source files and git repositories.
+slide: bullets for 11
+  title: Left out on purpose
+  - Nim and Zig: Manage Dependencies covers Nimble and URLs
+  - Craw: libraries are source files and git repositories
+  - CMake: too free-form to edit or hint reliably
+feature: guide.packages.left-out-on-purpose
+sync:
+say: The hints and the search need the network. In Tools, then Options, then Packages, the Offline setting uses the cached answers instead.
+sync:
+say: In summary, a package puts your components on the Tool Palette, and the Packages tools keep the crates of a project checked, searchable and up to date.
+sync:

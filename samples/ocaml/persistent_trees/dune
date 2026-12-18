@@ -1,0 +1,8 @@
+; F9 (dune build) builds the program and its library; the tests need alcotest and are built by dune test.
+(rule
+ (alias default)
+ (deps
+  (alias_rec bin/all)
+  (alias_rec lib/all))
+ (action
+  (progn)))

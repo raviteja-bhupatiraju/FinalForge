@@ -1,0 +1,207 @@
+# Chapter 20: editing with the language server: completion, snippets, quick fixes, formatting, indentation and fold levels (Rust crate, rust-analyzer ready).
+title: Editing: completion, snippets, quick fixes
+goal: Let the language server complete, fix and format your code, and use snippets and line commands for the rest.
+project: none
+settings: analyzer_start=auto
+theme: light
+covers: completion, snippet, quick fix, light bulb, rust-analyzer, language server, format on save, format on type, format on paste, Cargo.toml, indentation, fold, statement, line, tab
+
+shell: $HERE/ide/batch3/mkledger.sh
+cmd: root /tmp/Projects/ledger
+wait-idle: 2 10
+cmd: edit src/main.rs 9
+wait-idle: 2 10
+fast: 8
+wait-text: "analyzer: ready" 120
+fast: off
+say: After this chapter you will be able to let the language server complete, fix and format your code, and use snippets and line commands for the rest.
+sync:
+say: Typing every name, import and layout rule by hand is slow and error prone. For Rust, Final Forge asks rust-analyzer, a language server, which knows the types of your whole crate.
+slide: bullets for 11
+  title: Typing everything yourself
+  - Every method name, argument list and import typed by hand
+  - Every mistake found only when the build fails
+  - Every layout rule kept in your head
+sync:
+say: Type a dot after a value and the completion list opens. While the server is still working, the line takes a faint blue tint, which a small crate rarely shows. Each entry shows the signature of the method.
+cmd: edit src/main.rs 9
+key: End
+key: Return
+type: let total = savings.
+wait-text: "withdraw" 20
+zoom: 345 150 1000 330 for 4
+feature: guide.code-editor.completion-tint guide.code-editor.rust-intelligence-rust-analyzer
+sync:
+say: Type a few letters to narrow the completion list and press Enter to insert the method. Control plus Space opens the list again at any time.
+type: bal
+pause: 1
+key: Return
+type: ;
+zoom: out
+pause: 1
+sync:
+say: Hover over a name to read its documentation and type, and the inlay hints show the parameter names and inferred types in the line itself.
+move: text "deposit" in 345 120 700 200
+pause: 2.5
+sync:
+say: Editor, Complete Current Statement closes the open brackets of the line and adds the semicolon. Here it finishes a call that was left open.
+cmd: edit src/main.rs 10
+key: End
+key: Return
+type: println!("{}", total
+cmd: exec Editor: Complete Current Statement
+pause: 2
+feature: cmd.editor.complete-current-statement
+sync:
+say: Format on Type has the server fix the text as you type characters such as the equals sign and the dot. Format on Paste, off by default, formats a pasted block.
+lower: "View > Editor > Format on Type" "on by default" for 4
+cmd: exec View: Editor: Format on Type
+cmd: exec View: Editor: Format on Type
+pause: 2
+feature: guide.code-editor.format-on-type
+sync:
+say: Edit, Format on Save runs rustfmt each time you save. Type a badly laid out line, press Control plus S, and the line is rewritten.
+cmd: exec Edit: Format on Save
+key: Return
+type: let   spare=total*2.0 ;
+key: ctrl+s
+wait-idle: 2 10
+zoom: 345 150 1000 330 for 3
+feature: guide.code-editor.format-on-save
+sync:
+zoom: out
+say: Snippets join the completion list. This project has a snippet with the prefix t f n. Type it and press Tab, and a test function appears with the cursor in its name.
+key: ctrl+End
+key: Return
+key: Return
+type: tfn
+key: ctrl+space
+wait-idle: 1.5 10
+key: Return
+wait-idle: 1 10
+type: totals_add_up
+key: Tab
+pause: 1.5
+feature: guide.code-editor.snippets
+sync:
+say: Edit, Insert Snippet lists only the snippets, and Tools, User Snippets opens the snippet file for the current language. The format is the one VS Code uses.
+keys: "Ctrl+J" for 1.2
+cmd: exec Edit: Insert Snippet
+wait-idle: 1.5 10
+pause: 2
+key: Escape
+sync:
+say: The language server also finds mistakes while you type. A match that leaves out the error case is marked in the editor and in the Problems pane.
+type: match Ok::<u32, String>(1) { Ok(_) => {} }
+wait-idle: 3 20
+pause: 5
+sync:
+say: An amber sun appears in the gutter. This is the quick fix light bulb. Click it, or press Control plus 1, for the list of fixes.
+key: Home
+key: Right
+key: Right
+key: ctrl+1
+wait-idle: 2 10
+zoom: 345 100 1030 400 for 5
+snap: quickfix
+feature: guide.code-editor.quick-fix-light-bulb-and-format-on-paste guide.code-editor.quick-fixes-source-actions-and-statements guide.editor-features.quick-fixes-and-refactoring-lane-ed-quickfix
+sync:
+zoom: out
+say: Exactly one suggestion is applied at once, and here the missing arm appears. Several suggestions open a list, and with no server and nothing of Final Forge's own, nothing is offered.
+pause: 2
+sync:
+say: The same server runs for the manifest. In Cargo dot toml, completion and quick fixes work on dependency names and versions.
+cmd: edit Cargo.toml 6
+key: End
+key: Return
+type: [dependencies]
+key: Return
+type: ser
+wait-idle: 2 15
+pause: 2
+snap: cargo
+feature: guide.code-editor.cargo-toml
+sync:
+key: Escape
+cmd: edit src/main.rs 3
+say: For other languages the same mechanism applies. Zig uses zls, and C and C plus plus use clangd when it is installed. Without a server, you get highlighting only.
+slide: bullets for 9
+  title: One mechanism, several servers
+  - Rust: rust-analyzer
+  - Zig: zls
+  - C and C++: clangd, when installed
+  - No server: highlighting only
+feature: guide.code-editor.other-languages
+sync:
+say: Some line commands need no server. Duplicate Line Down copies the line, Delete Line removes it, and the Tab key follows the indentation of the file.
+cmd: edit src/main.rs 8
+keys: "Shift+Alt+Down" for 1.2
+cmd: exec Editor: Duplicate Line Down
+pause: 1.2
+feature: cmd.editor.duplicate-line-down guide.code-editor.editing
+keys: "Shift+Alt+Up" for 1.2
+cmd: exec Editor: Duplicate Line Up
+pause: 1.2
+feature: cmd.editor.duplicate-line-up
+keys: "Shift+Ctrl+K" for 1.2
+cmd: exec Editor: Delete Line
+pause: 1.2
+feature: cmd.editor.delete-line
+key: ctrl+z
+sync:
+say: The status bar shows the indentation. Detect Indentation from Content reads it from the file, and Convert Indentation to Tabs and to Spaces rewrites it.
+cmd: exec Editor: Detect Indentation from Content
+pause: 1
+feature: cmd.editor.detect-indentation-from-content
+cmd: exec Editor: Convert Indentation to Tabs
+pause: 1.5
+feature: cmd.editor.convert-indentation-to-tabs
+cmd: exec Editor: Convert Indentation to Spaces
+pause: 1.5
+feature: cmd.editor.convert-indentation-to-spaces
+sync:
+say: Change Indentation sets the size, and Change Tab Display Size sets how wide a tab is drawn.
+cmd: exec Editor: Change Indentation...
+wait-idle: 1.5 10
+pause: 2
+key: Escape
+feature: cmd.editor.change-indentation
+cmd: exec Editor: Change Tab Display Size...
+wait-idle: 1.5 10
+pause: 2
+key: Escape
+feature: cmd.editor.change-tab-display-size
+sync:
+say: The fold commands hide code by depth. Fold Level 1 to 4 fold every block at that depth, and Fold All Regions, Fold All Comments and Fold All Other Regions fold by kind.
+cmd: edit src/account.rs 1
+wait-idle: 1.5 10
+pause: 5
+cmd: exec Editor: Fold Level 1
+pause: 1.2
+feature: cmd.editor.fold-level-1
+cmd: exec Editor: Fold Level 2
+pause: 1.2
+feature: cmd.editor.fold-level-2
+cmd: exec Editor: Fold Level 3
+pause: 1.2
+feature: cmd.editor.fold-level-3
+cmd: exec Editor: Fold Level 4
+pause: 1.2
+feature: cmd.editor.fold-level-4
+cmd: exec Editor: Fold All Regions
+pause: 1.2
+feature: cmd.editor.fold-all-regions
+cmd: exec Editor: Fold All Comments
+pause: 1.2
+feature: cmd.editor.fold-all-comments
+cmd: edit src/account.rs 14
+cmd: exec Editor: Fold All Other Regions
+pause: 1.5
+feature: cmd.editor.fold-all-other-regions guide.editor-features.text-editing
+sync:
+cmd: exec Edit: Folding: Unfold All
+say: How much help you get depends on the language server. Rust has the most, and a language without a server has none of the completion, fixes and formatting shown here.
+pause: 2
+sync:
+say: In summary, the language server completes, fixes and formats, snippets and line commands cover the rest, and what you get depends on the server.
+sync:

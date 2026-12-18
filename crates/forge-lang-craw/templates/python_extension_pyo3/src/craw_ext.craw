@@ -1,0 +1,67 @@
+# craw_ext: the Craw side of a Python extension module (PyO3).
+#
+# These are ordinary Craw functions. src/rust/py_api.rs is the PyO3 layer: it converts the Python
+# arguments to Craw values, calls the function registered at the end of this file and converts the
+# result back. A function that returns Err("message") raises ValueError in Python; a runtime error
+# in the Craw code (a type error, an index out of range) raises RuntimeError.
+
+from rust.bits import bit_xor
+
+def word_count(text):
+    # Words are runs of characters that are not white space.
+    count = 0
+    in_word = False
+    for ch in text:
+        if ch in " \t\r\n":
+            in_word = False
+        else:
+            if not in_word:
+                count = count + 1
+            in_word = True
+    return count
+
+def checksum(octets):
+    # FNV-1a, 32 bits, of a list of byte values. The layer turns any bytes-like object into that list.
+    # Craw has no bitwise operators, so the xor comes from src/rust/bits.rs.
+    h = 2166136261
+    for b in octets:
+        h = (bit_xor(h, b) * 16777619) % 4294967296
+    return h
+
+def stats(numbers):
+    # {count, min, max, mean} of a list of numbers. The layer already refused anything that is not a number.
+    if len(numbers) == 0:
+        return Err("stats of an empty list")
+    low = numbers[0]
+    high = numbers[0]
+    for x in numbers:
+        if x < low:
+            low = x
+        if x > high:
+            high = x
+    return Ok({"count": len(numbers), "min": low, "max": high, "mean": ∑numbers / len(numbers)})
+
+# The Counter class: its state is a Craw dict that the Python object holds and passes back to each function.
+def counter_new(start, step):
+    if step == 0:
+        return Err("step must not be 0")
+    return Ok({"value": start, "start": start, "step": step})
+
+def counter_increment(counter):
+    counter["value"] = counter["value"] + counter["step"]
+    return counter["value"]
+
+def counter_reset(counter):
+    counter["value"] = counter["start"]
+
+def counter_value(counter):
+    return counter["value"]
+
+def counter_repr(counter):
+    return "Counter(value=" + str(counter["value"]) + ", step=" + str(counter["step"]) + ")"
+
+# Publish the functions to the PyO3 layer. The rust: block runs inside craw_main, where the names above
+# are in scope; export! (src/rust/registry.rs) registers each one under its own name. A new function is
+# added to this one list (and gets a #[pyfunction] in src/rust/py_api.rs).
+rust:
+    registry::export!(word_count, checksum, stats, counter_new, counter_increment, counter_reset, counter_value, counter_repr);

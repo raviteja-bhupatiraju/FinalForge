@@ -1,0 +1,34 @@
+== pipes ==
+56
+15
+900
+3
+None got 5
+49
+== composition ==
+16 10
+9
+== broadcasting ==
+[11, 12, 13] [4, 10, 18] [0, 1, 2]
+[1, 4, 9]
+[False, True, True]
+== helpers ==
+[1, 2, 3, 4, 5]
+[[1, 2], [3, 4], [5]]
+[[1, 2], [2, 3], [3, 4]]
+[[1, a], [1, b], [2, a], [2, b]]
+[[0, x], [1, y]] 6 24
+True False
+[PIPES, RIGHT] True
+[OK] pipe into a call
+[OK] splat pipe
+[OK] none-aware pipe runs on a value
+[OK] composition
+[OK] broadcast
+[OK] windows
+
+[OK] exercise: sum_of_odd_squares
+[OK] exercise: normalize_all
+[OK] exercise: double_then_str
+[OK] exercise: pair_sums
+lesson14: 10 passed, 0 failed, 0 skipped

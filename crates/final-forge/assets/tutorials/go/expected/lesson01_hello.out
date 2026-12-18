@@ -1,0 +1,10 @@
+init runs first
+== printing ==
+Hello, Go! 2025 true
+gopher has 6 letters
+3.5 is a float64
+"quoted"
+003.1|ab    |    cd|
+== exercises ==
+Greeting("Gopher") = "Hello, Gopher!"
+Repeat("ab", 3) = "ababab"

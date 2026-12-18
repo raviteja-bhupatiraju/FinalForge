@@ -1,0 +1,10 @@
+# Build output
+bin/
+nimcache/
+*.exe
+*.pdb
+*.ilk
+*.o
+*.obj
+lessons/lesson??_*
+!lessons/lesson??_*.nim

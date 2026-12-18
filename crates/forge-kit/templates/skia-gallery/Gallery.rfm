@@ -1,0 +1,1446 @@
+object Form1: Form
+  Left = 200
+  Top = 120
+  Caption = 'Skia / Material Gallery'
+  StyleName = 'Material Light'
+  ClientWidth = 411
+  ClientHeight = 740
+  Position = poScreenCenter
+  object AppBar: MdAppBar
+    Left = 0
+    Top = 0
+    Width = 411
+    Height = 64
+    Align = alTop
+    Caption = 'Material'
+    NavIcon = 'layers'
+    Actions = 'moon'
+  end
+  object Nav: MdNavBar
+    Left = 0
+    Top = 660
+    Width = 411
+    Height = 80
+    Align = alBottom
+    Items = 'palette:Material|sparkles:Modern|layout-grid:Classic|chart-bar:Data|layers:Dialogs'
+    OnSelect = NavSelect
+  end
+  object Stage: ScrollBox
+    Left = 0
+    Top = 64
+    Width = 411
+    Height = 596
+    Align = alClient
+    BorderStyle = bsNone
+    object MSection1: Panel
+      Left = 0
+      Top = 0
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 344
+      BevelOuter = bvNone
+      Caption = ''
+      object MMdText1001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Buttons'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MMdCard1002: MdCard
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 296
+        Anchors = [akLeft, akTop, akRight]
+        Kind = mckOutlined
+        object FilledButton: MdButton
+          Left = 16
+          Top = 12
+          Width = 296
+          Height = 48
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Filled'
+          Kind = mbkFilled
+          IconName = 'plus'
+          OnClick = FilledButtonClick
+        end
+        object MMdButton100202: MdButton
+          Left = 16
+          Top = 68
+          Width = 296
+          Height = 48
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Tonal'
+          Kind = mbkTonal
+        end
+        object MMdButton100203: MdButton
+          Left = 16
+          Top = 124
+          Width = 296
+          Height = 48
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Outlined'
+          Kind = mbkOutlined
+        end
+        object MMdButton100204: MdButton
+          Left = 16
+          Top = 180
+          Width = 296
+          Height = 48
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Text'
+          Kind = mbkText
+        end
+        object MMdButton100205: MdButton
+          Left = 16
+          Top = 236
+          Width = 296
+          Height = 48
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Elevated'
+          Kind = mbkElevated
+          IconName = 'send'
+        end
+      end
+    end
+    object MSection2: Panel
+      Left = 0
+      Top = 356
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 196
+      BevelOuter = bvNone
+      Caption = ''
+      object MMdText2001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Floating action buttons'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MFab1: MdFab
+        Left = 16
+        Top = 36
+        Width = 64
+        Height = 64
+        Anchors = [akLeft, akTop]
+        IconName = 'pencil'
+      end
+      object MFab2: MdFab
+        Left = 96
+        Top = 36
+        Width = 168
+        Height = 64
+        Anchors = [akLeft, akTop]
+        IconName = 'plus'
+        Extended = True
+        Caption = 'Compose'
+      end
+      object MMdText2002: MdText
+        Left = 16
+        Top = 108
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Segmented buttons'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MMdSegmented2003: MdSegmented
+        Left = 16
+        Top = 140
+        Width = 328
+        Height = 48
+        Anchors = [akLeft, akTop, akRight]
+        Items = 'Day|Week|Month|Year'
+        Selected = 1
+      end
+    end
+    object MSection3: Panel
+      Left = 0
+      Top = 564
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 472
+      BevelOuter = bvNone
+      Caption = ''
+      object MMdText3001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Selection controls'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MMdCard3002: MdCard
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 424
+        Anchors = [akLeft, akTop, akRight]
+        Kind = mckFilled
+        object MMdSwitch300201: MdSwitch
+          Left = 16
+          Top = 12
+          Width = 296
+          Height = 56
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Notifications'
+          On = True
+        end
+        object DarkSwitch: MdSwitch
+          Left = 16
+          Top = 76
+          Width = 296
+          Height = 56
+          Anchors = [akLeft, akTop, akRight]
+          OnChange = DarkSwitchChange
+          Caption = 'Dark theme'
+        end
+        object MMdCheck300202: MdCheck
+          Left = 16
+          Top = 140
+          Width = 296
+          Height = 48
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Email me updates'
+          Checked = True
+        end
+        object MMdCheck300203: MdCheck
+          Left = 16
+          Top = 196
+          Width = 296
+          Height = 48
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Share usage data'
+        end
+        object MMdRadio300204: MdRadio
+          Left = 16
+          Top = 252
+          Width = 296
+          Height = 48
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Small'
+          Checked = True
+        end
+        object MMdRadio300205: MdRadio
+          Left = 16
+          Top = 308
+          Width = 296
+          Height = 48
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Medium'
+        end
+        object MMdRadio300206: MdRadio
+          Left = 16
+          Top = 364
+          Width = 296
+          Height = 48
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Large'
+        end
+      end
+    end
+    object MSection4: Panel
+      Left = 0
+      Top = 1048
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 228
+      BevelOuter = bvNone
+      Caption = ''
+      object MMdText4001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Slider'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MMdSlider4002: MdSlider
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 56
+        Anchors = [akLeft, akTop, akRight]
+        Min = 0
+        Max = 100
+        Value = 40
+      end
+      object MMdText4003: MdText
+        Left = 16
+        Top = 100
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Progress'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MMdProgress4004: MdProgress
+        Left = 16
+        Top = 132
+        Width = 328
+        Height = 8
+        Anchors = [akLeft, akTop, akRight]
+        Value = 0.6
+      end
+      object MMdProgress4005: MdProgress
+        Left = 16
+        Top = 148
+        Width = 328
+        Height = 8
+        Anchors = [akLeft, akTop, akRight]
+      end
+      object MSpin1: MdProgress
+        Left = 16
+        Top = 164
+        Width = 56
+        Height = 56
+        Anchors = [akLeft, akTop]
+        Kind = mpkCircular
+      end
+      object MSpin2: MdProgress
+        Left = 88
+        Top = 164
+        Width = 56
+        Height = 56
+        Anchors = [akLeft, akTop]
+        Kind = mpkCircular
+        Value = 0.7
+      end
+    end
+    object MSection5: Panel
+      Left = 0
+      Top = 1288
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 288
+      BevelOuter = bvNone
+      Caption = ''
+      object MMdText5001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Text fields'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MMdTextField5002: MdTextField
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 76
+        Anchors = [akLeft, akTop, akRight]
+        Label = 'Name'
+        Supporting = 'As it appears on your ID'
+      end
+      object MMdTextField5003: MdTextField
+        Left = 16
+        Top = 120
+        Width = 328
+        Height = 76
+        Anchors = [akLeft, akTop, akRight]
+        Label = 'Email'
+        LeadingIcon = 'mail'
+      end
+      object MMdTextField5004: MdTextField
+        Left = 16
+        Top = 204
+        Width = 328
+        Height = 76
+        Anchors = [akLeft, akTop, akRight]
+        Label = 'Password'
+        Error = True
+        Supporting = 'Use at least 8 characters'
+      end
+    end
+    object MSection6: Panel
+      Left = 0
+      Top = 1588
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 324
+      BevelOuter = bvNone
+      Caption = ''
+      object MMdText6001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Cards'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MMdCard6002: MdCard
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 160
+        Anchors = [akLeft, akTop, akRight]
+        Kind = mckElevated
+        object MMdText600201: MdText
+          Left = 16
+          Top = 12
+          Width = 296
+          Height = 28
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Elevated card'
+          Role = mtrTitle
+        end
+        object MMdText600202: MdText
+          Left = 16
+          Top = 48
+          Width = 296
+          Height = 44
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'A raised surface with a soft shadow, for content that stands apart.'
+          Secondary = True
+        end
+        object MMdButton600203: MdButton
+          Left = 16
+          Top = 100
+          Width = 296
+          Height = 48
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Action'
+          Kind = mbkText
+        end
+      end
+      object MMdCard6003: MdCard
+        Left = 16
+        Top = 208
+        Width = 328
+        Height = 104
+        Anchors = [akLeft, akTop, akRight]
+        Kind = mckFilled
+        object MMdText600301: MdText
+          Left = 16
+          Top = 12
+          Width = 296
+          Height = 28
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Filled card'
+          Role = mtrTitle
+        end
+        object MMdText600302: MdText
+          Left = 16
+          Top = 48
+          Width = 296
+          Height = 44
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'A tonal surface, calmer than an elevated one.'
+          Secondary = True
+        end
+      end
+    end
+    object MSection7: Panel
+      Left = 0
+      Top = 1924
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 426
+      BevelOuter = bvNone
+      Caption = ''
+      object MMdText7001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'List items'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MMdCard7002: MdCard
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 378
+        Anchors = [akLeft, akTop, akRight]
+        Kind = mckOutlined
+        object MMdListTile700201: MdListTile
+          Left = 2
+          Top = 6
+          Width = 324
+          Height = 72
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Ada Lovelace'
+          Subtitle = 'Mathematician'
+          Leading = 'AL'
+          Trailing = '2 min'
+        end
+        object MMdListTile700202: MdListTile
+          Left = 2
+          Top = 86
+          Width = 324
+          Height = 72
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Grace Hopper'
+          Subtitle = 'Computer scientist'
+          Leading = 'GH'
+          Trailing = '1 h'
+          Selected = True
+        end
+        object MMdListTile700203: MdListTile
+          Left = 2
+          Top = 166
+          Width = 324
+          Height = 72
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Alan Turing'
+          Subtitle = 'Logician'
+          Leading = 'AT'
+          Trailing = 'Yesterday'
+        end
+        object MMdListTile700204: MdListTile
+          Left = 2
+          Top = 246
+          Width = 324
+          Height = 56
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Wi-Fi'
+          Leading = 'wifi'
+          Trailing = 'chevron-right'
+        end
+        object MMdListTile700205: MdListTile
+          Left = 2
+          Top = 310
+          Width = 324
+          Height = 56
+          Anchors = [akLeft, akTop, akRight]
+          Caption = 'Bluetooth'
+          Leading = 'bluetooth'
+          Trailing = 'chevron-right'
+        end
+      end
+    end
+    object MoSection1: Panel
+      Left = 0
+      Top = 2362
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 116
+      BevelOuter = bvNone
+      Caption = ''
+      object MoMdText1001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Chips'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MoChip1: Chip
+        Left = 16
+        Top = 36
+        Width = 128
+        Height = 32
+        Anchors = [akLeft, akTop]
+        Caption = 'Design'
+        IconName = 'palette'
+      end
+      object MoChip2: Chip
+        Left = 152
+        Top = 36
+        Width = 120
+        Height = 32
+        Anchors = [akLeft, akTop]
+        Caption = 'Code'
+        Variant = cvOutlined
+        IconName = 'code'
+      end
+      object MoChip3: Chip
+        Left = 16
+        Top = 76
+        Width = 144
+        Height = 32
+        Anchors = [akLeft, akTop]
+        Caption = 'Removable'
+        Closable = True
+      end
+      object MoChip4: Chip
+        Left = 168
+        Top = 76
+        Width = 112
+        Height = 32
+        Anchors = [akLeft, akTop]
+        Caption = 'Filter'
+        Selectable = True
+        Checked = True
+      end
+    end
+    object MoSection2: Panel
+      Left = 0
+      Top = 2490
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 184
+      BevelOuter = bvNone
+      Caption = ''
+      object MoMdText2001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Badges'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MoInboxButton: MdButton
+        Left = 16
+        Top = 36
+        Width = 132
+        Height = 48
+        Anchors = [akLeft, akTop]
+        Caption = 'Inbox'
+        Kind = mbkTonal
+        IconName = 'inbox'
+      end
+      object MoBadge1: Badge
+        Left = 120
+        Top = 40
+        Width = 24
+        Height = 20
+        Anchors = [akLeft, akTop]
+        Count = 3
+        Attached = MoInboxButton
+      end
+      object MoMdText2002: MdText
+        Left = 16
+        Top = 92
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Avatars'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MoAvatar0: Avatar
+        Left = 16
+        Top = 124
+        Width = 52
+        Height = 52
+        Anchors = [akLeft, akTop]
+        Caption = 'Ada Lovelace'
+        Status = astOnline
+      end
+      object MoAvatar1: Avatar
+        Left = 80
+        Top = 124
+        Width = 52
+        Height = 52
+        Anchors = [akLeft, akTop]
+        Caption = 'Grace Hopper'
+        Status = astAway
+      end
+      object MoAvatar2: Avatar
+        Left = 144
+        Top = 124
+        Width = 52
+        Height = 52
+        Anchors = [akLeft, akTop]
+        Caption = 'Alan Turing'
+        Status = astBusy
+      end
+      object MoAvatar3: Avatar
+        Left = 208
+        Top = 124
+        Width = 52
+        Height = 52
+        Anchors = [akLeft, akTop]
+        Caption = 'Margaret Hamilton'
+        Status = astOffline
+      end
+    end
+    object MoSection3: Panel
+      Left = 0
+      Top = 2686
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 160
+      BevelOuter = bvNone
+      Caption = ''
+      object MoMdText3001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Rating'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MoRating3002: Rating
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 40
+        Anchors = [akLeft, akTop, akRight]
+        Value = 3.5
+        AllowHalf = True
+        StarSize = 28
+      end
+      object MoMdText3003: MdText
+        Left = 16
+        Top = 84
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Breadcrumb'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MoBreadcrumb3004: Breadcrumb
+        Left = 16
+        Top = 116
+        Width = 328
+        Height = 36
+        Anchors = [akLeft, akTop, akRight]
+        PathDelimiter = '/'
+        Path = 'Home/Projects/CCL/Gallery'
+      end
+    end
+    object MoSection4: Panel
+      Left = 0
+      Top = 2858
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 236
+      BevelOuter = bvNone
+      Caption = ''
+      object MoMdText4001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Stepper'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MoStepper4002: Stepper
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 72
+        Anchors = [akLeft, akTop, akRight]
+        Steps = <
+          item
+            Caption = 'Cart'
+          end
+          item
+            Caption = 'Address'
+          end
+          item
+            Caption = 'Payment'
+          end>
+        CurrentStep = 1
+      end
+      object MoMdText4003: MdText
+        Left = 16
+        Top = 116
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Skeleton placeholders'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MoMdCard4004: MdCard
+        Left = 16
+        Top = 148
+        Width = 328
+        Height = 76
+        Anchors = [akLeft, akTop, akRight]
+        Kind = mckOutlined
+        object MoSkel1: Skeleton
+          Left = 0
+          Top = 12
+          Width = 52
+          Height = 52
+          Anchors = [akLeft, akTop]
+          Shape = sksCircle
+        end
+        object MoSkel2: Skeleton
+          Left = 64
+          Top = 12
+          Width = 200
+          Height = 52
+          Anchors = [akLeft, akTop, akRight]
+          Shape = sksText
+          Lines = 3
+        end
+      end
+    end
+    object MoSection5: Panel
+      Left = 0
+      Top = 3106
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 262
+      BevelOuter = bvNone
+      Caption = ''
+      object MoMdText5001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Empty state'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MoMdCard5002: MdCard
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 214
+        Anchors = [akLeft, akTop, akRight]
+        Kind = mckFilled
+        object MoEmptyState500201: EmptyState
+          Left = 16
+          Top = 12
+          Width = 296
+          Height = 190
+          Anchors = [akLeft, akTop, akRight]
+          IconName = 'inbox'
+          Title = 'No messages'
+          Text = 'New messages will show up here.'
+          ActionCaption = 'Refresh'
+        end
+      end
+    end
+    object MoSection6: Panel
+      Left = 0
+      Top = 3380
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 220
+      BevelOuter = bvNone
+      Caption = ''
+      object MoMdText6001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Switch, spinner, search, number'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object MoToggleSwitch6002: ToggleSwitch
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 32
+        Anchors = [akLeft, akTop, akRight]
+      end
+      object MoBusy1: ActivityIndicator
+        Left = 16
+        Top = 76
+        Width = 40
+        Height = 40
+        Anchors = [akLeft, akTop]
+        Animate = True
+      end
+      object MoSearchBox6003: SearchBox
+        Left = 16
+        Top = 124
+        Width = 328
+        Height = 40
+        Anchors = [akLeft, akTop, akRight]
+        TextHint = 'Search the gallery'
+      end
+      object MoNumberBox6004: NumberBox
+        Left = 16
+        Top = 172
+        Width = 328
+        Height = 40
+        Anchors = [akLeft, akTop, akRight]
+        Value = 12
+      end
+    end
+    object CSection1: Panel
+      Left = 0
+      Top = 3612
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 236
+      BevelOuter = bvNone
+      Caption = ''
+      object CMdText1001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Buttons and labels'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object CButton1002: Button
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 44
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Button'
+      end
+      object CBitBtn1003: BitBtn
+        Left = 16
+        Top = 88
+        Width = 328
+        Height = 44
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'BitBtn'
+        IconName = 'save'
+      end
+      object CLabel1004: Label
+        Left = 16
+        Top = 140
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'A label'
+      end
+      object CStaticText1005: StaticText
+        Left = 16
+        Top = 172
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Static text'
+      end
+      object CLinkLabel1006: LinkLabel
+        Left = 16
+        Top = 204
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'A link label'
+      end
+    end
+    object CSection2: Panel
+      Left = 0
+      Top = 3860
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 272
+      BevelOuter = bvNone
+      Caption = ''
+      object CMdText2001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Edits'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object CEdit2002: Edit
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 36
+        Anchors = [akLeft, akTop, akRight]
+        Text = 'Edit'
+        TextHint = 'Type here'
+      end
+      object CMaskEdit2003: MaskEdit
+        Left = 16
+        Top = 80
+        Width = 328
+        Height = 36
+        Anchors = [akLeft, akTop, akRight]
+        EditMask = '000-000;0;_'
+        Text = '123456'
+      end
+      object CSpinEdit2004: SpinEdit
+        Left = 16
+        Top = 124
+        Width = 328
+        Height = 36
+        Anchors = [akLeft, akTop, akRight]
+        Value = 7
+      end
+      object CMemo2005: Memo
+        Left = 16
+        Top = 168
+        Width = 328
+        Height = 96
+        Anchors = [akLeft, akTop, akRight]
+        Lines.Strings = (
+          'A memo holds several lines.'
+          'It scrolls when they do not fit.')
+      end
+    end
+    object CSection3: Panel
+      Left = 0
+      Top = 4144
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 486
+      BevelOuter = bvNone
+      Caption = ''
+      object CMdText3001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Choices'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object CCheckBox3002: CheckBox
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 32
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Check box'
+        Checked = True
+      end
+      object CRadioButton3003: RadioButton
+        Left = 16
+        Top = 76
+        Width = 328
+        Height = 32
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Radio button'
+      end
+      object CClassicCombo: ComboBox
+        Left = 16
+        Top = 116
+        Width = 328
+        Height = 36
+        Anchors = [akLeft, akTop, akRight]
+        Text = 'Combo box'
+      end
+      object CClassicList: ListBox
+        Left = 16
+        Top = 160
+        Width = 328
+        Height = 110
+        Anchors = [akLeft, akTop, akRight]
+      end
+      object CClassicChecks: CheckListBox
+        Left = 16
+        Top = 278
+        Width = 328
+        Height = 96
+        Anchors = [akLeft, akTop, akRight]
+      end
+      object CRadioGroup3004: RadioGroup
+        Left = 16
+        Top = 382
+        Width = 328
+        Height = 96
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Radio group'
+        Items.Strings = (
+          'One'
+          'Two'
+          'Three')
+        ItemIndex = 1
+      end
+    end
+    object CSection4: Panel
+      Left = 0
+      Top = 4642
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 382
+      BevelOuter = bvNone
+      Caption = ''
+      object CMdText4001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Values'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object CProgressBar4002: ProgressBar
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 20
+        Anchors = [akLeft, akTop, akRight]
+        Position = 60
+      end
+      object CTrackBar4003: TrackBar
+        Left = 16
+        Top = 64
+        Width = 328
+        Height = 40
+        Anchors = [akLeft, akTop, akRight]
+        Position = 5
+      end
+      object CScrollBar4004: ScrollBar
+        Left = 16
+        Top = 112
+        Width = 328
+        Height = 20
+        Anchors = [akLeft, akTop, akRight]
+        Position = 30
+      end
+      object CDateTimePicker4005: DateTimePicker
+        Left = 16
+        Top = 140
+        Width = 328
+        Height = 36
+        Anchors = [akLeft, akTop, akRight]
+      end
+      object CMonthCalendar4006: MonthCalendar
+        Left = 16
+        Top = 184
+        Width = 328
+        Height = 190
+        Anchors = [akLeft, akTop, akRight]
+      end
+    end
+    object CSection5: Panel
+      Left = 0
+      Top = 5036
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 234
+      BevelOuter = bvNone
+      Caption = ''
+      object CMdText5001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Containers'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object CGroupBox5002: GroupBox
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 72
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Group box'
+      end
+      object CClassicPages: PageControl
+        Left = 16
+        Top = 116
+        Width = 328
+        Height = 110
+        Anchors = [akLeft, akTop, akRight]
+      end
+    end
+    object CSection6: Panel
+      Left = 0
+      Top = 5282
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 480
+      BevelOuter = bvNone
+      Caption = ''
+      object CMdText6001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Grids and trees'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object CClassicGrid: StringGrid
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 140
+        Anchors = [akLeft, akTop, akRight]
+        ColCount = 3
+        RowCount = 5
+      end
+      object CClassicTree: TreeView
+        Left = 16
+        Top = 184
+        Width = 328
+        Height = 140
+        Anchors = [akLeft, akTop, akRight]
+      end
+      object CClassicListView: ListView
+        Left = 16
+        Top = 332
+        Width = 328
+        Height = 140
+        Anchors = [akLeft, akTop, akRight]
+      end
+    end
+    object DSection1: Panel
+      Left = 0
+      Top = 5774
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 292
+      BevelOuter = bvNone
+      Caption = ''
+      object DMdText1001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Key figures'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object DKpiCard1002: KpiCard
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 120
+        Anchors = [akLeft, akTop, akRight]
+        Title = 'Revenue'
+        Value = 48210
+        ShowDelta = True
+        Delta = 0.124
+        Values = '3,5,4,6,8,7,9,12'
+        IconName = 'trending-up'
+      end
+      object DKpiCard1003: KpiCard
+        Left = 16
+        Top = 164
+        Width = 328
+        Height = 120
+        Anchors = [akLeft, akTop, akRight]
+        Title = 'Active users'
+        Value = 2391
+        ShowDelta = True
+        Delta = -0.031
+        Values = '9,8,9,7,8,6,7,6'
+        IconName = 'users'
+      end
+    end
+    object DSection2: Panel
+      Left = 0
+      Top = 6078
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 228
+      BevelOuter = bvNone
+      Caption = ''
+      object DMdText2001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Sparklines'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object DSparkline2002: Sparkline
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 56
+        Anchors = [akLeft, akTop, akRight]
+        Kind = skLine
+        Values = '1,3,2,5,4,6,5,8,7,9'
+      end
+      object DSparkline2003: Sparkline
+        Left = 16
+        Top = 100
+        Width = 328
+        Height = 56
+        Anchors = [akLeft, akTop, akRight]
+        Kind = skBar
+        Values = '3,5,2,6,4,7,5,8'
+      end
+      object DSparkline2004: Sparkline
+        Left = 16
+        Top = 164
+        Width = 328
+        Height = 56
+        Anchors = [akLeft, akTop, akRight]
+        Kind = skArea
+        Values = '2,4,3,6,5,8,6,9'
+      end
+    end
+    object DSection3: Panel
+      Left = 0
+      Top = 6318
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 332
+      BevelOuter = bvNone
+      Caption = ''
+      object DMdText3001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Gauges'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object DRadialGauge3002: RadialGauge
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 200
+        Anchors = [akLeft, akTop, akRight]
+        Value = 72
+        Title = 'Battery'
+        Units = '%'
+      end
+      object DLinearGauge3003: LinearGauge
+        Left = 16
+        Top = 244
+        Width = 328
+        Height = 80
+        Anchors = [akLeft, akTop, akRight]
+        Value = 55
+        Title = 'Storage'
+        Units = 'GB'
+      end
+    end
+    object DlSection1: Panel
+      Left = 0
+      Top = 6662
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 260
+      BevelOuter = bvNone
+      Caption = ''
+      object DlMdText1001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Dialogs'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object DlMdText1002: MdText
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 48
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Message boxes and menus are drawn by the widgetset: touch-sized, with the Back button closing them.'
+        Role = mtrBody
+        Secondary = True
+      end
+      object DlDlgInfo: MdButton
+        Left = 16
+        Top = 92
+        Width = 328
+        Height = 48
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Information'
+        Kind = mbkFilled
+        IconName = 'info'
+      end
+      object DlDlgAsk: MdButton
+        Left = 16
+        Top = 148
+        Width = 328
+        Height = 48
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Confirmation'
+        Kind = mbkTonal
+        IconName = 'circle-help'
+      end
+      object DlDlgWarn: MdButton
+        Left = 16
+        Top = 204
+        Width = 328
+        Height = 48
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Warning'
+        Kind = mbkOutlined
+        IconName = 'triangle-alert'
+      end
+    end
+    object DlSection2: Panel
+      Left = 0
+      Top = 6934
+      Width = 360
+      Anchors = [akLeft, akTop, akRight]
+      Height = 224
+      BevelOuter = bvNone
+      Caption = ''
+      object DlMdText2001: MdText
+        Left = 16
+        Top = 4
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Result'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object DlDlgResult: MdText
+        Left = 16
+        Top = 36
+        Width = 328
+        Height = 28
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Nothing chosen yet'
+        Role = mtrTitle
+      end
+      object DlMdText2002: MdText
+        Left = 16
+        Top = 72
+        Width = 328
+        Height = 24
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Snackbar'
+        Role = mtrLabel
+        Secondary = True
+      end
+      object DlDlgSnack: MdButton
+        Left = 16
+        Top = 104
+        Width = 328
+        Height = 48
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Show a snackbar'
+        Kind = mbkText
+      end
+      object DlSnackCard: MdCard
+        Left = 16
+        Top = 160
+        Width = 328
+        Height = 56
+        Anchors = [akLeft, akTop, akRight]
+        Kind = mckFilled
+        Visible = False
+      end
+    end
+  end
+end

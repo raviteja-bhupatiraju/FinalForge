@@ -1,0 +1,59 @@
+# REL-29: the checks that run on every push and pull request.  The full IDE test suite takes long and runs on the
+# project's own build server (see CONTRIBUTING.md); this workflow keeps the tree compiling and lint-clean.
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal --component clippy --component rustfmt --target ${{ matrix.target }}
+      - name: Linux packages the GTK widgetset needs
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev
+      - name: Formatting
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          cargo fmt --all -- --check
+          for m in bindings/capi packages/charts packages/data packages/gauges packages/net packages/python; do
+            (cd "$m" && cargo fmt --all -- --check) || exit 1
+          done
+      - name: Check
+        run: cargo check --workspace --all-targets --locked --target ${{ matrix.target }}
+      - name: Clippy
+        if: runner.os == 'Linux'
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+  licenses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check licenses
+
+  installer-scripts:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: PowerShell script tests
+        shell: powershell   # Windows PowerShell 5.1: Add-Type -OutputType needs the .NET Framework compiler
+        run: ./scripts/test-build-linux-packages.ps1

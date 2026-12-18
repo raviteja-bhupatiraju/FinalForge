@@ -1,0 +1,38 @@
+object Form1: Form
+  Left = 200
+  Top = 120
+  Width = 480
+  Height = 360
+  Caption = 'Dialog base'
+  ClientWidth = 480
+  ClientHeight = 360
+  Position = poScreenCenter
+  object HeaderPanel: Panel
+    Left = 0
+    Top = 0
+    Width = 480
+    Height = 48
+    Align = alTop
+    Caption = 'Customer'
+    TabOrder = 0
+  end
+  object OKButton: Button
+    Left = 280
+    Top = 312
+    Width = 88
+    Height = 32
+    Anchors = [akRight, akBottom]
+    TabOrder = 1
+    OnClick = OKButtonClick
+    Caption = 'OK'
+  end
+  object CancelButton: Button
+    Left = 376
+    Top = 312
+    Width = 88
+    Height = 32
+    Anchors = [akRight, akBottom]
+    TabOrder = 2
+    Caption = 'Cancel'
+  end
+end

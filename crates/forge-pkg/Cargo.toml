@@ -1,0 +1,21 @@
+[package]
+name = "forge-pkg"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+authors = ["Ravi Teja Bhupatiraju"]
+description = "pkg for Final Forge (a crate below the designer)"
+license = "MIT"
+publish = false
+
+[dependencies]
+regex = { workspace = true }
+semver = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+toml_edit = { workspace = true }
+ureq = { version = "3", default-features = false, features = ["rustls", "platform-verifier"] }
+
+[lib]
+name = "forge_pkg"
+path = "src/lib.rs"

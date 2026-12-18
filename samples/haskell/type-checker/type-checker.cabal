@@ -1,0 +1,28 @@
+cabal-version:      2.4
+name:               type-checker
+version:            0.1.0.0
+synopsis:           Hindley-Milner type inference for a tiny lambda calculus
+build-type:         Simple
+
+common shared
+    default-language: Haskell2010
+    ghc-options:      -Wall
+
+library
+    import:           shared
+    exposed-modules:  Syntax, Parser, Infer, Eval
+    hs-source-dirs:   src
+    build-depends:    base >=4.14 && <5, containers
+
+executable type-checker
+    import:           shared
+    main-is:          Main.hs
+    hs-source-dirs:   app
+    build-depends:    base >=4.14 && <5, type-checker, containers
+
+test-suite type-checker-test
+    import:           shared
+    type:             exitcode-stdio-1.0
+    main-is:          Spec.hs
+    hs-source-dirs:   test
+    build-depends:    base >=4.14 && <5, type-checker, containers
